@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kratos look test v2: Hero Chibi · No Edge (1920x1080, 30 fps)</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../../../_shared/toolkit/fonts/EBGaramond.ttf'); font-weight: 400 900; }
+html, body { margin: 0; background: #111; }
+canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="build/timing.js"></script>
+<script src="../kit/kr.js"></script>
+<script src="../styles/chibi.js"></script>
+<script src="../styles/chibi2.js"></script>
+<script src="scene.js"></script>
+<script src="cues.js"></script>
+<script>
+window.READY = false;
+Promise.all([document.fonts.load('40px Anton'), document.fonts.load('46px Hand'), document.fonts.load('800 50px Garamond')]).then(() => { plan(); window.EVENTS = EV; window.END = END; draw(0); window.READY = true; });
+window.draw = draw;
+</script></body></html>

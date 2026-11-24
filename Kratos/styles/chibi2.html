@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kratos: chibi round 2</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+html, body { margin: 0; background: #111; } canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../kit/kr.js"></script>
+<script src="chibi.js"></script>
+<script src="chibi2.js"></script>
+<script>
+// MODE 'overview' = the 6 variants (point + talk big, idle / rage / shock / bonk small), or 1..6 = one variant's 6-moment sheet
+window.MODE = 'overview';
+function wrapText(t, x, y, maxW, lh) { const ws = t.split(' '); let ln = ''; for (const w of ws) { const tr = ln ? ln + ' ' + w : w; if (X.measureText(tr).width > maxW && ln) { X.fillText(ln, x, y); y += lh; ln = w; } else ln = tr; } X.fillText(ln, x, y); }
+function draw() {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#141110'; X.fillRect(0, 0, W, H);
+  if (MODE === 'overview') {
+    V2.forEach((v, i) => { const ox = (i % 3) * 640, oy = Math.floor(i / 3) * 540;
+      X.save(); X.translate(ox, oy); X.beginPath(); X.rect(0, 0, 640, 540); X.clip();
+      X.save(); X.scale(0.8, 0.8); X.beginPath(); X.rect(0, 0, 640, 500); X.clip(); panel2(v, PANELS[1], 1, false); X.restore();
+      [0, 2, 3, 5].forEach((pi, j) => { X.save(); X.translate(512, j * 100); X.scale(0.2, 0.2); X.beginPath(); X.rect(0, 0, 640, 500); X.clip(); panel2(v, PANELS[pi], pi, false); X.restore(); });
+      X.fillStyle = '#141110'; X.fillRect(0, 400, 640, 140); X.fillRect(510, 0, 3, 400); for (let j = 1; j < 4; j++) X.fillRect(512, j * 100 - 1, 128, 3);
+      X.font = '30px Anton'; X.fillStyle = '#ffd36b'; X.fillText(`${i + 1}  ${v.name}`, 16, 442); X.font = '20px Hand'; X.fillStyle = '#f4ecdc'; wrapText(v.sub, 16, 474, 600, 25);
+      X.restore(); });
+    X.fillStyle = '#141110'; X.fillRect(637, 0, 6, 1080); X.fillRect(1277, 0, 6, 1080); X.fillRect(0, 537, 1920, 6);
+  } else {
+    const v = V2[+MODE - 1];
+    X.font = '40px Anton'; X.fillStyle = '#ffd36b'; X.fillText(`${MODE}  ${v.name}`, 24, 56); const w = X.measureText(`${MODE}  ${v.name}`).width;
+    X.font = '22px Hand'; X.fillStyle = '#f4ecdc'; X.fillText(v.sub, 24 + w + 22, 52);
+    PANELS.forEach((S, i) => { X.save(); X.translate((i % 3) * 640, 80 + Math.floor(i / 3) * 500); X.beginPath(); X.rect(0, 0, 640, 500); X.clip(); panel2(v, S, i); X.restore(); });
+    X.fillStyle = '#141110'; X.fillRect(637, 80, 6, 1000); X.fillRect(1277, 80, 6, 1000); X.fillRect(0, 577, 1920, 6);
+  }
+}
+window.READY = false;
+Promise.all([document.fonts.load('30px Anton'), document.fonts.load('28px Hand')]).then(() => { draw(); window.READY = true; });
+</script></body></html>

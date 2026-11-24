@@ -1,0 +1,210 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kratos look test (1920x1080, 30 fps)</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../../../_shared/toolkit/fonts/EBGaramond.ttf'); font-weight: 400 900; }
+html, body { margin: 0; background: #111; }
+canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="build/timing.js"></script>
+<script src="../kit/kr.js"></script>
+<script>
+// LOOK TEST (2D base STAGING "Gates"): one plate, one rigged character, a 10 s shot with typing, a tag and a character who
+// talks and points. Place: the Spartan training ground at dusk, code-drawn as a paper diorama (no paid art).
+const END = 10.6;
+
+// ---------------- the plate: Sparta, training ground, dusk (one place function, reusable) ----------------
+function sky(t) {
+  layer(0.12, () => {
+    const g = X.createLinearGradient(0, -300, 0, 900); g.addColorStop(0, '#2e1d33'); g.addColorStop(0.45, '#7d3a33'); g.addColorStop(0.8, '#d9853f'); g.addColorStop(1, '#efb262');
+    X.fillStyle = g; X.fillRect(-600, -400, 3200, 1400);
+    const sg = X.createRadialGradient(1220, 590, 20, 1220, 590, 380); sg.addColorStop(0, 'rgba(255,226,150,.85)'); sg.addColorStop(1, 'rgba(255,190,110,0)');
+    X.fillStyle = sg; X.fillRect(700, 200, 1100, 800);
+    circ(1220, 590, 86); paper('#f8d98e', 0, 0); grainOver(0.5);
+    // cut-paper cloud bands drifting slowly
+    for (let i = 0; i < 6; i++) { const y = 120 + i * 70 + (i % 2) * 20, w = 420 + rnd(i) * 360, x = ((rnd(i * 3) * 2600 + t * (6 + i * 2)) % 2900) - 500;
+      X.beginPath(); X.moveTo(x, y); X.bezierCurveTo(x + w * 0.2, y - 34, x + w * 0.5, y - 40, x + w * 0.62, y - 16); X.bezierCurveTo(x + w * 0.8, y - 30, x + w, y - 10, x + w, y + 8); X.lineTo(x, y + 8); X.closePath();
+      paper(i < 3 ? '#5b3040' : '#8e4a3e', 3.5, 0.6, false); grainOver(0.7); }
+  });
+}
+function mountains() {
+  layer(0.28, () => {
+    const ridge = (y0, amp, seed, col) => { const pts = [[-700, 900]]; for (let x = -700; x <= 2700; x += 90) pts.push([x, y0 - amp * (0.4 + 0.6 * Math.abs(Math.sin(x * 0.0021 + seed))) - rnd(x + seed) * 30]); pts.push([2700, 900]);
+      P(pts); paper(col, 4, 0.8, false); grainOver(0.8); };
+    ridge(560, 170, 1.3, '#4c2b3a'); ridge(640, 110, 4.1, '#663838');
+  });
+}
+const BARB_X = [1480, 1560, 1640, 1715, 1790, 1860, 1935];
+function barbarianHill(t, tRise) {
+  layer(0.42, () => {
+    // barbarian helmets and banners rising behind the far ridge (the threat Kratos points at)
+    BARB_X.forEach((x, i) => { const d = t - tRise - i * 0.07; if (d <= 0) return; const r = spring(d), y = 640 - 70 * r + Math.sin(t * 3 + i) * 2;
+      X.save(); X.translate(x, y);
+      if (i % 3 === 1) { line(0, -80, 0, 70, 5, '#1d1210'); P([[0, -80], [56, -66], [40, -52], [58, -38], [0, -30]]); paper('#2a1512', 3, 0, false); }
+      X.beginPath(); X.arc(0, 0, 26, Math.PI, 0); X.lineTo(26, 40); X.lineTo(-26, 40); X.closePath(); paper('#241412', 3, 0, false);
+      X.beginPath(); X.moveTo(-22, -10); X.quadraticCurveTo(-48, -14, -44, -44); X.quadraticCurveTo(-36, -24, -18, -22); X.closePath(); paper('#d9cbb0', 3, 0, false);
+      X.beginPath(); X.moveTo(22, -10); X.quadraticCurveTo(48, -14, 44, -44); X.quadraticCurveTo(36, -24, 18, -22); X.closePath(); paper('#d9cbb0', 3, 0, false);
+      circ(-8, 2, 3.5); X.fillStyle = '#ffb347'; X.fill(); circ(8, 2, 3.5); X.fill();
+      X.restore(); });
+    P([[1320, 900], [1360, 660], [1500, 628], [1700, 622], [1900, 636], [2150, 652], [2300, 700], [2300, 900]]); paper('#3c2427', 4.5, 1, false); grainOver(0.8);
+  });
+}
+function city(t) {
+  layer(0.55, () => {
+    // temple on its hill, left
+    P([[-300, 760], [-200, 600], [80, 560], [460, 570], [700, 640], [760, 760]]); paper('#5c3a33', 4, 0.8, false); grainOver(0.8);
+    X.save(); X.translate(250, 560);
+    rr(-190, -16, 380, 22, 3); paper('#cdb89a', 4, 0.6); rr(-170, -150, 340, 18, 3); paper('#cdb89a', 4, 0.6);
+    for (let i = 0; i < 6; i++) { rr(-150 + i * 58, -132, 26, 118, 2); paper('#e2d2b6', 3.5, 0.4); line(-142 + i * 58, -124, -142 + i * 58, -22, 2, INK, 0.35); }
+    P([[-186, -150], [0, -222], [186, -150]]); paper('#cdb89a', 4, 0.6); hatch(-186, -222, 186, -150, 12, 1.2, 0.2, 2);
+    X.restore();
+    // houses of the city, low and plain (Sparta had no city wall: "its walls are its men")
+    for (let i = 0; i < 8; i++) { const x = 560 + i * 118 + (i % 2) * 20, h = 56 + (i % 3) * 18; rr(x, 700 - h, 102, h + 10, 2); paper('#b49372', 3.5, 0.6); P([[x - 8, 700 - h], [x + 51, 700 - h - 28], [x + 110, 700 - h]]); paper('#9a4f30', 3.5, 0.6); rr(x + 40, 700 - h + 20, 20, 26, 2); paper('#3b2a24', 2.5, 0); }
+    // the bank where the soldiers stand
+    P([[400, 712], [1500, 700], [1560, 800], [380, 800]]); paper('#7a5a40', 4.5, 0.8, false); grainOver(0.9);
+    // soldiers march in on "soldiers" and lock shields into a wall on "walls"
+    for (let i = 0; i < 11; i++) soldier(t, i);
+    // banners
+    for (const [x, ph] of [[430, 0], [1470, 1.7]]) { line(x, 712, x, 470, 6); const pts = []; for (let k = 0; k <= 8; k++) pts.push([x + k * 14, 480 + Math.sin(t * 4 + ph + k * 0.6) * (k * 1.6)]);
+      for (let k = 8; k >= 0; k--) pts.push([x + k * 14, 560 + Math.sin(t * 4 + ph + k * 0.6 + 0.4) * (k * 1.6) - (k === 8 ? 16 : 0)]); P(pts); paper('#9c2420', 4, 0.6); grainOver(0.6); }
+  });
+}
+function soldier(t, i) {
+  const xf = 560 + i * 78, d = t - TM.soldiers - i * 0.06, walkT = 1.3, x0 = xf - 360;
+  if (d <= 0) return;
+  const u = clamp(d / walkT), x = lerp(x0, xf, easeOut(u) * 0.35 + u * 0.65), walking = u < 1;
+  const ph = (x / 52) * Math.PI, bob = walking ? -Math.abs(Math.sin(ph)) * 4 : 0;
+  const lock = clamp((t - TM.walls - i * 0.035) / 0.18), kk = kick(t - TM.walls - i * 0.035 - 0.18);
+  X.save(); X.translate(x, 764 + bob); X.scale(0.72, 0.72);
+  for (const k of [-1, 1]) { const a = walking ? Math.sin(ph + (k > 0 ? 0 : Math.PI)) * 14 : k * 6; line(k * 7, -52, a, 0, 9, '#3a2417'); }
+  rr(-22, -118, 44, 70, 14); paper('#8c231f', 4, 0.5, false);
+  line(18, -150, 18 + 4, 40, 5, '#4a2c1c'); P([[14, -146], [22, -186], [30, -146]]); paper('#c9b48c', 2.5, 0, false);
+  circ(0, -134, 20); paper('#a8752f', 4, 0.5, false); rr(-16, -134, 32, 12, 3); paper('#3b2a24', 0, 0, false);
+  P([[-24, -150], [-6, -172], [16, -170], [30, -150]], false); ink(10, 1, '#9c2420');
+  // shield: carried at the side while marching, swung to the front edge-to-edge on "walls"
+  const sx = lerp(-26, 6, lock), sy = lerp(-80, -86, lock), r = 38 * (lock ? kk : 1);
+  circ(sx, sy, r); paper('#b5823a', 4, 0.6, false); circ(sx, sy, r * 0.7); ink(2.5, 0.5); P([[sx - 14, sy + 16], [sx, sy - 18], [sx + 14, sy + 16]], false); ink(5, 0.9, '#5a2a14');
+  X.restore();
+}
+function torch(x, y, t, seed) {
+  line(x, y, x, y - 170, 9, '#3a2417'); rr(x - 15, y - 186, 30, 22, 4); paper('#4a2c1c', 4, 0.5);
+  const f = 1 + 0.12 * Math.sin(t * 17 + seed) + 0.08 * Math.sin(t * 29 + seed * 2);
+  const g = X.createRadialGradient(x, y - 206, 4, x, y - 206, 150 * f); g.addColorStop(0, 'rgba(255,190,90,.45)'); g.addColorStop(1, 'rgba(255,150,60,0)'); X.fillStyle = g; X.fillRect(x - 170, y - 380, 340, 340);
+  X.save(); X.translate(x, y - 186); X.scale(1, f);
+  X.beginPath(); X.moveTo(-16, 0); X.quadraticCurveTo(-22, -34, -4 + Math.sin(t * 11 + seed) * 5, -62); X.quadraticCurveTo(2, -36, 8, -46); X.quadraticCurveTo(22, -24, 16, 0); X.closePath(); paper('#e8632a', 3.5, 0, false);
+  X.beginPath(); X.moveTo(-8, 0); X.quadraticCurveTo(-10, -22, 0 + Math.sin(t * 13 + seed) * 3, -38); X.quadraticCurveTo(10, -20, 8, 0); X.closePath(); paper('#ffd45c', 0, 0, false);
+  X.restore();
+}
+function ground(t) {
+  layer(1, () => {
+    X.beginPath(); X.moveTo(-400, 800); for (let x = -400; x <= 2400; x += 80) X.lineTo(x, 790 + Math.sin(x * 0.01) * 8 + rnd(x) * 6); X.lineTo(2400, 1400); X.lineTo(-400, 1400); X.closePath();
+    paper('#8b6a49', 5, 1); grainOver(1);
+    for (let i = 0; i < 9; i++) { const y = 830 + i * 34; X.beginPath(); X.moveTo(-400, y); X.quadraticCurveTo(900, y + (i % 2 ? 14 : -10), 2400, y + 4); ink(2, 0.13); }
+    for (let i = 0; i < 40; i++) { const x = rnd(i * 1.7) * 2300 - 200, y = 820 + rnd(i * 2.3) * 300; ell(x, y, 5 + rnd(i) * 8, 3 + rnd(i) * 4); paper('#6e5238', 2, 0.3, false); }
+    torch(470, 812, t, 1); torch(1580, 812, t, 4);
+    // weapon rack, left
+    X.save(); X.translate(170, 870); line(-70, 0, -70, -150, 8, '#4a2c1c'); line(70, 0, 70, -150, 8, '#4a2c1c'); line(-80, -120, 80, -120, 7, '#4a2c1c');
+    for (let i = 0; i < 3; i++) { const x = -40 + i * 40; line(x, 6, x + 6, -230, 5, '#5b3a24'); P([[x + 6 - 8, -226], [x + 6, -262], [x + 6 + 8, -226]]); paper('#c9b48c', 3, 0.4); }
+    rr(-90, -18, 180, 20, 4); paper('#5b3a24', 4, 0.5); X.restore();
+    contactShadow(170, 872, 200, 0.25);
+  });
+}
+// the stone that keeps Kratos's record: "DEFEATS" is carved; the 0 lands on "never lost"
+function stele(t, tCarve) {
+  layer(1, () => {
+    contactShadow(1210, 868, 210, 0.3);
+    const d = t - tCarve, [sx, sy] = shake(d, 3);
+    X.save(); X.translate(1210 + sx, 868 + sy);
+    X.beginPath(); X.moveTo(-82, 0); X.lineTo(-74, -236); X.quadraticCurveTo(0, -270, 74, -236); X.lineTo(82, 0); X.closePath(); paper('#9a948a', 5, 1); grainOver(1); hatch(30, -250, 90, 0, 12, 2.1, 0.22, 2);
+    X.font = '34px Anton'; X.fillStyle = '#3b3631'; X.textAlign = 'center'; X.fillText('DEFEATS', 0, -186); X.textAlign = 'left';
+    line(-50, -172, 50, -172, 3, INK, 0.45);
+    if (d > 0) { const s = d < 0.14 ? lerp(2.1, 1, easeOut(d / 0.14)) : kick(d - 0.14); X.save(); X.translate(0, -88); X.scale(s, s);
+      X.font = '130px Anton'; X.fillStyle = '#7a1f1b'; X.textAlign = 'center'; X.fillText('0', 0, 46); X.lineWidth = 3; X.strokeStyle = INK; X.strokeText('0', 0, 46); X.restore();
+      for (let i = 0; i < 9; i++) { const a = -Math.PI / 2 + (rnd(i * 4.4) - 0.5) * 2.6, v = 120 + rnd(i) * 160, dd = Math.min(d, 0.7);
+        const px = Math.cos(a) * v * dd, py = -88 + Math.sin(a) * v * dd + 300 * dd * dd; if (d < 0.7) { circ(px, py, 4 + rnd(i) * 3); paper('#cfc8bc', 2, 0, false); } }
+      if (d < 0.5) { const r = 40 + d * 140; X.save(); X.globalAlpha = 1 - d / 0.5; circ(0, -88, r); X.fillStyle = 'rgba(235,226,211,.55)'; X.fill(); X.restore(); } }
+    X.restore();
+  });
+}
+function dummy(t) {
+  layer(1, () => {
+    contactShadow(1520, 866, 150, 0.28);
+    X.save(); X.translate(1520, 866); line(0, 0, 0, -230, 12, '#4a2c1c'); line(-80, -170, 80, -170, 10, '#4a2c1c');
+    ell(0, -128, 46, 62); paper('#c9a35c', 4.5, 0.8); hatch(-46, -190, 46, -66, 10, 0.5, 0.3, 2); line(-40, -112, 40, -112, 3, INK, 0.6);
+    circ(0, -232, 34); paper('#c9a35c', 4.5, 0.8); line(-12, -240, -4, -232, 4); line(12, -240, 4, -232, 4); line(-12, -232, -4, -240, 4); line(12, -232, 4, -240, 4);
+    X.restore();
+  });
+}
+// a crow flies in and lands on the dummy's arm, pecks, and takes off when the barbarians appear
+function crow(t, tIn, tOut) {
+  const land = [1580, 700], from = [2150, 360], to = [2250, 250];
+  let x, y, flap = 0, s = 1;
+  if (t < tIn) return;
+  if (t < tIn + 0.7) { const u = ease((t - tIn) / 0.7); x = lerp(from[0], land[0], u); y = lerp(from[1], land[1], u) - Math.sin(u * Math.PI) * 60; flap = Math.sin(t * 28); }
+  else if (t < tOut) { x = land[0]; y = land[1]; flap = t < tIn + 0.85 ? Math.sin(t * 28) * (1 - (t - tIn - 0.7) / 0.15) : 0; }
+  else { const u = easeIn((t - tOut) / 0.9); x = lerp(land[0], to[0], u); y = lerp(land[1], to[1], u); flap = Math.sin(t * 30); }
+  layer(1, () => { X.save(); X.translate(x, y); X.scale(-s, s);
+    const peck = t > tIn + 1.1 && t < tOut ? Math.max(0, Math.sin((t - tIn) * 5)) ** 8 : 0;
+    ell(0, -16, 24, 14, -0.2); paper('#221a1c', 3.5, 0.6);
+    P([[-20, -12], [-46, -2], [-40, -16]]); paper('#221a1c', 3, 0);
+    X.save(); X.translate(16, -30 + peck * 10); circ(0, 0, 11); paper('#221a1c', 3, 0); P([[8, -2], [24, 2 + peck * 4], [8, 4]]); paper('#d49c42', 2.5, 0); circ(3, -3, 2.5); X.fillStyle = '#f3d27a'; X.fill(); X.restore();
+    X.save(); X.translate(-2, -22); X.rotate(-0.4 + flap * 0.9); P([[0, 0], [-34, -30], [-6, -6]]); paper('#2d2427', 3, 0); X.restore();
+    if (t >= tIn + 0.7 && t < tOut) { line(-2, -4, -4, 8, 2.5); line(6, -4, 6, 8, 2.5); }
+    X.restore(); });
+}
+function foreground(t) {
+  layer(1.22, () => {
+    P([[-300, 1100], [-260, 960], [-120, 930], [40, 980], [120, 1100]]); paper('#3d2a21', 5, 1); grainOver(0.9);
+    for (let i = 0; i < 6; i++) { const x = 1880 + i * 26, sw = Math.sin(t * 2 + i) * 6; X.beginPath(); X.moveTo(x, 1100); X.quadraticCurveTo(x + sw, 1010, x + 14 + sw * 2, 960 - (i % 2) * 30); ink(6, 1, '#3d2a21'); }
+    P([[1820, 1100], [1860, 1000], [2000, 985], [2150, 1100]]); paper('#3d2a21', 5, 1);
+  });
+  // embers drifting up from the torches (screen space, soft)
+  for (let i = 0; i < 26; i++) { const ph = (t * (0.12 + rnd(i) * 0.1) + rnd(i * 9)) % 1, x = (rnd(i * 3.3) * 2200 - 140) + Math.sin(t * 1.3 + i) * 30, y = 1100 - ph * 1100;
+    X.save(); X.globalAlpha = Math.sin(ph * Math.PI) * 0.8; circ(x, y, 2 + rnd(i) * 2.5); X.fillStyle = '#ffb35c'; X.fill(); X.restore(); }
+}
+
+// ---------------- the shot ----------------
+let TM = {};
+function plan() {
+  TM = { card: 0.2, soldiers: at('soldiers'), walls: at('walls'), hips: at('captain'), tag: at('Kratos'), carve: at('never'), smirk: at('battle') + 0.1,
+         point: at('who'), barb: at('next'), crowIn: 1.7 };
+  TM.crowOut = TM.barb + 0.15;
+  EV.length = 0;
+  sfx(TM.card, 'pop-explainer', 0.7); typeTicks('SPARTA, GREECE', TM.card + 0.32, 28, 0.35);
+  sfx(TM.crowIn, 'short-wind-swoosh', 0.35); sfx(TM.crowIn + 0.62, 'paper-flick', 0.5);
+  sfx(TM.soldiers, 'footsteps-tunnel', 0.3); sfx(TM.walls + 0.18, 'gear-metal-lock', 0.55);
+  sfx(TM.tag, 'marker-line', 0.5); sfx(TM.tag + 0.2, 'pop-bubble', 0.6); typeTicks('CAPTAIN KRATOS', TM.tag + 0.2, 34, 0.3);
+  sfx(TM.carve, 'stamp-thud', 0.9); sfx(TM.carve + 0.02, 'debris-fall', 0.35);
+  sfx(TM.point - 0.05, 'quick-swoosh-accent', 0.6); sfx(TM.point + 0.05, 'message-pop', 0.55); typeTicks('WHO IS NEXT?', TM.point + 0.17, 28, 0.3);
+  sfx(TM.barb, 'boom-epic-afar', 0.8); sfx(TM.crowOut, 'paper-flick', 0.5);
+  window.AMB = [{ name: 'fire-crackle', gain: 0.22 }, { name: 'wind-blowing', gain: 0.18 }];
+}
+function mouthOf(sp, t) { const m = MOUTH[sp]; if (!m) return 0; const i = Math.floor((t - m.t0) * m.rate); return i >= 0 && i < m.a.length ? m.a[i] : 0; }
+function draw(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
+  const [z, fx, fy] = camKeys(t, [[0, 1.0, 0.5, 0.53], [TM.hips, 1.04, 0.46, 0.52], [TM.point - 0.05, 1.075, 0.43, 0.5], [TM.point + 0.75, 1.07, 0.56, 0.5], [END, 1.085, 0.575, 0.5]]);
+  const [hx, hy] = [0.9 * Math.sin(t * 1.7) + 0.6 * Math.sin(t * 2.9), 0.7 * Math.sin(t * 2.3)];   // a breath of handheld
+  camera(z, fx, fy, hx, hy);
+  sky(t); mountains(); barbarianHill(t, TM.barb); city(t); ground(t); stele(t, TM.carve); dummy(t); crow(t, TM.crowIn, TM.crowOut);
+  // Kratos acts on his lines
+  const look = t < TM.tag ? 0.3 : t < TM.point - 0.1 ? lerp(0.3, -0.05, ease((t - TM.tag) / 0.3)) : lerp(-0.05, 0.62, ease((t - TM.point + 0.1) / 0.3));
+  const m = mouthOf('KRATOS', t);
+  layer(1, () => kratos({ x: 760, y: 900, s: 1.38, t, look, gaze: look, seed: 11,
+    L: poseAt(t, -1, [[0, 'down'], [TM.hips, 'hips']]), R: poseAt(t, 1, [[0, 'down'], [TM.hips + 0.08, 'hips'], [TM.point, 'aim']], 0.35),
+    kickR: kick(t - TM.point - 0.35), mouth: m, talk: m > 0.05, smirk: t > TM.smirk && t < TM.point ? ease((t - TM.smirk) / 0.25) : 0,
+    lean: t > TM.point ? 0.035 * ease((t - TM.point) / 0.35) : 0, brow: 'angry' }));
+  foreground(t);
+  // text that lives on the world (camera space) and the place card (screen space)
+  layer(1, () => { tag(t, TM.tag, 662, 330, 380, 300, 'CAPTAIN KRATOS', { tEnd: TM.point - 0.3 });
+    bubble(t, TM.point + 0.05, 1130, 250, 850, 400, 'WHO IS NEXT?'); });
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  const v = X.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, H * 1.0); v.addColorStop(0, 'rgba(20,8,4,0)'); v.addColorStop(1, 'rgba(20,8,4,.5)'); X.fillStyle = v; X.fillRect(0, 0, W, H);
+  placeCard(t, TM.card, 'PLACE:', 'SPARTA, GREECE', TM.point - 0.5);
+}
+window.READY = false;
+Promise.all([document.fonts.load('40px Anton'), document.fonts.load('46px Hand'), document.fonts.load('800 50px Garamond'), document.fonts.load('700 25px Garamond')])
+  .then(() => { plan(); window.EVENTS = EV; window.END = END; draw(0); window.READY = true; });
+window.draw = draw;
+</script></body></html>

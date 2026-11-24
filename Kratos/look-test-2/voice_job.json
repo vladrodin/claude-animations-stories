@@ -1,0 +1,9 @@
+{
+ "_note": "Look test narration, free Kokoro voices (2D base: paid voice only at the very end, with the owner's OK). NARRATOR am_michael (warm US documentary), KRATOS am_onyx slowed with Kokoro's own speed setting.",
+ "voice": "am_michael", "speed": 1.0, "lang": "en-us", "lead_in": 0.45,
+ "lines": [
+  {"id": "n1", "speaker": "NARRATOR", "text": "Sparta. A city that builds soldiers instead of walls."},
+  {"id": "n2", "speaker": "NARRATOR", "text": "Its youngest captain is Kratos, and he has never lost a battle."},
+  {"id": "k1", "speaker": "KRATOS", "voice": "am_onyx", "speed": 0.88, "pause_before": 0.3, "text": "Who is next?"}
+ ]
+}

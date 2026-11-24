@@ -1,0 +1,84 @@
+[
+ {
+  "style": "LEATHER & GOLD",
+  "minMain": 13.632553853158093,
+  "minSmall": 6.680329117964257,
+  "dark": 7.015846690715587,
+  "light": 14.38497171083983,
+  "sizes": {
+   "main": 54,
+   "small": 30
+  },
+  "fails": [],
+  "pairs": [
+   "PLACE #d49c42 on #2e1c14 6.7",
+   "BATTLES LOST #d49c42 on #2e1c14 6.7",
+   "CHAPTER 1 #d49c42 on #2e1c14 6.7"
+  ]
+ },
+ {
+  "style": "CLEAN LABEL",
+  "minMain": 7.673955139239429,
+  "minSmall": 7.673955139239429,
+  "dark": 16.099062758865347,
+  "light": 12.677142280878726,
+  "sizes": {
+   "main": 54,
+   "small": 30
+  },
+  "fails": [],
+  "pairs": []
+ },
+ {
+  "style": "CARVED STONE",
+  "minMain": 7.798064488523045,
+  "minSmall": 7.798064488523045,
+  "dark": 10.802416966390085,
+  "light": 8.871325312082437,
+  "sizes": {
+   "main": 54,
+   "small": 30
+  },
+  "fails": [],
+  "pairs": []
+ },
+ {
+  "style": "COMIC PUNCH",
+  "minMain": 13.653056762383207,
+  "minSmall": 13.653056762383207,
+  "dark": 12.330279583029307,
+  "light": 13.872694533474943,
+  "sizes": {
+   "main": 54,
+   "small": 30
+  },
+  "fails": [],
+  "pairs": []
+ },
+ {
+  "style": "SCROLL & SEAL",
+  "minMain": 8.163299419832121,
+  "minSmall": 8.163299419832121,
+  "dark": 13.283143364712664,
+  "light": 6.940079212495975,
+  "sizes": {
+   "main": 54,
+   "small": 30
+  },
+  "fails": [],
+  "pairs": []
+ },
+ {
+  "style": "GAME HUD",
+  "minMain": 17.83848338118924,
+  "minSmall": 9.409470084012659,
+  "dark": 9.001635823287437,
+  "light": 13.096268754535767,
+  "sizes": {
+   "main": 54,
+   "small": 30
+  },
+  "fails": [],
+  "pairs": []
+ }
+]

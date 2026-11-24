@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kratos: palettes and cue styles</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../../../_shared/toolkit/fonts/EBGaramond.ttf'); font-weight: 400 900; }
+html, body { margin: 0; background: #111; } canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="build/timing.js"></script>
+<script src="../kit/kr.js"></script>
+<script src="../styles/chibi.js"></script>
+<script src="../styles/chibi2.js"></script>
+<script src="scene.js"></script>
+<script src="cues.js"></script>
+<script>
+// boards: 'pal' = the same frame in 4 palettes; 'cue1'..'cue6' = one cue style sheet; results in window.REPORT
+const T = 9.4, OFF = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; return c; };
+const BOARD = OFF(), BX = BOARD.getContext('2d'), SCENE = OFF(), FRAME = OFF();
+function snapScene(palId) { PAL = PALS[palId]; window.NO_CUES = true; draw(T); SCENE.getContext('2d').drawImage(C, 0, 0); }
+function w2s(x, y, p = 1) { const lx = x + (CAM.cx - 960) * (1 - p), ly = y + (CAM.cy - 540) * (1 - p) * 0.6; return [960 + (lx - CAM.cx) * CAM.z, 540 + (ly - CAM.cy) * CAM.z]; }
+function label(x, y, a, b, bx = BX) { bx.font = '30px Anton'; bx.fillStyle = '#ffd36b'; bx.fillText(a, x, y); const w = bx.measureText(a).width; bx.font = '21px Hand'; bx.fillStyle = '#f4ecdc'; bx.fillText(b, x + w + 16, y - 3); }
+function onMain(fn) { X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, 1920, 1080); fn(); }
+const PALNOTE = { ember: 'the v2 test: everything sits in one brown-orange-plum family', aegean: 'cool blue sky and hills against warm sand, marble and fire: Kratos pops',
+  olive: 'daylight: blue sky, sage hills, ochre ground, white marble', night: 'night blue with fire: the strongest warm/cool contrast, for dark chapters' };
+function boardPal() {
+  BX.fillStyle = '#141110'; BX.fillRect(0, 0, 1920, 1080);
+  ['ember', 'aegean', 'olive', 'night'].forEach((id, i) => { snapScene(id); const ox = (i % 2) * 960, oy = Math.floor(i / 2) * 540;
+    BX.drawImage(SCENE, ox, oy, 960, 486); BX.fillStyle = '#141110'; BX.fillRect(ox, oy + 486, 960, 54); label(ox + 16, oy + 524, `${String.fromCharCode(65 + i)}  ${PALS[id].name}`, PALNOTE[id]); });
+  BX.fillStyle = '#141110'; BX.fillRect(957, 0, 6, 1080); BX.fillRect(0, 537, 1920, 6);
+}
+function boardCue(n) {
+  const F = FAM[n - 1]; SIZES = { main: 999, small: 999 }; PAIRS = [];
+  snapScene('aegean');
+  const [hx, hy] = w2s(...headAt()), R = KR2.p.hr * KS * CAM.z, [bx, by] = w2s(1720, 610, 0.42);
+  // the in-scene frame: place card, tag, bubble, callout, counter (all at once only on this sheet)
+  RECTS = []; onMain(() => { X.drawImage(SCENE, 0, 0); cuePlace(F, 'PLACE', 'SPARTA, GREECE'); cueCounter(F, 'BATTLES LOST', '0'); cueTag(F, hx, hy, R, 'CAPTAIN KRATOS');
+    cueBubble(F, hx + R * 0.97, hy - R * 0.12, 'Who is next?'); /* the tail stops at the head's edge, never on the face */ cueCallout(F, bx, by + 10, 'BARBARIANS'); });
+  FRAME.getContext('2d').drawImage(C, 0, 0); const outside = RECTS.filter(([a, b, c, d]) => a < SAFE_X || b < SAFE_Y || c > 1920 - SAFE_X || d > 1080 - SAFE_Y).length;
+  const faceR = [hx - R, hy - R, hx + R, hy + R], onFace = RECTS.filter(([a, b, c, d]) => a < faceR[2] && c > faceR[0] && b < faceR[3] && d > faceR[1]).length;
+  const chap = OFF(), emph = OFF();
+  onMain(() => { X.drawImage(SCENE, 0, 0); cueChapter(F, 'CHAPTER 1', 'A SPARTAN CAPTAIN'); }); chap.getContext('2d').drawImage(C, 0, 0);
+  onMain(() => { X.drawImage(SCENE, 0, 0); cueEmph(F, 'NEVER.'); }); emph.getContext('2d').drawImage(C, 0, 0);
+  // the sheet
+  BX.fillStyle = '#141110'; BX.fillRect(0, 0, 1920, 1080); BX.font = '40px Anton'; BX.fillStyle = '#ffd36b'; BX.fillText(`${n}  ${F.name}`, 22, 52); const w = BX.measureText(`${n}  ${F.name}`).width;
+  BX.font = '23px Hand'; BX.fillStyle = '#f4ecdc'; BX.fillText(F.sub, 22 + w + 22, 49);
+  BX.drawImage(FRAME, 0, 70, 1280, 720); BX.drawImage(chap, 1286, 70, 634, 357); BX.drawImage(emph, 1286, 433, 634, 357);
+  const tl = (x, y, s) => { BX.font = '19px Anton'; BX.fillStyle = 'rgba(16,12,10,.85)'; const tw = BX.measureText(s).width + 20; BX.fillRect(x, y, tw, 28); BX.fillStyle = '#ffd36b'; BX.fillText(s, x + 10, y + 21); };
+  tl(8, 78, 'IN THE SCENE: PLACE CARD · COUNTER · NAME TAG · BUBBLE · CALLOUT (all at once only on this sheet)'); tl(1294, 78, 'CHAPTER BANNER'); tl(1294, 441, 'EMPHASIS WORD');
+  // phone check: the scene frame at the real size of a phone held upright (390 px wide)
+  BX.fillStyle = '#2a2624'; BX.fillRect(14, 806, 418, 258); BX.drawImage(FRAME, 28, 826, 390, 219); BX.font = '18px Anton'; BX.fillStyle = '#ffd36b'; BX.fillText('ON A PHONE HELD UPRIGHT (390 PX WIDE, REAL SIZE)', 30, 822);
+  const minMain = Math.min(...PAIRS.filter(p => !p.small).map(p => p.c)), minSmall = Math.min(...PAIRS.filter(p => p.small).map(p => p.c)), dk = standsOut(F, DARK_BG), lt = standsOut(F, LIGHT_BG);
+  const ok = (v, n) => v >= n ? 'PASS' : 'FAIL', rows = [
+    [`Main text on its box: ${minMain.toFixed(1)} : 1`, ok(minMain, 7), 'needs 7 : 1'], [`Small labels on their box: ${minSmall.toFixed(1)} : 1`, ok(minSmall, 4.5), 'needs 4.5 : 1'],
+    [`Box shows on a dark scene: ${dk.toFixed(1)} : 1`, ok(dk, 3), 'needs 3 : 1'], [`Box shows on a light scene: ${lt.toFixed(1)} : 1`, ok(lt, 3), 'needs 3 : 1'],
+    [`Smallest main text: ${SIZES.main} px`, ok(SIZES.main, 52), 'needs 52 px at 1080p'], [`Smallest label: ${SIZES.small} px`, ok(SIZES.small, 30), 'needs 30 px at 1080p'],
+    ['Boxes are solid (nothing shows through text)', 'PASS', 'by design'], [`Boxes outside the 5% safe margin: ${outside}`, outside ? 'FAIL' : 'PASS', 'measured on every box'], [`Boxes over the face: ${onFace}`, onFace ? 'FAIL' : 'PASS', 'measured on every box'] ];
+  rows.forEach(([a, r, b], i) => { const x = 470 + Math.floor(i / 5) * 720, y = 828 + (i % 5) * 51; BX.font = '24px Anton'; BX.fillStyle = r === 'PASS' ? '#7fd38a' : '#ff6b5e'; BX.fillText(r, x, y); BX.fillStyle = '#f4ecdc'; BX.fillText(a, x + 78, y); BX.font = '16px Hand'; BX.fillStyle = '#b9ad9c'; BX.fillText(b, x + 78, y + 20); });
+  window.REPORT = { style: F.name, minMain, minSmall, dark: dk, light: lt, sizes: SIZES, fails: rows.filter(r => r[1] === 'FAIL').map(r => r[0]), pairs: PAIRS.filter(p => p.c < 7).map(p => `${p.s} ${p.col} on ${p.box} ${p.c.toFixed(1)}`) };
+}
+window.show = (m) => { if (m === 'pal') boardPal(); else boardCue(+m.slice(3)); X.setTransform(1, 0, 0, 1, 0, 0); X.drawImage(BOARD, 0, 0); return window.REPORT || null; };
+window.READY = false;
+Promise.all([document.fonts.load('40px Anton'), document.fonts.load('46px Hand'), document.fonts.load('800 50px Garamond')]).then(() => { plan(); window.READY = true; });
+</script></body></html>

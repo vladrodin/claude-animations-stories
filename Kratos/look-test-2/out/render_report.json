@@ -1,0 +1,13 @@
+{
+ "frames": 318,
+ "seconds": 10.6,
+ "fps": 30,
+ "size": "1920x1080",
+ "page_errors": [],
+ "sound_events": 51,
+ "missing_sounds": [],
+ "voice_over_background_median_db": 18.0,
+ "background_louder_than_voice_pct": 0.0,
+ "mp4_integrated_lufs": -14.2,
+ "mp4_true_peak_dbfs": -1.4
+}

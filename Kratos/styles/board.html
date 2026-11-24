@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kratos: 8 styles</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../../../_shared/toolkit/fonts/EBGaramond.ttf'); font-weight: 400 900; }
+html, body { margin: 0; background: #111; } canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../kit/kr.js"></script>
+<script src="styles.js"></script>
+<script>
+// mode 'A' = styles 1-4, 'B' = styles 5-8 (2x2 boards of 960x540 tiles), or a style number 1..8 full size (1920x1080).
+window.MODE = 'A';
+function draw(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#111'; X.fillRect(0, 0, W, H);
+  const tl = ((t % LOOP) + LOOP) % LOOP;
+  if (MODE === 'A' || MODE === 'B') {
+    const base = MODE === 'A' ? 0 : 4;
+    for (let i = 0; i < 4; i++) { const st = STYLES[base + i], ox = (i % 2) * 960, oy = Math.floor(i / 2) * 540;
+      X.save(); X.translate(ox, oy); X.beginPath(); X.rect(0, 0, 960, 540); X.clip(); tile(st, tl); label(base + i, st); X.restore(); }
+    X.fillStyle = '#111'; X.fillRect(957, 0, 6, 1080); X.fillRect(0, 537, 1920, 6);
+  } else { const i = +MODE - 1; X.save(); X.scale(2, 2); X.beginPath(); X.rect(0, 0, 960, 540); X.clip(); tile(STYLES[i], tl); X.restore(); }
+}
+window.READY = false;
+Promise.all([document.fonts.load('30px Anton'), document.fonts.load('28px Hand'), document.fonts.load('800 30px Garamond')]).then(() => { draw(0); window.READY = true; });
+</script></body></html>
