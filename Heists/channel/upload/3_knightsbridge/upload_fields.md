@@ -1,6 +1,6 @@
-# Knightsbridge: upload copy (Getaway Math, episode 2)
+# Knightsbridge: upload copy (Heist Anatomy, episode 2)
 
-Video: knightsbridge_video.mp4 (18:23, real voice). Thumbnail: knightsbridge_thumbnail.png ("CLOSED FOR SECURITY"). Alternative thumbnail and the working files: 2D/Heists/vid2 (Knightsbridge)/ in the worktree heist-knightsbridge-89f7f4.
+Video: knightsbridge_video.mp4 (18:23, real voice). Thumbnail: knightsbridge_thumbnail.png ("CLOSED FOR SECURITY"). Alternative thumbnail and the working files: 2D/Heists/vid2 (Knightsbridge)/.
 NOTHING has been uploaded. Every claim below is in the approved script and carries a fact id (facts.json). Only the two convicted men are named as offenders.
 Chapter times are from the real-voice cut (v2, 18:24).
 
@@ -29,12 +29,12 @@ Every fact in this video comes from court reports, Parliament (Hansard), news ag
 12:45 A Strange Story
 15:20 The Empty Ledger
 
-🔔 Subscribe to Getaway Math for more heists, worked out step by step.
+🔔 Subscribe to Heist Anatomy for more heists, worked out step by step.
 
 #heist #truecrime #history
 
 ## Tags
-Knightsbridge robbery, Knightsbridge Safe Deposit Centre, 1987 robbery, safe deposit heist, London heist, Valerio Viccei, vault robbery, British crime history, heist explained, true crime documentary, animated documentary, crime history, heist story, Getaway Math
+Knightsbridge robbery, Knightsbridge Safe Deposit Centre, 1987 robbery, safe deposit heist, London heist, Valerio Viccei, vault robbery, British crime history, heist explained, true crime documentary, animated documentary, crime history, heist story, Heist Anatomy
 
 ## Sources line (pinned comment)
 Sources: The Times trial reports (Dec 1988 - Feb 1989, Nov 1992); Hansard (HC 17 Jul 1987, HC 9 Feb 1989, HL 13 Feb 1989); UPI (14 Jul 1987); l'Unità (19 Apr 2000); London Review of Books (1995). Full list: SOURCES.md.

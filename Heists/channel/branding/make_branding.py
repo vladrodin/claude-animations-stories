@@ -1,4 +1,4 @@
-"""Getaway Math channel branding: profile picture (800x800) and banner (2560x1440).
+"""Getaway Math channel branding (RETIRED name; the channel is Heist Anatomy, see export_heist_anatomy.py): profile picture (800x800) and banner (2560x1440).
 
 Drawn in code in the same flat look as the episodes (kit/flat.js): navy night, lamp glow, black outlines,
 the masked robber head, gold bars and masking-tape labels. Fonts: Anton (titles) and Comic Neue Bold (tape writing, like 'Hand').

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export final V3 Stolen Sums branding (800x800 avatar + 2560x1440 banner + previews)."""
+"""Export final V3 Stolen Sums branding (RETIRED name; the channel is Heist Anatomy, see export_heist_anatomy.py) (800x800 avatar + 2560x1440 banner + previews)."""
 from pathlib import Path
 import shutil
 from PIL import Image, ImageDraw

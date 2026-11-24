@@ -1,0 +1,74 @@
+[
+ {
+  "job": "narrator_burstin_v2",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[urgent, intense, fast] Six armed men in masks come through the door! [breathless, rapid] In moments, the guards are tied up on the floor. [beat] [low, dry] Anthony Black among them, playing his part. [calm] And that is all I have to say about that, for now.",
+  "chars": 258,
+  "padded": true,
+  "lines": [
+   {
+    "id": "burst_in_1",
+    "text": "Six armed men in masks come through the door. In moments, the guards are tied up on the floor. Anthony Black among them, playing his part.",
+    "key": "8296bec5aed3",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_burstin_v3",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[tense, a little quicker] Six armed men in masks come through the door. [brisk] In moments, the guards are tied up on the floor. [beat] [low, dry] Anthony Black among them, playing his part. [calm] And that is all I have to say about that, for now.",
+  "chars": 248,
+  "padded": true,
+  "lines": [
+   {
+    "id": "burst_in_1",
+    "text": "Six armed men in masks come through the door. In moments, the guards are tied up on the floor. Anthony Black among them, playing his part.",
+    "key": "784307e20a58",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_noye86_calm_b",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[serious, measured] In 1986, a jury convicted Kenneth Noye of conspiring to handle the Brink's-Mat gold, and of the tax fraud. He got fourteen years. [pause] [slowly, one name at a time] Convicted with him: [pause] Brian Reader, [pause] Garth Chappell, [pause] and Matteo Constantino. [measured] So the gold had been melted, sold and banked. Which left millions of pounds in cash. [quiet, knowing] And cash needs somewhere to hide. [measured, clear] This is what money laundering means. Dirty money is useless, because the moment you spend a lot of it, someone asks where it came from. So first you get it into the system, a bank account somewhere. Then you move it around, between accounts and companies and countries, until the trail is hard to follow. [wry] And finally it comes back as something respectable. [beat] A business. A building. [calm] And that is all I have to say about that, for now.",
+  "chars": 901,
+  "padded": true,
+  "lines": [
+   {
+    "id": "noye_86_1",
+    "text": "In 1986, a jury convicted Kenneth Noye of conspiring to handle the Brink's-Mat gold, and of the tax fraud. He got fourteen years. Convicted with him: Brian Reader, Garth Chappell, and Matteo Constantino.",
+    "key": "2c65ba003813",
+    "deep": 0
+   },
+   {
+    "id": "recipe_ticks_1",
+    "text": "So the gold had been melted, sold and banked. Which left millions of pounds in cash. And cash needs somewhere to hide.",
+    "key": "bbc245cbb929",
+    "deep": 0
+   },
+   {
+    "id": "wash_1",
+    "text": "This is what money laundering means. Dirty money is useless, because the moment you spend a lot of it, someone asks where it came from. So first you get it into the system, a bank account somewhere. Then you move it around, between accounts and companies and countries, until the trail is hard to follow. And finally it comes back as something respectable. A business. A building.",
+    "key": "7578b6d66862",
+    "deep": 0
+   }
+  ]
+ }
+]

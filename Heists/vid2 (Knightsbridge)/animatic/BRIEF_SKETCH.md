@@ -1,8 +1,7 @@
 # Brief: draw your shots for the Knightsbridge SKETCH (code-drawn, Paper Billions style, 0 gems)
 
-Folder: `2D/Heists/vid2 (Knightsbridge)/animatic/` inside the worktree
-`/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/.claude/worktrees/heist-knightsbridge-89f7f4`.
-Python: `/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/.venv/bin/python` (absolute path; the worktree has no .venv).
+Folder: `2D/Heists/vid2 (Knightsbridge)/animatic/` in the main checkout (the old worktree heist-knightsbridge-89f7f4 is gone; its work is merged).
+Python: `.venv/bin/python` at the repo root (from this folder: `../../../../.venv/bin/python`).
 
 This is the SKETCH: the whole ~18-min episode as a code-drawn animatic on a free draft voice, so the user can judge staging and
 pacing before any paid art or voice. It uses exactly the approved Brink's-Mat engine and look, but NO painted plates: every place

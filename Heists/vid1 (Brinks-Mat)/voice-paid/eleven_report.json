@@ -1,0 +1,1276 @@
+{
+ "narrator_b60159ef": [
+  {
+   "id": "vault_door_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "Saturday, the of November, 20 to 7 in the morning, 6 men are inside a warehouse near Heathrow, looking at a stack of plain grey boxes,",
+   "last_word_heard": true,
+   "seconds": 11.34
+  },
+  {
+   "id": "lid_lift_1",
+   "words_found": 0.92,
+   "ok": true,
+   "heard": "they came for cash, what they found was 3 of gold,",
+   "last_word_heard": true,
+   "seconds": 4.07
+  },
+  {
+   "id": "hook_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "worth about 26 million pounds, which leaves them with a problem. How do you sell 3 of stolen gold when every bar is stamped with a number? That's the story, and it goes to some very strange places, a backyard furnace, a bank, a Swiss account with a very ordinary name, and a bank that was sold for 1 pound.",
+   "last_word_heard": true,
+   "seconds": 23.32
+  }
+ ],
+ "narrator_3f04d1bc": [
+  {
+   "id": "heathrow_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "In Heathrow was one of the busiest airports in the world and not just for people. Cash, diamonds and precious metals moved through it all the time and somebody had to guard them in between. One of the firms that did was a joint venture between the big American security company Brinks and a British firm, Mat Transport.",
+   "last_word_heard": true,
+   "seconds": 22.84
+  },
+  {
+   "id": "fixing_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "The gold itself belonged to Johnson Bankers that made it very respectable gold. Johnson was one of only five banks in the London Gold Fixing, the club that set the world price of gold twice a day. It was a very exclusive club. Membership was by invitation only.",
+   "last_word_heard": true,
+   "seconds": 20.59
+  },
+  {
+   "id": "bars_explained_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Bank gold like this is very easy to trust, which is the whole point. Every bar carries the maker's stamp, its purity and a serial number and this gold, according to reports at the time, was waiting at Heathrow to be flown out to the far east.",
+   "last_word_heard": true,
+   "seconds": 16.29
+  },
+  {
+   "id": "quiet_sat_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "So a weekend at Heathrow, a vault full of the most trusted gold in the world and a guard on the staff who had already been talking to the wrong people.",
+   "last_word_heard": true,
+   "seconds": 8.98
+  }
+ ],
+ "narrator_befb5f0f": [
+  {
+   "id": "estate_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Unit of the Heathrow International Trading Estate looks like nothing, a box with a sign on it. But it belongs to the security firm Brinksmat, and inside is a vault used to hold valuables on their way in and out of the airport.",
+   "last_word_heard": true,
+   "seconds": 14.1
+  },
+  {
+   "id": "guards_arrive_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The guards are starting the morning shift. One of them, Anthony Black, has already done some work for somebody else. He's the inside man. He's given a gang a copy of a key and told them how the security works.",
+   "last_word_heard": true,
+   "seconds": 12.37
+  },
+  {
+   "id": "burst_in_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Six armed men in masks come through the door. In moments, the guards are tied up on the floor, Anthony Black among them playing his part.",
+   "last_word_heard": true,
+   "seconds": 9.99
+  },
+  {
+   "id": "petrol_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The vault has a combination lock, and the numbers are split between two senior guards so that no one person can open it alone. The guards said later that the gang poured petrol over them and held up a box of matches. The message was clear. Open the vault.",
+   "last_word_heard": true,
+   "seconds": 16.73
+  },
+  {
+   "id": "hood_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "One of the senior guards, Michael Scouse, later described it on television. A hood over his head, soaked in petrol, a gun pressed to his ear,",
+   "last_word_heard": true,
+   "seconds": 9.62
+  },
+  {
+   "id": "forgot_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "and then a hitch. The way the story is usually told, one of the two guards was so frightened that he couldn't remember his half of the combination. Which is understandable. But not in that moment. Helpful.",
+   "last_word_heard": true,
+   "seconds": 14.93
+  },
+  {
+   "id": "vault_open_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "They're expecting cash. And there is some. A slightly disappointing amount for a job this size. But then they look in the boxes.",
+   "last_word_heard": true,
+   "seconds": 9.15
+  },
+  {
+   "id": "the_gold_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "Gold. Nearly 7 bars of it. About three belonging to the bullion bank, Johnson Plus a box of diamonds, for good measure.",
+   "last_word_heard": true,
+   "seconds": 11.4
+  },
+  {
+   "id": "loading_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "Three is a lot of gold. It weighs about as much as two family cars. It is heavy. And the van knows it. And then they're gone.",
+   "last_word_heard": true,
+   "seconds": 9.39
+  },
+  {
+   "id": "xmas_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "As they left, according to several accounts, one of the gang called back to the guards, Merry Christmas. It was the of November. The whole thing, police later said, took place between about half past six and a quarter past eight in the morning.",
+   "last_word_heard": true,
+   "seconds": 16.71
+  },
+  {
+   "id": "van_road_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "About 26 million pounds. Gone before breakfast. In today's money, about 90 million. It was the biggest robbery in British history at the time. The papers called it the crime of the century.",
+   "last_word_heard": true,
+   "seconds": 13.79
+  },
+  {
+   "id": "headlines_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The police had a crime scene. Six masked men. And almost nothing else. Except a guard with a family tree.",
+   "last_word_heard": true,
+   "seconds": 7.28
+  }
+ ],
+ "narrator_03717021": [
+  {
+   "id": "squad_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "The case went to Scotland Yard's flying squad, the detectives, known in London slang as the Sweeney. They started with the obvious question. The gang had a key and knew the routine. So someone had let them in. They started with the guards.",
+   "last_word_heard": true,
+   "seconds": 17.78
+  },
+  {
+   "id": "family_tree_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Anthony Black had a sister and his sister lived with a man called Brian Robinson. In a robbery investigation, that is what is known as a clue.",
+   "last_word_heard": true,
+   "seconds": 9.79
+  },
+  {
+   "id": "interview_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Detectives brought Black in. Within days, he talked. He admitted helping the gang. And he gave police two names,",
+   "last_word_heard": true,
+   "seconds": 8.55
+  },
+  {
+   "id": "arrests_1",
+   "words_found": 0.92,
+   "ok": true,
+   "heard": "Brian Robinson and McAvoy. By early December, both were under arrest.",
+   "last_word_heard": true,
+   "seconds": 5.93
+  },
+  {
+   "id": "black_court_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Black was convicted of the robbery and got six years. And he agreed to do something very dangerous for a man in his position. He would give evidence against the others.",
+   "last_word_heard": true,
+   "seconds": 9.66
+  }
+ ],
+ "narrator_ffef4908": [
+  {
+   "id": "trial_84_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "In December at the Old Bailey, Anthony Black stood in the witness box and gave evidence against the men he had let in. Brian Robinson and McAvoy were convicted of the robbery. 25 years each. A third man tried with them was acquitted.",
+   "last_word_heard": true,
+   "seconds": 17.34
+  },
+  {
+   "id": "jmb_crash_1",
+   "words_found": 0.89,
+   "ok": true,
+   "heard": "Meanwhile, something odd was happening to the owner of the gold. On Sunday September the Governor of the Bank of England sat in a crisis meeting about Johnson bankers. The bank had very serious problems and not because of a robbery.",
+   "last_word_heard": true,
+   "seconds": 15.61
+  },
+  {
+   "id": "one_pound_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "Its trouble was bad loans. If it went down, the whole London gold market could be dragged with it. So on the October, the Bank of England bought Johnson bankers for one pound. Its parent company had to put in another 50 million pounds just to steady things.",
+   "last_word_heard": true,
+   "seconds": 17.95
+  },
+  {
+   "id": "jmb_irony_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "So in less than a year, the gold had been stolen. Its owner had been sold for a pound and the gold was still nowhere.",
+   "last_word_heard": true,
+   "seconds": 7.91
+  },
+  {
+   "id": "parliament_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "The robbery became the example everybody reached for. In MPs debating whether to regulate private security firms were reminded that at Brinksmat, 26 million pounds of bullion was, in one MP's words, knocked off, which was one way of putting it.",
+   "last_word_heard": true,
+   "seconds": 18.35
+  },
+  {
+   "id": "no_gold_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Case closed, except for one thing. Two men were in prison, but the gold was nowhere.",
+   "last_word_heard": true,
+   "seconds": 7.15
+  },
+  {
+   "id": "stamped_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "And gold bars like these aren't anonymous. Each one is marked and numbered. Walk into a dealer with a bar from Brinksmat and you might as well walk in with a confession. To sell it, the gold first had to stop being itself.",
+   "last_word_heard": true,
+   "seconds": 14.66
+  }
+ ],
+ "narrator_e06256e8": [
+  {
+   "id": "recipe_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "So here is the recipe for selling stolen gold, as it was worked out in Three steps.",
+   "last_word_heard": true,
+   "seconds": 6.94
+  },
+  {
+   "id": "melt_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Step 1. Melt it. Into a furnace goes a bar, and with it some copper, so the metal looks like any old scrap gold. Out comes a lump with no numbers and no history.",
+   "last_word_heard": true,
+   "seconds": 11.89
+  },
+  {
+   "id": "scadlynn_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "Step 2. Sell it. Much of the melted gold went to a small bullion firm in Bristol called which sold it on into the gold market as if it were ordinary scrap.",
+   "last_word_heard": true,
+   "seconds": 10.2
+  },
+  {
+   "id": "scadlynn_people_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "The firm's director, Garth Chappell, was later convicted. Its John Palmer, was charged too, and a jury cleared him.",
+   "last_word_heard": true,
+   "seconds": 8.2
+  },
+  {
+   "id": "platinum_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "And it wasn't all gold. The haul included platinum, and one dealer later told researchers that some of the platinum bars were so big they had to be cut up before they could even be melted. Hiding three of anything, it turns out, is a lot of work.",
+   "last_word_heard": true,
+   "seconds": 14.61
+  },
+  {
+   "id": "bank_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Step 3. Turn it into cash. Money from the gold sales went through an ordinary bank. Years later, when Parliament was debating new laws against money laundering, one MP used it as his example. Gold, worth hundreds of thousands of pounds a day, went through a single branch, and nobody suspected a thing.",
+   "last_word_heard": true,
+   "seconds": 21.39
+  },
+  {
+   "id": "vat_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "And there was a bonus step. In those years, the classic gold fraud, as a Treasury minister had explained to Parliament, was to add the tax to the price of the gold, and then simply keep it. The men who handled the gold were later convicted of cheating the as well.",
+   "last_word_heard": true,
+   "seconds": 16.15
+  },
+  {
+   "id": "vat_how_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Here's how it worked. Gold is passed along a chain of dealers, and each one charges tax on the sale. One dealer in the chain collects the tax from his customer, and then slips away without paying it over. The customer claims the tax back as normal,",
+   "last_word_heard": true,
+   "seconds": 15.7
+  },
+  {
+   "id": "vat_loser_1",
+   "words_found": 0.84,
+   "ok": true,
+   "heard": "so the only one who loses is the taxpayer. In a minister told Parliament that five frauds like this had already cost the country about \u00a323 million.",
+   "last_word_heard": false,
+   "seconds": 11.86
+  },
+  {
+   "id": "map_trail_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "But to work, the recipe needed someone in the middle. And by early police were watching a house in Kent.",
+   "last_word_heard": true,
+   "seconds": 8.65
+  },
+  {
+   "id": "cafe_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "One police surveillance log, from the of January follows a man called Brian to a cafe near Farringdon Station. He hands over a bag and receives an envelope. The log does not record whether anyone had the tea. Then he drives back to the house in Kent.",
+   "last_word_heard": true,
+   "seconds": 19.51
+  },
+  {
+   "id": "noye_house_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "The house belonged to Kenneth a businessman. The police believed he was the man in the middle, turning the gold into money.",
+   "last_word_heard": true,
+   "seconds": 8.38
+  }
+ ],
+ "narrator_c85d80f5": [
+  {
+   "id": "garden_night_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "On the night of the of January two undercover officers were in the grounds of that house. One of them, Detective Constable John Fordham, was stabbed there and died.",
+   "last_word_heard": true,
+   "seconds": 12.08
+  },
+  {
+   "id": "fordham_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "He was 45 and left a widow. Since a memorial to him has stood in the village not far from where he died.",
+   "last_word_heard": true,
+   "seconds": 8.85
+  },
+  {
+   "id": "noye_trial_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "Kenneth was charged with murder. He told the court he had acted in and in December the jury found him not guilty.",
+   "last_word_heard": true,
+   "seconds": 7.67
+  },
+  {
+   "id": "bars_found_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "But the search of his home turned up something else. 11 gold bars.",
+   "last_word_heard": true,
+   "seconds": 5.36
+  },
+  {
+   "id": "noye_86_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "In a jury convicted Kenneth of conspiring to handle the Brinksmat gold and of the tax fraud. He got 14 years. Convicted with him, Brian Garth and Matteo Constantino.",
+   "last_word_heard": true,
+   "seconds": 15.47
+  },
+  {
+   "id": "recipe_ticks_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "So the gold had been melted, sold and banked. Which left millions of pounds in cash. And cash needs somewhere to hide.",
+   "last_word_heard": true,
+   "seconds": 8.22
+  }
+ ],
+ "narrator_b2167f76": [
+  {
+   "id": "wash_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "This is what money laundering means. Dirty money is useless because the moment you spend a lot of it someone asks where it came from. So first you get it into the system, a bank account somewhere, then you move it around between accounts and companies and countries until the trail is hard to follow. And finally it comes back as something respectable, a business, a building.",
+   "last_word_heard": true,
+   "seconds": 25.34
+  },
+  {
+   "id": "recap_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Quick recap. The gold has been stolen, melted, sold and banked. The robbers are in prison and the handlers are on their way there. But the money is still out there and it's about to go on holiday.",
+   "last_word_heard": true,
+   "seconds": 13.85
+  },
+  {
+   "id": "suitcase_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Here for once we know some of the route because a court later set it out. A man called Gordon Parry got hold of about 2 .7 million pounds in cash and paid it into a bank account in Zurich.",
+   "last_word_heard": true,
+   "seconds": 13.25
+  },
+  {
+   "id": "burton_1",
+   "words_found": 0.79,
+   "ok": false,
+   "heard": "The account had a Burton. Not the most mysterious of but it did the job.",
+   "last_word_heard": true,
+   "seconds": 7.21
+  },
+  {
+   "id": "relton_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The man running the money was a London solicitor, Michael Relton, a man whose whole job was knowing exactly what the law allowed. He later admitted that the Burton money was the proceeds of the stolen gold.",
+   "last_word_heard": true,
+   "seconds": 13.05
+  },
+  {
+   "id": "wharf_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "From there, the money came back to London. In January it bought a piece of land in the Docklands called Cyclops Wharf for 2 .7 million pounds.",
+   "last_word_heard": true,
+   "seconds": 11.05
+  },
+  {
+   "id": "flip_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Six months later, it was sold for four and a quarter million. The stolen gold hadn't just been hidden. It was turning a profit.",
+   "last_word_heard": true,
+   "seconds": 8.17
+  },
+  {
+   "id": "taskforce_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Scotland Yard set up a special team just to follow the money. The gold had been insured at Lloyd's, so it was the insurers who had paid out and the insurers who wanted it back. They went to court themselves. In December they sued 11 people and got their assets frozen.",
+   "last_word_heard": true,
+   "seconds": 17.95
+  },
+  {
+   "id": "lawcase_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "That court fight, Brinksmat against ended up famous for a completely different reason. It became a leading case on the rules for asking a judge to freeze someone's money, and law students in England still have to learn it. The robbers, in their way, contributed to legal education.",
+   "last_word_heard": true,
+   "seconds": 17.23
+  },
+  {
+   "id": "launder_trials_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "The laundering trials went on for years. They were slow, expensive, and full of paperwork. Michael Relton got 12 years in Gordon Parry got 10 in Several others were convicted with them, among them Kathleen McAvoy, McAvoy's wife.",
+   "last_word_heard": true,
+   "seconds": 19.89
+  },
+  {
+   "id": "abroad_1",
+   "words_found": 0.92,
+   "ok": true,
+   "heard": "But not everyone was caught. An MP told Parliament in that some had simply gone into hiding abroad, and there was nothing police could do. The team's work wasn't wasted, though. Its methods for tracing money were later used against drug traffickers, and by had helped seize 32 million pounds of drug money in the United States.",
+   "last_word_heard": true,
+   "seconds": 22.38
+  }
+ ],
+ "narrator_ebbeae5b": [
+  {
+   "id": "costa_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "In those years, so many British fugitives had settled on the Spanish coast that the papers gave it a nickname. The Costa del sunshine, sea views, and for a while, very little chance of being sent home.",
+   "last_word_heard": true,
+   "seconds": 15.06
+  },
+  {
+   "id": "security_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Brinksmat changed a few things. The robbery showed how weak the security around Heathrow's valuables had been, and airports around the world reviewed how they guarded cargo like this,",
+   "last_word_heard": true,
+   "seconds": 11.08
+  },
+  {
+   "id": "law_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "and the law caught up. Until then, British courts' powers to confiscate criminals' profits had been built mainly for drug cases. The Criminal Justice Act of widened them to the profits of other serious crimes, and new followed. Brinksmat had shown exactly why that mattered.",
+   "last_word_heard": true,
+   "seconds": 20.07
+  },
+  {
+   "id": "docklands_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "As for the Docklands, where some of the gold money was turned into land, it became one of the most expensive pieces of London. Whatever was bought there in was, in hindsight, a very good investment, which may be the most annoying part of the whole story.",
+   "last_word_heard": true,
+   "seconds": 16.16
+  }
+ ],
+ "narrator_f8a98dc3": [
+  {
+   "id": "garden_myth_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "For years, the popular idea was that the missing gold was buried somewhere, under a patio, waiting for a rainy day. Police did dig up gardens, but two dealers interviewed by researchers in had a different story. They said most of it went through Hatton Garden, London's jewellery quarter, melted down and passed on through the trade.",
+   "last_word_heard": true,
+   "seconds": 22.22
+  },
+  {
+   "id": "ledger_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "So that's how you sell three of stolen gold. You melt it. You sell it a bit at a time. You bank the cash, and you hide it in companies and property.",
+   "last_word_heard": true,
+   "seconds": 10.13
+  },
+  {
+   "id": "receipt_1",
+   "words_found": 0.9,
+   "ok": true,
+   "heard": "Some of the money was clawed back through the courts. But a large part of it was never found. Estimates of how much vary, from more than worth to around half of the whole Nobody kept a receipt.",
+   "last_word_heard": true,
+   "seconds": 13.41
+  },
+  {
+   "id": "robbers_out_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "Robinson and McAvoy served their sentences and were released. McAvoy died in As far as the public record goes, neither of them ever told anyone where the gold went,",
+   "last_word_heard": true,
+   "seconds": 11.88
+  },
+  {
+   "id": "noye_later_1",
+   "words_found": 0.91,
+   "ok": true,
+   "heard": "as for Kenneth he was released from prison in Two years later, a young man named Stephen Cameron was stabbed to death in a attack by the M25. In 2000, was convicted of his murder and given a life sentence.",
+   "last_word_heard": true,
+   "seconds": 16.65
+  },
+  {
+   "id": "reader_later_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "And Brian the man from the Cafe Surveillance Log. Thirty years later, at 77, he was jailed for his part in the Hatton Garden Safe Deposit Burglary. Some people never really retire. Hatton Garden, you may remember, is where those dealers said the Brinksmat gold had gone.",
+   "last_word_heard": true,
+   "seconds": 19.29
+  },
+  {
+   "id": "curse_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Over the years, several men linked to the case met violent ends, and the papers started calling it the Curse of Brinksmat. The police had a duller explanation. People fall out over money.",
+   "last_word_heard": true,
+   "seconds": 12.43
+  },
+  {
+   "id": "jewellery_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "People like to say that much of the gold ended up in that if you own gold made in Britain after a little of it might be from Heathrow. Nobody can prove it. Nobody can disprove it either.",
+   "last_word_heard": true,
+   "seconds": 13.87
+  },
+  {
+   "id": "dawn_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "They came for cash and found three of gold. It sent people to prison, sank careers, changed the law, and ended up in law textbooks. And more than 40 years on, a good part of it is still out there. Somewhere.",
+   "last_word_heard": true,
+   "seconds": 17.32
+  }
+ ],
+ "narrator_c979ee4e": [
+  {
+   "id": "endcard_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "next time a London vault and a robber who simply walked in as a customer",
+   "last_word_heard": true,
+   "seconds": 7.27
+  }
+ ],
+ "narrator_d4ea89f3": [
+  {
+   "id": "vault_door_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "Saturday the of November 20 to 7 in the morning, six men are inside a warehouse near Heathrow, looking at a stack of plain grey boxes,",
+   "last_word_heard": true,
+   "seconds": 11.32
+  },
+  {
+   "id": "lid_lift_1",
+   "words_found": 0.92,
+   "ok": true,
+   "heard": "they came for cash, what they found was three of gold,",
+   "last_word_heard": true,
+   "seconds": 5.0
+  },
+  {
+   "id": "hook_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "worth about 26 million pounds, which leaves them with a problem, how do you sell three of stolen gold when every bar is stamped with a number? That's the story, and it goes to some very strange places, a backyard furnace, a bank, a Swiss account with a very ordinary name, and a bank that was sold for one pound.",
+   "last_word_heard": true,
+   "seconds": 21.5
+  }
+ ],
+ "narrator_ffd9aa1c": [
+  {
+   "id": "heathrow_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "In Heathrow was one of the busiest airports in the world. And not just for people. Cash, diamonds and precious metals moved through it all the time. And somebody had to guard them in between. One of the firms that did was a joint venture between the big American security company Brinks and a British firm, MAT Transport.",
+   "last_word_heard": true,
+   "seconds": 20.76
+  },
+  {
+   "id": "fixing_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "The gold itself belonged to Johnson Bankers. That made it very respectable gold. Johnson was one of only five banks in the London gold fixing. The club that set the world price of gold, twice a day. It was a very exclusive club. Membership was by invitation only.",
+   "last_word_heard": true,
+   "seconds": 17.81
+  },
+  {
+   "id": "bars_explained_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Bank gold like this is very easy to trust, which is the whole point. Every bar carries the maker's stamp, its purity and a serial number. And this gold, according to reports at the time, was waiting at Heathrow to be flown out to the Far East.",
+   "last_word_heard": true,
+   "seconds": 15.13
+  },
+  {
+   "id": "quiet_sat_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "So, a weekend at Heathrow. A vault full of the most trusted gold in the world. And a guard on the staff who had already been talking to the wrong people.",
+   "last_word_heard": true,
+   "seconds": 10.16
+  }
+ ],
+ "narrator_ee661d93": [
+  {
+   "id": "estate_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "Unit of the Heathrow International Trading Estate looks like nothing. A box with a sign on it. But it belongs to the security firm inside is a vault, used to hold valuables on their way in and out of the airport.",
+   "last_word_heard": true,
+   "seconds": 14.74
+  },
+  {
+   "id": "guards_arrive_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The guards are starting the morning shift. One of them, Anthony Black, has already done some work for somebody else. He's the inside man. He's given a gang a copy of a key and told them how the security works.",
+   "last_word_heard": true,
+   "seconds": 12.49
+  },
+  {
+   "id": "burst_in_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Six armed men in masks come through the door. In moments, the guards are tied up on the floor. Anthony Black among them, playing his part.",
+   "last_word_heard": true,
+   "seconds": 8.38
+  },
+  {
+   "id": "petrol_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The vault has a combination lock and the numbers are split between two senior guards so that no one person can open it alone. The guards said later that the gang poured petrol over them and held up a box of matches. The message was clear. Open the vault.",
+   "last_word_heard": true,
+   "seconds": 15.29
+  },
+  {
+   "id": "hood_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "One of the senior guards, Michael Scouse, later described it on television. A hood over his head. Soaked in petrol. A gun pressed to his ear.",
+   "last_word_heard": true,
+   "seconds": 11.57
+  },
+  {
+   "id": "forgot_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "And then, a hitch. The way the story is usually told, one of the two guards was so frightened that he couldn't remember his half of the combination. Which is understandable. But not, in that moment, helpful.",
+   "last_word_heard": true,
+   "seconds": 13.72
+  },
+  {
+   "id": "vault_open_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "They're expecting cash. And there is some. A slightly disappointing amount for a job this size. But then they look in the boxes.",
+   "last_word_heard": true,
+   "seconds": 7.79
+  },
+  {
+   "id": "the_gold_1",
+   "words_found": 0.92,
+   "ok": true,
+   "heard": "Gold. Nearly seven thousand bars of it. About three belonging to the bullion bank, Johnson Plus a box of diamonds, for good measure.",
+   "last_word_heard": true,
+   "seconds": 9.55
+  },
+  {
+   "id": "loading_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "Three is a lot of gold. It weighs about as much as two family cars. It is heavy and the van knows it. And then they're gone.",
+   "last_word_heard": true,
+   "seconds": 8.53
+  },
+  {
+   "id": "xmas_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "As they left, according to several accounts, one of the gang called back to the guards. Merry Christmas! It was the of November. The whole thing, police later said, took place between about half past six and a quarter past eight in the morning.",
+   "last_word_heard": true,
+   "seconds": 14.79
+  },
+  {
+   "id": "van_road_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "About 26 million pounds. Gone before breakfast. In today's money, about 90 million. It was the biggest robbery in British history at the time. The papers called it the crime of the century.",
+   "last_word_heard": true,
+   "seconds": 12.95
+  },
+  {
+   "id": "headlines_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The police had a crime scene, six masked men and almost nothing else. Except a guard with a family tree.",
+   "last_word_heard": true,
+   "seconds": 6.8
+  }
+ ],
+ "narrator_d59fa3ea": [
+  {
+   "id": "squad_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "The case went to Scotland Yard's Flying Squad, the detectives, known in London slang as the Sweeney. They started with the obvious question. The gang had a key and knew the routine, so someone had let them in. They started with the guards.",
+   "last_word_heard": true,
+   "seconds": 14.88
+  },
+  {
+   "id": "family_tree_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "Black had a sister, and his sister lived with a man called Robinson. In a robbery investigation, that is what is known as a clue.",
+   "last_word_heard": true,
+   "seconds": 8.93
+  },
+  {
+   "id": "interview_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Detectives brought Black in. Within days, he talked. He admitted helping the gang, and he gave police two names,",
+   "last_word_heard": true,
+   "seconds": 7.05
+  },
+  {
+   "id": "arrests_1",
+   "words_found": 0.83,
+   "ok": true,
+   "heard": "Robinson and McAvoy. By early December, both were under arrest.",
+   "last_word_heard": true,
+   "seconds": 4.99
+  },
+  {
+   "id": "black_court_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Black was convicted of the robbery and got six years, and he agreed to do something very dangerous for a man in his position. He would give evidence against the others.",
+   "last_word_heard": true,
+   "seconds": 9.26
+  }
+ ],
+ "narrator_cc973059": [
+  {
+   "id": "trial_84_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "In December at the Old Bailey, Anthony Black stood in the witness box and gave evidence against the men he had let in. Robinson and McAvoy were convicted of the robbery, 25 years each. A third man tried with them was acquitted.",
+   "last_word_heard": true,
+   "seconds": 16.22
+  },
+  {
+   "id": "jmb_crash_1",
+   "words_found": 0.89,
+   "ok": true,
+   "heard": "Meanwhile, something odd was happening to the owner of the gold. On Sunday September the Governor of the Bank of England sat in a crisis meeting about Johnson bankers. The bank had very serious problems and not because of a robbery.",
+   "last_word_heard": true,
+   "seconds": 15.75
+  },
+  {
+   "id": "one_pound_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "Its trouble was bad loans. If it went down, the whole London gold market could be dragged with it. So on the October, the Bank of England bought Johnson bankers for one pound. Its parent company had to put in another 50 million pounds just to steady things.",
+   "last_word_heard": true,
+   "seconds": 16.84
+  },
+  {
+   "id": "jmb_irony_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "So in less than a year, the gold had been stolen, its owner had been sold for a pound, and the gold was still nowhere.",
+   "last_word_heard": true,
+   "seconds": 8.53
+  },
+  {
+   "id": "parliament_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "The robbery became the example everybody reached for. In MPs debating whether to regulate private security firms were reminded that at Brinksmat, 26 million pounds of bullion was, in one MP's words, knocked off. Which was one way of putting it.",
+   "last_word_heard": true,
+   "seconds": 17.27
+  },
+  {
+   "id": "no_gold_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Case closed. Except for one thing. Two men were in prison, but the gold was nowhere.",
+   "last_word_heard": true,
+   "seconds": 6.37
+  },
+  {
+   "id": "stamped_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "And gold bars like these aren't anonymous. Each one is marked and numbered. Walk into a dealer with a bar from Brinksmat and you might as well walk in with a confession. To sell it, the gold first had to stop being itself.",
+   "last_word_heard": true,
+   "seconds": 13.31
+  }
+ ],
+ "narrator_fa404992": [
+  {
+   "id": "garden_night_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "On the night of the of January two undercover officers were in the grounds of that house. One of them, Detective Constable John Fordham, was stabbed there and died.",
+   "last_word_heard": true,
+   "seconds": 12.42
+  },
+  {
+   "id": "fordham_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "He was 45 and left a widow. Since a memorial to him has stood in the village, not far from where he died.",
+   "last_word_heard": true,
+   "seconds": 8.45
+  },
+  {
+   "id": "noye_trial_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "Kenneth was charged with murder. He told the court he had acted in and in December the jury found him not guilty.",
+   "last_word_heard": true,
+   "seconds": 9.33
+  },
+  {
+   "id": "bars_found_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "But the search of his home turned up something else. 11 gold bars.",
+   "last_word_heard": true,
+   "seconds": 5.0
+  },
+  {
+   "id": "noye_86_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "In a jury convicted Kenneth of conspiring to handle the gold and of the tax fraud. He got 14 years, convicted with him, Brian Garth Chappell, and Matteo Constantino.",
+   "last_word_heard": true,
+   "seconds": 13.69
+  },
+  {
+   "id": "recipe_ticks_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "So the gold had been melted, sold, and banked, which left millions of pounds in cash. And cash needs somewhere to hide.",
+   "last_word_heard": true,
+   "seconds": 7.5
+  }
+ ],
+ "narrator_06b238cc": [
+  {
+   "id": "costa_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "In those years, so many British fugitives had settled on the Spanish coast that the papers gave it a nickname. The Costa del Crime. Sunshine, sea views, and, for a while, very little chance of being sent home.",
+   "last_word_heard": true,
+   "seconds": 13.98
+  },
+  {
+   "id": "security_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "changed a few things. The robbery showed how weak the security around Heathrow's valuables had been, and airports around the world reviewed how they guarded cargo like this.",
+   "last_word_heard": true,
+   "seconds": 10.03
+  },
+  {
+   "id": "law_1",
+   "words_found": 0.92,
+   "ok": true,
+   "heard": "And the law caught up. Until then, British courts' powers to confiscate criminals' profits had been built mainly for drug cases. The Criminal Justice Act of widened them to the profits of other serious crimes, and new followed. had shown exactly why that mattered.",
+   "last_word_heard": true,
+   "seconds": 19.25
+  },
+  {
+   "id": "docklands_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "As for the Docklands, where some of the gold money was turned into land, it became one of the most expensive pieces of London. Whatever was bought there in was, in hindsight, a very good investment. Which may be the most annoying part of the whole story.",
+   "last_word_heard": true,
+   "seconds": 16.6
+  }
+ ],
+ "narrator_3397d4d7": [
+  {
+   "id": "garden_myth_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "For years, the popular idea was that the missing gold was buried somewhere, under a patio, waiting for a rainy day. Police did dig up gardens. But two dealers interviewed by researchers in had a different story. They said most of it went through Hatton Garden, London's jewellery quarter, melted down and passed on through the trade.",
+   "last_word_heard": true,
+   "seconds": 21.24
+  },
+  {
+   "id": "ledger_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "So that's how you sell three of stolen gold. You melt it, you sell it a bit at a time, you bank the cash and you hide it in companies and property.",
+   "last_word_heard": true,
+   "seconds": 8.91
+  },
+  {
+   "id": "receipt_1",
+   "words_found": 0.9,
+   "ok": true,
+   "heard": "Some of the money was clawed back through the courts, but a large part of it was never found. Estimates of how much vary, from more than worth to around half of the whole Nobody kept a receipt.",
+   "last_word_heard": true,
+   "seconds": 12.95
+  },
+  {
+   "id": "robbers_out_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "Robinson and McAvoy served their sentences and were released. McAvoy died in As far as the public record goes, neither of them ever told anyone where the gold went.",
+   "last_word_heard": true,
+   "seconds": 11.73
+  },
+  {
+   "id": "noye_later_1",
+   "words_found": 0.91,
+   "ok": true,
+   "heard": "As for Kenneth he was released from prison in Two years later, a young man named Stephen Cameron was stabbed to death in a attack by the M25. In 2000, was convicted of his murder and given a life sentence.",
+   "last_word_heard": true,
+   "seconds": 15.93
+  },
+  {
+   "id": "reader_later_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "And Brian the man from the cafe surveillance log? 30 years later, at 77, he was jailed for his part in the Hatton Garden safe deposit burglary. Some people never really retire. Hatton Garden, you may remember, is where those dealers said the Brinksmat gold had gone.",
+   "last_word_heard": true,
+   "seconds": 17.09
+  },
+  {
+   "id": "curse_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Over the years, several men linked to the case met violent ends, and the papers started calling it the curse of Brinksmat. The police had a duller explanation. People fall out over money.",
+   "last_word_heard": true,
+   "seconds": 11.79
+  },
+  {
+   "id": "jewellery_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "People like to say that much of the gold ended up in jewellery. That if you own gold made in Britain after a little of it might be from Heathrow. Nobody can prove it. Nobody can disprove it either.",
+   "last_word_heard": true,
+   "seconds": 13.1
+  },
+  {
+   "id": "dawn_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "They came for cash and found three of gold. It sent people to prison, sank careers, changed the law, and ended up in law textbooks. And more than 40 years on, a good part of it is still out there. Somewhere.",
+   "last_word_heard": true,
+   "seconds": 14.24
+  }
+ ],
+ "narrator_a24547b6": [
+  {
+   "id": "endcard_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "Next time a London vault and a robber who simply walked in as a customer",
+   "last_word_heard": true,
+   "seconds": 5.99
+  }
+ ],
+ "narrator_edf84644": [
+  {
+   "id": "recipe_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "So, here is the recipe for selling stolen gold, as it was worked out in Three steps.",
+   "last_word_heard": true,
+   "seconds": 7.0
+  },
+  {
+   "id": "melt_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Step 1. Melt it. Into a furnace goes a bar, and with it some copper, so the metal looks like any old scrap gold. Out comes a lump with no numbers and no history.",
+   "last_word_heard": true,
+   "seconds": 10.23
+  },
+  {
+   "id": "scadlynn_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "Step 2. Sell it. Much of the melted gold went to a small bullion firm in Bristol called which sold it on into the gold market as if it were ordinary scrap.",
+   "last_word_heard": true,
+   "seconds": 9.37
+  },
+  {
+   "id": "scadlynn_people_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "The firm's director, Garth Chappell, was later convicted. Its John Palmer, was charged too, and a jury cleared him.",
+   "last_word_heard": true,
+   "seconds": 8.8
+  },
+  {
+   "id": "platinum_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "And it wasn't all gold. The included platinum, and one dealer later told researchers that some of the platinum bars were so big they had to be cut up before they could even be melted. Hiding three of anything, it turns out, is a lot of work.",
+   "last_word_heard": true,
+   "seconds": 14.45
+  },
+  {
+   "id": "bank_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Step 3. Turn it into cash. Money from the gold sales went through an ordinary bank. Years later, when Parliament was debating new laws against money laundering, one MP used it as his example. Gold worth hundreds of thousands of pounds a day went through a single branch, and nobody suspected a thing.",
+   "last_word_heard": true,
+   "seconds": 19.85
+  },
+  {
+   "id": "vat_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "And there was a bonus step. In those years, the classic gold fraud, as a Treasury minister had explained to Parliament, was to add the tax to the price of the gold, and then simply keep it. The men who handled the gold were later convicted of cheating the as well.",
+   "last_word_heard": true,
+   "seconds": 16.05
+  },
+  {
+   "id": "vat_how_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Here's how it worked. Gold is passed along a chain of dealers, and each one charges tax on the sale. One dealer in the chain collects the tax from his customer, and then slips away without paying it over. The customer claims the tax back as normal,",
+   "last_word_heard": true,
+   "seconds": 13.72
+  },
+  {
+   "id": "vat_loser_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "so the only one who loses is the taxpayer. In a minister told Parliament that five frauds like this had already cost the country about 23 million pounds.",
+   "last_word_heard": true,
+   "seconds": 11.57
+  },
+  {
+   "id": "map_trail_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "But to work, the recipe needed someone in the middle. And by early police were watching a house in Kent.",
+   "last_word_heard": true,
+   "seconds": 7.92
+  },
+  {
+   "id": "cafe_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "One police surveillance log from the of January follows a man called Brian to a cafe near Farringdon Station. He hands over a bag and receives an envelope. The log does not record whether anyone had the tea. Then he drives back to the house in Kent.",
+   "last_word_heard": true,
+   "seconds": 17.33
+  },
+  {
+   "id": "noye_house_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "The house belonged to Kenneth a businessman. The police believed he was the man in the middle, turning the gold into money.",
+   "last_word_heard": true,
+   "seconds": 7.83
+  }
+ ],
+ "narrator_d4f73053": [
+  {
+   "id": "wash_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "This is what money laundering means. Dirty money is useless because the moment you spend a lot of it, someone asks where it came from. So first you get it into the system, a bank account somewhere. Then you move it around between accounts and companies and countries until the trail is hard to follow. And finally it comes back as something respectable, a business, a building.",
+   "last_word_heard": true,
+   "seconds": 21.24
+  },
+  {
+   "id": "recap_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Quick recap. The gold has been stolen, melted, sold and banked. The robbers are in prison and the handlers are on their way there. But the money is still out there and it's about to go on holiday.",
+   "last_word_heard": true,
+   "seconds": 10.76
+  },
+  {
+   "id": "suitcase_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Here for once we know some of the route because a court later set it out. A man called Gordon Parry got hold of about 2 .7 million pounds in cash and paid it into a bank account in Zurich.",
+   "last_word_heard": true,
+   "seconds": 11.43
+  },
+  {
+   "id": "burton_1",
+   "words_found": 0.79,
+   "ok": false,
+   "heard": "The account had a Burton. Not the most mysterious of but it did the job.",
+   "last_word_heard": true,
+   "seconds": 6.14
+  },
+  {
+   "id": "relton_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The man running the money was a London solicitor, Michael Relton. A man whose whole job was knowing exactly what the law allowed. He later admitted that the Burton money was the proceeds of the stolen gold.",
+   "last_word_heard": true,
+   "seconds": 12.43
+  },
+  {
+   "id": "wharf_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "From there the money came back to London. In January it bought a piece of land in the Docklands called Cyclops Wharf for 2 .7 million pounds.",
+   "last_word_heard": true,
+   "seconds": 10.41
+  },
+  {
+   "id": "flip_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Six months later it was sold for four and a quarter million. The stolen gold hadn't just been hidden, it was turning a profit.",
+   "last_word_heard": true,
+   "seconds": 7.69
+  },
+  {
+   "id": "taskforce_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "Scotland Yard set up a special team just to follow the money. The gold had been at Lloyd's so it was the insurers who had paid out and the insurers who wanted it back. They went to court themselves. In December they sued 11 people and got their assets frozen.",
+   "last_word_heard": true,
+   "seconds": 16.27
+  },
+  {
+   "id": "lawcase_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "That court fight, against ended up famous for a completely different reason. It became a leading case on the rules for asking a judge to freeze someone's money and law students in England still have to learn it. The robbers in their way contributed to legal education.",
+   "last_word_heard": true,
+   "seconds": 18.01
+  },
+  {
+   "id": "launder_trials_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "The laundering trials went on for years. They were slow, expensive and full of paperwork. Michael Relton got 12 years in Gordon Parry got 10 in Several others were convicted with them, among them Kathleen McAvoy, McAvoy's wife.",
+   "last_word_heard": true,
+   "seconds": 18.21
+  },
+  {
+   "id": "abroad_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "But not everyone was caught. An MP told Parliament in that some had simply gone into hiding abroad and there was nothing police could do. The team's work wasn't wasted though. Its methods for tracing money were later used against drug traffickers and by had helped seize 32 and a half million pounds of drug money in the United States.",
+   "last_word_heard": true,
+   "seconds": 22.12
+  }
+ ],
+ "narrator_burstin_v2": [
+  {
+   "id": "burst_in_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "Six armed men in masks come through the door. In moments, the guards are tied up on the floor. Black among them, playing his part.",
+   "last_word_heard": true,
+   "seconds": 7.49
+  }
+ ],
+ "narrator_burstin_v3": [
+  {
+   "id": "burst_in_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "Six armed men in masks come through the door. In moments, the guards are tied up on the floor. Black among them, playing his part.",
+   "last_word_heard": true,
+   "seconds": 8.09
+  }
+ ],
+ "narrator_noye86_calm_b": [
+  {
+   "id": "noye_86_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "In a jury convicted Kenneth of conspiring to handle the gold and of the tax fraud. He got 14 years, convicted with him, Brian Garth Chappell, and Matteo Constantino.",
+   "last_word_heard": true,
+   "seconds": 16.34
+  },
+  {
+   "id": "recipe_ticks_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "So the gold had been melted, sold, and banked, which left millions of pounds in cash. And cash needs somewhere to hide.",
+   "last_word_heard": true,
+   "seconds": 8.43
+  },
+  {
+   "id": "wash_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "This is what money laundering means. Dirty money is useless because the moment you spend a lot of it, someone asks where it came from. So first you get it into the system, a bank account somewhere. Then you move it around, between accounts and companies and countries, until the trail is hard to follow. And finally, it comes back as something respectable, a business, a building.",
+   "last_word_heard": true,
+   "seconds": 22.64
+  }
+ ]
+}

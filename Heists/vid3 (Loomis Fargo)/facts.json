@@ -1,12 +1,12 @@
 {
   "episode": "loomis-fargo-1997",
-  "channel": "Stolen Sums",
+  "channel": "Heist Anatomy",
   "verified_date": "2026-11-21",
   "claims": [
     {"id": "F-date", "claim": "Saturday evening, 4 October 1997, at the Loomis, Fargo & Co. regional vault on Suttle Avenue in Charlotte, North Carolina.", "tag": "C/T"},
     {"id": "F-ghantt", "claim": "David Scott Ghantt, 28, worked as a vault supervisor earning roughly $8 an hour ($8.15-$8.50) on long 75-to-80 hour shifts.", "tag": "T/P"},
     {"id": "F-crew", "claim": "Former Loomis coworker Kelly Jane Campbell introduced Ghantt to Steven Eugene Chambers and his wife Michelle Denise Chambers, who lived in a double-wide mobile home near Gastonia/Cramerton, North Carolina.", "tag": "C/T"},
-    {"id": "F-total", "claim": "Working alone on the Saturday shift, Ghantt loaded approximately $17.3 million in bank cash (mostly $20 bills, over a ton of currency) into an unmarked company Ford Econoline van over roughly an hour.", "tag": "C/T"},
+    {"id": "F-total", "claim": "Working alone on the Saturday shift, Ghantt loaded approximately $17.3 million in bank cash (mostly $20 bills, roughly a ton of currency: 865,000 twenties weigh about 1,900 lb before straps and bags) into an unmarked company Ford Econoline van over roughly an hour.", "tag": "C/T"},
     {"id": "F-vcr", "claim": "Ghantt set the vault timer and removed security VCR tapes, but missed a camera/tape that recorded him loading stacks of cash for over an hour.", "tag": "T/P"},
     {"id": "F-handoff", "claim": "Ghantt drove the company van to an empty parking lot in northwest Charlotte near Reynolds & Reynolds to transfer the money into private vehicles.", "tag": "T/P"},
     {"id": "F-left", "claim": "Because the low-denomination bills took up far more weight and volume than planned, the crew left roughly $3.3 million behind in the abandoned company van along with keys, security tapes, and Ghantt's work pistol.", "tag": "C/T"},
@@ -22,6 +22,6 @@
     {"id": "F-recovery", "claim": "Federal authorities recovered about 88% of the $17.3 million through the abandoned van, cash stashes, and auctions of the seized house and cars; roughly $2 million was never recovered.", "tag": "C/T"},
     {"id": "F-income97", "claim": "1997 U.S. median household income was $37,010 (U.S. Census Bureau).", "tag": "C"},
     {"id": "F-house97", "claim": "1997 U.S. median new single-family home price was $146,000 (U.S. Census Bureau / HUD).", "tag": "C"},
-    {"id": "F-billwt", "claim": "Every U.S. banknote weighs 1 gram (454 notes per pound, Federal Reserve).", "tag": "C"}
+    {"id": "F-billwt", "claim": "Every U.S. banknote weighs about 1 gram (about 454 notes per pound, Federal Reserve).", "tag": "C"}
   ]
 }

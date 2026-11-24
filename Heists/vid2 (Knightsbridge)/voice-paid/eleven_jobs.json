@@ -1,0 +1,732 @@
+[
+ {
+  "job": "narrator_9b11ee09",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[calm, low, setting the scene] A Sunday in July 1987, in Knightsbridge, London. [hushed] Across the road from Harrods, a small notice is taped to the glass. [dry] It says the safe deposit centre is closed, for improvements to its security system. [dry] Behind that door, the improvements are going well. [low, tense] Men with sledgehammers are smashing open steel boxes, one after another. [calm] Across the road, Sunday shoppers drift past Harrods' windows. [beat] [deadpan] Nobody looks twice at a little notice. [pause] [conspiratorial] Nobody has broken in. [intrigued] Then how did they get in? [beat] A tunnel? [dry] No tunnel. There's no hole in the wall, and no alarm going off. [beat] [knowing] The robbers have come in through the front door, with help from somebody inside. [intrigued] And who might that be? [conspiratorial] That's the strange part. [beat] [curious] How do you rob a London vault on a Sunday, without breaking in? [lively, storytelling] Last time, the Brink's-Mat story ended on a promise: a robber who simply walked in as a customer. This is his story. [knowing] It's also about the somebody inside. [playful, building] It involves a business drowning in debt, and a customer who is really a fugitive from Italy. There's also a polite sign, [beat] [amused] and one small, careless mistake. [intrigued] Where does it all start? [dry] With a shop that needed customers. [knowing] To see why the door opened, you need to know whose it was.",
+  "chars": 1466,
+  "padded": false,
+  "lines": [
+   {
+    "id": "sign_1",
+    "text": "A Sunday in July 1987, in Knightsbridge, London. Across the road from Harrods, a small notice is taped to the glass. It says the safe deposit centre is closed, for improvements to its security system.",
+    "key": "df3f814edc3d",
+    "deep": 0
+   },
+   {
+    "id": "thuds_1",
+    "text": "Behind that door, the improvements are going well. Men with sledgehammers are smashing open steel boxes, one after another. Across the road, Sunday shoppers drift past Harrods' windows. Nobody looks twice at a little notice.",
+    "key": "71f1b2d2f269",
+    "deep": 0
+   },
+   {
+    "id": "hook_1",
+    "text": "Nobody has broken in.",
+    "key": "fc8dd217332e",
+    "deep": 0
+   },
+   {
+    "id": "hook_2",
+    "text": "Then how did they get in? A tunnel?",
+    "key": "b8f8e4e1e195",
+    "deep": 0
+   },
+   {
+    "id": "hook_3",
+    "text": "No tunnel. There's no hole in the wall, and no alarm going off. The robbers have come in through the front door, with help from somebody inside.",
+    "key": "31376d5c96c3",
+    "deep": 0
+   },
+   {
+    "id": "hook_4",
+    "text": "And who might that be? That's the strange part. How do you rob a London vault on a Sunday, without breaking in?",
+    "key": "562dbf696d73",
+    "deep": 0
+   },
+   {
+    "id": "teaser_1",
+    "text": "Last time, the Brink's-Mat story ended on a promise: a robber who simply walked in as a customer. This is his story. It's also about the somebody inside. It involves a business drowning in debt, and a customer who is really a fugitive from Italy. There's also a polite sign, and one small, careless mistake.",
+    "key": "4a0f711d3b32",
+    "deep": 0
+   },
+   {
+    "id": "teaser_2",
+    "text": "Where does it all start?",
+    "key": "4835a9fb751b",
+    "deep": 0
+   },
+   {
+    "id": "teaser_3",
+    "text": "With a shop that needed customers. To see why the door opened, you need to know whose it was.",
+    "key": "1eca9255b58d",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_f9043d8b",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[explaining, clear] A safe deposit centre sells one thing, and that thing is privacy. You rent a steel box in a vault, and you keep the key. [conspiratorial] What goes in the box is your business. [deadpan] The centre never needs to know. [curious, sly] And if it's something you shouldn't have? [beat] [deadpan] Even then. [storytelling] In the 1980s, a wave of new private centres like this opens across London, from Belgravia to Park Lane. [knowing] The usual way to rob a place like this is from underneath. [storytelling] In 1971, a gang on Baker Street tunnelled into a bank's strongroom full of boxes. They started from a shop two doors down. [beat] [dry] It was a long dig. [warm, storytelling] In 1986, a young businessman called Latif opened a centre of his own, right across the road from Harrods. He borrowed from his family and from a bank to do it. [beat] [mock grand] The centre's advertising calls it the most secure building in the world. [precise, counting] The vault holds four thousand boxes. By the spring of 1987, only eight hundred are rented. [dry] Four boxes out of five sit in the dark, earning nothing. [beat] [deadpan] For a business that rents out space, that's a lot of space. [precise] By March, the company has lost half a million pounds. [matter-of-fact] That's about twelve average homes in England. [dry] In plain words, it spends far more than it earns. [lower, serious] He's young, and heavily in debt. [wry] Every month, the bills arrive on time. [beat] [deadpan] The customers don't.",
+  "chars": 1522,
+  "padded": false,
+  "lines": [
+   {
+    "id": "what_is_1",
+    "text": "A safe deposit centre sells one thing, and that thing is privacy. You rent a steel box in a vault, and you keep the key. What goes in the box is your business. The centre never needs to know.",
+    "key": "322717675176",
+    "deep": 0
+   },
+   {
+    "id": "what_is_2",
+    "text": "And if it's something you shouldn't have?",
+    "key": "71d0c2c93f0b",
+    "deep": 0
+   },
+   {
+    "id": "what_is_3",
+    "text": "Even then. In the 1980s, a wave of new private centres like this opens across London, from Belgravia to Park Lane.",
+    "key": "769d91ae99f4",
+    "deep": 0
+   },
+   {
+    "id": "usual_way_1",
+    "text": "The usual way to rob a place like this is from underneath. In 1971, a gang on Baker Street tunnelled into a bank's strongroom full of boxes. They started from a shop two doors down. It was a long dig.",
+    "key": "17600a85a66d",
+    "deep": 0
+   },
+   {
+    "id": "latif_open_1",
+    "text": "In 1986, a young businessman called Latif opened a centre of his own, right across the road from Harrods. He borrowed from his family and from a bank to do it. The centre's advertising calls it the most secure building in the world.",
+    "key": "10febe2334b5",
+    "deep": 0
+   },
+   {
+    "id": "empty_1",
+    "text": "The vault holds four thousand boxes. By the spring of 1987, only eight hundred are rented. Four boxes out of five sit in the dark, earning nothing. For a business that rents out space, that's a lot of space.",
+    "key": "7143181a4d9a",
+    "deep": 0
+   },
+   {
+    "id": "debt_1",
+    "text": "By March, the company has lost half a million pounds. That's about twelve average homes in England.",
+    "key": "71566a6e63e6",
+    "deep": 0
+   },
+   {
+    "id": "debt_2",
+    "text": "In plain words, it spends far more than it earns. He's young, and heavily in debt. Every month, the bills arrive on time. The customers don't.",
+    "key": "0956d191c8c5",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_5bcf8bb6",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[intrigued] One of the few customers Latif does have is a man from Italy, with a great deal to hide. [storytelling] His name is Viccei, and he's a robber from the town of Ascoli. [dry] He started young, at sixteen. [storytelling] By twenty, according to The Times, he's a small but effective local godfather. [impressed] The paper calls him charming, ruthless and intelligent. [knowing] He rarely takes part in a robbery himself. [wry] Years later, his home town still sees him as something of a folk hero. [beat] [deadpan] The police in Italy see him differently. [matter-of-fact] By 1985, he'd been convicted in Italy of arms and robbery offences. Then he was let out of prison on temporary release, [beat] [dry] and he never went back. [measured] Italian police wanted to question him about fifty-seven robberies. According to The Times, he was suspected in France and Belgium too. [beat] [deadpan] He moved to London. [amused] In London, according to The Times, his life is parties, fast cars and women. [beat] [dry] It's not the quietest way to hide. [storytelling] Italian police had sent Scotland Yard his fingerprints. Later, they warned that he was probably in London. [low, tense] One day, officers stopped him in his car. [playful, building] While they checked their radio, he said he'd better turn off his car phone. [beat] [amused] He got back in, climbed out of the far door, [quick] and ran. [knowing] The street where he got away was close to a second branch of Latif's business, in north London. [dry] Viccei had a box there. [beat] [conspiratorial] And he had made friends with the owner. [low, building] By the spring of 1987, Latif is desperate, and his friendly customer offers him a way out. [beat] [conspiratorial] The way out is to rob his own vault. [incredulous, curious] Who robs himself? [dry] A man who is heavily in debt, with a vault full of other people's valuables. [pointed] Robbing himself means robbing his customers, too. [beat] [low, knowing] The somebody inside is the owner. [precise] Meanwhile, Latif raises his insurance, from one million pounds to three and a half million. [dry] He checks, carefully, that the policy covers robbery. [intrigued] Why would an honest owner need to check that? [beat] [deadpan] A careful man, in his way. [conspiratorial] Viccei also rents a box at the Knightsbridge centre, which gives him a reason to come and go. He uses it to study the building. [dry] Nobody asks why a customer cares about the ceiling. [deadpan] The video cameras don't record anything. [beat] And the boxes aren't linked to any alarm outside. [brisk] Viccei puts together a gang. [building] Now they have a plan, an owner on the inside, and a vault that can't call for help. [knowing] All they need is a quiet day. [beat] [intrigued] And what's quieter than a Sunday?",
+  "chars": 2814,
+  "padded": false,
+  "lines": [
+   {
+    "id": "ascoli_1",
+    "text": "One of the few customers Latif does have is a man from Italy, with a great deal to hide. His name is Viccei, and he's a robber from the town of Ascoli. He started young, at sixteen.",
+    "key": "ddfa9316b727",
+    "deep": 0
+   },
+   {
+    "id": "godfather_1",
+    "text": "By twenty, according to The Times, he's a small but effective local godfather. The paper calls him charming, ruthless and intelligent. He rarely takes part in a robbery himself. Years later, his home town still sees him as something of a folk hero. The police in Italy see him differently.",
+    "key": "65095786afc3",
+    "deep": 0
+   },
+   {
+    "id": "fled_1",
+    "text": "By 1985, he'd been convicted in Italy of arms and robbery offences. Then he was let out of prison on temporary release, and he never went back. Italian police wanted to question him about fifty-seven robberies. According to The Times, he was suspected in France and Belgium too. He moved to London.",
+    "key": "f4c251eb8179",
+    "deep": 0
+   },
+   {
+    "id": "london_life_1",
+    "text": "In London, according to The Times, his life is parties, fast cars and women. It's not the quietest way to hide.",
+    "key": "d0edd2f6bca4",
+    "deep": 0
+   },
+   {
+    "id": "phone_1",
+    "text": "Italian police had sent Scotland Yard his fingerprints. Later, they warned that he was probably in London. One day, officers stopped him in his car. While they checked their radio, he said he'd better turn off his car phone.",
+    "key": "8bc6297006a9",
+    "deep": 0
+   },
+   {
+    "id": "phone_2",
+    "text": "He got back in, climbed out of the far door, and ran.",
+    "key": "0757a968a206",
+    "deep": 0
+   },
+   {
+    "id": "branch_1",
+    "text": "The street where he got away was close to a second branch of Latif's business, in north London. Viccei had a box there. And he had made friends with the owner.",
+    "key": "21f8406ffcff",
+    "deep": 0
+   },
+   {
+    "id": "way_out_1",
+    "text": "By the spring of 1987, Latif is desperate, and his friendly customer offers him a way out. The way out is to rob his own vault.",
+    "key": "41feeaa81e2f",
+    "deep": 0
+   },
+   {
+    "id": "way_out_2",
+    "text": "Who robs himself?",
+    "key": "8607782ec572",
+    "deep": 0
+   },
+   {
+    "id": "way_out_3",
+    "text": "A man who is heavily in debt, with a vault full of other people's valuables. Robbing himself means robbing his customers, too. The somebody inside is the owner.",
+    "key": "e7b564b41030",
+    "deep": 0
+   },
+   {
+    "id": "insurance_1",
+    "text": "Meanwhile, Latif raises his insurance, from one million pounds to three and a half million. He checks, carefully, that the policy covers robbery.",
+    "key": "8f162da8154a",
+    "deep": 0
+   },
+   {
+    "id": "insurance_2",
+    "text": "Why would an honest owner need to check that? A careful man, in his way.",
+    "key": "ca6f75833d47",
+    "deep": 0
+   },
+   {
+    "id": "study_1",
+    "text": "Viccei also rents a box at the Knightsbridge centre, which gives him a reason to come and go. He uses it to study the building. Nobody asks why a customer cares about the ceiling. The video cameras don't record anything. And the boxes aren't linked to any alarm outside.",
+    "key": "73351494b76f",
+    "deep": 0
+   },
+   {
+    "id": "gang_1",
+    "text": "Viccei puts together a gang. Now they have a plan, an owner on the inside, and a vault that can't call for help. All they need is a quiet day. And what's quieter than a Sunday?",
+    "key": "7a87a32ce5d9",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_e8f43d60",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[calm, low, setting the scene] Sunday, the twelfth of July, 1987. [hushed] Knightsbridge is quiet, and the centre is open for business. [calm, slightly tense] Inside, a few security guards are at work. [low] The owner himself is on the desk, the only member of staff on duty. [beat] [dry] It should be an easy shift. [low, tense] Two men come to the door. They're new customers, they say, and they'd like to rent a box. [beat] [hushed] One of them is Viccei. [low, dry] The same man the police are looking for. [tense] He walks in through the front door, smiling, as a customer. [measured] Less than four years earlier, at the Brink's-Mat gold robbery near Heathrow, six masked robbers came in before dawn. [beat] [low, dry] Here, two visitors stroll in through the front, as customers. [tense, low] Then they produce guns. [quiet] Within moments, the guards have been overpowered. [pause] [measured, low] They don't know it yet, but the owner standing beside them is on the other side. [low, intrigued] And the owner? [tense] Latif looks as frightened as everyone else. He plays the victim, right up until the guards have been locked away, out of sight. [beat] [hushed] Then he stops playing. [low, dry] Nobody suspects the somebody inside. [hushed] Outside, the notice goes up on the door. [low, dry] Closed, for improvements to its security system. [wry] In fairness, the security system is about to change. [beat] [deadpan] Just not for the better. [low, tense] To anyone glancing in, all looks normal. [conspiratorial] One of the gang is wearing a security guard's uniform. [dry] He's a fake, and a court will later convict him for it. [low, serious] Latif doesn't just stand aside. [hushed] With the guards out of the way, he helps the gang empty his own customers' boxes. [tense, low] In the vault, the work begins. [quicker] Sledgehammers, crowbars, [dry] and rows of steel doors that were never built for this. [hushed, intrigued] Every box is a little surprise. [building] Cash in one, jewellery in the next, gold in another. [beat] [low, impressed] By the time they finish, they've opened a hundred and twenty. [curious] Didn't anyone hear? [low, dry] Sledgehammers aren't quiet, and the work takes time. [hushed] But it's a Sunday, the door says closed, and the alarm isn't connected to anyone. [slow, tense] In the lobby, the wall clock keeps going, [pause] and nobody comes. [impressed, low] The haul fills seven big bags, each about six feet by four. [beat] [deadpan] That's more luggage than most families take on holiday. [quick] Then the robbers are gone. [measured] When the police arrive, they find a vault full of smashed boxes, [beat] [dry] and an owner eager to help. [amused] The Times would later describe this case as a cross between an Ealing comedy and a western. [explaining, warm] Ealing comedies are old British films about polite, bungling crooks. [beat] [deadpan] Westerns have guns.",
+  "chars": 2916,
+  "padded": false,
+  "lines": [
+   {
+    "id": "sunday_street_1",
+    "text": "Sunday, the twelfth of July, 1987. Knightsbridge is quiet, and the centre is open for business.",
+    "key": "a063317923bb",
+    "deep": 0
+   },
+   {
+    "id": "on_duty_1",
+    "text": "Inside, a few security guards are at work. The owner himself is on the desk, the only member of staff on duty. It should be an easy shift.",
+    "key": "9b60a92ac761",
+    "deep": 0
+   },
+   {
+    "id": "customers_1",
+    "text": "Two men come to the door. They're new customers, they say, and they'd like to rent a box. One of them is Viccei.",
+    "key": "3120c232a3e6",
+    "deep": 0
+   },
+   {
+    "id": "customers_2",
+    "text": "The same man the police are looking for. He walks in through the front door, smiling, as a customer.",
+    "key": "8055e30857b3",
+    "deep": 0
+   },
+   {
+    "id": "contrast_1",
+    "text": "Less than four years earlier, at the Brink's-Mat gold robbery near Heathrow, six masked robbers came in before dawn. Here, two visitors stroll in through the front, as customers.",
+    "key": "0e194939aa48",
+    "deep": 0
+   },
+   {
+    "id": "guns_1",
+    "text": "Then they produce guns. Within moments, the guards have been overpowered. They don't know it yet, but the owner standing beside them is on the other side.",
+    "key": "92812dda767f",
+    "deep": 0
+   },
+   {
+    "id": "victim_1",
+    "text": "And the owner? Latif looks as frightened as everyone else. He plays the victim, right up until the guards have been locked away, out of sight. Then he stops playing. Nobody suspects the somebody inside.",
+    "key": "0ebf4e27a181",
+    "deep": 0
+   },
+   {
+    "id": "sign_up_1",
+    "text": "Outside, the notice goes up on the door. Closed, for improvements to its security system. In fairness, the security system is about to change. Just not for the better.",
+    "key": "9917f217851b",
+    "deep": 0
+   },
+   {
+    "id": "fake_guard_1",
+    "text": "To anyone glancing in, all looks normal. One of the gang is wearing a security guard's uniform. He's a fake, and a court will later convict him for it.",
+    "key": "08e400248e2a",
+    "deep": 0
+   },
+   {
+    "id": "helps_1",
+    "text": "Latif doesn't just stand aside. With the guards out of the way, he helps the gang empty his own customers' boxes.",
+    "key": "1748419bca14",
+    "deep": 0
+   },
+   {
+    "id": "vault_work_1",
+    "text": "In the vault, the work begins. Sledgehammers, crowbars, and rows of steel doors that were never built for this.",
+    "key": "ad26fd84978b",
+    "deep": 0
+   },
+   {
+    "id": "contents_1",
+    "text": "Every box is a little surprise. Cash in one, jewellery in the next, gold in another. By the time they finish, they've opened a hundred and twenty.",
+    "key": "ad5adb0b7274",
+    "deep": 0
+   },
+   {
+    "id": "noise_1",
+    "text": "Didn't anyone hear?",
+    "key": "5477b98f7d08",
+    "deep": 0
+   },
+   {
+    "id": "noise_2",
+    "text": "Sledgehammers aren't quiet, and the work takes time. But it's a Sunday, the door says closed, and the alarm isn't connected to anyone. In the lobby, the wall clock keeps going, and nobody comes.",
+    "key": "31cbf71e8868",
+    "deep": 0
+   },
+   {
+    "id": "bags_1",
+    "text": "The haul fills seven big bags, each about six feet by four. That's more luggage than most families take on holiday.",
+    "key": "a8484fc9a556",
+    "deep": 0
+   },
+   {
+    "id": "gone_1",
+    "text": "Then the robbers are gone. When the police arrive, they find a vault full of smashed boxes, and an owner eager to help.",
+    "key": "9cd32a3011c4",
+    "deep": 0
+   },
+   {
+    "id": "ealing_1",
+    "text": "The Times would later describe this case as a cross between an Ealing comedy and a western. Ealing comedies are old British films about polite, bungling crooks. Westerns have guns.",
+    "key": "fa4464e70c78",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_3b3a5e21",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[storytelling] Two days later, an American news agency reports the robbery. [matter-of-fact] Its story says the robbers handcuffed three security guards and the vault manager, and nobody was hurt. [knowing] The manager they mention can only be Latif. [dry] A Scotland Yard detective calls the job \"well-planned and well-thought out\". [beat] [deadpan] He doesn't know how well. [intrigued, precise] How much did they get? [dry] That's the obvious question. [beat] [deadpan] And the honest answer is that nobody knows. [precise, dry] Privacy was the whole product. The centre never knew what was inside its boxes. [knowing] And some renters were never even traced. [measured] Outside, the box holders queue to find out what's left. [conspiratorial] The same agency reports that some were believed to be hiding money from the taxman. [beat] [wry] In a business built on not asking questions, nobody can answer the biggest one. [precise, counting] The police put the losses at about thirty million. That's about seven hundred average homes. [amused] Viccei himself told them it was nearer forty. [dry] The prosecution would only commit to a minimum of sixteen million. [intrigued] Which is it? [beat] [deadpan] Take your pick. [precise, dry] The highest guess is two and a half times the lowest. [precise] Even the part police later recovered was hard to price. Valuers put it at two and a half million pounds at auction. [counting] The prosecution said to multiply that by three, for the shop price. [beat] [dry] Viccei's barrister said the owners' own claims were something else again. [precise, weighing it up] The Brink's-Mat gold had come to about twenty-six million pounds. [intrigued] This one might be bigger. [beat] [deadpan] Or it might not. [measured] Much later, at the sentencing, the judge set aside Viccei's forty million, but went no further. [dry] He said: \"The precise figure is incapable of ascertaining.\" [beat] [wry] A vault of secrets doesn't come with receipts. [knowing] The judge noticed something else, too. [conspiratorial] Some of what was kept in those boxes had been unlawfully held or obtained by the renters. [beat] [dry] Privacy, it turns out, attracts all sorts of customers. [impressed, building] One American news agency called it history's largest heist. [beat] [dry] And the police had nothing. [intrigued] How do you catch a robber who came in through the front door?",
+  "chars": 2402,
+  "padded": false,
+  "lines": [
+   {
+    "id": "first_reports_1",
+    "text": "Two days later, an American news agency reports the robbery. Its story says the robbers handcuffed three security guards and the vault manager, and nobody was hurt. The manager they mention can only be Latif. A Scotland Yard detective calls the job \"well-planned and well-thought out\". He doesn't know how well.",
+    "key": "dba1aab02f9e",
+    "deep": 0
+   },
+   {
+    "id": "ledger_1",
+    "text": "How much did they get?",
+    "key": "248e7ece6fe8",
+    "deep": 0
+   },
+   {
+    "id": "ledger_2",
+    "text": "That's the obvious question. And the honest answer is that nobody knows.",
+    "key": "7c091f69775d",
+    "deep": 0
+   },
+   {
+    "id": "secret_1",
+    "text": "Privacy was the whole product. The centre never knew what was inside its boxes. And some renters were never even traced. Outside, the box holders queue to find out what's left. The same agency reports that some were believed to be hiding money from the taxman. In a business built on not asking questions, nobody can answer the biggest one.",
+    "key": "d9546ef072d1",
+    "deep": 0
+   },
+   {
+    "id": "estimates_1",
+    "text": "The police put the losses at about thirty million. That's about seven hundred average homes. Viccei himself told them it was nearer forty. The prosecution would only commit to a minimum of sixteen million.",
+    "key": "3998ddfdc7f4",
+    "deep": 0
+   },
+   {
+    "id": "estimates_2",
+    "text": "Which is it? Take your pick. The highest guess is two and a half times the lowest.",
+    "key": "1512fd1defa1",
+    "deep": 0
+   },
+   {
+    "id": "valuers_1",
+    "text": "Even the part police later recovered was hard to price. Valuers put it at two and a half million pounds at auction. The prosecution said to multiply that by three, for the shop price. Viccei's barrister said the owners' own claims were something else again.",
+    "key": "a8bef75b8b29",
+    "deep": 0
+   },
+   {
+    "id": "brinksmat_1",
+    "text": "The Brink's-Mat gold had come to about twenty-six million pounds. This one might be bigger. Or it might not.",
+    "key": "1332ae0f2ffc",
+    "deep": 0
+   },
+   {
+    "id": "judge_figure_1",
+    "text": "Much later, at the sentencing, the judge set aside Viccei's forty million, but went no further. He said: \"The precise figure is incapable of ascertaining.\" A vault of secrets doesn't come with receipts.",
+    "key": "5f0215954775",
+    "deep": 0
+   },
+   {
+    "id": "unlawful_1",
+    "text": "The judge noticed something else, too. Some of what was kept in those boxes had been unlawfully held or obtained by the renters. Privacy, it turns out, attracts all sorts of customers.",
+    "key": "3cf861d0017d",
+    "deep": 0
+   },
+   {
+    "id": "biggest_1",
+    "text": "One American news agency called it history's largest heist. And the police had nothing. How do you catch a robber who came in through the front door?",
+    "key": "3614843541fc",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_5aac328f",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[brisk, upbeat] Quick recap. [precise, counting] A vault opposite Harrods has been emptied on a quiet Sunday. The owner says he's a victim. Nobody knows how much is gone. [beat] [dry] And the police have no suspects. [brisk, energetic] At Scotland Yard, the case goes to the Flying Squad, its armed-robbery detectives. [knowing] The same squad once chased the Brink's-Mat gold. [firm] They call this investigation Operation Crest. [low, slow] For two weeks, detectives watch London's criminal underworld, and nothing stirs. [thoughtful] They're sure someone on the inside helped. [wry] But the owner is a model of co-operation. [beat] [deadpan] He isn't even a suspect. [storytelling] While the police found nothing, the newspapers guessed. One Sunday paper linked a businessman to the raid. [matter-of-fact] Eighteen months later, he won libel damages, [dry] and the paper accepted that the link was wholly unfounded. [low, building] Then, in the vault, they find a fingerprint. [beat] [deadpan] In all that careful planning, somebody forgot to wear gloves. [measured, building] For ten days, experts search the files. [emphatic] At last they find a match, in the fingerprints Italy had sent over months before. [beat] [dry] Those prints had been sitting in a file all along. [emphatic] The print belongs to Valerio Viccei, the customer from Italy. [brisk, determined] Five teams start tracing everyone he knows in London. [low, tense] The trail leads them to Whites Hotel, in Bayswater. [amused] And then there's the Ferrari. [impressed] Viccei has bought himself a new black one, for eighty-five thousand pounds. [beat] [dry] That's two average homes, on wheels. [incredulous] A man on the run, in a Ferrari. [dry] Fugitives usually try not to be noticed. [beat] [deadpan] This one is hard to miss. [conspiratorial] He has a way out planned: a flight to Colombia. [dry] But he waits a whole week. [intrigued] Why? [beat] [deadpan] To have the car shipped out there too. [tense, a little quicker] In August, as he tries to drive away, police ram the Ferrari. [impressed, low] Inside it, they find two million pounds' worth of jewellery. [firm] He's charged with robbery, and with possessing firearms with intent. [storytelling] Police later put part of the haul on show for the cameras. [precise, counting] On the table are eight hundred and fifty thousand pounds in cash and a necklace worth a million. [low] Next to them lies a Beretta pistol used in the raid. [storytelling] According to The Times, he told the Flying Squad: [amused] \"It's only a game. You have won.\" [beat] [dry] Even under arrest, he keeps the charm. [precise] He had paid the key members of his gang a hundred thousand each. [counting] For an average full-time worker, that's nearly ten years' pay. [dry] The rest was to be shared out later. [beat] [deadpan] Later never came. [storytelling] Meanwhile, his Italian past caught up with him. [intrigued] While he was on remand, Italian judges and lawyers flew to London and set up a court inside Brixton prison. [measured] They tried him over a 1974 plot to blow up a railway express. [beat] [matter-of-fact] That court acquitted him. [measured] The reports don't say how the police came to doubt the helpful owner. [low, building] But by the time the case came to trial, he was standing in the dock beside Viccei. [beat] [dry] The model of co-operation had become a defendant. [intrigued] Now each of them would tell a jury his own story. [curious] Which one was true?",
+  "chars": 3492,
+  "padded": false,
+  "lines": [
+   {
+    "id": "recap_1",
+    "text": "Quick recap. A vault opposite Harrods has been emptied on a quiet Sunday. The owner says he's a victim. Nobody knows how much is gone. And the police have no suspects.",
+    "key": "7592131a22c2",
+    "deep": 0
+   },
+   {
+    "id": "crest_1",
+    "text": "At Scotland Yard, the case goes to the Flying Squad, its armed-robbery detectives. The same squad once chased the Brink's-Mat gold. They call this investigation Operation Crest.",
+    "key": "809921ae4a35",
+    "deep": 0
+   },
+   {
+    "id": "silence_1",
+    "text": "For two weeks, detectives watch London's criminal underworld, and nothing stirs. They're sure someone on the inside helped. But the owner is a model of co-operation. He isn't even a suspect.",
+    "key": "04a97e71177d",
+    "deep": 0
+   },
+   {
+    "id": "guesses_1",
+    "text": "While the police found nothing, the newspapers guessed. One Sunday paper linked a businessman to the raid. Eighteen months later, he won libel damages, and the paper accepted that the link was wholly unfounded.",
+    "key": "cc900672cdd7",
+    "deep": 0
+   },
+   {
+    "id": "print_1",
+    "text": "Then, in the vault, they find a fingerprint. In all that careful planning, somebody forgot to wear gloves.",
+    "key": "f0a1a0e8fe23",
+    "deep": 0
+   },
+   {
+    "id": "match_1",
+    "text": "For ten days, experts search the files. At last they find a match, in the fingerprints Italy had sent over months before. Those prints had been sitting in a file all along.",
+    "key": "d86b6c793c8f",
+    "deep": 0
+   },
+   {
+    "id": "hotel_1",
+    "text": "The print belongs to Valerio Viccei, the customer from Italy. Five teams start tracing everyone he knows in London. The trail leads them to Whites Hotel, in Bayswater.",
+    "key": "c3f2751ac1f5",
+    "deep": 0
+   },
+   {
+    "id": "ferrari_1",
+    "text": "And then there's the Ferrari. Viccei has bought himself a new black one, for eighty-five thousand pounds. That's two average homes, on wheels.",
+    "key": "430128a5dc3c",
+    "deep": 0
+   },
+   {
+    "id": "ferrari_2",
+    "text": "A man on the run, in a Ferrari. Fugitives usually try not to be noticed. This one is hard to miss.",
+    "key": "06698598a48f",
+    "deep": 0
+   },
+   {
+    "id": "colombia_1",
+    "text": "He has a way out planned: a flight to Colombia. But he waits a whole week. Why? To have the car shipped out there too.",
+    "key": "00c9a99826b1",
+    "deep": 0
+   },
+   {
+    "id": "rammed_1",
+    "text": "In August, as he tries to drive away, police ram the Ferrari. Inside it, they find two million pounds' worth of jewellery. He's charged with robbery, and with possessing firearms with intent.",
+    "key": "f5cbe44525b6",
+    "deep": 0
+   },
+   {
+    "id": "haul_1",
+    "text": "Police later put part of the haul on show for the cameras. On the table are eight hundred and fifty thousand pounds in cash and a necklace worth a million. Next to them lies a Beretta pistol used in the raid.",
+    "key": "601a080d4cc7",
+    "deep": 0
+   },
+   {
+    "id": "game_1",
+    "text": "According to The Times, he told the Flying Squad: \"It's only a game. You have won.\" Even under arrest, he keeps the charm.",
+    "key": "b85fc405a080",
+    "deep": 0
+   },
+   {
+    "id": "paid_1",
+    "text": "He had paid the key members of his gang a hundred thousand each. For an average full-time worker, that's nearly ten years' pay. The rest was to be shared out later. Later never came.",
+    "key": "ce1f1e853d1c",
+    "deep": 0
+   },
+   {
+    "id": "brixton_1",
+    "text": "Meanwhile, his Italian past caught up with him. While he was on remand, Italian judges and lawyers flew to London and set up a court inside Brixton prison. They tried him over a 1974 plot to blow up a railway express. That court acquitted him.",
+    "key": "1129dfe2512a",
+    "deep": 0
+   },
+   {
+    "id": "latif_dock_1",
+    "text": "The reports don't say how the police came to doubt the helpful owner. But by the time the case came to trial, he was standing in the dock beside Viccei. The model of co-operation had become a defendant. Now each of them would tell a jury his own story. Which one was true?",
+    "key": "272c9198ceab",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_7711ccaf",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[serious, measured] At the Old Bailey, London's main criminal courthouse, the trial lasts forty-six days. [intrigued] Viccei denies the charges, and he tells the jury a strange story. [storytelling] Two men, he said, had hired him to lead the job: a former soldier and a businessman. [conspiratorial] They showed him maps of the centre, and the guards' instructions for a robbery. [amused] He found it fascinating, he said. [beat] [deadpan] It looked like a joke. [playful, building] Everyone who worked at the centre, he said, was in on it. The box holders would make inflated insurance claims, and everyone would be happy. [dry] He'd been promised a third. [beat] [deadpan] And the chances of success, he'd assured them, were a hundred per cent. [matter-of-fact] After his arrest, he had also confessed to five bank raids in London. [dry] In court, he said it was only a way to get himself sent back to Italy. [beat] [amused] He had told police, in his words, \"a pack of lies\". [intrigued] Then which part was the lie? [beat] [knowing] The jury would have to decide. [measured] Latif's barrister told a different story. [low, serious] He said Viccei had held a gun to Latif's head in Latif's own home, and threatened his family. [matter-of-fact] Viccei denied it. [beat] [deadpan] That, he said, was not his style. [serious, measured] One of the defendants, an insurance company associate, changed sides and gave evidence for the prosecution. He got five years. [low, quiet] A week before his sentencing, another prisoner threatened him. [grave] The night before, that prisoner attacked him in Wandsworth prison. [pause] [quiet] He came to court with a plaster on his nose. [intrigued, low] Did the jury believe either of them? [dry] The charm doesn't work on the jury, and neither does Latif's story. [serious, measured] On the thirtieth of January 1989, four men were found guilty, [beat] Viccei and Latif among them. [firm, measured] Valerio Viccei is jailed for twenty-two years. [pause] Parvez Latif, the owner, gets eighteen. [pause] The fake security guard, sixteen. [measured] The judge told Viccei he had seen \"a man of charm, courtesy and substantial ability\". [beat] [serious, low] Those qualities, he said, served \"to make you a dangerous man\". [grave] Then he turned to Latif, the owner. [serious, measured] Latif had betrayed his customers, he said, and his own guards, who were attacked by the robbers. [pause] [quiet, grave] \"A worse case of betrayal of trust will be difficult to imagine.\" [measured] He accepted that Latif had been dominated by Viccei's stronger personality. [beat] [serious, quiet] But greed, he said, had played its part too. [precise, counting] He also put the amount recovered at about ten and a half million pounds. That's about a third of the police estimate. [beat] [quiet, dry] The rest, whatever it was worth, was gone.",
+  "chars": 2865,
+  "padded": false,
+  "lines": [
+   {
+    "id": "bailey_1",
+    "text": "At the Old Bailey, London's main criminal courthouse, the trial lasts forty-six days. Viccei denies the charges, and he tells the jury a strange story.",
+    "key": "997ee22a0e88",
+    "deep": 0
+   },
+   {
+    "id": "defence_1",
+    "text": "Two men, he said, had hired him to lead the job: a former soldier and a businessman. They showed him maps of the centre, and the guards' instructions for a robbery. He found it fascinating, he said. It looked like a joke.",
+    "key": "ab485c6016e5",
+    "deep": 0
+   },
+   {
+    "id": "defence2_1",
+    "text": "Everyone who worked at the centre, he said, was in on it. The box holders would make inflated insurance claims, and everyone would be happy. He'd been promised a third. And the chances of success, he'd assured them, were a hundred per cent.",
+    "key": "e9992aff36a3",
+    "deep": 0
+   },
+   {
+    "id": "confessed_1",
+    "text": "After his arrest, he had also confessed to five bank raids in London. In court, he said it was only a way to get himself sent back to Italy. He had told police, in his words, \"a pack of lies\".",
+    "key": "019f610ad2ba",
+    "deep": 0
+   },
+   {
+    "id": "confessed_2",
+    "text": "Then which part was the lie? The jury would have to decide.",
+    "key": "f49b059041f4",
+    "deep": 0
+   },
+   {
+    "id": "latif_def_1",
+    "text": "Latif's barrister told a different story. He said Viccei had held a gun to Latif's head in Latif's own home, and threatened his family. Viccei denied it. That, he said, was not his style.",
+    "key": "a56f3d22023d",
+    "deep": 0
+   },
+   {
+    "id": "witness_1",
+    "text": "One of the defendants, an insurance company associate, changed sides and gave evidence for the prosecution. He got five years. A week before his sentencing, another prisoner threatened him. The night before, that prisoner attacked him in Wandsworth prison. He came to court with a plaster on his nose.",
+    "key": "9d85cf5f9e23",
+    "deep": 0
+   },
+   {
+    "id": "verdict_1",
+    "text": "Did the jury believe either of them?",
+    "key": "ca89bd20b54f",
+    "deep": 0
+   },
+   {
+    "id": "verdict_2",
+    "text": "The charm doesn't work on the jury, and neither does Latif's story. On the thirtieth of January 1989, four men were found guilty, Viccei and Latif among them.",
+    "key": "95a03a09a36c",
+    "deep": 0
+   },
+   {
+    "id": "sentences_1",
+    "text": "Valerio Viccei is jailed for twenty-two years. Parvez Latif, the owner, gets eighteen. The fake security guard, sixteen.",
+    "key": "843abd5430c7",
+    "deep": 0
+   },
+   {
+    "id": "charm_1",
+    "text": "The judge told Viccei he had seen \"a man of charm, courtesy and substantial ability\". Those qualities, he said, served \"to make you a dangerous man\".",
+    "key": "504cdf8acaae",
+    "deep": 0
+   },
+   {
+    "id": "betrayal_1",
+    "text": "Then he turned to Latif, the owner. Latif had betrayed his customers, he said, and his own guards, who were attacked by the robbers. \"A worse case of betrayal of trust will be difficult to imagine.\"",
+    "key": "3349dd9b7458",
+    "deep": 0
+   },
+   {
+    "id": "greed_1",
+    "text": "He accepted that Latif had been dominated by Viccei's stronger personality. But greed, he said, had played its part too.",
+    "key": "70053b61c0d7",
+    "deep": 0
+   },
+   {
+    "id": "recovered_1",
+    "text": "He also put the amount recovered at about ten and a half million pounds. That's about a third of the police estimate. The rest, whatever it was worth, was gone.",
+    "key": "3fe7006708ee",
+    "deep": 0
+   }
+  ]
+ },
+ {
+  "job": "narrator_ebf5a545",
+  "speaker": "NARRATOR",
+  "voice_id": "jfIS2w2yJi0grJZPyEsk",
+  "voice_name": "Oliver Silk - Deep Gravel Narrative",
+  "model_id": "eleven_v4",
+  "provider": "elevenlabs",
+  "stealth_model": null,
+  "script": "[storytelling] Five days after the robbery, an MP asked the government for an urgent review of the private security industry. [dry] The minister's answer began with one word. [beat] [deadpan] No. [matter-of-fact] It should be properly regulated, he said, but that didn't mean a new law. [measured] The judge was worried that safe deposit centres needed no licence at all. In Parliament, an MP passed on the judge's request to license them. [dry] The government preferred the industry to regulate itself. It would discuss bringing the centres into that scheme. [beat] [deadpan] Improvements to the security system, then, would be voluntary. [intrigued] In the House of Lords, a peer went further. [low] He said the evidence showed the centre had been used to store cocaine. [conspiratorial] Money launderers for the American drugs trade had used it too, he said. [measured] The minister also pointed to a new law. [knowing] It was the same 1988 law that ends the Brink's-Mat story. [firm] It lets courts confiscate the proceeds of serious crime. [storytelling] In prison, Viccei wrote a book about the robbery, and called it Knightsbridge: The Robbery of the Century. He published it in 1992, a few years into his sentence in Parkhurst. [beat] [amused] In his version, the haul grew to as much as sixty million pounds. [measured] He'd told police he hoped to go home in two or three years, and finish his sentence in Italy. [beat] [dry] The transfer took nearly four. [storytelling] In November 1992, he was taken from Parkhurst prison under armed guard and flown to Rome. [deadpan] The Italians still wanted to talk to him about those fifty-seven robberies. [calm, reflective] Back in Italy, he was eventually allowed out on day release. [measured] He spent his days outside the prison, and he started a publishing business. [quiet, somber] In April 2000, still on day release, he died in a gunfight with an Italian police patrol. [measured] It happened in the province of Teramo. [pause] [softly] He was forty-five. [slower, reflective] Back in Knightsbridge, much of what left that vault has never been found, or even valued. [pause] [quiet] Nobody knows whose secrets went with it. [measured, reflective] Safe deposit vaults didn't stop being a target. [storytelling] In 2015, burglars emptied boxes at a vault in Hatton Garden, London's jewellery quarter. [knowing] One of the men convicted was Brian Reader, who had once handled the Brink's-Mat gold. [dry] Vaults full of secrets never stop tempting thieves. [calm, low, setting the scene] Go back to that Sunday in July. [warm] Shoppers at Harrods' windows, a taxi going by, and a polite notice on the glass that nobody looks at twice. [beat] [hushed] Behind it, the owner is helping to empty his own vault. [intrigued] How do you rob a London vault without breaking in? [satisfied, recapping] Forget the tunnel. You become a customer. You find an owner who needs the money. You tape up a polite sign about improving the security. [beat] [deadpan] And then, ideally, you remember your gloves. [slower, knowing] The most secure building in the world, it turns out, [beat] is only as secure as its owner. [conspiratorial] If you rent a box somewhere, here's a question worth asking. [pause] [whispers] Who's on the inside? [upbeat, warm] That's the Knightsbridge robbery. [teasing] More heists are on the way. [warm] Thanks for watching.",
+  "chars": 3391,
+  "padded": false,
+  "lines": [
+   {
+    "id": "commons_1",
+    "text": "Five days after the robbery, an MP asked the government for an urgent review of the private security industry. The minister's answer began with one word. No. It should be properly regulated, he said, but that didn't mean a new law.",
+    "key": "a78d18402759",
+    "deep": 0
+   },
+   {
+    "id": "licensing_1",
+    "text": "The judge was worried that safe deposit centres needed no licence at all. In Parliament, an MP passed on the judge's request to license them. The government preferred the industry to regulate itself. It would discuss bringing the centres into that scheme. Improvements to the security system, then, would be voluntary.",
+    "key": "7c8585cc50b1",
+    "deep": 0
+   },
+   {
+    "id": "lords_1",
+    "text": "In the House of Lords, a peer went further. He said the evidence showed the centre had been used to store cocaine. Money launderers for the American drugs trade had used it too, he said. The minister also pointed to a new law. It was the same 1988 law that ends the Brink's-Mat story. It lets courts confiscate the proceeds of serious crime.",
+    "key": "40b3374628a2",
+    "deep": 0
+   },
+   {
+    "id": "book_1",
+    "text": "In prison, Viccei wrote a book about the robbery, and called it Knightsbridge: The Robbery of the Century. He published it in 1992, a few years into his sentence in Parkhurst. In his version, the haul grew to as much as sixty million pounds.",
+    "key": "aca5a579138e",
+    "deep": 0
+   },
+   {
+    "id": "rome_1",
+    "text": "He'd told police he hoped to go home in two or three years, and finish his sentence in Italy. The transfer took nearly four. In November 1992, he was taken from Parkhurst prison under armed guard and flown to Rome. The Italians still wanted to talk to him about those fifty-seven robberies.",
+    "key": "ed4ac66cdcbe",
+    "deep": 0
+   },
+   {
+    "id": "italy_life_1",
+    "text": "Back in Italy, he was eventually allowed out on day release. He spent his days outside the prison, and he started a publishing business.",
+    "key": "cd5d6103a950",
+    "deep": 0
+   },
+   {
+    "id": "death_1",
+    "text": "In April 2000, still on day release, he died in a gunfight with an Italian police patrol. It happened in the province of Teramo. He was forty-five.",
+    "key": "8c85a3add030",
+    "deep": 0
+   },
+   {
+    "id": "never_found_1",
+    "text": "Back in Knightsbridge, much of what left that vault has never been found, or even valued. Nobody knows whose secrets went with it.",
+    "key": "19c50839f88b",
+    "deep": 0
+   },
+   {
+    "id": "hatton_1",
+    "text": "Safe deposit vaults didn't stop being a target. In 2015, burglars emptied boxes at a vault in Hatton Garden, London's jewellery quarter. One of the men convicted was Brian Reader, who had once handled the Brink's-Mat gold. Vaults full of secrets never stop tempting thieves.",
+    "key": "b89eda7c5280",
+    "deep": 0
+   },
+   {
+    "id": "door_again_1",
+    "text": "Go back to that Sunday in July. Shoppers at Harrods' windows, a taxi going by, and a polite notice on the glass that nobody looks at twice. Behind it, the owner is helping to empty his own vault.",
+    "key": "fa4633f94616",
+    "deep": 0
+   },
+   {
+    "id": "answer_1",
+    "text": "How do you rob a London vault without breaking in? Forget the tunnel. You become a customer. You find an owner who needs the money. You tape up a polite sign about improving the security. And then, ideally, you remember your gloves.",
+    "key": "d454ffd88ac0",
+    "deep": 0
+   },
+   {
+    "id": "answer_2",
+    "text": "The most secure building in the world, it turns out, is only as secure as its owner.",
+    "key": "4f2a4e087b33",
+    "deep": 0
+   },
+   {
+    "id": "answer_3",
+    "text": "If you rent a box somewhere, here's a question worth asking. Who's on the inside?",
+    "key": "f4adee887d75",
+    "deep": 0
+   },
+   {
+    "id": "endcard_1",
+    "text": "That's the Knightsbridge robbery. More heists are on the way. Thanks for watching.",
+    "key": "831b1e02908b",
+    "deep": 0
+   }
+  ]
+ }
+]

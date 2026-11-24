@@ -20,7 +20,7 @@ User: "at 1:00 am moscow time, i want you to do everything untill the end" + "Ye
 4. SFX on visible actions only (Brink's-Mat sfx_plan.py pattern + local library), no music; mix.
 5. Final QA: scan.py, check_ui.py, full-size start/mid/end stills, fresh-eyes reviewer (legal + accuracy + clarity); fix; final render.
 6. Thumbnail: 2 Mage ideas (Brink's-Mat thumb pattern), title text in code: "How a Customer Emptied 120 Safe Deposit Boxes"
-   (thumb word CLOSED FOR SECURITY). Upload pack UPLOAD.md (chapters, description, sources line) for the channel Getaway Math (name picked 17 Nov; branding in 2D/Heists/channel/branding/ of the main checkout). NOTHING is uploaded or published.
+   (thumb word CLOSED FOR SECURITY). Upload pack UPLOAD.md (chapters, description, sources line) for the channel (then called Getaway Math; renamed Heist Anatomy 23 Nov, branding in 2D/Heists/channel/branding/). NOTHING is uploaded or published.
 7. Report page/file for the morning + keep every rejected take/image so the user can swap. Commit this video's files only on
    claude/heist-knightsbridge-89f7f4 at the end (standing approval 17 Nov: commit the video's branch at approved gates; never merge).
    Large binaries (mp4) stay gitignored.

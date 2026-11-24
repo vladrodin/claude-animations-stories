@@ -1,0 +1,842 @@
+{
+ "narrator_9b11ee09": [
+  {
+   "id": "sign_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "A Sunday in July in Knightsbridge, London. Across the road from Harrods, a small notice is taped to the glass. It says the safe deposit is closed for improvements to its security system.",
+   "last_word_heard": true,
+   "seconds": 13.26
+  },
+  {
+   "id": "thuds_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Behind that door, the improvements are going well. Men with sledgehammers are smashing open steel boxes one after another. Across the road, Sunday shoppers drift past Harrods' windows. Nobody looks twice at a little notice.",
+   "last_word_heard": true,
+   "seconds": 13.76
+  },
+  {
+   "id": "hook_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Nobody has broken in.",
+   "last_word_heard": true,
+   "seconds": 1.33
+  },
+  {
+   "id": "hook_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Then how did they get in? A tunnel?",
+   "last_word_heard": true,
+   "seconds": 2.76
+  },
+  {
+   "id": "hook_3",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "No tunnel. There's no hole in the wall and no alarm going off. The robbers have come in through the front door with help from somebody inside.",
+   "last_word_heard": true,
+   "seconds": 7.83
+  },
+  {
+   "id": "hook_4",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "And who might that be? That's the strange part. How do you rob a London vault on a Sunday without breaking in?",
+   "last_word_heard": true,
+   "seconds": 6.82
+  },
+  {
+   "id": "teaser_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Last time, the story ended on a promise. A robber who simply walked in as a customer. This is his story. It's also about the somebody inside. It involves a business drowning in debt and a customer who is really a fugitive from Italy. There's also a polite sign and one small careless mistake.",
+   "last_word_heard": true,
+   "seconds": 20.79
+  },
+  {
+   "id": "teaser_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Where does it all start?",
+   "last_word_heard": true,
+   "seconds": 1.19
+  },
+  {
+   "id": "teaser_3",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "With a shop that needed customers. To see why the door opened, you need to know whose it was.",
+   "last_word_heard": true,
+   "seconds": 5.76
+  }
+ ],
+ "narrator_f9043d8b": [
+  {
+   "id": "what_is_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "A safe deposit centre sells one thing, and that thing is privacy. You rent a steel box in a vault, and you keep the key. What goes in the box is your business. The centre never needs to know.",
+   "last_word_heard": true,
+   "seconds": 12.5
+  },
+  {
+   "id": "what_is_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "And if it's something you shouldn't have?",
+   "last_word_heard": true,
+   "seconds": 2.51
+  },
+  {
+   "id": "what_is_3",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Even then. In the 1980s, a wave of new private centres like this opens across London, from Belgravia to Park Lane.",
+   "last_word_heard": true,
+   "seconds": 7.7
+  },
+  {
+   "id": "usual_way_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "The usual way to rob a place like this is from underneath. In a gang on Baker Street tunnelled into a bank's full of boxes. They started from a shop two doors down. It was a long dig.",
+   "last_word_heard": true,
+   "seconds": 13.03
+  },
+  {
+   "id": "latif_open_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "In a young businessman called Latif opened a centre of his own, right across the road from Harrods. He borrowed from his family and from a bank to do it. The centre's advertising calls it the most secure building in the world.",
+   "last_word_heard": true,
+   "seconds": 13.91
+  },
+  {
+   "id": "empty_1",
+   "words_found": 0.9,
+   "ok": true,
+   "heard": "The vault holds 4 boxes. By the spring of only are rented. Four boxes out of five sit in the dark, earning nothing. For a business that rents out space, that's a lot of space.",
+   "last_word_heard": true,
+   "seconds": 14.59
+  },
+  {
+   "id": "debt_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "By March, the company has lost half a million pounds. That's about 12 average homes in England.",
+   "last_word_heard": true,
+   "seconds": 6.18
+  },
+  {
+   "id": "debt_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "In plain words, it spends far more than it earns. He's young and heavily in debt. Every month, the bills arrive on time. The customers don't.",
+   "last_word_heard": true,
+   "seconds": 9.96
+  }
+ ],
+ "narrator_5bcf8bb6": [
+  {
+   "id": "ascoli_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "One of the few customers Latif does have is a man from Italy with a great deal to hide. His name is Viccei and he's a robber from the town of Ascoli. He started young at 16.",
+   "last_word_heard": true,
+   "seconds": 12.08
+  },
+  {
+   "id": "godfather_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "By 20, according to The Times, he's a small but effective local godfather. The paper calls him charming, ruthless, and intelligent. He rarely takes part in a robbery himself. Years later, his still sees him as something of a folk hero. The police in Italy see him differently.",
+   "last_word_heard": true,
+   "seconds": 17.9
+  },
+  {
+   "id": "fled_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "By he'd been convicted in Italy of arms and robbery Then he was let out of prison on temporary release, and he never went back. Italian police wanted to question him about 57 robberies. According to The Times, he was suspected in France and Belgium too. He moved to London.",
+   "last_word_heard": true,
+   "seconds": 18.47
+  },
+  {
+   "id": "london_life_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "In London, according to The Times, his life is parties, fast cars, and women. It's not the quietest way to hide.",
+   "last_word_heard": true,
+   "seconds": 8.13
+  },
+  {
+   "id": "phone_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "Italian police had sent Scotland Yard his fingerprints. Later, they warned that he was probably in London. One day, officers stopped in his car. While they checked their radio, he said he'd better turn off his car phone.",
+   "last_word_heard": true,
+   "seconds": 12.63
+  },
+  {
+   "id": "phone_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "He got back in, climbed out of the far door, and ran.",
+   "last_word_heard": true,
+   "seconds": 3.44
+  },
+  {
+   "id": "branch_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The street where he got away was close to a second branch of Latif's business in north London. Viccei had a box there, and he had made friends with the owner.",
+   "last_word_heard": true,
+   "seconds": 8.87
+  },
+  {
+   "id": "way_out_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "By the spring of Latif is desperate, and his friendly customer offers him a way out. The way out is to rob his own vault.",
+   "last_word_heard": true,
+   "seconds": 9.67
+  },
+  {
+   "id": "way_out_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Who robs himself?",
+   "last_word_heard": true,
+   "seconds": 1.53
+  },
+  {
+   "id": "way_out_3",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "A man who is heavily in debt with a vault full of other people's valuables. Robbing himself means robbing his customers too. The somebody inside is the owner.",
+   "last_word_heard": true,
+   "seconds": 10.65
+  },
+  {
+   "id": "insurance_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Meanwhile, Latif raises his insurance from one million pounds to three and a half million. He checks carefully that the policy covers robbery.",
+   "last_word_heard": true,
+   "seconds": 9.01
+  },
+  {
+   "id": "insurance_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Why would an honest owner need to check that? A careful man in his way.",
+   "last_word_heard": true,
+   "seconds": 4.46
+  },
+  {
+   "id": "study_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Viccei also rents a box at the Knightsbridge Centre, which gives him a reason to come and go. He uses it to study the building. Nobody asks why a customer cares about the ceiling. The video cameras don't record anything, and the boxes aren't linked to any alarm outside.",
+   "last_word_heard": true,
+   "seconds": 15.89
+  },
+  {
+   "id": "gang_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Viccei puts together a gang. Now they have a plan, an owner on the inside, and a vault that can't call for help. All they need is a quiet day. And what's quieter than a Sunday?",
+   "last_word_heard": true,
+   "seconds": 10.98
+  }
+ ],
+ "narrator_e8f43d60": [
+  {
+   "id": "sunday_street_1",
+   "words_found": 0.75,
+   "ok": false,
+   "heard": "Sunday, July, Knightsbridge is quiet and the centre is open for business.",
+   "last_word_heard": true,
+   "seconds": 7.72
+  },
+  {
+   "id": "on_duty_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Inside, a few security guards are at work. The owner himself is on the desk, the only member of staff on duty. It should be an easy shift.",
+   "last_word_heard": true,
+   "seconds": 9.54
+  },
+  {
+   "id": "customers_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Two men come to the door. They're new customers, they say, and they'd like to rent a box. One of them is Viccei,",
+   "last_word_heard": true,
+   "seconds": 7.72
+  },
+  {
+   "id": "customers_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "the same man the police are looking for. He walks in through the front door, smiling as a customer.",
+   "last_word_heard": true,
+   "seconds": 6.43
+  },
+  {
+   "id": "contrast_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "Less than four years earlier, at the gold robbery near Heathrow, six masked robbers came in before dawn. Here, two visitors stroll in through the front as customers.",
+   "last_word_heard": true,
+   "seconds": 11.03
+  },
+  {
+   "id": "guns_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Then they produce guns. Within moments, the guards have been overpowered. They don't know it yet, but the owner standing beside them is on the other side.",
+   "last_word_heard": true,
+   "seconds": 9.67
+  },
+  {
+   "id": "victim_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "And the owner? Latif looks as frightened as everyone else. He plays the victim right up until the guards have been locked away out of sight. Then he stops playing. Nobody suspects the somebody inside.",
+   "last_word_heard": true,
+   "seconds": 12.33
+  },
+  {
+   "id": "sign_up_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Outside, the notice goes up on the door, closed for improvements to its security system. In fairness, the security system is about to change, just not for the better.",
+   "last_word_heard": true,
+   "seconds": 10.43
+  },
+  {
+   "id": "fake_guard_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "To anyone glancing in, all looks normal. One of the gang is wearing a security guard's uniform. He's a fake, and a court will later convict him for it.",
+   "last_word_heard": true,
+   "seconds": 8.9
+  },
+  {
+   "id": "helps_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Latif doesn't just stand aside. With the guards out of the way, he helps the gang empty his own customers' boxes.",
+   "last_word_heard": true,
+   "seconds": 6.56
+  },
+  {
+   "id": "vault_work_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "In the vault, the work begins. Sledgehammers, crowbars, and rows of steel doors that were never built for this.",
+   "last_word_heard": true,
+   "seconds": 7.08
+  },
+  {
+   "id": "contents_1",
+   "words_found": 0.81,
+   "ok": true,
+   "heard": "Every box is a little surprise. Cash in one, in the next, gold in another. By the time they finish, they've opened",
+   "last_word_heard": false,
+   "seconds": 9.13
+  },
+  {
+   "id": "noise_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Didn't anyone hear?",
+   "last_word_heard": true,
+   "seconds": 1.33
+  },
+  {
+   "id": "noise_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Sledgehammers aren't quiet, and the work takes time. But it's a Sunday. The door says closed, and the alarm isn't connected to anyone. In the lobby, the wall clock keeps going, and nobody comes.",
+   "last_word_heard": true,
+   "seconds": 12.35
+  },
+  {
+   "id": "bags_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "The fills seven big bags, each about six feet by four. That's more luggage than most families take on holiday.",
+   "last_word_heard": true,
+   "seconds": 7.47
+  },
+  {
+   "id": "gone_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Then, the robbers are gone. When the police arrive, they find a vault full of smashed boxes, and an owner eager to help.",
+   "last_word_heard": true,
+   "seconds": 7.76
+  },
+  {
+   "id": "ealing_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "The Times would later describe this case as a cross between an Ealing comedy and a Ealing comedies are old British films about polite, bungling crooks. HAVE GUNS",
+   "last_word_heard": true,
+   "seconds": 11.39
+  }
+ ],
+ "narrator_3b3a5e21": [
+  {
+   "id": "first_reports_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "Two days later an American news agency reports the robbery. Its story says the robbers handcuffed three security guards and the vault manager and nobody was hurt. The manager they mention can only be Latif. A Scotland Yard detective calls the job and out. He doesn't know how well.",
+   "last_word_heard": true,
+   "seconds": 19.48
+  },
+  {
+   "id": "ledger_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "How much did they get?",
+   "last_word_heard": true,
+   "seconds": 1.37
+  },
+  {
+   "id": "ledger_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "That's the obvious question and the honest answer is that nobody knows.",
+   "last_word_heard": true,
+   "seconds": 4.21
+  },
+  {
+   "id": "secret_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "Privacy was the whole product. The centre never knew what was inside its boxes and some renters were never even traced. Outside the box holders queue to find out what's left. The same agency reports that some were believed to be hiding money from the Business built on not asking questions, nobody can answer the biggest one.",
+   "last_word_heard": true,
+   "seconds": 20.78
+  },
+  {
+   "id": "estimates_1",
+   "words_found": 0.91,
+   "ok": true,
+   "heard": "The police put the losses at about 30 million. That's about average homes. Viccei himself told them it was 40. The prosecution would only commit to a minimum of 16 million.",
+   "last_word_heard": true,
+   "seconds": 12.59
+  },
+  {
+   "id": "estimates_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Which is it? Take your pick. The highest guess is two and a half times the lowest.",
+   "last_word_heard": true,
+   "seconds": 5.39
+  },
+  {
+   "id": "valuers_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Even the part police later recovered was hard to price. put it at two and a half million pounds at auction. The prosecution said to multiply that by three for the shop price. Viccei's barrister said the owner's own claims were something else again.",
+   "last_word_heard": true,
+   "seconds": 14.5
+  },
+  {
+   "id": "brinksmat_1",
+   "words_found": 0.95,
+   "ok": true,
+   "heard": "The gold had come to about 26 million pounds. This one might be bigger or it might not.",
+   "last_word_heard": true,
+   "seconds": 7.3
+  },
+  {
+   "id": "judge_figure_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Much later at the sentencing, the judge set aside Viccei's 40 million but went no further. He said the precise figure is incapable of ascertaining. A vault of secrets doesn't come with receipts.",
+   "last_word_heard": true,
+   "seconds": 12.93
+  },
+  {
+   "id": "unlawful_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The judge noticed something else too. Some of what was kept in those boxes had been unlawfully held or obtained by the renters. Privacy, it turns out, attracts all sorts of customers.",
+   "last_word_heard": true,
+   "seconds": 11.33
+  },
+  {
+   "id": "biggest_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "One American news agency called it history's largest heist. And the police had nothing. How do you catch a robber who came in through the front door?",
+   "last_word_heard": true,
+   "seconds": 8.78
+  }
+ ],
+ "narrator_5aac328f": [
+  {
+   "id": "recap_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Quick recap. A vault opposite Harrods has been emptied on a quiet Sunday. The owner says he's a victim. Nobody knows how much is gone. And the police have no suspects.",
+   "last_word_heard": true,
+   "seconds": 10.34
+  },
+  {
+   "id": "crest_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "At Scotland Yard, the case goes to the Flying Squad, its detectives. The same squad once chased the gold. They call this investigation Operation Crest.",
+   "last_word_heard": true,
+   "seconds": 10.24
+  },
+  {
+   "id": "silence_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "For two weeks, detectives watch London's criminal underworld. And nothing stirs. They're sure someone on the inside helped. But the owner is a model of cooperation. He isn't even a suspect.",
+   "last_word_heard": true,
+   "seconds": 11.75
+  },
+  {
+   "id": "guesses_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "While the police found nothing, the newspapers guessed. One Sunday paper linked a businessman to the raid. 18 months later, he won libel damages. And the paper accepted that the link was wholly unfounded.",
+   "last_word_heard": true,
+   "seconds": 11.53
+  },
+  {
+   "id": "print_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Then, in the vault, they find a fingerprint. In all that careful planning, somebody forgot to wear gloves.",
+   "last_word_heard": true,
+   "seconds": 7.27
+  },
+  {
+   "id": "match_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "For 10 days, experts search the files. At last, they find a match. In the fingerprints Italy had sent over months before. Those prints had been sitting in a file all along.",
+   "last_word_heard": true,
+   "seconds": 10.89
+  },
+  {
+   "id": "hotel_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "The print belongs to Valerio the customer from Italy. Five teams start tracing everyone he knows in London. The trail leads them to White's Hotel in Bayswater.",
+   "last_word_heard": true,
+   "seconds": 10.37
+  },
+  {
+   "id": "ferrari_1",
+   "words_found": 0.87,
+   "ok": true,
+   "heard": "And then there's the Ferrari. has bought himself a new black one for \u00a385 That's two average homes on wheels.",
+   "last_word_heard": true,
+   "seconds": 8.55
+  },
+  {
+   "id": "ferrari_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "A man on the run in a Ferrari. Fugitives usually try not to be noticed. This one is hard to miss.",
+   "last_word_heard": true,
+   "seconds": 7.72
+  },
+  {
+   "id": "colombia_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "He has a way out planned. A flight to Colombia. But he waits a whole week. Why? To have the car shipped out there too.",
+   "last_word_heard": true,
+   "seconds": 8.37
+  },
+  {
+   "id": "rammed_1",
+   "words_found": 0.91,
+   "ok": true,
+   "heard": "In August, as he tries to drive away, police ram the Ferrari. Inside it, they find worth of jewellery. He's charged with robbery and with possessing firearms with intent.",
+   "last_word_heard": true,
+   "seconds": 11.61
+  },
+  {
+   "id": "haul_1",
+   "words_found": 0.85,
+   "ok": true,
+   "heard": "Police later put part of the haul on show for the cameras. On the table are in cash and a necklace worth a million. Next to them lies a Beretta pistol used in the raid.",
+   "last_word_heard": true,
+   "seconds": 11.75
+  },
+  {
+   "id": "game_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "According to the Times, he told the flying squad, It's only a game. You have won. Even under arrest, he keeps the charm.",
+   "last_word_heard": true,
+   "seconds": 6.93
+  },
+  {
+   "id": "paid_1",
+   "words_found": 0.88,
+   "ok": true,
+   "heard": "He had paid the key members of his gang each. For an average worker, that's nearly 10 years pay. The rest was to be shared out later. Later never came.",
+   "last_word_heard": true,
+   "seconds": 12.28
+  },
+  {
+   "id": "brixton_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "Meanwhile, his Italian past caught up with him. While he was on remand, Italian judges and lawyers flew to London and set up a court inside Brixton Prison. They tried him over a plot to blow up a railway express. That court acquitted him.",
+   "last_word_heard": true,
+   "seconds": 15.43
+  },
+  {
+   "id": "latif_dock_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "The reports don't say how the police came to doubt the helpful owner. But by the time the case came to trial, he was standing in the dock beside The model of cooperation had become a defendant. Now each of them would tell a jury his own story. Which one was true?",
+   "last_word_heard": true,
+   "seconds": 16.77
+  }
+ ],
+ "narrator_7711ccaf": [
+  {
+   "id": "bailey_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "At the Old Bailey, London's main criminal courthouse, the trial lasts 46 days. Viccei denies the charges, and he tells the jury a strange story.",
+   "last_word_heard": true,
+   "seconds": 10.94
+  },
+  {
+   "id": "defence_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Two men, he said, had hired him to lead the job, a former soldier and a businessman. They showed him maps of the centre and the guards' instructions for a robbery. He found it fascinating, he said. It looked like a joke.",
+   "last_word_heard": true,
+   "seconds": 13.5
+  },
+  {
+   "id": "defence2_1",
+   "words_found": 0.86,
+   "ok": true,
+   "heard": "Everyone who worked at the centre, he said, was in on it. The would make inflated insurance claims, and everyone would be happy. He'd been promised a third, and the chances of success, he'd assured them, were",
+   "last_word_heard": false,
+   "seconds": 12.98
+  },
+  {
+   "id": "confessed_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "After his arrest, he had also confessed to five bank raids in London. In court, he said it was only a way to get himself sent back to Italy. He had told police, in his words, a pack of lies.",
+   "last_word_heard": true,
+   "seconds": 12.07
+  },
+  {
+   "id": "confessed_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Then which part was the lie? The jury would have to decide.",
+   "last_word_heard": true,
+   "seconds": 4.05
+  },
+  {
+   "id": "latif_def_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Latif's barrister told a different story. He said Viccei had held a gun to Latif's head in Latif's own home and threatened his family. Viccei denied it. That, he said, was not his style.",
+   "last_word_heard": true,
+   "seconds": 12.81
+  },
+  {
+   "id": "witness_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "One of the defendants, an insurance company associate, changed sides and gave evidence for the prosecution. He got five years. A week before his sentencing, another prisoner threatened him. The night before, that prisoner attacked him in Wandsworth Prison. He came to court with a plaster on his nose.",
+   "last_word_heard": true,
+   "seconds": 17.71
+  },
+  {
+   "id": "verdict_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Did the jury believe either of them?",
+   "last_word_heard": true,
+   "seconds": 2.4
+  },
+  {
+   "id": "verdict_2",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "The charm doesn't work on the jury, and neither does Latif's story. On the of January four men were found guilty. Viccei and Latif among them.",
+   "last_word_heard": true,
+   "seconds": 11.67
+  },
+  {
+   "id": "sentences_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Valerio Viccei is jailed for 22 years. Parvez Latif, the owner, gets 18. The fake security guard, 16.",
+   "last_word_heard": true,
+   "seconds": 8.93
+  },
+  {
+   "id": "charm_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The judge told Viccei he had seen, a man of charm, courtesy, and substantial ability. Those qualities, he said, served to make you a dangerous man.",
+   "last_word_heard": true,
+   "seconds": 10.69
+  },
+  {
+   "id": "betrayal_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "Then he turned to Latif, the owner. Latif had betrayed his customers, he said, and his own guards who were attacked by the robbers. A case of betrayal of trust will be difficult to imagine.",
+   "last_word_heard": true,
+   "seconds": 12.23
+  },
+  {
+   "id": "greed_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "He accepted that Latif had been dominated by Viccei's stronger personality. But greed, he said, had played its part too.",
+   "last_word_heard": true,
+   "seconds": 7.69
+  },
+  {
+   "id": "recovered_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "He also put the amount recovered at about 10 and a half million pounds. That's about a third of the police estimate. The rest, whatever it was worth, was gone.",
+   "last_word_heard": true,
+   "seconds": 10.63
+  }
+ ],
+ "narrator_ebf5a545": [
+  {
+   "id": "commons_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Five days after the robbery, an MP asked the government for an urgent review of the private security industry. The minister's answer began with one word. No. It should be properly regulated, he said, but that didn't mean a new law.",
+   "last_word_heard": true,
+   "seconds": 14.92
+  },
+  {
+   "id": "licensing_1",
+   "words_found": 0.98,
+   "ok": true,
+   "heard": "The judge was worried that safe deposit centres needed no at all. In Parliament, an MP passed on the judge's request to license them. The government preferred the industry to regulate itself. It would discuss bringing the centres into that scheme. Improvements to the security system then would be voluntary.",
+   "last_word_heard": true,
+   "seconds": 18.01
+  },
+  {
+   "id": "lords_1",
+   "words_found": 0.97,
+   "ok": true,
+   "heard": "In the House of Lords, a peer went further. He said the evidence showed the centre had been used to store cocaine. Money launderers for the American drugs trade had used it too, he said. The minister also pointed to a new law. It was the same law that ends the story. It lets courts confiscate the proceeds of serious crime.",
+   "last_word_heard": true,
+   "seconds": 21.41
+  },
+  {
+   "id": "book_1",
+   "words_found": 0.93,
+   "ok": true,
+   "heard": "In prison, wrote a book about the robbery and called it Knightsbridge, the Robbery of the Century. He published it in a few years into his sentence in Parkhurst. In his version, the haul grew to as much as \u00a360 million.",
+   "last_word_heard": false,
+   "seconds": 15.59
+  },
+  {
+   "id": "rome_1",
+   "words_found": 0.94,
+   "ok": true,
+   "heard": "told police he hoped to go home in two or three years and finish his sentence in Italy. The transfer took four. In November he was taken from Parkhurst prison under armed guard and flown to Rome. The Italians still wanted to talk to him about those 57 robberies.",
+   "last_word_heard": true,
+   "seconds": 17.57
+  },
+  {
+   "id": "italy_life_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Back in Italy, he was eventually allowed out on day release. He spent his days outside the prison and he started a publishing business.",
+   "last_word_heard": true,
+   "seconds": 7.51
+  },
+  {
+   "id": "death_1",
+   "words_found": 0.96,
+   "ok": true,
+   "heard": "In April 2000, still on day release, he died in a gunfight with an Italian police patrol. It happened in the province of He was 45.",
+   "last_word_heard": true,
+   "seconds": 10.07
+  },
+  {
+   "id": "never_found_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Back in Knightsbridge, much of what left that vault has never been found or even valued. Nobody knows whose secrets went with it.",
+   "last_word_heard": true,
+   "seconds": 8.2
+  },
+  {
+   "id": "hatton_1",
+   "words_found": 0.91,
+   "ok": true,
+   "heard": "Safe deposit vaults didn't stop being a target. In burglars emptied boxes at a vault in Hatton Garden, London's jewellery quarter. One of the men convicted was Brian who had once handled the gold. Vaults full of secrets never tempting thieves.",
+   "last_word_heard": true,
+   "seconds": 16.81
+  },
+  {
+   "id": "door_again_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "Go back to that Sunday in July. Shoppers at Harrods' windows, a taxi going by, and a polite notice on the glass that nobody looks at twice. Behind it, the owner is helping to empty his own vault.",
+   "last_word_heard": true,
+   "seconds": 12.65
+  },
+  {
+   "id": "answer_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "How do you rob a London vault without breaking in? Forget the tunnel. You become a customer. You find an owner who needs the money. You tape up a polite sign about improving the security. And then, ideally, you remember your gloves.",
+   "last_word_heard": true,
+   "seconds": 14.15
+  },
+  {
+   "id": "answer_2",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "The most secure building in the world, it turns out, is only as secure as its owner.",
+   "last_word_heard": true,
+   "seconds": 5.48
+  },
+  {
+   "id": "answer_3",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "If you rent a box somewhere, here's a question worth asking. Who's on the inside?",
+   "last_word_heard": true,
+   "seconds": 5.25
+  },
+  {
+   "id": "endcard_1",
+   "words_found": 1.0,
+   "ok": true,
+   "heard": "That's the Knightsbridge robbery. More heists are on the way. Thanks for watching.",
+   "last_word_heard": true,
+   "seconds": 4.42
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 # Loomis Fargo (1997): "Too Much Cash" (~16.5 min). Draft 4 (Paper Billions formula, narrator only), 21 Nov 2026. Format: _shared/toolkit/scriptfmt.py.
-# Look: Stolen Sums flat code-drawn chibi characters on painted flat-vector places, black outlines, every number a prop, exported at 1920x1080 HD.
+# Look: Heist Anatomy flat code-drawn chibi characters on painted flat-vector places, black outlines, every number a prop, exported at 1920x1080 HD.
 # A new angle every 2-5 s, cuts on narration words. Camera: slow 2.5D pushes ON TOP of life in the scene; CrashZoom only on gags.
 # Narrator only, no music; sounds only for what is seen. No named real person is given invented spoken quotes. Unnamed guards, bank tellers,
 # neighbours, officers and FBI agents may get short silent @bubble lines that add no new facts.
@@ -11,7 +11,7 @@
 #   bank: entrance screen LEFT, counter and glass screen RIGHT, teller behind glass on the RIGHT.
 #   map: North Carolina top-right, Playa del Carmen / Mexico bottom-left.
 # VOICES: NARRATOR=bm_lewis@1.0 EVERYMAN=am_adam@1.08 TELLER=af_heart@1.05 COP=am_michael@1.06
-# NARRATOR: Narrator = the unseen documentary voice of Stolen Sums, who works out every heist step by step
+# NARRATOR: Narrator = the unseen documentary voice of Heist Anatomy, who works out every heist step by step
 # PERSONA: the heist accountant: calm, dry, obsessed with weights, receipts, and bad arithmetic; checks every number on a scale; plain and steady near violence; never invents facts
 # CAST: ghantt=the Loomis vault supervisor who loads the van | campbell=a former coworker who brings in the hustler | chambers=the local hustler who runs the crew from a trailer | michelle=Steve's wife who goes to the bank counter | mckinney=the man recruited to kill Ghantt in Mexico
 # NAMES: Charlotte, North, Carolina, October, Saturday, Sunday, Monday, Friday, Loomis, Fargo, Suttle, Avenue, Ford, Econoline, Mecklenburg, County, Moors, Chapel, Road, Reynolds, Mexico, Mexican, Cozumel, Playa, Carmen, NationsBank, Mount, Holly, Cramer, Mountain, Gastonia, Cramerton, BMW, Rolex, FBI, February, March, Gaston, Lincoln, America, American, America's, Federal, Reserve, Census, Bureau, Currency, Transaction, Report, Suspicious, Activity, Stolen, Sums, Western, District, VCR, David, Kelly, Steve, Michael, Ghantt's, Chambers', Campbell's, McKinney's, Michelle's, United, States, ATM, ATMs, Caribbean, Hollywood, Swiss
@@ -446,7 +446,7 @@ NARRATOR: The first few trips roll easily across the floor. By minute forty, his
 
 = gram_math | scale | INSERT | 4 | a single bill drops onto a digital gram scale and multiplies into a cube outweighing a sedan
 @action: one $20 note reads 1 GRAM; digital counters spin up until a huge green cube tips a seesaw heavier than a compact car
-@life: none; why: delivering the crisp Stolen Sums weight math
+@life: none; why: delivering the crisp Heist Anatomy weight math
 @mood: playful
 @angle: [scale_front] FrontOn on a clean digital bench scale
 @move: PullOut as the bills multiply into a massive green block
@@ -461,7 +461,7 @@ NARRATOR: The first few trips roll easily across the floor. By minute forty, his
 {fact: F-total}
 {joke: math}
 {persona: puts the stolen haul on a Federal Reserve gram scale}
-NARRATOR (dry): By Federal Reserve rules, every paper note weighs exactly one gram. Put four hundred and fifty-four notes together for a single pound. Stack seventeen point three million mostly in twenties, add straps and bags, and you are hauling over two thousand pounds.
+NARRATOR (dry): By Federal Reserve rules, every paper note weighs about one gram. Put four hundred and fifty-four notes together for a single pound. Stack seventeen point three million mostly in twenties, add straps and bags, and you are hauling over two thousand pounds.
 ~ 0.4
 
 = everyday_wealth | desk | INSERT | 4 | the ledger translates $17.3 million into 118 suburban houses and 467 years of household pay
@@ -607,9 +607,6 @@ NARRATOR (dry): Nobody brought a tape measure.
 {fact: F-left}
 {joke: absurdity}
 NARRATOR (dry): They throw open the rear doors and heave bundles as fast as their arms allow. The trunks fill up within minutes. The back seats disappear next. Every spare inch of cabin space vanishes, yet a giant green hill still glows inside the Ford.
-~ 0.15
-COP (panicked): Push harder! Sit on the trunk lid!
-~ 0.12
 ~ 0.4
 
 = left_behind | lot_van | MEDIUM | 4 | out of room and time, the crew leaves $3.3 million, keys, tapes, and a pistol inside the abandoned Ford
@@ -878,7 +875,7 @@ NARRATOR (dry): Michelle nods, counts out nine thousand five hundred dollars, an
 @cut "Suspicious Activity Report": [sar_cu] CloseUp on the teller checking boxes on a red-tabbed SAR form
 @cut "federal limit": [sar_explained_cut2] Medium close cut on "federal limit" to keep visual rhythm crisp
 @cut "soon as": [sar_explained_cut4] Medium close cut on "soon as"
-@bubble "Suspicious Activity Report": bank teller (unnamed): "Yeah, filing this."
+@bubble "Suspicious Activity Report": bank teller (unnamed): "Filed. She will never know."
 @cast: teller: unnamed, calm expression, pen moving smoothly
 @talk: NARRATOR (voice-over)
 @look: teller -> SAR form
@@ -890,7 +887,7 @@ NARRATOR (dry): Nobody told her the catch. Asking for the federal limit and slip
 ~ 0.15
 EVERYMAN (triumphant): So she beat the system by five hundred bucks!
 ~ 0.12
-TELLER (flat): Yeah, I am filing a federal alert right now.
+TELLER (flat): And by law, I am not allowed to tell her I filed it.
 ~ 0.12
 ~ 0.4
 
@@ -1327,7 +1324,7 @@ NARRATOR: Michelle gets seven years and eight months. Ghantt pleads guilty, coop
 
 = recovery_bar | desk | INSERT | 4 | the ledger desk stacks every recovered dollar — abandoned truck, stashes, and auctions — stopping at 88%
 @action: green recovery segments stack cleanly up a tall vertical chart ($3.3M van + hidden stashes + seized mansion & car auctions), halting at 88%
-@life: none; why: delivering the exact Stolen Sums recovery balance sheet
+@life: none; why: delivering the exact Heist Anatomy recovery balance sheet
 @mood: reflective
 @angle: [desk_top] TopDown on the dark green ledger desk under the lamp
 @move: PushIn slowly as the green bar climbs past 80% and locks at 88%
@@ -1365,7 +1362,7 @@ NARRATOR: Which leaves twelve percent unaccounted for. Roughly two million dolla
 
 = final_irony | desk | INSERT | 4 | the accountant's ledger lays out the full balance sheet from one Saturday night shift
 @action: four crisp ledger lines stamp down one by one: $17.3M STOLEN · $3.3M LEFT IN VAN · $50K TO MEXICO · 24 CONVICTED
-@life: none; why: giving the viewer the signature Stolen Sums final recap before looping back to the van
+@life: none; why: giving the viewer the signature Heist Anatomy final recap before looping back to the van
 @mood: wry
 @angle: [desk_top] TopDown on the green ledger blotter under the warm brass lamp
 @move: PushIn slowly toward the bottom line
@@ -1403,5 +1400,5 @@ NARRATOR (dry): Put the whole episode on one sheet. Over seventeen million loade
 {fact: F-house97}
 {payoff: motif_normal}
 {joke: callback}
-NARRATOR (dry): Ghantt breaks no lock, fires no gun, and hauls out over a ton of cash. The plot fails on grade-school math. How much paper fits in a trunk, and how loudly does a mansion scream beside a trailer? If fourteen million in twenties lands in your lap tonight, how long can you just act normal?
+NARRATOR (dry): Ghantt breaks no lock, fires no gun, and hauls out about a ton of cash. The plot fails on grade-school math. How much paper fits in a trunk, and how loudly does a mansion scream beside a trailer? If fourteen million in twenties lands in your lap tonight, how long can you just act normal?
 ~ 0.6

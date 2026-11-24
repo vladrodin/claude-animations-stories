@@ -516,7 +516,7 @@ function lf_court(t, o={}) {
 }
 
 function lf_desk(t, o={}) {
-  // Signature Stolen Sums dark green accountant's desk (top-down, Brink's-Mat craft bar)
+  // Signature Heist Anatomy dark green accountant's desk (top-down, Brink's-Mat craft bar)
   deskTop('#1c4235', t, o.lamp !== false);
   // Subtle ledger grid lines inside the mat
   X.strokeStyle = 'rgba(255,255,255,.04)'; X.lineWidth = 1.5;

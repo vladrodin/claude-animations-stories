@@ -1,7 +1,7 @@
 # Loomis Fargo (1997): "Too Much Cash" — Episode 3 Outline (21 Nov 2026)
 
 ## Packaging (locked BEFORE scripting — Episode 3+ CTR & HD rules)
-- **Channel:** Stolen Sums (`@stolensums`)
+- **Channel:** Heist Anatomy (`@HeistAnatomy`; name locked 23 Nov 2026)
 - **Working Title:** `Why America's Dumbest $17 Million Heist Left $3 Million Behind`
 - **Thumbnail Concept C:** `TOO MUCH CASH` (red `TOO MUCH`, white `CASH`) — Paper Billions–style high-drama cartoon close-up (giant expressive sweating face, wide white eyes, bursting van doors / glowing green cash stacks). 2–3 variants for YouTube Test & Compare.
 - **Technical Export:** **1920×1080 HD** (24 fps, `render.py` upgraded from 960×540), full YouTube tags, Category **Education (27)** or **Entertainment (24)**, English language, and `.srt` captions.
@@ -9,7 +9,7 @@
 
 ## Hook & Core Math Spine
 - **Hook question:** How do you pull off a $17.3 million inside job with zero alarms and zero gunfire — and still leave $3.3 million sitting in the back of the van?
-- **The Math:** Every U.S. bill weighs 1 gram. In $20s, $17.3 million is **over a ton of paper** — heavier than a car, equal to **118 average American homes** (1997 median $146,000) or **467 years** of median household income ($37,010). The thieves planned how to get in; they never did the math on weight, volume, or spending it.
+- **The Math:** Every U.S. bill weighs about 1 gram. In $20s, $17.3 million is **about a ton of paper** (865,000 notes ≈ 1,900 lb; over 2,000 lb with straps and bags) — heavier than a car, equal to **118 average American homes** (1997 median $146,000) or **467 years** of median household income ($37,010). The thieves planned how to get in; they never did the math on weight, volume, or spending it.
 - **Recurring Motif:** **"Just act normal."** (Cold open when they abandon $3.3M; when Ghantt takes $50k to Mexico; when Michelle asks the teller about $10,000; when Steve buys a $635,000 mansion out of a mobile home; callback at the final shot.)
 
 ## Places (lean set list, high reuse)
@@ -23,7 +23,7 @@
 | **mexico** (Playa del Carmen / Cozumel hotel & payphone) | ceiling fan, palm outside window, corded payphone | 3, 5, 6 |
 | **fbi** (FBI Charlotte surveillance / wiretap room — can reuse squad-style layout) | reel-to-reel / tape recorders, evidence board, red yarn | 4, 5, 6 |
 | **court** (Federal courtroom — reusable desk/dock) | federal seal, gavel, sentencing tally | 6, 7 |
-| **desk / map** (shared Stolen Sums devices: scale, calculator, Charlotte→Mexico map) | — | all |
+| **desk / map** (shared Heist Anatomy devices: scale, calculator, Charlotte→Mexico map) | — | all |
 
 ## Principal Cast (ONLY the 5 convicted leads named; everyone else unnamed)
 - **David Scott Ghantt** (convicted, 7y 6m) — tired $8/hr vault supervisor, brown mustache, Loomis uniform shirt.
