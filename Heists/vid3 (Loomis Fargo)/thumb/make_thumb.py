@@ -9,7 +9,7 @@ ROOT = H.parents[3]
 FONT_CANDIDATES = [
     ROOT / "toolkit/fonts/Anton-Regular.ttf",
     pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/toolkit/fonts/Anton-Regular.ttf"),
-    pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/_shared/fonts/Anton-Regular.ttf"),
+    pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/toolkit/fonts/Anton-Regular.ttf"),
 ]
 FONT = str(next((p for p in FONT_CANDIDATES if p.exists()), FONT_CANDIDATES[-1]))
 WORDS = [("TOO MUCH", (240, 48, 38)), (" CASH", (255, 255, 255))]
