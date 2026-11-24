@@ -1,6 +1,6 @@
 # Heist Sketch Quality Bar (Brink's-Mat Standard — Mandatory for ALL Heist Episodes)
 
-Every heist episode sketch (`heists/<slug>/animatic/`) MUST meet the Brink's-Mat `a0_open.js`–`a4_desk.js` craft standard **before Gate 1 review** (at $0 / 0 gems). Never ship a thin tripod-camera or text-card-heavy first draft.
+Every heist episode sketch (`2D/Heists/vidN (<Name>)/animatic/`) MUST meet the Brink's-Mat `a0_open.js`–`a4_desk.js` craft standard **before Gate 1 review** (at $0 / 0 gems). Never ship a thin tripod-camera or text-card-heavy first draft.
 
 ## 1. Camera Engine & Movement (Never Tripod-Locked)
 - `index.html` MUST run at native **1920×1080 HD** (`R = 1920 / 1280` on 1280×720 `flat.js` coords) and support:
