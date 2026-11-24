@@ -1,0 +1,327 @@
+# Kratos pilot: "The Oath to Ares", script v2.4 (24 Nov 2026; owner note on v2.3: "He began" made plain; Kratos named in the opening line after the story-logic read; owner notes on v2.2: no narrator "I" lines, no dry aside in the montage, "hungrier" made plain). The same story and facts as v1.2, rebuilt on KinoMakesSense's script structure (owner, 24 Nov: "copy the script structure"; ../KINO_SCRIPT_STRUCTURE.md, extracted with the channel-launcher method).
+# Structure taken from Kino (principles only, no lines copied): no flash-forward, the story starts in order and the oath arrives in its place; a ~30 s opening block that ends on an irony the clip pays off; chapters with cards that open on a status/time marker, move one plot turn every 15-25 s, carry one "what it really means" line and close on a forward hook or a "but"; game lines dropped in at the vow; fights resolved in one sentence except the peak; ending = the payoff line + one forward line to the next story; no spoken call to action.
+# Owner picks for this version (24 Nov): plain PAST tense like Kino (the house check_voice V1 "past tense ≤ 30%" fails on purpose and is written down here); third person; Gaia keeps two dry lines ("Mortals never look down", "Technically"), never near a death, and never talks to the viewer.
+# Narrator = Gaia's voice, but she never says "I" (owner, 24 Nov, on v2.2: remove the "I heard it" parts that reference the "I"); she is seen only as the watching earth, the stone eye in the hills. Characters' own lines are the games' words (facts.json).
+# Camera: @angle = the opening view of a shot, @cut "phrase": [view] = a new view landing on that phrase (a new view every ~3 s).
+# Look: Hero Chibi · No Edge; Sparta in Olive Noon (day), the battle in Night Fire (night, storm, fires, as in the game).
+# Times are estimates until voiced (~180 words/min in check_script.py; Kino runs 155-165).
+# VOICES: NARRATOR=bf_emma@1.0 KRATOS=am_onyx@0.88 WIFE=af_sarah@1.0
+# PLACES: sparta=sparta_day,sparta_march home=home_dusk field=field_night,field_sky,field_smoke
+# NARRATOR: Gaia = the Titan of the earth, who watched every moment of Kratos's life
+# PERSONA: ancient, patient, dry; fond of Kratos the way the earth is fond of a storm | lens: earth and time | moves: the earth nobody looks at; knows how gods bargain | never: says "I"; jokes near the massacre or the chains; talks to the viewer; claims more than the games show
+# CAST: Kratos=the hero of this story, the youngest captain in Sparta's army | wife=Kratos's wife, the only one who wasn't afraid of him | daughter=their little girl, in her arms (silent) | Ares=the god of war, from Olympus | king=the barbarian king, a giant in furs (never named)
+# NAMES: Sparta, Spartan, Spartans, Ares, Zeus, Titan, Titans, Gaia, Olympus, Hades, Blades, Chaos, Earth, barbarians
+# DEVICES: gaia_hill
+# TARGET: 160-200
+
+# CHAPTER: Opening
+= open_gaia | gaia_hill | WIDE | 6 | before the hero: the Titan who watched it all
+@action: an ancient landscape at dawn; the hills turn out to be a giant sleeping woman's face of stone and grass, which opens one eye; time-lapse of ages passing over her; then a tiny Spartan city appears at her feet
+@angle: [ages] Wide: an empty world of stone and sea at dawn, before any city
+@cut "The earth saw": [gaia_eye] Medium: one huge stone eye opens in the hillside; moss eyebrows; birds lift off her cheek
+@cut "every mortal who walked": [gaia_face] Wide: the whole face of hills in profile, forests on her cheek
+@cut "watched one more closely": [gaia_memories] Wide: little framed memories float over the hills like clouds: a Spartan baby, a boy with a spear, a young soldier
+@cut "the youngest captain": [sparta_far] Medium: young Kratos at the head of the Spartan army, banners up; name tag CAPTAIN KRATOS
+@cut "He didn't notice": [gaia_feet] HighAngle Wide: a tiny Sparta at the foot of her hill; one small soldier marching, never looking down; her eye slides sideways, deadpan
+@cut "He had never lost": [counter0] Medium: Kratos marching, chin up; the BATTLES LOST counter pops in top-right: 0
+@cut "Then came the night": [storm_far] Wide: on the far horizon, a storm with fire under it
+@cut "the one sentence": [mouth] Insert: a single word bubble rising into a storm cloud, unreadable, glowing red
+@cut "He paid for that sentence": [gaia_close] CloseUp: the stone eye slowly closes; the title banner drops: THE OATH TO ARES
+@move: PullOut, then Hold
+@cast: gaia: the hills, a face in profile on the horizon
+@talk: NARRATOR (voice-over)
+@look: gaia -> the tiny city; sideways on "Mortals never look down"
+@body: gaia: eye opens on "The earth saw"; eye slides on "never look down"
+@mood: calm, ancient, then ominous on "the night he nearly did"
+@feel: gaia: amused; intends: watch over the story
+@life: quiet; why: wind on the grass of her face, a few birds
+@state: gaia: the narrator's place (her eye can open in any landscape); counter BATTLES LOST: 0 (top-right, comes back at the end)
+{why: Kino's opening block: start before the hero (the earth that watched him), then set up the irony the clip pays off}
+{intro: NARRATOR}
+NARRATOR (warm, unhurried): The earth saw every mortal who walked on it. It watched one more closely than the rest: Kratos, the youngest captain in Sparta's army.
+{joke: deadpan}
+{persona: the earth nobody looks at}
+NARRATOR (dry): He didn't notice. Mortals never look down.
+~ 0.4
+{setup: count}
+{question: q1: how did a Spartan who never lost win the one battle he couldn't?}
+{fact: F01}
+{fact: F06}
+NARRATOR (low): He had never lost a battle. Then came the night he nearly did, and the one sentence he shouted to win anyway.
+NARRATOR (low): He paid for that sentence for the rest of his life.
+
+# CHAPTER: CHAPTER 1 · The captain
+= a1_fifty | sparta_day | WIDE | 5 | the youngest captain and his fifty
+@action: noon in Sparta; Kratos marches past the training ground at the head of a small square of fifty soldiers; the square swells, row after row, until the ground is full of shields
+@angle: [sparta_wide] Wide: Sparta at noon, temple and red roofs; the chapter banner CHAPTER 1 · THE CAPTAIN, then the place card types in: SPARTA
+@cut "the boldest captain": [kr_lead] Medium: Kratos at the front, chin up, fist on his chest
+@cut "fifty soldiers": [fifty] HighAngle Wide: a small square of fifty shields behind him; counter SOLDIERS 50
+@cut "Then hundreds": [hundreds] HighAngle Wide: the square doubles, then doubles again; the counter rolls up
+@cut "Then thousands": [thousands] HighAngle Wide: rows keep marching in until the field is a sea of shields; the counter rolls to 1,000s
+@cut "every win only made him": [hungry] CloseUp: Kratos looks past the cheering ranks to the next horizon
+@move: Hold; CraneUp on "Then thousands"
+@cast: kratos: front, centre; soldiers: behind him in a square
+@talk: NARRATOR (voice-over)
+@look: kratos -> ahead; soldiers -> his back
+@body: kratos: marches, fist on his chest on "boldest"
+@mood: proud, bright
+@feel: kratos: proud; intends: grow his army
+@life: busy; why: the training ground is Sparta's heart (drills, banners, a crow on the dummy)
+@state: army: fifty -> thousands
+[card "CHAPTER 1 · THE CAPTAIN"]
+{why: Sparta: where he is a hero before the fall (Kino chapter opener: a status marker)}
+{intro: KRATOS}
+{fact: F01}
+{fact: F02}
+NARRATOR (warm): Kratos was also the boldest captain Sparta had. At first, he led only fifty soldiers. Then hundreds. Then thousands, and every win only made him want more.
+
+= a1_loyal | sparta_march | MED | 5 | brutal, effective, unbeaten
+@action: a quick run of victories: Kratos's shield wall smashes a line of enemy shields; Spartan banners go up on a captured hill; the army marches home; the counter in the corner (BATTLES LOST 0) gets a smug sparkle
+@angle: [wall] Wide: two shield walls meet; his wall drives straight through
+@cut "brutal": [shove] Medium: Kratos shoulders an enemy shield aside, chin up
+@cut "but they worked": [banner] LowAngle: a Spartan banner planted on a hill, Kratos beside it
+@cut "His men would have followed": [loyal] Medium: soldiers bang spears on shields as he walks past
+@cut "every battle": [march_home] Wide: the army marches home through the gate, banners up; the counter BATTLES LOST 0 pops in top-right with his smirk and a sparkle "ting"
+@move: Hold; CrashZoom on the counter
+@cast: kratos: centre in each view; soldiers: around him
+@talk: NARRATOR (voice-over)
+@look: soldiers -> kratos; kratos -> camera (the counter) on "every battle"
+@body: kratos: shoves through on "brutal"; smirks on "every battle"
+@mood: proud, triumphant
+@feel: kratos: smug; intends: be feared
+@life: busy; why: the army is home between wars
+@state: counter BATTLES LOST: 0
+{fact: F01}
+{fact: F02}
+NARRATOR (warm): His tactics were brutal, but they worked. His men would have followed him anywhere, and their loyalty carried them through every battle.
+
+= a1_wife | home_dusk | MED | 8 | the one person who wasn't afraid
+@action: dusk outside their house, storm clouds gathering; Kratos comes home from the march; his wife, their little daughter held against her, stands in his way and asks; he answers past her, looking at the dark east
+@angle: [home_door] Wide: their house at dusk, a lamp in the door; Kratos walks up, helmet under his arm
+@cut "except his wife": [wife_in] Medium: his wife steps into his path, their daughter in her arms; a small tag: HIS WIFE
+@cut "how much would ever be enough": [wife_close] OverTheShoulder (of Kratos): she looks up at him
+@cut "He said": [kr_window] Medium: Kratos turns away toward the dark hills to the east
+@cut "You did this": [wife_close2] CloseUp: her face, steady; the daughter hides in her shoulder
+@cut "throughout the world": [kr_east] CloseUp: Kratos's profile against the darkening east, jaw set
+@cut "the only one who dared": [two_shot] Wide: the two of them apart, the lit doorway between them
+@cut "And she was right": [wife_right] CloseUp: the wife, holding their daughter, watching him go quiet
+@cut "a battlefield far to the east": [east_storm] Wide: Kratos marches out at the head of his army toward the dark eastern hills; his wife watches from the lit door
+@move: Hold
+@cast: kratos: arriving, then turned away, right; wife: centre-left, daughter in her arms
+@talk: NARRATOR (voice-over, telling the exchange); WIFE -> KRATOS (her last line)
+@look: wife -> kratos; kratos -> wife, then -> the east on "He said"; daughter -> kratos
+@body: wife: holds the girl closer, steps in on "except his wife"; kratos: turns his back on "He said"
+@mood: tense, quiet
+@feel: wife: stern; intends: make him stop; kratos: cold; intends: end the talk
+@life: quiet; why: a private moment at their door (a lamp, wind)
+@state: kratos: home -> leaving for war
+{why: home: the only person who stood up to him, and the question the whole story answers}
+{fact: F03}
+NARRATOR (quiet): All of Sparta feared him, except his wife.
+{setup: price}
+{setup: wife_question}
+NARRATOR (quiet): She asked him how much would ever be enough. He said: when the glory of Sparta was known throughout the world.
+WIFE (quiet, steady): The glory of Sparta? You did this for yourself.
+~ 0.5
+{joke: irony}
+{persona: owns what she watched}
+NARRATOR (dry): She was the only one who dared. And she was right.
+NARRATOR (low): Her question stayed with him, even on a battlefield far to the east.
+
+# CHAPTER: CHAPTER 2 · The oath
+= a2_horde | field_night | WIDE | 6 | the barbarians from the east
+@action: night on the eastern plain, a storm rolling in; a hill of torches; the horde pours down the slope onto the Spartan lines
+@angle: [march_east] Wide: the chapter banner CHAPTER 2 · THE OATH; the Spartan column under a darkening sky
+@cut "On the eastern plain": [hill_torches] Wide: a black hill crowned with thousands of torches
+@cut "thousands of barbarians": [horde_close] Medium: barbarian faces in the torch light, horned helmets, shouting
+@cut "fell on the Spartans": [charge] Wide: the horde runs down the hill at the Spartan shield wall
+@cut "barely slowed the horde": [shields_fall] Medium: the clash; Spartan shields drop one by one under the weight of the horde
+@move: Hold; Glide right on "fell on the Spartans"
+@cast: barbarians: the hill, then charging; spartans: shield wall, foreground
+@talk: NARRATOR (voice-over)
+@look: barbarians -> spartans; spartans -> barbarians
+@body: barbarians: raise weapons on "thousands"
+@mood: menacing, stormy
+@feel: kratos: determined; intends: hold the line
+@life: crowded; why: two armies
+@state: battle: started
+[card "CHAPTER 2 · THE OATH"]
+{why: the enemy from the east (Kino chapter opener: an arrival)}
+{fact: F04}
+{fact: F15}
+{fact: F05}
+NARRATOR (low): On the eastern plain, thousands of barbarians fell on the Spartans, and all their training barely slowed the horde.
+
+= a2_massacre | field_night | WIDE | 6 | the line breaks
+@action: the Spartan line bends and breaks; shields fall; Kratos fights at the centre, alone in a ring of enemies
+@angle: [line_bend] Wide: the shield wall bends back under the weight of the horde
+@cut "Their young captain": [ring] HighAngle Wide: Kratos alone in a closing ring of enemies, fires around
+@cut "the end of his career": [kr_alone] CloseUp: Kratos, bloodied, turning to face every side
+@cut "and of his life": [kr_breath] CloseUp: Kratos's eyes, breathing hard, a cut on his brow
+@move: Hold
+@cast: kratos: centre; barbarians: closing in; spartans: falling back
+@talk: NARRATOR (voice-over)
+@look: kratos -> the ring of enemies
+@body: kratos: swings and spins, slower each time
+@mood: grim, hopeless
+@feel: kratos: angry; intends: kill as many as he can
+@life: crowded; why: the battle at its worst
+@state: spartans: losing
+{serious}
+NARRATOR (low): Their young captain was looking at the end of his career, and of his life.
+
+= a2_king | field_night | MED | 5 | the king knocks him down
+@action: the ring parts; the barbarian king, twice Kratos's size, walks through; one swing of his arm and Kratos flies into the mud
+@angle: [king_walk] LowAngle Medium: the king steps out of the smoke, furs and beard, fire behind him
+@cut "knocked Kratos down": [king_hit] Medium: the swing; a smear arc; Kratos's sword snaps
+@cut "For the first time": [mud] Wide: Kratos lands on his knees; the king raises his huge spiked hammer over him
+@cut "he could not win": [kneel_close] CloseUp: Kratos on his knees, empty hands
+@move: Hold; Shake on "knocked Kratos down"
+@cast: king: centre, walking toward camera; kratos: right, then kneeling centre-left
+@talk: NARRATOR (voice-over)
+@look: king -> kratos; kratos -> king
+@body: king: swings on "knocked Kratos down"
+@mood: grim
+@feel: king: smug; intends: finish the captain; kratos: shocked
+@life: busy; why: the battle goes on behind them
+@state: kratos: on his knees, sword broken; king: hammer raised
+{serious}
+{fact: F07}
+NARRATOR (low): The barbarians' king, a giant in furs, knocked Kratos down. For the first time, he could not win.
+
+= a2_oath | field_night | CLOSE | 7 | the call
+@action: the king's hammer hangs at the top of its swing; Kratos looks up past him into the storm and shouts to the sky
+@angle: [hammer_up] LowAngle Wide: the hammer over the kneeling Kratos, storm clouds behind
+@cut "victory was worth": [kr_eyes] CloseUp: Kratos's eyes, fire reflected, a vein pops
+@cut "even his soul": [kr_fist] Insert: his fist closes around a handful of mud
+@cut "He looked up": [shout] LowAngle Medium: Kratos throws his head back and shouts up into the storm; rain stops in the air
+@cut "called on Ares": [red_sky] Wide: the storm above the battlefield, a faint red seam in the clouds
+@cut "and my life is yours": [shout_top] TopDown Wide: tiny Kratos in a ring of frozen fighters, his shout rising as a ring through the rain
+@cut "And Ares heard it": [clouds] TiltUp Wide: the storm clouds, a red glow growing behind them
+@move: TiltUp on "And Ares heard it"
+@cast: kratos: kneeling, centre; king: hammer raised, frozen
+@talk: KRATOS -> the sky; NARRATOR (voice-over)
+@look: kratos -> the sky on "He looked up"
+@body: kratos: fists clench on "any price"; head back on "Ares!"
+@mood: desperate, ominous
+@feel: kratos: determined; intends: win at any price
+@life: busy; why: the battle, frozen
+@state: oath: spoken
+{fact: F06}
+{answer: q1}
+{payoff: price}
+{intro: Ares}
+NARRATOR (low): To Kratos, victory was worth any price, even his soul. He looked up and called on Ares, the god of war on Olympus.
+KRATOS (shouting to the sky): Ares! Destroy my enemies, and my life is yours!
+~ 0.6
+NARRATOR (quiet): And Ares heard it.
+
+= a3_sky | field_sky | WIDE | 7 | the god of war steps through
+@action: the sky tears open like cloth; Ares, a giant of fire and black armour, steps down through it onto the plain and looks down at the tiny Kratos
+@angle: [sky_tear] Wide: the storm sky splits along a burning seam
+@cut "Ares stepped down": [ares_step] LowAngle Wide: a burning boot the size of a house lands on the plain; barbarians scatter
+@cut "He saw a mortal": [ares_look] HighAngle Wide (Ares's view): tiny Kratos in the mud, looking up
+@cut "the makings of a god": [ares_close] LowAngle CloseUp: Ares's face of fire, considering
+@cut "his servant on Earth": [ares_hand] Medium: Ares's burning hand opens above Kratos, palm up, waiting
+@cut "All it took": [pledge] Medium: Kratos on one knee, fist on his chest
+@cut "From this day": [pledge_low] LowAngle CloseUp: Kratos's face, fire on it, saying the words
+@cut "never simple": [ares_close2] Wide: Ares above the kneeling Kratos, his burning hand closing into a fist
+@move: TiltUp on "Ares stepped down", then Hold
+@cast: ares: giant, centre-back; kratos: tiny, front
+@talk: NARRATOR (voice-over); KRATOS -> ARES
+@look: ares -> kratos; kratos -> ares
+@body: kratos: fist to chest on "My life is yours"; ares: leans down on "He saw a mortal"
+@mood: awed, ominous
+@feel: ares: amused; intends: make a weapon; kratos: determined; intends: live and win
+@life: busy; why: the battle stops to stare
+@state: ares: on the plain
+{fact: F08}
+NARRATOR (low, awed): The sky split open, and Ares stepped down. He saw a mortal who would give anything to win, and the makings of a god.
+NARRATOR (low): He could make Kratos the perfect warrior, his servant on Earth. All it took was a simple pledge of loyalty.
+KRATOS (low, certain): My life is yours, Ares. From this day, I shall carry forth your will.
+NARRATOR (low): But a pledge to a god is never simple.
+
+= a3_smash | field_sky | WIDE | 5 | Ares keeps his side first
+@action: Ares sweeps the horde away with burning blows; barbarians fly like leaves; the Spartans who are left stare
+@angle: [sweep] Wide: Ares's arm sweeps across the horde, a wall of fire
+@cut "a few blows of fire": [fly] Wide: barbarians tumble through the air, little stars and steam
+@cut "Kratos and his men": [men_stare] Medium: three surviving Spartans lower their shields, mouths open
+@cut "All except its king": [king_left] Wide: through the smoke, one giant shape still stands on a pile of shields
+@move: WhipPan with the sweep
+@cast: ares: centre-back; barbarians: flying; spartans: foreground left
+@talk: NARRATOR (voice-over)
+@look: spartans -> ares
+@body: spartans: shields drop on "Kratos and his men"
+@mood: overwhelming
+@feel: kratos: shocked
+@life: crowded -> some; why: the horde is wiped away
+@state: horde: gone, except the king
+{fact: F09}
+NARRATOR (low): Ares held up his end of the deal. With a few blows of fire, the army about to slaughter Kratos and his men was gone. All except its king.
+
+= a3_blades | field_sky | CLOSE | 8 | the Blades of Chaos
+@action: two curved blades on long chains fall from Ares's hand and stab into the mud by Kratos; he grabs them; the chains wrap his forearms and burn into the skin; he screams
+@angle: [blades_fall] Wide: two blades spin down out of the fire
+@cut "the Blades of Chaos": [blades_mud] Insert: the blades stab into the mud on either side of him; tag BLADES OF CHAOS
+@cut "They were forged": [blades_glow] CloseUp: the blades glowing like coals; a ghostly glimpse of the underworld's fire in the metal
+@cut "They looked like a gift": [blades_lift] Medium: Kratos lifts the blades, firelight on his face
+@cut "a leash": [leash] Wide: the two chains run from his arms up into the burning sky like reins, held by a huge fiery hand
+@cut "Their chains seared": [chains] Insert: the chains coil around his forearms and sear in with smoke
+@cut "who owned him now": [scream] CloseUp: Kratos screams up at the sky (no joke)
+@move: Hold; Settle after the scream
+@cast: kratos: kneeling, centre; ares: looming behind
+@talk: NARRATOR (voice-over)
+@look: kratos -> the blades, then -> the sky on "who owned him now"
+@body: kratos: grips the hilts on "the Blades of Chaos"; screams on "who owned him now"
+@mood: grim, burning
+@feel: kratos: angry; intends: bear it
+@life: some; why: the plain is almost empty now
+@state: kratos: chains seared to both forearms for the rest of his life (every later shot)
+{serious}
+{fact: F10}
+{setup: chains}
+NARRATOR (low): Then Ares handed him two blades on long chains: the Blades of Chaos. They were forged in the foulest depths of the underworld.
+NARRATOR (low, plain): They looked like a gift, but they were a leash. Their chains seared into his flesh, a permanent reminder of who owned him now.
+
+= a3_king | field_smoke | MED | 5 | the king's last moment, in one line
+@action: on a pile of fallen shields the barbarian king stands his ground, hammer up; Kratos rises with the Blades; one spinning cut, and the king's head pops off and flies out of frame; the body sits down
+@angle: [face_off] Wide: the king on the pile of shields, Kratos below with the Blades
+@cut "Kratos took": [spin] Medium: Kratos spins, the chains whip out in a smear arc
+@cut "the barbarian king's head": [head] Wide: the king's head pops off with a cartoon "pop", spinning out of frame; the body sits down; the horned helmet lands in the mud
+@move: Hold; Shake on the cut
+@cast: king: on the pile, right; kratos: left, rising
+@talk: NARRATOR (voice-over)
+@look: king -> kratos; kratos -> king
+@body: kratos: rises on "With those blades"; spins on "Kratos took"
+@mood: triumphant, grim
+@feel: kratos: angry; intends: finish it
+@life: quiet; why: only the two of them left
+@state: king: dead (his head lost; in God of War II he remembers it)
+{fact: F11}
+NARRATOR (low): With those blades, Kratos took the barbarian king's head.
+
+= end_count | field_smoke | WIDE | 9 | chapter close: the payoff and the cost to come
+@action: grey smoke over the empty plain; Kratos stands where he knelt, the Blades hanging from his chained arms; Ares is gone; the counter (BATTLES LOST 0) pops back in top-right, with a small asterisk
+@angle: [end_wide] Wide: the same framing as the king knocking him down, but Kratos is standing and the giant is gone
+@cut "Technically": [count_again] Medium: Kratos standing; the counter BATTLES LOST 0 pops in top-right, a tiny asterisk next to the 0
+@cut "Ares won this one": [ares_gone] Wide: the torn seam in the clouds closing; one burning ember drifts down
+@cut "the price was his life": [kr_chains] CloseUp: the chains on his forearms, still smoking
+@cut "his wife's question": [wife_mem] Insert: a small memory bubble: his wife at the lit door, their daughter in her arms
+@cut "Soon, his oath": [kr_alone_end] Medium: Kratos alone in the smoke, the red glow on the chains fading
+@cut "more than his own life": [gaia_close] Wide: the hills on the horizon; the stone eye looks at him, then slowly closes; the next-story card: NEXT · THE GHOST OF SPARTA
+@move: Hold; PullOut on "more than his own life"
+@cast: kratos: standing where he knelt, centre-left
+@talk: NARRATOR (voice-over)
+@look: kratos -> his chained arms on "the price was his life"
+@body: kratos: lowers the Blades on "his wife's question"
+@mood: quiet, ominous
+@feel: kratos: proud; intends: serve and conquer
+@life: none; why: the battle is over
+@state: kratos: Ares's servant, the Blades chained on
+{payoff: count}
+{payoff: chains}
+{payoff: wife_question}
+{fact: F16}
+{joke: irony}
+NARRATOR (dry): When the smoke cleared, Kratos had still never lost a battle. Technically. Ares won this one for him, and the price was his life.
+NARRATOR (low, slow): And his wife's question still had no honest answer. Soon, his oath would cost him far more than his own life.

@@ -1,0 +1,133 @@
+{
+ "note": "Every narrated claim in script.txt carries {fact: Fnn}. Source keys are in SOURCES.md. Quotes are the game's words (heard in the cutscene audio); narration paraphrases them, characters' quoted lines are the game's own.",
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "Kratos was the youngest and boldest captain in the Spartan army and inspired fierce loyalty in his men; 'it had always been enough to carry them through any battle, until this day'.",
+   "src": [
+    "GOW1-FB1"
+   ]
+  },
+  {
+   "id": "F02",
+   "claim": "As captain he began his command with only 50 soldiers; soon his numbers grew to the thousands. His tactics were brutal but effective.",
+   "src": [
+    "GOW1-ORACLE"
+   ]
+  },
+  {
+   "id": "F03",
+   "claim": "Drunk with power he was feared by all except his wife, the only one to brave his fury. WIFE: 'How much is enough, Kratos? When will it end?' KRATOS: 'When the glory of Sparta is known throughout the world.' WIFE: 'The glory of Sparta? You did this for yourself.' The Oracle's narration tells this in the same breath as his captain years; the game gives no date, so the clip keeps it there. The picture shows her holding their little daughter (GOW1-ORACLE-PIC). The Oracle's narration also says his desire for conquest knew no bounds (the script: 'Every win only made him hungrier for the next one').",
+   "src": [
+    "GOW1-ORACLE",
+    "GOW1-ORACLE-PIC"
+   ]
+  },
+  {
+   "id": "F04",
+   "claim": "The barbarians to the east numbered in the thousands and descended on the Spartans without mercy; the battle lasted for hours (heard as 'near hours'; we say 'for hours').",
+   "src": [
+    "GOW1-FB1"
+   ]
+  },
+  {
+   "id": "F05",
+   "claim": "The discipline and training of the Spartans did little to stem the tide; the soldiers faced a massacre, and their young captain faced the end of his brilliant career, and his life.",
+   "src": [
+    "GOW1-FB1"
+   ]
+  },
+  {
+   "id": "F06",
+   "claim": "To Kratos, victory was worth any price, even his soul. KRATOS: 'Ares! Destroy my enemies, and my life is yours!' That desperate call would come to haunt him for all his days.",
+   "src": [
+    "GOW1-FB1",
+    "GOW2-GAIA"
+   ]
+  },
+  {
+   "id": "F07",
+   "claim": "The battle is at night under a storm sky, among fires; a huge fur-clad, bearded barbarian king strikes Kratos down and raises his weapon over him. The weapon is a huge spiked hammer (God of War II names it the Barbarian Hammer); the narration only says 'his weapon'.",
+   "src": [
+    "GOW1-FB1-PIC",
+    "GOW2-KING"
+   ]
+  },
+  {
+   "id": "F08",
+   "claim": "The sky split apart and the God of War stepped through, descending from Olympus. He saw the makings of a god in a mere mortal and would turn him into the perfect warrior, his servant on Earth. Only a simple pledge of loyalty was required. KRATOS: 'My life is yours, Ares. From this day, I shall carry forth your will.'",
+   "src": [
+    "GOW1-FB2"
+   ]
+  },
+  {
+   "id": "F09",
+   "claim": "As promised, Ares rescued his new disciple, destroying those who would slaughter Kratos and his men (the picture shows a giant burning Ares smashing the horde).",
+   "src": [
+    "GOW1-FB2",
+    "GOW1-FB2-PIC"
+   ]
+  },
+  {
+   "id": "F10",
+   "claim": "No mere sword and shield would befit the newest servant of the God of War: the Blades of Chaos, forged in the foulest depths of Hades. Once attached, the chains seared to the flesh, a part of the bearer's body, a permanent reminder of the pledge. In return, ultimate power.",
+   "src": [
+    "GOW1-FB2",
+    "GOW1-FB2-PIC"
+   ]
+  },
+  {
+   "id": "F11",
+   "claim": "With the Blades, Kratos cuts off the barbarian king's head (shown in the 2005 cutscene). Years later, in God of War II, the king returns, remembers 'that day' and says 'This time, Ghost of Sparta, I will have your head.'",
+   "src": [
+    "GOW1-FB2-PIC",
+    "GOW2-KING"
+   ]
+  },
+  {
+   "id": "F12",
+   "claim": "'Soon he would learn the true cost of such power, a cost too high even for Kratos to pay.' Ares, years later: 'I was trying to make you a great warrior!'",
+   "src": [
+    "GOW1-FB2",
+    "GOW1-END"
+   ]
+  },
+  {
+   "id": "F13",
+   "claim": "Gaia is a Titan, 'ever-present mother of Earth' (the script: 'mother of the earth under your knees'); to Kratos: 'I have watched you become a powerful warrior and I have been with you through all the events of your life.'",
+   "src": [
+    "GOW2-GAIA"
+   ]
+  },
+  {
+   "id": "F14",
+   "claim": "Gaia hid and raised the baby Zeus from his father Kronos: 'It was I who cared for him. It was I who kept him safe.' Of sparing him: 'my foolish act of compassion would haunt the Titans forever' (the script: 'Some days I regret it'). (Rhea hid him; Gaia 'cared for him' and 'kept him safe'; the script says 'I kept him safe from his own father'.)",
+   "src": [
+    "GOW2-ZEUS"
+   ]
+  },
+  {
+   "id": "F15",
+   "claim": "Kratos is Spartan; the barbarians come from the east of Sparta.",
+   "src": [
+    "GOW1-FB1"
+   ]
+  },
+  {
+   "id": "F16",
+   "claim": "After the oath the battle is won for Kratos by Ares, not lost: the narration says 'Technically, you still haven't lost a battle. Ares won this one for you' (the 2005 narration: loyalty carried his men through any battle 'until this day'; Ares 'destroying those who would slaughter Kratos and his men').",
+   "src": [
+    "GOW1-FB1",
+    "GOW1-FB2"
+   ]
+  },
+  {
+   "id": "F17",
+   "claim": "Before the Olympians, the Titans ruled (Gaia on the Great War: if the Titans lost it would mean an end to the Golden Age of the Titan rule); Gaia is one of the Titans.",
+   "src": [
+    "GOW2-GAIA",
+    "GOW2-ZEUS"
+   ]
+  }
+ ]
+}

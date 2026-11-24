@@ -19,13 +19,27 @@ Reference episode: none yet (the approved look test in `look-test-2/` stands in 
 - Tragedy (the death of Lysandra and Calliope, Deimos) is told plainly with no jokes (SCRIPT_TEMPLATE R9–R12).
 
 ## Narrator
-- (proposed — owner decides) **Person:** "you" mode like the house default and Story Arcade ("You are seven when Sparta takes
-  your brother"), or third person like Kino. Recommendation: **"you"**, because it is our default for Life-of stories and
-  sets us apart from Kino on the same topic.
-- (proposed) **Persona:** a dry, deadpan storyteller (Wallace's understatement, our own lines): short buttons after big
-  moments ("He has never lost a battle. Tonight, that changes."), asides every 30–45 s outside tragedy.
-- **Voice:** production uses free Kokoro only. (proposed) Narrator `am_michael` at speed 1.0; Kratos `am_onyx` at 0.88
-  (deeper, slower). The paid final voice is chosen at the end with the owner's OK and cost (owner, 24 Nov).
+- **Person: third person, plain past tense (owner, 24 Nov: "Change the script to be from the 3rd person point of view"; then
+  "copy the script structure" of KinoMakesSense, picking past tense like Kino).** It replaces the earlier "you" pick and the
+  house "you"/present-tense defaults for this channel (the house check_voice V1 past-tense limit fails on purpose). Gaia tells
+  Kratos's story about him ("he"), never says "I" (owner, 24 Nov, on the pilot script: remove the "I heard it" parts
+  that reference the "I"; she is seen only as the watching earth), and never talks to the viewer (no spoken call to action).
+- **Script structure: KinoMakesSense's (owner, 24 Nov), extracted in `KINO_SCRIPT_STRUCTURE.md`** with the channel-launcher method
+  (3 strong + 1 weak transcript, comments). No flash-forward: the story runs in order from before the hero; a ~30-60 s opening
+  block ends on an irony the video pays off; chapters (cards, ~1-2 min) open on a status/time marker or an arrival, move one
+  plot turn every 15-25 s, carry one "what it really means" line, and close on a foreshadow, irony or "but"; fights take one
+  sentence except the peak; the characters' iconic lines land at the vow and the villain's gloat; the ending is the payoff
+  plus one forward line to the next part. Our difference from Kino: one or two dry lines that are not about Gaia herself (no "I"), never near a death; no dry aside in a montage (owner, 24 Nov).
+- **Narrator: Gaia** (owner picked, 24 Nov). The Titan who narrates God of War (2005) and tells Kratos in God of War II: "I
+  have been with you through all the events of your life." Her stake: she watched every step, she raised Zeus (GoW II), and
+  later in the saga she uses Kratos for the Titans' war, which is the series twist. Only what she says in the games about
+  herself is used; no invented family tree (in GoW she calls Typhon her brother, so she is not "grandmother of the gods").
+- **Persona:** ancient, patient, dry; measures time in ages and mortals in seasons; fond of Kratos the way earth is fond of a
+  storm. Lens: earth, time, what grows from what is planted. Moves: the earth nobody looks at; owning that she watched and did not
+  step in; one deadpan button after a big moment. Never: jokes near a death, claims to know what
+  the games don't show.
+- **Voice:** production uses free Kokoro only. Gaia: a female Kokoro voice picked from samples at the animatic stage
+  (draft `bf_emma` at 1.0); Kratos `am_onyx` at 0.88 (deeper, slower). The paid final voice is chosen at the end with the owner's OK and cost (owner, 24 Nov).
 
 ## Look: Hero Chibi · No Edge (owner picked, 24 Nov 2026; look test v2 APPROVED 24 Nov)
 History: the paper-cutout look (#10) and round-1 styles were rejected; round-2 chibi variant 2 was picked
