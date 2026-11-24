@@ -23,7 +23,7 @@ Reference episode: **vid1 (Brinks-Mat)** for craft; **vid3 (Loomis Fargo)** for 
 
 ## Voice
 - **Oliver Silk (Deep Gravel Narrative), ElevenLabs eleven_v4, per-line audio tags from `voice_direction.json`.** (owner, 14 and 16 Nov)
-- Kokoro drafts until Gate 1; then the real voice.
+- Kokoro voices for all of production; Oliver Silk only as the last step, after the picture is approved and the owner OKs the cost. (owner, 24 Nov)
 
 ## Overlays
 - Banter box safe zone bottom-right (x ≥ 980, y ≥ 430) on every cut where banter shows. (Heist bar §7)
@@ -37,4 +37,4 @@ Reference episode: **vid1 (Brinks-Mat)** for craft; **vid3 (Loomis Fargo)** for 
 
 ## Catching up with the base
 - vid1 and vid2 finals are 960x540 at 24 fps; both are re-rendered at 1920x1080, 30 fps before upload (owner, 24 Nov). vid3 is already 1080p30.
-- Loomis fails the base's angle-change pace on 17 shots (`check_script.py` S11); fix before its paid voice.
+- Loomis fails the base's angle-change pace on 17 shots (`check_script.py` S11); fix before its final render.
