@@ -1,0 +1,117 @@
+{
+  "total_dur": 55.971,
+  "beats": [
+    {
+      "id": "s01",
+      "text": "Picture the hills of Greece at dusk.",
+      "start": 0.3,
+      "end": 2.4,
+      "dur": 2.1
+    },
+    {
+      "id": "s02",
+      "text": "Fifty Spartans stand behind a wall of bronze shields, and across the mud waits a barbarian army ten times their size.",
+      "start": 2.62,
+      "end": 9.061,
+      "dur": 6.441
+    },
+    {
+      "id": "s03",
+      "text": "At the front stands Kratos, Sparta's youngest captain.",
+      "start": 9.322,
+      "end": 12.398,
+      "dur": 3.076
+    },
+    {
+      "id": "s04",
+      "text": "He has never lost a battle. Tonight, that streak ends.",
+      "start": 12.598,
+      "end": 15.402,
+      "dur": 2.804
+    },
+    {
+      "id": "s05",
+      "text": "The barbarians smash straight through the shield wall.",
+      "start": 15.682,
+      "end": 18.236,
+      "dur": 2.555
+    },
+    {
+      "id": "s06",
+      "text": "Spears snap. Men drop.",
+      "start": 18.396,
+      "end": 20.061,
+      "dur": 1.665
+    },
+    {
+      "id": "s07",
+      "text": "Within minutes, the barbarian king stands over Kratos, raising a war hammer the size of an anvil.",
+      "start": 20.281,
+      "end": 25.509,
+      "dur": 5.228
+    },
+    {
+      "id": "s08",
+      "text": "Kratos is on one knee. His sword is in two pieces at his feet.",
+      "start": 25.769,
+      "end": 29.228,
+      "dur": 3.459
+    },
+    {
+      "id": "s09",
+      "text": "For the first time in his life, he looks up at the sky and begs.",
+      "start": 29.448,
+      "end": 32.625,
+      "dur": 3.177
+    },
+    {
+      "id": "s10",
+      "text": "Ares! Destroy my enemies, and my life is yours.",
+      "start": 33.045,
+      "end": 36.301,
+      "dur": 3.256
+    },
+    {
+      "id": "s11",
+      "text": "The clouds split open.",
+      "start": 36.761,
+      "end": 38.293,
+      "dur": 1.533
+    },
+    {
+      "id": "s12",
+      "text": "Ares, the God of War, steps down from the fire.",
+      "start": 38.473,
+      "end": 41.274,
+      "dur": 2.8
+    },
+    {
+      "id": "s13",
+      "text": "He doesn't hand Kratos a sword.",
+      "start": 41.554,
+      "end": 43.494,
+      "dur": 1.94
+    },
+    {
+      "id": "s14",
+      "text": "He burns two chained blades straight into his forearms.",
+      "start": 43.674,
+      "end": 46.525,
+      "dur": 2.851
+    },
+    {
+      "id": "s15",
+      "text": "The barbarian king never finishes his swing.",
+      "start": 46.825,
+      "end": 49.285,
+      "dur": 2.46
+    },
+    {
+      "id": "s16",
+      "text": "Kratos walks away alive. He just doesn't know yet what Ares plans to make him burn next.",
+      "start": 49.735,
+      "end": 54.721,
+      "dur": 4.986
+    }
+  ]
+}

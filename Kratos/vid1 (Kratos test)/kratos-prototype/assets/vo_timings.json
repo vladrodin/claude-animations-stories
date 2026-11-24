@@ -1,0 +1,41 @@
+{
+  "total_dur": 23.267,
+  "voice": "am_onyx",
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Before he was the Ghost of Sparta... Kratos was just a mortal general.",
+      "start": 0.25,
+      "end": 5.093,
+      "dur": 4.843
+    },
+    {
+      "id": "s2",
+      "text": "Surrounded. Outnumbered. Ready to die \u2014 he made one fatal mistake.",
+      "start": 5.513,
+      "end": 9.993,
+      "dur": 4.48
+    },
+    {
+      "id": "s3",
+      "text": "He gave his soul to Ares... the God of War.",
+      "start": 10.413,
+      "end": 13.89,
+      "dur": 3.477
+    },
+    {
+      "id": "s4",
+      "text": "In return, the Blades of Chaos were seared onto his flesh forever.",
+      "start": 14.31,
+      "end": 18.449,
+      "dur": 4.139
+    },
+    {
+      "id": "s5",
+      "text": "And Olympus had just forged its own destroyer.",
+      "start": 18.869,
+      "end": 22.367,
+      "dur": 3.499
+    }
+  ]
+}

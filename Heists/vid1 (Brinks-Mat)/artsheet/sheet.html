@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Hand;src:url(../../../../toolkit/fonts/ComicNeue-Bold.ttf)}@font-face{font-family:Anton;src:url(../../../../toolkit/fonts/Anton-Regular.ttf)}html,body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../kit/flat.js"></script>
+<script>
+// ART SHEET v3 (15 Nov): our own take after looking at Crayon Capital, NOT a copy of it.
+// Ours: shading comes from the scene's lamp (cool navy shadow + warm rim), gold glints, evidence-card inserts, navy chapter cards with a gold number.
+const GUARD = { col: '#22305a', badge: '#c9a24a', tie: '#141a2c', hair: 'cap' }, BLACK = { col: '#22305a', badge: '#c9a24a', tie: '#141a2c', hair: 'short', hairCol: '#2a1d14', eyes: 'worry' };
+const IMG = {}; for (const n of ['gr_wide_flat', 'gr_low', 'gr_high']) { IMG[n] = new Image(); IMG[n].src = `../art/img/${n}.jpg`; }
+window.ready = Promise.all([...Object.values(IMG).map(im => new Promise(r => { im.complete ? r() : im.onload = r; })), document.fonts.load('bold 30px Hand'), document.fonts.load('60px Anton')]);
+function plBg(name, z = 1, px = 640, py = 360, blur = 0) { X.save(); if (blur) X.filter = `blur(${blur}px)`; X.translate(640, 360); X.scale(z, z); X.translate(-px, -py); X.drawImage(IMG[name], -20, -11, W + 40, H + 23); X.restore(); }
+const dim = o => { X.save(); X.filter = 'brightness(0.86) saturate(0.9)'; o(); X.restore(); };
+function label(x, y, text, size = 22, col = '#9fb0c8') { bigText(x, y, text, size, col, 'left'); }
+function head1(x, y, s, o, ang) { X.save(); X.translate(x, y); X.scale(s, s); head(Object.assign({ hair: 'short', hairCol: '#2a1d14' }, o), 0, o.f ?? 1); if (ang != null) headLight(0, 58, ang); X.restore(); }
+function frame(x, y, w, title, fn) {
+  const s = w / 1280, h = 720 * s; label(x, y - 16, title, 22, '#e9dcb8');
+  X.save(); X.translate(x, y); X.beginPath(); X.rect(0, 0, w, h); X.clip(); X.scale(s, s); X.fillStyle = '#0b0f18'; X.fillRect(0, 0, 1280, 720); fn(); vignette(0.45); X.restore();
+  X.lineWidth = 3; X.strokeStyle = '#3a4560'; X.strokeRect(x, y, w, h);
+}
+function sheet(t = 1.3) {
+  X.fillStyle = '#121826'; X.fillRect(0, 0, 1920, 1080);
+  bigText(40, 44, "BRINK'S-MAT  ·  ART SHEET v3", 40, '#f2c14e', 'left', 'Anton');
+  label(560, 46, 'our look: flat, code-drawn, lit by the room\'s lamps (not a copy of any channel)', 22, '#9fb0c8');
+  // ---------- CAST ----------
+  X.fillStyle = '#18203a'; rr(30, 90, 740, 430, 14); X.fill(); glow(250, 160, 520, 'rgba(255,214,140,A)', 0.18);
+  label(50, 118, 'CAST  (lamp at top left, so shadows fall right)', 22, '#e9dcb8');
+  const L = -2.5, ys = 450, sc = 0.95;
+  person(Object.assign({ x: 110, y: ys, s: sc, t, light: L, face: 1 }, GUARD)); label(64, 495, 'guard', 20);
+  person(Object.assign({ x: 250, y: ys, s: sc, t: t + 1, light: L, face: 1 }, BLACK)); label(196, 495, 'inside man*', 20);
+  robber({ x: 400, y: ys, s: sc, t, light: L, face: 1, col: '#2c3f63', arms: 'torch' }); label(350, 495, 'robber (masked)', 20);
+  robber({ x: 545, y: ys, s: sc, t: t + 2, light: L, face: -1, back: true, col: '#4a3a52' }); label(510, 495, 'from behind', 20);
+  person({ x: 685, y: ys, s: sc, t: t + 3, light: L, face: -1, hair: 'hat', hatCol: '#3d352c', col: '#5a4a3a', col2: '#e8e2d3', tie: '#7a2a2a', eyes: 'sly' }); label(645, 495, 'detective', 20);
+  // ---------- LIGHT RULE ----------
+  X.fillStyle = '#18203a'; rr(30, 540, 740, 250, 14); X.fill();
+  label(50, 568, 'LIGHT RULE: shadow on the side away from the lamp, warm rim on the lit edge', 21, '#e9dcb8');
+  [[Math.PI, 'lamp left'], [-Math.PI / 2, 'lamp above'], [0, 'lamp right'], [-2.4, 'monitor glow']].forEach(([a, n], i) => {
+    const x = 120 + i * 175, y = 680; glow(x + Math.cos(a) * 95, y + Math.sin(a) * 95, 90, i == 3 ? 'rgba(90,220,200,A)' : 'rgba(255,214,140,A)', 0.35);
+    circ(x + Math.cos(a) * 92, y + Math.sin(a) * 92, 9); fs(i == 3 ? '#7fe0d0' : '#ffd88a', 2);
+    X.save(); X.translate(x, y); X.scale(0.95, 0.95); head(GUARD, 0, 1); headLight(0, 58, a, i == 3 ? 'rgba(140,240,225,.9)' : RIM); X.restore(); label(x - 50, y + 88, n, 19); });
+  // ---------- EXPRESSIONS ----------
+  X.fillStyle = '#18203a'; rr(30, 810, 740, 228, 14); X.fill(); label(50, 838, 'FACES: dots for eyes, one line for a mouth, the brows do the acting', 21, '#e9dcb8');
+  [['calm', { eyes: 'dot' }], ['shock', { eyes: 'wide', mouth: 'o' }], ['worry', { eyes: 'worry', mouth: 'frown', sweat: 1 }], ['sly', { eyes: 'sly', mouth: 'smile' }], ['eyes shut', { eyes: 'shut' }], ['looking down', { eyes: 'down', mouth: 'frown' }]]
+    .forEach(([n, o], i) => { const x = 95 + i * 120; head1(x, 930, 0.82, Object.assign({}, o, { hair: i % 2 ? 'short' : 'side' }), -2.5); label(x - 48, 1015, n, 18); });
+  // ---------- SHOTS ----------
+  const fw = 500, gx = 830, gy = 112, rowH = 281 + 48;
+  frame(gx, gy, fw, '1  wide stage, eye level', () => {
+    dim(() => plBg('gr_wide_flat'));
+    [[420, GUARD, 'dot'], [560, BLACK, 'worry'], [700, GUARD, 'dot']].forEach(([x, g, e], i) => { shadowAt(x, 642, 100); dim(() => person(Object.assign({ x, y: 640, s: 0.85, t: t + i, light: -2.2, face: 1, eyes: e }, g))); });
+    shadowAt(1000, 652, 110); dim(() => robber({ x: 1000, y: 650, s: 0.9, t, light: -2.6, face: -1, arms: 'point', col: '#2c3f63' }));
+  });
+  frame(gx + fw + 20, gy, fw, '2  over the shoulder', () => {
+    dim(() => plBg('gr_wide_flat', 1.45, 880, 380));
+    [[640, 0], [780, 1], [920, 0]].forEach(([x, b], i) => { shadowAt(x, 612, 110); dim(() => person(Object.assign({ x, y: 610, s: 0.9, t: t + i, light: -2.2, face: -0.5, pose: 'handsUp', up: 1, eyes: b ? 'worry' : 'wide', mouth: 'o' }, b ? BLACK : GUARD))); });
+    X.save(); X.filter = 'blur(3px) brightness(.85)'; robber({ x: 230, y: 990, s: 2.4, face: 1, back: true, arms: 'point', col: '#2c3f63', t, light: -1.2 }); X.restore();
+  });
+  frame(gx, gy + rowH, fw, '3  low angle, from the floor', () => {
+    dim(() => plBg('gr_low'));
+    dim(() => robber({ x: 640, y: 860, s: 1.9, t, light: -2.0, face: -1, arms: 'point', col: '#3a4a3a' }));
+  });
+  frame(gx + fw + 20, gy + rowH, fw, '4  top-down insert', () => {
+    deskTop('#2f4a5a', t); for (let i = 0; i < 3; i++) goldBar(520 + i * 150, 440 - i * 10, 2.0, true, -0.08 + i * 0.05); glint(560, 395, 1.6, t); glint(760, 380, 1.1, t + 2);
+    paper(1000, 330, 220, 280, 0.12, 7); hand({ x: 690, y: 140, s: 1.0, rot: Math.PI * 0.95, glove: true, sleeve: '#2c3f63', curl: [0.3, 0.2, 0.25, 0.4] });
+  });
+  frame(gx, gy + 2 * rowH, fw, '5  evidence card insert', () => {
+    X.fillStyle = '#16203a'; X.fillRect(0, 0, 1280, 720); glow(640, 330, 600, 'rgba(255,214,140,A)', 0.2);
+    X.save(); X.translate(640, 370); X.rotate(-0.03); rr(-360, -230, 720, 460, 10); fs('#efe6cf', 3);
+    for (let i = 0; i < 6; i++) line(-330, -45 + i * 80, 330, -45 + i * 80, 1.5, 'rgba(70,110,170,.35)'); line(-330, -150, 330, -150, 2, 'rgba(190,60,50,.5)');
+    bigText(-330, -185, 'UNIT 7, HEATHROW', 48, '#222', 'left'); bigText(-330, -80, 'gold bars ......', 40, '#333', 'left'); bigText(330, -80, '6,800', 44, '#8a6510', 'right');
+    bigText(-330, 0, 'weight ......', 40, '#333', 'left'); bigText(330, 0, '3 tons', 44, '#333', 'right');
+    bigText(-330, 80, 'value ......', 40, '#333', 'left'); bigText(330, 80, '£26 million', 44, '#333', 'right');
+    rr(240, -250, 70, 90, 8); fs('#9aa3ad', 3); X.restore(); stamp(780, 560, 'STOLEN', 1, '#c0392b', -0.12, 70);
+  });
+  frame(gx + fw + 20, gy + 2 * rowH, fw, '6  chapter card', () => {
+    X.fillStyle = '#0f1628'; X.fillRect(0, 0, 1280, 720); glow(640, 360, 520, 'rgba(242,193,78,A)', 0.12);
+    bigText(640, 250, '2', 200, '#f2c14e', 'center', 'Anton'); line(470, 380, 810, 380, 4, 'rgba(242,193,78,.6)'); bigText(640, 450, 'The Inside Man', 64, '#f1e6c8');
+  });
+  label(40, 1068, '* named only next to his conviction, as in the script', 17, '#7d8aa3');
+  // palette
+  ['#121826', '#22305a', '#2f4a5a', '#f2c14e', '#ffd88a', '#c0392b', '#efe6cf', '#1b1c26'].forEach((c, i) => { rr(1520 + i * 46, 22, 38, 38, 6); fs(c, 2); });
+}
+</script></body></html>

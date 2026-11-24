@@ -1,0 +1,204 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../../../../toolkit/fonts/Anton-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0c10;font-family:"Avenir Next","Helvetica Neue",sans-serif;padding:26px;width:1420px}
+.row{margin-bottom:24px;background:#14171f;border:1px solid #262b36;border-radius:16px;overflow:hidden}
+.row:last-child{margin-bottom:0}
+.hdr{padding:12px 20px;background:#1a1e28;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #262b36}
+.hdr h2{color:#fff;font-size:17px;font-weight:700}
+.hdr span{color:#9aa3ad;font-size:13px}
+.body{display:flex;gap:24px;padding:20px;align-items:center}
+.av{width:260px;height:260px;flex-shrink:0;border-radius:50%;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.bn{width:1066px;height:260px;position:relative;border-radius:12px;overflow:hidden;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+
+/* V1: Editorial Vault Dial + Archival Case File */
+.v1-bn{background:#efece4;position:relative}
+.v1-bn .rule-top{width:440px;height:2px;background:#18211d;opacity:.18;margin-bottom:16px}
+.v1-bn .rule-bot{width:440px;height:2px;background:#18211d;opacity:.18;margin-top:16px}
+.v1-bn .title-wrap{display:flex;align-items:center;gap:18px}
+.v1-bn .w{font-family:Anton,sans-serif;font-size:74px;color:#18211d;letter-spacing:5px;line-height:1}
+.v1-bn .stamp{border:2.5px solid #b8332a;color:#b8332a;font-size:12px;font-weight:800;letter-spacing:2.4px;padding:5px 10px;border-radius:4px;transform:rotate(-5deg);text-transform:uppercase;line-height:1.1}
+.v1-bn .sub{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;letter-spacing:3.2px;color:#5a635e;margin-top:10px;text-transform:uppercase}
+
+/* V2: Noir Spotlight Peek */
+.v2-bn{background:#111318;position:relative}
+.v2-bn .beam{position:absolute;inset:0;background:linear-gradient(112deg, transparent 22%, rgba(244,196,78,0.11) 44%, rgba(244,196,78,0.16) 54%, transparent 74%);pointer-events:none}
+.v2-bn .w{position:relative;font-family:"Avenir Next",sans-serif;font-size:66px;font-weight:900;color:#f6f3eb;letter-spacing:10px;line-height:1;text-transform:uppercase}
+.v2-bn .bar{position:relative;width:54px;height:4px;background:#f4c44e;border-radius:2px;margin:16px 0 12px}
+.v2-bn .sub{position:relative;font-size:13px;font-weight:600;color:#9aa1ad;letter-spacing:4px;text-transform:uppercase}
+
+/* V3: Declassified Redacted Ledger */
+.v3-bn{background:#f4f0e6;position:relative}
+.v3-bn .row-t{display:flex;align-items:center;gap:14px}
+.v3-bn .w1{font-family:"Avenir Next",sans-serif;font-size:66px;font-weight:900;color:#141518;letter-spacing:-1px;line-height:1;text-transform:uppercase}
+.v3-bn .w2{font-family:"Avenir Next",sans-serif;font-size:66px;font-weight:900;color:#f4f0e6;background:#141518;padding:4px 18px 6px;letter-spacing:-1px;line-height:1;text-transform:uppercase;position:relative}
+.v3-bn .w2::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:4px;background:#b8332a}
+.v3-bn .steps{margin-top:20px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;font-weight:700;color:#4a4e57;letter-spacing:2.4px;text-transform:uppercase}
+.v3-bn .steps b{color:#b8332a}
+
+/* V4: Architectural Heist Blueprint */
+.v4-bn{background:#183153;background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);background-size:28px 28px;position:relative}
+.v4-bn .frame{position:relative;padding:22px 46px;display:flex;flex-direction:column;align-items:center}
+.v4-bn .c{position:absolute;width:16px;height:16px;border-color:#f4be37;border-style:solid;border-width:0}
+.v4-bn .tl{top:0;left:0;border-top-width:3px;border-left-width:3px}
+.v4-bn .tr{top:0;right:0;border-top-width:3px;border-right-width:3px}
+.v4-bn .bl{bottom:0;left:0;border-bottom-width:3px;border-left-width:3px}
+.v4-bn .br{bottom:0;right:0;border-bottom-width:3px;border-right-width:3px}
+.v4-bn .w{font-family:"Avenir Next",sans-serif;font-size:62px;font-weight:800;color:#f6f8fc;letter-spacing:8px;line-height:1;text-transform:uppercase}
+.v4-bn .sub{margin-top:12px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:#b8cde6;letter-spacing:3.2px;text-transform:uppercase}
+</style></head><body>
+
+<!-- V1: Editorial Vault Dial + Archival Case File -->
+<div class="row">
+  <div class="hdr"><h2>V1 · Vault Wheel Emblem + Archival Case-File Banner</h2><span>Prestige editorial minimalism · Warm parchment, forest-charcoal & crimson stamp</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#1b2a24"/>
+      <!-- Outer vault dial ring -->
+      <circle cx="200" cy="200" r="126" fill="#253830" stroke="#f2efe7" stroke-width="10"/>
+      <!-- Dial tick marks (cardinal + minor) -->
+      <g stroke="#f2efe7" stroke-linecap="round">
+        <line x1="200" y1="88" x2="200" y2="108" stroke-width="8"/>
+        <line x1="200" y1="292" x2="200" y2="312" stroke-width="8"/>
+        <line x1="88" y1="200" x2="108" y2="200" stroke-width="8"/>
+        <line x1="292" y1="200" x2="312" y2="200" stroke-width="8"/>
+        <line x1="121" y1="121" x2="133" y2="133" stroke-width="5" opacity="0.65"/>
+        <line x1="279" y1="121" x2="267" y2="133" stroke-width="5" opacity="0.65"/>
+        <line x1="121" y1="279" x2="133" y2="267" stroke-width="5" opacity="0.65"/>
+        <line x1="279" y1="279" x2="267" y2="267" stroke-width="5" opacity="0.65"/>
+      </g>
+      <!-- Crimson cracked-combination notch at top -->
+      <polygon points="200,66 188,88 212,88" fill="#d9453a"/>
+      <!-- Inner wheel & 3-spoke handle -->
+      <circle cx="200" cy="200" r="76" fill="#15211c" stroke="#e6b94c" stroke-width="8"/>
+      <g stroke="#e6b94c" stroke-width="14" stroke-linecap="round">
+        <line x1="200" y1="200" x2="200" y2="134"/>
+        <line x1="200" y1="200" x2="257" y2="233"/>
+        <line x1="200" y1="200" x2="143" y2="233"/>
+      </g>
+      <!-- Center hub -->
+      <circle cx="200" cy="200" r="24" fill="#f2efe7" stroke="#15211c" stroke-width="7"/>
+      <circle cx="200" cy="200" r="8" fill="#d9453a"/>
+    </svg></div>
+    <div class="bn v1-bn">
+      <div class="rule-top"></div>
+      <div class="title-wrap">
+        <div class="w">STOLEN SUMS</div>
+        <div class="stamp">CASE<br>FILES</div>
+      </div>
+      <div class="sub">REAL HEISTS · STEP BY STEP</div>
+      <div class="rule-bot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- V2: Noir Spotlight Peek -->
+<div class="row">
+  <div class="hdr"><h2>V2 · Caught-in-the-Spotlight Avatar + Noir Beam Banner</h2><span>Playful, witty, zero body/pose copy · Instant readability even at 36px</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#111318"/>
+      <!-- Diagonal warm gold flashlight beam cutting across -->
+      <polygon points="-20,275 420,95 420,255 -20,395" fill="#f4c44e"/>
+      <!-- Minimalist black ski-mask/hat silhouette emerging from shadow -->
+      <path d="M106 410 C106 310, 126 270, 200 270 C274 270, 294 310, 294 410 Z" fill="#111318"/>
+      <!-- Robber head silhouette sitting right inside the beam -->
+      <circle cx="200" cy="198" r="88" fill="#161920" stroke="#111318" stroke-width="8"/>
+      <!-- Knit beanie top bump -->
+      <path d="M120 166 C128 96, 272 96, 280 166 Z" fill="#161920"/>
+      <ellipse cx="200" cy="108" rx="18" ry="12" fill="#161920"/>
+      <!-- Wide expressive "caught!" eyes illuminated in cream -->
+      <ellipse cx="168" cy="196" rx="22" ry="25" fill="#faf7ef"/>
+      <ellipse cx="232" cy="196" rx="22" ry="25" fill="#faf7ef"/>
+      <!-- Side-glancing pupils (looking toward the beam source!) -->
+      <circle cx="177" cy="194" r="9.5" fill="#111318"/>
+      <circle cx="241" cy="194" r="9.5" fill="#111318"/>
+      <!-- Subtle raised surprised brow cutout -->
+      <path d="M148 164 Q168 154 186 164" fill="none" stroke="#f4c44e" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M214 164 Q232 154 252 164" fill="none" stroke="#f4c44e" stroke-width="5.5" stroke-linecap="round"/>
+    </svg></div>
+    <div class="bn v2-bn">
+      <div class="beam"></div>
+      <div class="w">STOLEN SUMS</div>
+      <div class="bar"></div>
+      <div class="sub">HOW THEY PULLED IT OFF</div>
+    </div>
+  </div>
+</div>
+
+<!-- V3: Popped-Open Padlock + Declassified Redacted Banner -->
+<div class="row">
+  <div class="hdr"><h2>V3 · Popped-Open Padlock Mark + Declassified Redaction Banner</h2><span>Graphic-editorial punch · Rich oxblood icon + ink-black redaction highlight</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#8f2d28"/>
+      <!-- Tilted unlocked padlock -->
+      <g transform="rotate(-7 200 212)">
+        <!-- Popped-open steel shackle (swung up & open on right) -->
+        <path d="M146 184 L146 124 C146 84, 254 84, 254 124 L254 146" fill="none" stroke="#141518" stroke-width="34" stroke-linecap="round"/>
+        <path d="M146 184 L146 124 C146 84, 254 84, 254 124 L254 146" fill="none" stroke="#f4f0e6" stroke-width="18" stroke-linecap="round"/>
+        <!-- Heavy gold lock body -->
+        <rect x="114" y="176" width="172" height="142" rx="22" fill="#f0ba3e" stroke="#141518" stroke-width="10"/>
+        <!-- Subtle side shade on lock body -->
+        <path d="M254 181 L264 181 C274 181, 281 188, 281 198 L281 296 C281 306, 274 313, 264 313 L254 313 Z" fill="#d99f24"/>
+        <!-- Crisp keyhole -->
+        <circle cx="200" cy="236" r="20" fill="#141518"/>
+        <polygon points="191,244 209,244 215,284 185,284" fill="#141518"/>
+      </g>
+      <!-- Tiny motion spark lines near popped shackle -->
+      <g stroke="#f4f0e6" stroke-width="7" stroke-linecap="round">
+        <line x1="278" y1="120" x2="296" y2="108"/>
+        <line x1="286" y1="146" x2="306" y2="146"/>
+      </g>
+    </svg></div>
+    <div class="bn v3-bn">
+      <div class="row-t">
+        <div class="w1">STOLEN</div>
+        <div class="w2">SUMS</div>
+      </div>
+      <div class="steps"><b>01</b> THE PLAN &nbsp;·&nbsp; <b>02</b> THE SCORE &nbsp;·&nbsp; <b>03</b> THE MISTAKE</div>
+    </div>
+  </div>
+</div>
+
+<!-- V4: Blueprint Vault Escape + Architectural Grid Banner -->
+<div class="row">
+  <div class="hdr"><h2>V4 · Vault Escape Blueprint Mark + Architectural Grid Banner</h2><span>Smart explainer identity · Top-down vault cutaway with gold getaway route</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#183153"/>
+      <!-- Subtle blueprint grid inside circle -->
+      <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="2">
+        <line x1="80" y1="0" x2="80" y2="400"/><line x1="140" y1="0" x2="140" y2="400"/>
+        <line x1="200" y1="0" x2="200" y2="400"/><line x1="260" y1="0" x2="260" y2="400"/>
+        <line x1="320" y1="0" x2="320" y2="400"/>
+        <line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="140" x2="400" y2="140"/>
+        <line x1="0" y1="200" x2="400" y2="200"/><line x1="0" y1="260" x2="400" y2="260"/>
+        <line x1="0" y1="320" x2="400" y2="320"/>
+      </g>
+      <!-- Top-down architectural vault room walls (with door gap on right) -->
+      <path d="M294 156 L294 106 L106 106 L106 294 L294 294 L294 244" fill="none" stroke="#f4f7fc" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter"/>
+      <!-- Swung-open vault door arc -->
+      <line x1="294" y1="156" x2="334" y2="132" stroke="#f4f7fc" stroke-width="10" stroke-linecap="round"/>
+      <path d="M294 244 A88 88 0 0 0 334 132" fill="none" stroke="#9ec0e6" stroke-width="4" stroke-dasharray="8 8"/>
+      <!-- Gold "X" target inside vault -->
+      <g stroke="#f4be37" stroke-width="12" stroke-linecap="round">
+        <line x1="152" y1="180" x2="188" y2="216"/>
+        <line x1="188" y1="180" x2="152" y2="216"/>
+      </g>
+      <!-- Dotted gold getaway route curving right out the vault door -->
+      <path d="M198 198 C240 198, 250 200, 326 200" fill="none" stroke="#f4be37" stroke-width="10" stroke-dasharray="14 14" stroke-linecap="round"/>
+      <!-- Arrowhead -->
+      <polyline points="310,180 336,200 310,220" fill="none" stroke="#f4be37" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+    <div class="bn v4-bn">
+      <div class="frame">
+        <div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div>
+        <div class="w">STOLEN SUMS</div>
+        <div class="sub">REAL HEISTS · BROKEN DOWN</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

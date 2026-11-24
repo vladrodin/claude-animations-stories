@@ -1,0 +1,1891 @@
+# Knightsbridge: "Closed for security" (~17 min). Draft 3 (Paper Billions formula), 17 Nov 2026; draft 1 17 Nov 2026. Format: toolkit/scriptfmt.py (as Brink's-Mat).
+# Look: the Brink's-Mat look: flat code-drawn chibi characters on painted flat-vector places, black outlines, every number a prop.
+# A new angle every 2-5 s, cuts on narration words. Camera: slow 2.5D pushes ON TOP of life in the scene; CrashZoom only on gags.
+# Narrator only, no music; sounds only for what is seen. No named real person is given invented words: the only words of Viccei,
+# Latif or the judge are the ones The Times reported, and the narrator says so. Unnamed robbers and guards may get short bubbles.
+# DRAFT 3: narrator only (the user chose this over a second questioner voice); the narrator asks the viewer's questions himself.
+#   @bubble = a silent speech bubble, only on unnamed guards, unnamed gang members, detectives and box holders,
+#   with short everyday lines that add no new facts.
+# Only convicted people are named as offenders (Viccei, Latif). Other gang members stay unnamed. Viccei's death is one sentence,
+# with no re-enactment. Every sourced claim carries a {fact} id from facts.json (C archive, T Times trial report, P press).
+#
+# Geography:
+#   kb: the centre's street door is screen LEFT, the guard desk centre, the stairs down to the vault screen RIGHT. People always move
+#       left -> right going in (street -> desk -> vault), right -> left going out. Harrods is across the road, behind the camera
+#       in the lobby, seen through the window in street shots.
+#   bailey (Brink's-Mat plates): judge high and centre, the dock screen RIGHT, the jury box screen LEFT.
+#   map: Italy right, London left; Viccei's line goes right -> left in 1985 and left -> right in 1992.
+# VOICES: NARRATOR=bm_lewis@1.0
+# NARRATOR: Narrator = the unseen documentary voice of the channel, who tells the story
+# PERSONA: the money narrator: calm, dry, an accountant's eye; counts everything, reads the paperwork, notices what things cost; quiet and plain near harm; never adds facts
+# CAST: latif/parvez latif=the owner of the centre, a young businessman | viccei/valerio viccei=a robber from Italy, the customer | brian reader=a man convicted in the Brink's-Mat story
+# NAMES: Knightsbridge, London, Harrods, Sunday, July, Italy, Italian, Ascoli, Scotland Yard, Scotland, Yard, The Times, Times, March, November, January, August, April, Flying Squad, Flying, Squad, Operation Crest, Operation, Crest, Whites Hotel, Whites, Hotel, Bayswater, Ferrari, Colombia, Old Bailey, Old, Bailey, Parliament, Rome, MP, Crown, Britain, Parkhurst, Brixton, Beretta, Heathrow, Brink's-Mat, Brink's, Mat, House, Lords, Italians, American, Viccei's, Latif's, Parvez, Valerio, Brink, Ealing, British, Wandsworth, Robbery, Century, Hatton Garden, Hatton, Garden, France, Belgium, Brian, Baker Street, Baker, Street, Reader, Belgravia, Park Lane, Park, Lane, Teramo, UPI, England
+# PLACES: kb=kb_street,kb_lobby,kb_vault squad=squad_board,squad_int
+# DEVICES: desk map commons
+# TARGET: 960-1140
+# TITLE: Knightsbridge Script
+# PLACE: kb | people 1 | animals 1.5 | props 1.5 | lives: traffic [taxis and a red bus passing outside] | floor: the pavement, then the lobby carpet, then the vault's tiled floor | ambient: Harrods' lit windows across the road, the lobby wall clock, CCTV monitors showing static, the vault strip light humming | layers: Harrods across the road / the centre's frontage and door / the pavement and people / foreground: a lamp post, a railing
+# PLACE: office | people 1 | animals 1.5 | props 1.5 | lives: clock [ticking on the wall] | floor: a worn office carpet | ambient: a stack of bills, a calculator, a kettle steaming | layers: wall and calendar / desk and Latif / foreground: an in-tray
+# PLACE: ascoli | people 1 | animals 1.5 | props 1.5 | lives: swallows [circling the bell tower] | floor: old stone paving | ambient: a church bell, a scooter passing, washing on a line | layers: hills and sky / the bell tower and houses / the square / foreground: a cafe chair
+# PLACE: road | people 1 | animals 1.5 | props 1.5 | lives: blue light [turning on a police car] | floor: a wet north London street | ambient: drizzle, a street lamp, a cat on a wall | layers: houses / the parked cars / the road / foreground: a bin, a hedge
+# PLACE: squad | people 1 | animals 1.5 | props 1.5 | lives: smoke [a cigarette curling in an ashtray] | floor: the lino | ambient: a typewriter, the strip light flickering, a phone ringing | layers: back wall and the photo board / desks and detectives / foreground: a filing cabinet, a mug
+# PLACE: hotel | people 1 | animals 1.5 | props 1.5 | lives: pigeons [on the porch railings] | floor: the pavement and the road | ambient: a doorman, plane trees moving, parked cars | layers: sky / the white hotel front / the road / foreground: railings
+# PLACE: bailey | people 1 | animals 1.5 | props 1.5 | lives: sketch artist [drawing in the gallery] | floor: the panelled courtroom | ambient: the court clock, papers shuffling, a cough | layers: the coat of arms and judge's bench / the dock, jury and counsel / foreground: the rail, a water jug
+
+# CHAPTER: Cold open
+
+= sign | kb_street | MEDIUM | 4 | a quiet Sunday street opposite Harrods; a typed notice taped to a glass door
+@action: a hand tapes a typed notice to the inside of the centre's glass door
+@life: quiet: a taxi passing, a couple window-shopping at Harrods across the road; why: a calm Sunday, nobody suspects
+@mood: calm (AgainstTheMood: the calm is the lie)
+@angle: [street_wide] EyeLevel, Wide across the road: Harrods' windows behind, the centre's door in the middle
+@move: PushIn slowly toward the door
+@cut "Across the road": [door_cu] CloseUp on the glass door, a hand smoothing the tape
+@cut "It says": [sign_insert] Insert: the typed notice fills the frame, word by word
+@cut "for improvements": [sign_insert] PushIn on the words IMPROVEMENTS TO OUR SECURITY SYSTEM
+@cast: hand: inside the door (the arm OffFrame); couple: across the road, backs to us
+@talk: NARRATOR (voice-over)
+@look: couple -> Harrods' window
+@motion: couple: Walks (left to right); taxi: drives through
+@state: door: notice up
+@sound: tape tearing; a taxi engine passing
+{why: cold open: the sign is the heist's whole trick}
+{fact: F-date}
+{fact: F-harrods}
+{fact: F-sign}
+[card "CLOSED FOR IMPROVEMENTS TO OUR SECURITY SYSTEM"]
+NARRATOR (calm, documentary): A Sunday in July 1987, in Knightsbridge, London. Across the road from Harrods, a small notice is taped to the glass. It says the safe deposit centre is closed, for improvements to its security system.
+~ 0.4
+
+= thuds | kb_vault | MEDIUM | 3.5 | behind the door: sledgehammers swinging at walls of small steel doors
+@action: men in shirtsleeves swing sledgehammers at small steel box doors; doors buckle and pop open
+@life: busy: three gang figures, steel doors flying open; why: the robbery is the subject
+@mood: tense
+@feel: gang: focused; intends: open as many boxes as they can
+@angle: [vault_wide] EyeLevel, Wide down the aisle of box walls, figures from behind
+@move: Hold, then a small camera shake on each hit
+@cut "Men with sledgehammers": [box_cu] CloseUp: a box door buckles under a hammer head
+@cut "one after another": [vault_wide] Wide: doors popping open down the aisle like an advent calendar
+@cut "Across the road, Sunday": [street_wide] Wide: shoppers at Harrods' windows, backs to the centre; the notice small in the frame
+@bubble "Men with sledgehammers": gang member (unnamed, back to camera): "Next one."
+@cast: gang: three figures from behind, faces never shown; sledgehammers and crowbars
+@talk: NARRATOR (voice-over)
+@look: gang -> the boxes
+@body: gang: swing on "smashing"
+@motion: gang: Swing (hammers); doors: pop open
+@sound: one sledgehammer clang per visible hit; a door clattering open
+{joke: irony}
+{joke: irony}
+NARRATOR (dry): Behind that door, the improvements are going well. Men with sledgehammers are smashing open steel boxes, one after another. Across the road, Sunday shoppers drift past Harrods' windows. Nobody looks twice at a little notice.
+~ 0.3
+
+= hook | kb_lobby | MEDIUM | 4 | the front door from inside: unbroken glass, an unforced lock; then the question
+@action: the camera finds the front door: no broken glass, no forced lock; a hand holds it open for two pairs of polished shoes
+@life: none; why: the hook: the empty, intact entrance
+@mood: suspicious
+@angle: [door_in] FrontOn, Medium on the front door from inside: the lock is intact
+@move: PushIn slowly on the lock
+@cut "no tunnel": [lock_cu] ExtremeCloseUp: the lock, not a scratch on it
+@cut "The robbers have come in": [door_in] Medium: the door opens; two pairs of polished shoes step in (left to right)
+@cut "with help from somebody inside": [door_in] a hand in a shirt cuff holding the door, the rest of the figure OffFrame
+@cut "How do you rob": [street_wide] Wide: the quiet street again, the notice on the door
+@cut "That's the strange part": [door_in] the hand on the door, its owner still OffFrame
+@cast: two visitors: shoes only; door holder: hand only
+@talk: NARRATOR (voice-over)
+@motion: visitors: Walks (feet only)
+@state: lock: intact
+@sound: the door's soft click
+{fact: F-posing}
+{fact: F-victim}
+{question: walk_in: How do you rob a London vault on a Sunday without breaking in?}
+{question: who_door: Who helped from inside?}
+NARRATOR: Nobody has broken in.
+NARRATOR: Then how did they get in? A tunnel?
+NARRATOR: No tunnel. There's no hole in the wall, and no alarm going off. The robbers have come in through the front door, with help from somebody inside.
+NARRATOR: And who might that be? That's the strange part. How do you rob a London vault on a Sunday, without breaking in?
+~ 0.5
+
+= teaser | desk | INSERT | 4 | four props slide onto the desk: a red bill, an Italian passport, a typed notice, a fingerprint card
+@action: four props slide onto the desk one at a time, each under the lamp
+@life: none; why: a prop graphic, the episode's promise
+@mood: mischievous
+@angle: [desk_top] TopDown on the dark green desk under the lamp
+@move: PullOut as each prop lands
+@cut "This is his story": [desk_top] a case file slides in under the lamp, KNIGHTSBRIDGE 1987, the end card from the last episode
+@cut "a business": [desk_top] a red FINAL DEMAND bill slides in
+@cut "a customer who is really": [desk_top] a passport with an Italian crest slides in
+@cut "a polite sign": [desk_top] the typed notice slides in
+@cut "one small": [print_card] CloseUp: a fingerprint card slides in last and stops right under the lamp
+@cut "a robber who simply": [file_cu] CloseUp: the last episode's end-card line typed on the file tab
+@cut "Where does it all": [desk_top] the case file opens under the lamp
+@cut "whose it was": [desk_top] the typed notice slides back under the lamp
+@cut "With a shop": [desk_top] a little paper model of the shopfront opposite Harrods slides in
+@cut "It's also about": [door_cu] CloseUp: the hand holding the front door, its owner OffFrame
+@cut "To see why": [office_mid] a flash of a small office full of bills
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: each prop landing with a soft slap
+{persona: lays out the paperwork}
+{fact: F-tease}
+{joke: understatement}
+NARRATOR: Last time, the Brink's-Mat story ended on a promise: a robber who simply walked in as a customer. This is his story. It's also about the somebody inside. It involves a business drowning in debt, and a customer who is really a fugitive from Italy. There's also a polite sign, and one small, careless mistake.
+NARRATOR: Where does it all start?
+NARRATOR: With a shop that needed customers. To see why the door opened, you need to know whose it was.
+~ 0.5
+
+# CHAPTER: Act I · The Shop Opposite Harrods
+
+= what_is | kb_vault | WIDE | 4 | the vault on an ordinary weekday: walls of small numbered steel doors, a customer with a key
+@action: a customer and an attendant turn two keys in one small box door; the customer carries the box to a private booth
+@life: some: an attendant with a clipboard, a second customer waiting; why: how a safe deposit centre works
+@mood: calm
+@feel: customer: calm; intends: keep his business private
+@angle: [vault_wide] EyeLevel, Wide down the aisle of box walls, the strip lights humming
+@move: Glide along the box walls
+@cut "You rent a steel box": [box_cu] CloseUp: two keys turning in one small door
+@cut "you keep the key": [box_cu] the customer pockets his key
+@cut "What goes in": [booth] Medium: a tiny booth, a curtain drawn across, the box lid lifting out of sight
+@cut "never needs to know": [vault_wide] the attendant looking politely the other way
+@cut "In the 1980s": [map_london] TopDown: a London map, little vault icons popping up in Belgravia, Knightsbridge and Park Lane
+@cut "from Belgravia to Park Lane": [map_london] CloseUp: the Park Lane icon lighting up
+@cut "A safe deposit centre sells": [vault_wide] EyeLevel, Wide: the box walls, a customer walking in
+@cut "a wave of new private": [map_london] the map, more icons popping up
+@cut "And if it's something": [booth] the booth curtain twitching
+@cut "Even then": [vault_wide] the attendant still looking politely at the ceiling
+@cast: customer: at the box wall, then into the booth; attendant: beside him, then turning away
+@talk: NARRATOR (voice-over)
+@look: attendant -> the ceiling (not the box)
+@body: attendant: turns away on "your business"
+@motion: customer: Walks (to the booth); attendant: Still
+@sound: two keys clicking; a curtain ring sliding
+{why: the trick needs the viewer to know what a safe deposit centre sells}
+{fact: F-box-secret}
+{fact: F-boom}
+{setup: secret_boxes}
+{persona: reads the product like a price list}
+{setup: what_inside}
+NARRATOR: A safe deposit centre sells one thing, and that thing is privacy. You rent a steel box in a vault, and you keep the key. What goes in the box is your business. The centre never needs to know.
+NARRATOR: And if it's something you shouldn't have?
+{joke: deadpan}
+NARRATOR: Even then. In the 1980s, a wave of new private centres like this opens across London, from Belgravia to Park Lane.
+~ 0.3
+
+= usual_way | desk | INSERT | 4.5 | the desk: a cross-section of a street, a tunnel creeping from a shop cellar under the pavement to a bank vault
+@action: a little cut-away drawing: a shop, a pavement, a bank; a dotted tunnel inches from the shop's cellar into the bank's vault of boxes
+@life: none; why: a prop graphic, the usual way in
+@mood: thoughtful
+@angle: [desk_top] TopDown on a cut-away drawing (Cutaway, like a game map)
+@move: Glide along the tunnel
+@cut "In 1971": [cutaway_cu] CloseUp: a tiny shovel at the tunnel's end, a pile of earth behind it
+@cut "two doors down": [cutaway_cu] the shop's sign, two doors from the bank
+@cut "a long dig": [desk_top] the tunnel breaks into the vault; tiny boxes pop open
+@cut "from underneath": [cutaway_cu] the camera sinks below the pavement line of the cut-away
+@cut "They started": [cutaway_cu] the shop's cellar wall with a hole in it
+@cut "a gang on Baker Street": [cutaway_cu] the street sign BAKER STREET on the cut-away
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a scrape of a shovel per dig stroke
+{fact: F-baker-street}
+{past_ok: an earlier robbery, told as history}
+{setup: tunnel}
+{persona: knows the trade's history}
+{joke: understatement}
+NARRATOR: The usual way to rob a place like this is from underneath. In 1971, a gang on Baker Street tunnelled into a bank's strongroom full of boxes. They started from a shop two doors down. It was a long dig.
+~ 0.3
+
+= latif_open | kb_street | WIDE | 4 | 1986: a brand-new sign goes up over the centre's door; a young man in a suit watches proudly
+@action: a new sign is fixed over the door; the young owner steps back to admire it
+@life: some: a sign fitter on a ladder, shoppers passing toward Harrods; why: the owner opens his business
+@mood: hopeful
+@feel: latif: proud; intends: build a business
+@angle: [street_wide] EyeLevel, Wide: the centre's frontage, a ladder, Harrods behind across the road
+@move: PushIn slowly on Latif
+@cut "right across the road": [harrods_cu] CloseUp: the Harrods sign across the road, the new sign reflected in its window
+@cut "He borrowed": [desk_top] TopDown: two loan papers slide in, FAMILY and BANK, and a pen signs both
+@cut "The centre's advertising": [ad_cu] CloseUp: a glossy advert on the window, a vault door and the words MOST SECURE BUILDING IN THE WORLD
+@cast: latif: on the pavement, screen left of the door, hands on hips; fitter: on the ladder
+@talk: NARRATOR (voice-over)
+@look: latif -> the sign
+@body: latif: steps back and nods on "opened one"
+@motion: fitter: Climbs; shoppers: Walks
+@sound: a drill whirr as the sign is fixed
+{fact: F-opened}
+{fact: F-ad}
+{setup: most_secure}
+{fact: F-latif}
+{fact: F-harrods}
+{intro: LATIF}
+{past_ok: backstory told as backstory}
+NARRATOR: In 1986, a young businessman called Latif opened a centre of his own, right across the road from Harrods. He borrowed from his family and from a bank to do it. The centre's advertising calls it the most secure building in the world.
+~ 0.3
+
+= empty | kb_vault | WIDE | 4 | the vault: four thousand little doors; a few have name tags, most are dark
+@action: lights flick on box by box; only a few small doors light up as rented, the rest stay dark
+@life: none; why: the vault is empty of customers, which is the point
+@mood: thoughtful
+@angle: [vault_high] HighAngle, Wide over the box walls
+@move: PullOut slowly as the count builds
+@cut "only eight hundred": [vault_high] a few doors light up, scattered
+@cut "Four boxes out of five": [box_cu] CloseUp: a row of dark, unrented doors, a cobweb on one handle
+@cut "earning nothing": [desk_top] TopDown: a counter on the desk reads 3,200 and a tiny coin rolls off the edge
+@bubble "only eight hundred": attendant (unnamed): "Quiet day."
+@cast: none
+@talk: NARRATOR (voice-over)
+@state: vault: 800 of 4,000 rented
+@sound: a soft click per light; a coin dropping
+{fact: F-boxes}
+{persona: counts the money}
+{joke: understatement}
+NARRATOR: The vault holds four thousand boxes. By the spring of 1987, only eight hundred are rented. Four boxes out of five sit in the dark, earning nothing. For a business that rents out space, that's a lot of space.
+~ 0.3
+
+= debt | office | MEDIUM | 4 | Latif at his desk, buried in bills; a calculator printing a long roll of tape
+@action: Latif runs a calculator; the paper tape spills off the desk; another envelope lands in the in-tray
+@life: quiet: the kettle steaming, the clock ticking; why: a man alone with his books
+@mood: worried
+@feel: latif: worried; intends: make the numbers work
+@angle: [office_mid] EyeLevel, Medium across the desk at Latif
+@move: PushIn slowly
+@cut "half a million pounds": [desk_top] TopDown: the calculator tape ends on -£500,000
+@cut "In plain words": [desk_top] TopDown: a set of scales, the OUT pan crashing down
+@cut "He's young": [office_mid] Latif loosening his tie
+@cut "Every month": [intray_cu] CloseUp: envelopes dropping into the in-tray, one after another
+@cut "The customers don't": [office_mid] Latif looking at a silent telephone
+@cut "about twelve average homes": [desk_top] twelve little paper houses line up beside the calculator
+@cast: latif: seated behind the desk, centre
+@talk: NARRATOR (voice-over)
+@look: latif -> the calculator, then the phone
+@body: latif: rubs his forehead on "heavily in debt"
+@motion: latif: Still (hands only)
+@state: office: bills piling up
+@sound: the calculator's printer chattering; envelopes landing
+{why: the owner's money trouble is the motive}
+{fact: F-loss}
+{joke: deadpan}
+{fact: F-house1987}
+NARRATOR: By March, the company has lost half a million pounds. That's about twelve average homes in England.
+NARRATOR: In plain words, it spends far more than it earns. He's young, and heavily in debt. Every month, the bills arrive on time. The customers don't.
+~ 0.4
+
+# CHAPTER: Act II · The Customer From Italy
+
+= ascoli | ascoli | WIDE | 4 | an Italian hill-town square; a young man on a scooter, sharp jacket, sunglasses
+@action: a young man rides a scooter across an old square, swallows over the bell tower
+@life: some: an old man at a cafe table, washing on a line; why: where the robber comes from
+@mood: mischievous
+@feel: viccei: smug; intends: be the best in the business
+@angle: [square_wide] HighAngle, Wide over the square from the bell tower
+@move: CraneDown into the square
+@cut "His name is Viccei": [viccei_cu] CloseUp: the young man lowering his sunglasses, a grin
+@cut "He started young": [square_wide] Wide: the scooter weaving off between the houses
+@cut "a man from Italy": [square_wide] HighAngle, Wide: the square from the bell tower, the scooter far below
+@cut "from the town of Ascoli": [ascoli_sign] CloseUp: a road sign, ASCOLI, swallows passing
+@cast: viccei: on the scooter, crossing right to left; old man: at the cafe table
+@talk: NARRATOR (voice-over)
+@look: viccei -> camera (one glance)
+@body: viccei: lowers his sunglasses on "Viccei"
+@motion: viccei: Rides; swallows: circle
+@sound: a scooter buzzing; a church bell, once
+{why: the man who will rob the vault}
+{fact: F-viccei-ascoli}
+{intro: VICCEI}
+NARRATOR: One of the few customers Latif does have is a man from Italy, with a great deal to hide. His name is Viccei, and he's a robber from the town of Ascoli. He started young, at sixteen.
+~ 0.3
+
+= godfather | ascoli | MEDIUM | 4 | the square: the young man holding court at a cafe table, the old men nodding to him
+@action: the young man sits at a cafe table in sunglasses; people stop to shake his hand; a police car crawls past and he raises his glass to it
+@life: some: old men at the next table, a waiter, swallows; why: how the town sees him
+@mood: mischievous
+@feel: viccei: proud; intends: be the town's big man
+@angle: [cafe_mid] EyeLevel, Medium on the cafe table
+@move: PushIn slowly
+@cut "charming, ruthless": [viccei_cu] CloseUp: the grin, then the sunglasses going back on
+@cut "He rarely takes part": [cafe_mid] two young men leaning in to hear his instructions, nodding
+@cut "Years later, his home town": [cafe_mid] a waiter bringing a coffee on the house, an old man tipping his hat
+@cut "The police in Italy": [police_car] Medium: a police car crawling past, the officer staring
+@cut "The paper calls him": [paper_cu] CloseUp: a newspaper clipping on the cafe table, the words circled
+@cast: viccei: at the cafe table, centre; old men: left; waiter: right
+@talk: NARRATOR (voice-over)
+@look: viccei -> the police car
+@body: viccei: raises his glass on "differently"
+@motion: police car: drives past (left to right); viccei: Still
+@sound: a cup set on a saucer; the police car's engine
+{fact: F-viccei-ascoli}
+{joke: irony}
+NARRATOR: By twenty, according to The Times, he's a small but effective local godfather. The paper calls him charming, ruthless and intelligent. He rarely takes part in a robbery himself. Years later, his home town still sees him as something of a folk hero. The police in Italy see him differently.
+~ 0.3
+
+= fled | map | INSERT | 4.5 | the map: a prison icon in Italy, a door marked TEMPORARY RELEASE, a dotted line to London
+@action: a little prison icon opens a door; a tiny figure walks out and keeps walking, off toward London
+@life: none; why: a map graphic
+@mood: amused
+@angle: [map_eu] TopDown on the map of Europe, Italy right, Britain left
+@move: Glide from Italy to London following the dotted line
+@cut "let out of prison": [map_prison] CloseUp: the prison door with its TEMPORARY RELEASE tag, the figure strolling out
+@cut "never went back": [map_eu] the dotted line runs right to left, all the way to London
+@cut "fifty-seven robberies": [map_italy] a stack of 57 tiny case files pops up over Italy
+@cut "France and Belgium": [map_eu] two more little question marks pop up over France and Belgium
+@cut "He moved to London": [map_eu] the figure arrives in London; the dotted line ends in a small star
+@cast: viccei: a tiny map figure
+@talk: NARRATOR (voice-over)
+@motion: viccei: Walks (on the map)
+@sound: a prison door creak; 57 soft paper flicks
+{fact: F-viccei-fled}
+{fact: F-viccei-57}
+{fact: F-france}
+{setup: italy_files}
+{past_ok: backstory told as backstory}
+{joke: understatement}
+NARRATOR: By 1985, he'd been convicted in Italy of arms and robbery offences. Then he was let out of prison on temporary release, and he never went back. Italian police wanted to question him about fifty-seven robberies. According to The Times, he was suspected in France and Belgium too. He moved to London.
+~ 0.3
+
+= london_life | road | MEDIUM | 4 | London nights: a sports car, a party doorway, a sharp suit; the same man grinning
+@action: Viccei steps out of a fast car outside a party, a friend on each arm, flashbulbs
+@life: busy: a party doorway, guests laughing, a doorman; why: how loudly he lives
+@mood: amused
+@feel: viccei: proud; intends: enjoy the money
+@angle: [party_door] LowAngle, Medium on the party doorway as he arrives
+@move: PushIn slowly
+@cut "parties, fast cars and women": [party_door] three quick beats: a cork popping, a car door slamming, a laugh
+@cut "It's not": [viccei_cu] CloseUp: Viccei smiling into a flashbulb
+@cast: viccei: centre, arriving from screen left; guests: at the door
+@talk: NARRATOR (voice-over)
+@look: viccei -> the flashbulb
+@body: viccei: spreads his arms on "parties"
+@motion: viccei: Walks (car to door); guests: Still
+@sound: a cork pop; a car door; a camera flash whine
+{fact: F-viccei-london}
+{persona: notices what things cost}
+{joke: understatement}
+NARRATOR: In London, according to The Times, his life is parties, fast cars and women. It's not the quietest way to hide.
+~ 0.3
+
+= phone | road | MEDIUM | 5 | night street: police stop his car; he points at his car phone, gets in, and slips out of the far door
+@action: two officers stop the car; he points at the car phone, gets in, crawls out of the far door and runs into the dark
+@life: quiet: a cat on a wall watching, drizzle; why: a quiet street at night
+@mood: amused
+@feel: viccei: mischievous; intends: escape
+@feel: officers: focused; intends: check his name on the radio
+@angle: [street_night] EyeLevel, Medium: the car at the kerb, the police car behind, blue light turning
+@move: Hold
+@cut "officers stopped him": [street_night] two officers at the driver's window
+@cut "While they checked": [radio_cu] CloseUp: an officer speaking into a radio
+@cut "turn off his car phone": [carphone_cu] CloseUp: a mitten hand pointing at a chunky 1980s car phone
+@cut "climbed out of the far door": [car_far] Medium from the far side: the passenger door opening, a figure sliding out low
+@cut "and ran": [street_night] Wide: a figure sprinting off screen right; the cat's head turns to follow
+@cut "Later, they warned": [squad_board] Medium: a telex sheet from Italy landing on a Scotland Yard desk
+@cut "One day, officers": [street_night] Wide: a quiet street, a police car pulling in behind his car
+@bubble "officers stopped him": officer (unnamed): "Wait there, sir."
+@cast: viccei: at the car, then out of the far door, running screen right; officers: at the driver's side; cat: on the wall
+@talk: NARRATOR (voice-over)
+@look: officers -> the radio; cat -> the runner
+@body: viccei: points at the phone on "car phone"
+@motion: viccei: Runs (exit right); officers: Still
+@state: car: empty, far door open
+@sound: radio crackle; a car door click; running footsteps
+{why: the police already know he is in London}
+{fact: F-italy-told}
+{fact: F-phone}
+{past_ok: backstory told as backstory}
+{setup: italy_prints}
+{joke: absurd}
+{joke: understatement}
+NARRATOR: Italian police had sent Scotland Yard his fingerprints. Later, they warned that he was probably in London. One day, officers stopped him in his car. While they checked their radio, he said he'd better turn off his car phone.
+NARRATOR: He got back in, climbed out of the far door, and ran.
+~ 0.3
+
+= branch | desk | INSERT | 4 | the desk: two little building cards, KNIGHTSBRIDGE and NORTH LONDON BRANCH; a box key lands on the second
+@action: two small building cards slide onto the desk; a tiny box key lands on the north London one; two mitten-hand cut-outs shake hands beside it
+@life: none; why: a prop graphic
+@mood: amused
+@angle: [desk_top] TopDown on the desk
+@move: PushIn on the north London card
+@cut "a second branch": [desk_top] the second card, NORTH LONDON BRANCH, slides in next to the first
+@cut "Viccei had a box there": [key_cu] CloseUp: the little key landing on the card
+@cut "made friends": [desk_top] the two paper hands shaking
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a card slide; a key's tiny clink
+{fact: F-customer}
+{past_ok: backstory told as backstory}
+{joke: irony}
+NARRATOR: The street where he got away was close to a second branch of Latif's business, in north London. Viccei had a box there. And he had made friends with the owner.
+~ 0.3
+
+= way_out | office | MEDIUM | 4.5 | the office after hours: Latif and Viccei across the desk; Viccei slides a sheet of paper over
+@action: Viccei leans across the desk and taps the bills; Latif stares at them, then at him
+@life: none; why: a private conversation, the office empty after hours
+@mood: suspicious
+@feel: latif: worried; intends: save his business
+@feel: viccei: charming; intends: recruit the owner
+@angle: [office_mid] EyeLevel, Medium across the desk, the two men in profile
+@move: PushIn slowly
+@cut "his friendly customer": [viccei_cu] CloseUp: Viccei's grin, a Ferrari key ring on his finger
+@cut "rob his own vault": [office_mid] Latif looking down at the bills, then up
+@cut "Who robs himself": [desk_top] a pencil stopping mid-sum on the ledger
+@cut "A man who is heavily": [office_mid] Latif's pen hovering over a sum that won't balance
+@cut "robbing his customers": [vault_high] HighAngle: the rows of rented boxes, each with a little name tag
+@cut "The somebody inside": [latif_cu] Latif, a ring of keys in his hand
+@cut "Robbing himself": [vault_high] HighAngle: the rented boxes, each with a little name tag
+@cast: latif: behind the desk, screen left; viccei: leaning in, screen right
+@talk: NARRATOR (voice-over)
+@look: viccei -> latif; latif -> the bills, then viccei
+@body: viccei: taps the bills on "a way out"
+@motion: all: Still (hands only)
+@sound: the clock ticking; a finger tapping paper
+{fact: F-way-out}
+{fact: F-latif-convicted}
+{persona: dry about a bad deal}
+{answer: who_door}
+NARRATOR: By the spring of 1987, Latif is desperate, and his friendly customer offers him a way out. The way out is to rob his own vault.
+NARRATOR: Who robs himself?
+{answer: who_door}
+NARRATOR: A man who is heavily in debt, with a vault full of other people's valuables. Robbing himself means robbing his customers, too. The somebody inside is the owner.
+~ 0.4
+
+= insurance | desk | INSERT | 4 | an insurance policy on the desk; the figure £1,000,000 is crossed out and £3,500,000 written in
+@action: a pen crosses out one sum and writes a bigger one; a finger runs down the small print to the word ROBBERY
+@life: none; why: a prop graphic
+@mood: mischievous
+@angle: [desk_top] TopDown on the policy under the lamp
+@move: PushIn on the new figure
+@cut "three and a half million": [policy_cu] CloseUp: the new figure being written
+@cut "He checks": [policy_cu] a finger running down the small print, stopping at ROBBERY, with a little tick
+@cut "A careful man": [desk_top] the pen laid down neatly beside the policy
+@cut "Why would an honest owner": [policy_cu] the word ROBBERY under a magnifying glass
+@cast: none (a hand only)
+@talk: NARRATOR (voice-over)
+@sound: a pen scratching; one tick
+{fact: F-insurance}
+{joke: deadpan}
+{persona: reads the paperwork}
+NARRATOR: Meanwhile, Latif raises his insurance, from one million pounds to three and a half million. He checks, carefully, that the policy covers robbery.
+NARRATOR: Why would an honest owner need to check that? A careful man, in his way.
+~ 0.3
+
+= study | kb_vault | MEDIUM | 4.5 | Viccei in the vault with his box, glancing at the camera on the ceiling, the alarm panel
+@action: Viccei carries his box to a booth, glances up at a ceiling camera, then at the alarm box on the wall
+@life: quiet: an attendant waiting by the stairs; why: a routine visit that isn't one
+@mood: suspicious
+@feel: viccei: focused; intends: learn the building
+@angle: [vault_wide] EyeLevel, Wide down the aisle
+@move: Follow Viccei along the aisle
+@cut "He uses it to study": [ceiling_cam] LowAngle: a ceiling camera; its red light is off
+@cut "don't record anything": [monitor_cu] CloseUp: a monitor in the lobby showing only static
+@cut "aren't linked": [alarm_cu] CloseUp: an alarm box with a loose wire that goes nowhere
+@cut "which gives him a reason": [street_wide] Wide: Viccei at the street door, key in hand, a nod to the guard
+@cut "Nobody asks why": [lobby_wide] the attendant yawning at the desk
+@bubble "rents a box": attendant (unnamed): "Your box, sir."
+@cast: viccei: walking screen left to right, his box under his arm; attendant: by the stairs
+@talk: NARRATOR (voice-over)
+@look: viccei -> the camera, then the alarm box
+@body: viccei: a small nod on "anything"
+@motion: viccei: Walks
+@state: cameras: not recording; alarm: not linked outside
+@sound: footsteps on tile
+{fact: F-customer}
+{fact: F-cameras}
+{why: the robber studies the vault from the inside}
+{setup: no_alarm}
+{joke: deadpan}
+NARRATOR: Viccei also rents a box at the Knightsbridge centre, which gives him a reason to come and go. He uses it to study the building. Nobody asks why a customer cares about the ceiling. The video cameras don't record anything. And the boxes aren't linked to any alarm outside.
+~ 0.3
+
+= gang | desk | INSERT | 4 | the plan on the desk: a floor plan, a few blank figure cards for the gang, two cards marked CUSTOMER
+@action: cards slide onto a floor plan: two CUSTOMER cards at the door, a GUARD card with a question mark, a few GANG cards in the vault
+@life: none; why: a prop graphic of the plan
+@mood: mischievous
+@angle: [desk_top] TopDown on a floor plan of the centre
+@move: PushIn as the cards land
+@cut "a gang": [plan_cu] three faceless gang cards slide into the vault
+@cut "an owner": [plan_cu] a card marked OWNER slides behind the desk
+@cut "a vault that can't call": [plan_cu] the alarm symbol on the plan gets a red cross
+@cut "All they need": [desk_top] a calendar page turns to SUNDAY 12 JULY
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: each card landing with a soft tap
+{fact: F-cameras}
+{fact: F-victim}
+{payoff: no_alarm}
+{joke: irony}
+NARRATOR: Viccei puts together a gang. Now they have a plan, an owner on the inside, and a vault that can't call for help. All they need is a quiet day. And what's quieter than a Sunday?
+~ 1.0
+
+# CHAPTER: Act III · The Polite Sign
+
+= sunday_street | kb_street | WIDE | 4 | Sunday 12 July 1987: the quiet street, the centre's door open for business
+@action: the centre's door stands open; a guard props it and looks up at the sky
+@life: quiet: a pigeon, one taxi; why: a quiet Sunday
+@mood: calm
+@feel: guard: calm; intends: an easy shift
+@angle: [street_wide] EyeLevel, Wide: the frontage, Harrods' shut doors across the road
+@move: PushIn slowly
+@cut "Knightsbridge is quiet": [harrods_cu] CloseUp: Harrods' doors shut for Sunday, a pigeon on the step
+@cut "open for business": [door_cu] the centre's OPEN sign swinging
+@cast: guard: at the door, screen left; pigeon
+@talk: NARRATOR (voice-over)
+@look: guard -> the sky
+@motion: guard: Still; taxi: drives through
+@sound: a pigeon's wings
+{why: the day of the robbery}
+{fact: F-date}
+NARRATOR: Sunday, the twelfth of July, 1987. Knightsbridge is quiet, and the centre is open for business.
+~ 0.3
+
+= on_duty | kb_lobby | MEDIUM | 4 | the lobby: Latif at the desk, two security guards with mugs of tea
+@action: the guards drink tea at the desk; Latif shuffles papers, glancing at the clock
+@life: quiet: the wall clock, the monitors showing static; why: a small Sunday staff
+@mood: tense (AgainstTheMood: the guards are relaxed)
+@feel: latif: nervous; intends: look normal
+@feel: guards: calm; intends: an easy shift
+@angle: [lobby_wide] EyeLevel, Wide: the door left, the desk centre, the stairs right
+@move: PushIn slowly on Latif
+@cut "the owner": [latif_cu] CloseUp: Latif glancing at the wall clock
+@cut "a few security guards": [guards_cu] Medium: two guards hanging up their coats, one yawning
+@cut "The only member": [lobby_wide] Wide: the lobby, Latif alone behind the desk
+@bubble "a few security guards": guard (unnamed): "Morning."
+@cast: latif: behind the desk, centre; guards: two, at the desk, screen right, holding mugs
+@talk: NARRATOR (voice-over)
+@look: latif -> the clock; guards -> their tea
+@body: latif: straightens a stack of papers twice
+@motion: all: Still
+@sound: a mug set down on the desk
+{fact: F-only-staff}
+NARRATOR: Inside, a few security guards are at work. The owner himself is on the desk, the only member of staff on duty. It should be an easy shift.
+~ 0.3
+
+= customers | kb_lobby | MEDIUM | 4 | two well-dressed men come through the door; a guard greets them
+@action: two men in good suits come in from the street; one guard stands to greet them
+@life: quiet: the clock; why: the moment of entry
+@mood: calm (AgainstTheMood: we know who they are)
+@feel: viccei: charming; intends: look like a customer
+@feel: guards: calm; intends: help the customers
+@angle: [door_in] FrontOn, Medium on the door from inside, the two men stepping in left to right
+@move: Hold
+@cut "new customers": [lobby_wide] Wide: a guard standing with a friendly wave
+@cut "One of them": [viccei_cu] CloseUp: Viccei's polite smile
+@cut "they'd like to rent": [lobby_wide] the guard pointing toward the stairs
+@cut "He walks in through": [door_in] the front door from inside, two figures stepping in, left to right
+@bubble "new customers": guard (unnamed): "Right this way."
+@cut "smiling, as a customer": [viccei_cu] the polite smile, a hand straightening a silk tie
+@cut "the police are looking for": [squad_board] a WANTED card with Viccei's photo
+@cast: viccei: first through the door; colleague: behind him, face in shadow; guards: at the desk
+@talk: NARRATOR (voice-over)
+@look: guards -> the visitors
+@body: guard: waves on "customers"
+@motion: viccei, colleague: Walks (door to desk)
+@sound: the door click; footsteps on carpet
+{fact: F-posing}
+NARRATOR: Two men come to the door. They're new customers, they say, and they'd like to rent a box. One of them is Viccei.
+NARRATOR: The same man the police are looking for. He walks in through the front door, smiling, as a customer.
+~ 0.3
+
+= contrast | desk | INSERT | 4 | split screen: Brink's-Mat at dawn, six masked men; Knightsbridge in daylight, two men in suits
+@action: a split screen: on the left, six masked silhouettes at a warehouse in the dark; on the right, two men in suits at a shop door in sunshine
+@life: none; why: a comparison graphic
+@mood: amused
+@angle: [split] SplitScreen: Heathrow 1983 left, Knightsbridge 1987 right
+@move: Hold
+@cut "six masked robbers": [split] the left half: masked silhouettes at a warehouse door in the dark
+@cut "Here, two visitors": [split] the right half grows to fill the screen
+@cast: none (silhouettes)
+@talk: NARRATOR (voice-over)
+@sound: a camera shutter between the halves
+{fact: F-brinksmat-six}
+{fact: F-posing}
+{joke: irony}
+{persona: compares the two jobs}
+NARRATOR: Less than four years earlier, at the Brink's-Mat gold robbery near Heathrow, six masked robbers came in before dawn. Here, two visitors stroll in through the front, as customers.
+~ 0.3
+
+= guns | kb_lobby | MEDIUM | 3.5 | the guns come out; the guards' hands go up; mugs of tea left on the desk
+@action: the two visitors produce pistols; the guards' hands go up; a mug tips over
+@life: none; why: everything stops
+@mood: panicked
+@feel: guards: scared; intends: stay alive
+@feel: colleague: focused; intends: take control
+@angle: [lobby_wide] EyeLevel, Wide
+@move: CrashZoom on the guns, then Hold
+@cut "the guards have been": [guard_cu] CloseUp: a guard's raised mitten hands, the mug rolling on the desk
+@cut "They don't know it yet": [latif_cu] CloseUp: Latif behind the desk, hands half raised, eyes flicking to the stairs
+@bubble "Then they produce guns": guard (unnamed): "Huh?!"
+@cast: viccei: centre left, pistol; colleague: left, face in shadow, pistol; guards: right, hands up
+@talk: NARRATOR (voice-over)
+@look: guards -> the guns
+@body: guards: hands up on "guns"
+@motion: all: Still (the mug rolls)
+@state: guards: overpowered
+@sound: a mug clattering; tea dripping
+{fact: F-posing}
+{serious}
+{fact: F-victim}
+NARRATOR (tense, low): Then they produce guns. Within moments, the guards have been overpowered. They don't know it yet, but the owner standing beside them is on the other side.
+~ 0.4
+
+= victim | kb_lobby | MEDIUM | 4.5 | Latif puts his hands up too; the guards are led out of sight; Latif lowers his hands
+@action: Latif cowers with the guards; the guards are marched to a back room; when the door shuts, Latif lowers his hands and picks up the keys
+@life: none; why: the staged moment
+@mood: suspicious
+@feel: latif: scared (AgainstTheMood: acting); intends: look like a victim
+@angle: [latif_cu] CloseUp: Latif, hands up, face pale
+@move: PullOut slowly to reveal the back-room door
+@cut "as frightened as everyone": [lobby_wide] Wide: the guards, hands up, walked into a back room, screen right
+@cut "locked away": [backroom_door] CloseUp: the back-room door shutting, a key turning
+@cut "Then he stops": [latif_cu] Latif lowers his hands and picks up a ring of keys
+@cut "He plays the victim": [latif_cu] Latif trembling a little too much
+@cut "Nobody suspects": [backroom_door] the back-room door, shut, a guard's shadow under it
+@cast: latif: behind the desk; guards: walked off to the back room (no harm shown); colleague: escorting them, face in shadow
+@talk: NARRATOR (voice-over)
+@look: latif -> the back-room door
+@body: latif: lowers his hands on "stops playing"
+@motion: guards: Walks (exit right); latif: Still
+@state: guards: locked away out of sight; latif: holding the keys
+@sound: a key turning in a lock; keys jingling
+{fact: F-victim}
+{persona: dry}
+{joke: reveal}
+NARRATOR: And the owner? Latif looks as frightened as everyone else. He plays the victim, right up until the guards have been locked away, out of sight. Then he stops playing. Nobody suspects the somebody inside.
+~ 0.4
+
+= sign_up | kb_street | MEDIUM | 4 | outside: the notice goes up on the door, from the inside
+@action: a hand tapes the typed notice to the glass and flips the OPEN sign to CLOSED
+@life: quiet: a couple pausing to read the notice, then walking on; why: the outside world is fooled
+@mood: mischievous
+@feel: couple: calm; intends: carry on walking
+@angle: [door_cu] CloseUp on the glass door from the street
+@move: PushIn on the notice
+@cut "Closed,": [sign_insert] Insert: the notice, the words lit by the afternoon sun
+@cut "its security system": [street_wide] Wide: the couple reading it, nodding, and walking on
+@cut "In fairness": [street_wide] the notice in the frame, Harrods' windows behind
+@cut "Just not for the better": [sign_insert] CloseUp: the word SECURITY on the notice
+@cast: hand: inside the door; couple: on the pavement, screen right
+@talk: NARRATOR (voice-over)
+@look: couple -> the notice
+@body: couple: nod on "security system"
+@motion: couple: Walks (on, left to right)
+@state: door: CLOSED, notice up
+@sound: tape tearing; the sign flapping round
+{fact: F-sign}
+{echo_ok: security}
+{joke: callback}
+{joke: irony}
+NARRATOR: Outside, the notice goes up on the door. Closed, for improvements to its security system. In fairness, the security system is about to change. Just not for the better.
+~ 0.3
+
+= fake_guard | kb_lobby | MEDIUM | 4 | a gang member in a guard's uniform takes the empty chair at the desk
+@action: a man buttons a security guard's jacket and sits at the desk, facing the door
+@life: none; why: the lobby is staged to look normal
+@mood: suspicious
+@feel: fake guard: calm; intends: look like a guard
+@angle: [lobby_wide] EyeLevel, Wide from the door: an ordinary lobby, a guard at the desk
+@move: PushIn slowly on the "guard"
+@cut "He's a fake": [badge_cu] CloseUp: a security badge, plain
+@cut "One of the gang": [door_in] through the glass from the street: a uniformed figure at the desk
+@cast: fake guard: at the desk, centre, face in shadow under his cap
+@talk: NARRATOR (voice-over)
+@look: fake guard -> the door
+@body: fake guard: straightens his cap on "uniform"
+@motion: fake guard: Still
+@sound: a chair creak
+{fact: F-fake-guard}
+NARRATOR: To anyone glancing in, all looks normal. One of the gang is wearing a security guard's uniform. He's a fake, and a court will later convict him for it.
+~ 0.3
+
+= helps | kb_vault | MEDIUM | 4 | Latif in the vault with the gang, pointing out rows of boxes with his torch
+@action: Latif walks the aisle with a torch, pointing the gang to row after row; a gang member nods and swings
+@life: some: the gang working behind him; why: the owner at work for the robbers
+@mood: suspicious
+@feel: latif: nervous; intends: get it done quickly
+@angle: [vault_wide] EyeLevel, Wide down the aisle
+@move: Follow Latif along the aisle
+@cut "he helps the gang": [torch_cu] CloseUp: the torch beam landing on a row of small doors
+@cast: latif: walking screen left to right with a torch; gang: two behind him, faces away
+@talk: NARRATOR (voice-over)
+@look: latif -> the boxes
+@body: latif: points with the torch on "helps"
+@motion: latif: Walks; gang: Swing
+@sound: footsteps; one clang behind him
+{fact: F-victim}
+{persona: dry}
+NARRATOR: Latif doesn't just stand aside. With the guards out of the way, he helps the gang empty his own customers' boxes.
+~ 0.3
+
+= vault_work | kb_vault | WIDE | 4 | the vault: sledgehammers and crowbars on the box doors
+@action: the gang works down the aisle with sledgehammers and crowbars; Latif holds a torch
+@life: busy: three gang figures working, doors flying open; why: the robbery is the subject
+@mood: tense
+@feel: gang: focused; intends: open the boxes fast
+@feel: latif: nervous; intends: help them finish
+@angle: [vault_wide] EyeLevel, Wide down the aisle
+@move: Glide along the aisle with the work
+@cut "Sledgehammers, crowbars": [box_cu] CloseUp: a crowbar levering a small door open
+@cut "steel doors that": [vault_high] HighAngle: the aisle from above, doors hanging open in a line
+@cast: gang: three, from behind or in shadow; latif: holding a torch, screen right
+@talk: NARRATOR (voice-over)
+@look: gang -> the boxes
+@body: gang: swing on "Sledgehammers"
+@motion: gang: Swing; latif: Still
+@sound: one clang per visible hit; a door clattering open
+{fact: F-120}
+NARRATOR: In the vault, the work begins. Sledgehammers, crowbars, and rows of steel doors that were never built for this.
+~ 0.3
+
+= contents | kb_vault | CLOSEUP | 4 | box after box: cash, jewellery, gold
+@action: three box lids open in turn: bundles of cash, a necklace, a small gold bar
+@life: none; why: a close-up on the haul
+@mood: surprised
+@feel: gang: surprised; intends: grab everything
+@angle: [box_top] TopDown on one opened box
+@move: Hold, with a small push on each reveal
+@cut "Cash in one": [box_top] bundles of banknotes
+@cut "jewellery in the next": [box_top] a necklace glittering
+@cut "gold in another": [box_top] a small gold bar
+@cut "a hundred and twenty": [vault_high] HighAngle: a counter in the corner ticks up to 120
+@bubble "Cash in one": gang member (unnamed): "Next."
+@cast: gang: one gloveless mitten hand reaching in (no glove: it matters later)
+@talk: NARRATOR (voice-over)
+@look: hand -> the box
+@motion: hand: grabs
+@state: boxes opened: 120
+@sound: a soft chime on each reveal; a counter clicking
+{fact: F-haul}
+{fact: F-120}
+{setup: no_gloves}
+{joke: understatement}
+NARRATOR: Every box is a little surprise. Cash in one, jewellery in the next, gold in another. By the time they finish, they've opened a hundred and twenty.
+~ 0.3
+
+= noise | kb_street | WIDE | 4 | the street outside, quiet; a faint clang from inside; a passer-by doesn't notice
+@action: outside, a man walks his dog past the closed door; a faint clang; the dog's ear twitches; the man walks on
+@life: quiet: a man with his dog; why: nobody hears
+@mood: calm (AgainstTheMood: a robbery is going on)
+@feel: walker: calm; intends: walk the dog
+@angle: [street_wide] EyeLevel, Wide: the frontage, the notice on the door
+@move: Hold
+@cut "it's a Sunday": [harrods_cu] Harrods across the road, shut
+@cut "the door says closed": [door_cu] the notice on the door
+@cut "the alarm": [alarm_cu] CloseUp: the alarm box in the vault, silent, its loose wire
+@cut "In the lobby": [clock_cu] CloseUp: the lobby wall clock, its second hand sweeping, the fake guard's cap below it
+@cast: walker and dog: on the pavement, left to right
+@talk: NARRATOR (voice-over)
+@look: dog -> the door; walker -> ahead
+@body: dog: one ear up on the clang
+@motion: walker, dog: Walks
+@sound: a faint clang from inside (seen: the door rattles slightly)
+{fact: F-cameras}
+{fact: F-sign}
+{joke: irony}
+NARRATOR: Didn't anyone hear?
+NARRATOR: Sledgehammers aren't quiet, and the work takes time. But it's a Sunday, the door says closed, and the alarm isn't connected to anyone. In the lobby, the wall clock keeps going, and nobody comes.
+~ 0.3
+
+= bags | kb_vault | MEDIUM | 4 | seven huge bags lined up at the foot of the stairs
+@action: the gang stuffs the last bag; seven huge bags stand in a row; one man tries to lift one and staggers
+@life: none; why: the haul
+@mood: amused
+@feel: gang: tired; intends: carry it all out
+@angle: [vault_stairs] EyeLevel, Medium: the bags in a row at the foot of the stairs
+@move: PullOut to show all seven
+@cut "six feet by four": [bag_cu] CloseUp: a tape measure snapping out along one bag
+@cut "That's more luggage": [vault_stairs] a gang member hugging one bag, legs buckling
+@cast: gang: two, by the bags, faces away
+@talk: NARRATOR (voice-over)
+@look: gang -> the stairs
+@body: gang: one staggers on "luggage"
+@motion: gang: Lift
+@state: haul: seven bags
+@sound: a tape measure snapping; a grunt-free thump of a bag set down
+{fact: F-bags}
+{joke: absurd}
+NARRATOR: The haul fills seven big bags, each about six feet by four. That's more luggage than most families take on holiday.
+~ 0.3
+
+= gone | kb_lobby | WIDE | 4.5 | the lobby, empty; the robbers gone; Latif alone among smashed doors; then police arriving
+@action: the lobby is empty; Latif stands alone; then blue light at the door and police coming in
+@life: none at first; then some: two police officers at the door; why: the robbers have gone
+@mood: suspicious
+@feel: latif: worried (AgainstTheMood: acting the shaken owner); intends: help the police
+@angle: [lobby_wide] EyeLevel, Wide: the door left, Latif centre
+@move: PushIn slowly on Latif
+@cut "When the police arrive": [door_in] the door opening, blue light, officers stepping in left to right
+@cut "eager to help": [latif_cu] CloseUp: Latif nodding hard, pointing the way to the vault
+@cut "a vault full of smashed": [vault_wide] Wide: the smashed aisle, doors hanging open
+@cast: latif: centre; officers: at the door, then crossing to him
+@talk: NARRATOR (voice-over)
+@look: latif -> the officers
+@body: latif: points to the stairs on "help"
+@motion: officers: Walks (door to desk); latif: Still
+@state: robbers: gone; guards: freed
+@sound: a siren cutting off outside
+{fact: F-not-suspect}
+{fact: F-120}
+{persona: dry}
+NARRATOR: Then the robbers are gone. When the police arrive, they find a vault full of smashed boxes, and an owner eager to help.
+~ 1.0
+
+= ealing | desk | INSERT | 4.5 | The Times on the desk; a film-reel graphic splits into two posters, a polite crook and a cowboy
+@action: a newspaper page turns; two little film posters pop out of it: a bowler-hatted crook tiptoeing, and a cowboy with a pistol
+@life: none; why: a prop graphic, the act's tone
+@mood: amused
+@angle: [desk_top] TopDown on the newspaper
+@move: PushIn on the two posters
+@cut "an Ealing comedy": [poster_cu] CloseUp: the polite-crook poster, in black and white
+@cut "and a western": [poster_cu] CloseUp: the cowboy poster, a dusty sun
+@cut "Ealing comedies are": [poster_cu] the bowler-hatted crook tiptoeing past a policeman
+@cut "Westerns have guns": [poster_cu] the cowboy twirling a pistol
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a page turning; a tiny piano trill on the first poster, a twang on the second (seen: each poster's own icon wobbles)
+{why: the act's tone, in the paper's own words}
+{fact: F-ealing}
+{persona: reads the press cuttings}
+{joke: absurd}
+NARRATOR: The Times would later describe this case as a cross between an Ealing comedy and a western. Ealing comedies are old British films about polite, bungling crooks. Westerns have guns.
+~ 0.3
+
+# CHAPTER: Act IV · Nobody Knows
+
+= first_reports | desk | INSERT | 4.5 | a 1987 news-wire sheet chatters out of a teleprinter onto the desk
+@action: a teleprinter types out a news-wire report; words light up as the narrator reads them
+@life: none; why: a prop graphic, the first news of the robbery
+@mood: deadpan
+@angle: [desk_top] TopDown on the teleprinter sheet
+@move: PushIn along the typed lines
+@cut "three security guards": [wire_cu] CloseUp: the words HANDCUFFED THREE SECURITY GUARDS AND THE VAULT MANAGER
+@cut "Nobody was hurt": [wire_cu] the words NOBODY WAS HURT
+@cut "The manager they mention": [desk_top] Latif's photo slides in beside the sheet, a gold star on it
+@cut "A Scotland Yard detective": [wire_cu] the typed quote, WELL-PLANNED
+@cut "He doesn't know": [desk_top] the gold star on Latif's photo glints
+@cut "Its story says": [wire_cu] the teleprinter line starting to type
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: the teleprinter chattering
+{why: the first news of the robbery}
+{fact: F-first-report}
+{fact: F-detective}
+{persona: reads the wire copy}
+{tense_ok: a report, reported}
+{echo_ok: well}
+{joke: irony}
+NARRATOR: Two days later, an American news agency reports the robbery. Its story says the robbers handcuffed three security guards and the vault manager, and nobody was hurt. The manager they mention can only be Latif. A Scotland Yard detective calls the job "well-planned and well-thought out". He doesn't know how well.
+~ 0.3
+
+= ledger | desk | INSERT | 4 | the ledger on the desk: a column headed STOLEN, with only a question mark
+@action: a fountain pen hovers over a ledger column headed STOLEN; it writes a question mark
+@life: none; why: a prop graphic
+@mood: thoughtful
+@angle: [desk_top] TopDown on the ledger under the lamp
+@move: PushIn on the empty column
+@cut "nobody knows": [ledger_cu] CloseUp: the pen writes a large question mark
+@cut "How much did they get": [ledger_cu] the pen poised over the empty column
+@cut "That's the obvious question": [desk_top] TopDown: the ledger, the STOLEN column empty
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a pen nib scratching
+{why: the money question}
+{persona: the money man hates a blank ledger}
+{payoff: secret_boxes}
+NARRATOR: How much did they get?
+NARRATOR: That's the obvious question. And the honest answer is that nobody knows.
+~ 0.3
+
+= secret | kb_vault | WIDE | 4 | the vault after the robbery: smashed doors; a few renters arriving, some never coming
+@action: a few customers arrive with keys and stare at their smashed boxes; many doors stay unclaimed
+@life: some: three renters, a police officer with a notebook; why: the losers count their losses
+@mood: sad
+@feel: renters: shocked; intends: see what's left
+@angle: [vault_wide] EyeLevel, Wide down the smashed aisle
+@move: Glide along the aisle
+@cut "never knew": [box_cu] CloseUp: an open, empty box with no name on it
+@cut "Some renters": [vault_high] HighAngle: a few renters with the officer; whole rows of smashed doors with nobody beside them
+@cut "In a business built": [ledger_cu] the ledger's question mark, bigger
+@cut "Outside, the box holders": [street_wide] Wide: a queue of worried customers along the pavement outside the centre
+@cut "hiding money from the taxman": [box_cu] CloseUp: an empty box with a torn paper band from a bundle of notes
+@cut "The same agency": [desk_top] the wire sheet again, a line highlighted
+@bubble "Outside, the box holders": box holder (unnamed): "What was in yours?"
+@cast: renters: three, at their boxes; officer: with a notebook, screen right
+@talk: NARRATOR (voice-over)
+@look: renters -> their empty boxes
+@body: renters: hands to their heads on "lost"
+@motion: renters: Walks (slow); officer: Still
+@sound: a notebook page turning
+{fact: F-box-secret}
+{fact: F-never-found}
+{fact: F-queue}
+{fact: F-taxman}
+{past_ok: what the centre knew}
+{persona: the money man}
+NARRATOR: Privacy was the whole product. The centre never knew what was inside its boxes. And some renters were never even traced. Outside, the box holders queue to find out what's left. The same agency reports that some were believed to be hiding money from the taxman. In a business built on not asking questions, nobody can answer the biggest one.
+~ 0.3
+
+= estimates | desk | INSERT | 5 | price tags drop onto the desk one by one: £16m, £30m, £40m
+@action: three big price tags land on the desk in turn, each a little higher
+@life: none; why: a prop graphic
+@mood: amused
+@angle: [desk_top] TopDown
+@move: PullOut as each tag lands
+@cut "thirty million": [tag_cu] a tag marked POLICE: £30m
+@cut "nearer forty": [tag_cu] a tag marked VICCEI: £40m
+@cut "would only commit": [tag_cu] a smaller tag marked PROSECUTION: AT LEAST £16m
+@cut "seven hundred average homes": [desk_top] a street of tiny paper houses unrolls across the desk
+@cut "Which is it": [desk_top] the three tags side by side, swapping places
+@cut "Take your pick": [desk_top] the three tags side by side, the £40m tag the tallest
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: each tag landing with a soft slap
+{fact: F-value-range}
+{persona: counts the money}
+{joke: irony}
+{echo_ok: million}
+{fact: F-house1987}
+NARRATOR: The police put the losses at about thirty million. That's about seven hundred average homes. Viccei himself told them it was nearer forty. The prosecution would only commit to a minimum of sixteen million.
+NARRATOR: Which is it? Take your pick. The highest guess is two and a half times the lowest.
+~ 0.3
+
+= valuers | desk | INSERT | 4.5 | recovered jewellery on the desk; two valuers' price cards disagree wildly
+@action: a pile of recovered jewellery; a card reads AUCTION £2.5m; a second card slides in, x3 FOR THE SHOP PRICE
+@life: none; why: a prop graphic
+@mood: amused
+@angle: [desk_top] TopDown on the jewellery pile
+@move: PushIn on the cards
+@cut "two and a half million": [card_cu] the AUCTION card
+@cut "multiply that by three": [card_cu] the x3 card slaps on top
+@cut "the owners' own claims": [card_cu] a third card, OWNERS' CLAIMS, unrolls off the edge of the desk
+@cut "Even the part police": [desk_top] a pile of recovered jewellery slides into the lamplight
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: two cards sliding
+{fact: F-value-range}
+{fact: F-claims}
+{echo_ok: million}
+{past_ok: what the court heard}
+NARRATOR: Even the part police later recovered was hard to price. Valuers put it at two and a half million pounds at auction. The prosecution said to multiply that by three, for the shop price. Viccei's barrister said the owners' own claims were something else again.
+~ 0.3
+
+= brinksmat | desk | INSERT | 4 | the desk: a gold bar from the Brink's-Mat episode slides in beside the Knightsbridge price tags
+@action: a small gold bar labelled HEATHROW 1983, £26m slides in beside the three price tags; a set of balance scales wobbles between them and never settles
+@life: none; why: a prop graphic, a callback to the last episode
+@mood: thoughtful
+@angle: [desk_top] TopDown
+@move: PushIn on the scales
+@cut "The Brink's-Mat gold": [bar_cu] CloseUp: the HEATHROW 1983 bar
+@cut "This one might be": [desk_top] the scales tip toward Knightsbridge
+@cut "Or it might not": [desk_top] the scales tip back, and keep wobbling
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: the scales creaking
+{fact: F-brinksmat}
+{persona: weighs one haul against another}
+{joke: deadpan}
+NARRATOR: The Brink's-Mat gold had come to about twenty-six million pounds. This one might be bigger. Or it might not.
+~ 0.3
+
+= judge_figure | bailey | MEDIUM | 4 | the judge looking over his spectacles at a sheet of figures
+@action: the judge holds up a sheet covered in crossed-out sums and puts it down
+@life: quiet: the sketch artist drawing; why: the court's ruling on the figure
+@mood: deadpan
+@feel: judge: tired; intends: give up on the figure
+@angle: [judge_low] LowAngle, Medium on the judge
+@move: PushIn slowly
+@cut "The precise figure": [sheet_cu] CloseUp: the sheet of crossed-out sums
+@cut "A vault of secrets": [vault_wide] the smashed aisle, a single blank receipt drifting down
+@cut "but went no further": [judge_low] the judge pushing a £40m tag aside with one finger
+@cast: judge: on the bench, centre
+@talk: NARRATOR (voice-over)
+@look: judge -> the sheet
+@body: judge: lays the sheet down on "incapable"
+@motion: judge: Still
+@sound: paper laid on wood
+{why: the trial sets the figure, as far as anyone can}
+{fact: F-incapable}
+{tense_ok: a quoted ruling}
+{joke: deadpan}
+{persona: the money man}
+NARRATOR: Much later, at the sentencing, the judge set aside Viccei's forty million, but went no further. He said: "The precise figure is incapable of ascertaining." A vault of secrets doesn't come with receipts.
+~ 0.3
+
+= unlawful | kb_vault | CLOSEUP | 4 | a smashed box with nobody claiming it; a shadowy figure walks away from the vault
+@action: one opened box sits unclaimed; a figure in a hat glances at it and walks quickly away
+@life: none; why: a single image of a secret
+@mood: suspicious
+@feel: figure: nervous; intends: not be seen
+@angle: [box_cu] CloseUp on an unclaimed box
+@move: PullOut to the figure walking away
+@cut "unlawfully held": [vault_wide] Wide: the hat figure leaving up the stairs, screen right to left
+@cut "Privacy": [box_cu] the empty box again
+@cast: figure: unnamed, face hidden under a hat
+@talk: NARRATOR (voice-over)
+@look: figure -> away
+@motion: figure: Walks (exit)
+@sound: footsteps fading
+{payoff: what_inside}
+{fact: F-unlawful}
+{persona: dry}
+{joke: irony}
+NARRATOR: The judge noticed something else, too. Some of what was kept in those boxes had been unlawfully held or obtained by the renters. Privacy, it turns out, attracts all sorts of customers.
+~ 0.4
+
+= biggest | desk | INSERT | 3.5 | 1987 newspapers slap onto the desk: BRITAIN'S BIGGEST ROBBERY
+@action: newspapers land on the desk one after another, the headlines growing
+@life: none; why: a prop graphic
+@mood: tense
+@angle: [desk_top] TopDown
+@move: PushIn on the top headline
+@cut "the police had nothing": [desk_top] the papers slide aside; under them, an empty case file
+@cut "How do you catch": [squad_board] Wide: the Flying Squad board, almost empty
+@cut "history's largest heist": [desk_top] a news-wire strip: HISTORY'S LARGEST HEIST
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: each newspaper landing with a slap
+{fact: F-biggest}
+{fact: F-two-weeks}
+{question: catch: How do you catch a robber who came in through the front door?}
+NARRATOR: One American news agency called it history's largest heist. And the police had nothing. How do you catch a robber who came in through the front door?
+~ 1.0
+
+# CHAPTER: Act V · One Fingerprint
+
+= recap | desk | INSERT | 4.5 | the desk so far: the notice, the smashed-box counter, the question-mark ledger, an empty suspects card
+@action: the props of the story so far sit on the desk; a hand lays an empty card labelled SUSPECTS beside them
+@life: none; why: a recap before the hunt
+@mood: thoughtful
+@angle: [desk_top] TopDown over the props
+@move: Glide across the props in order
+@cut "A vault opposite Harrods": [desk_top] the notice prop
+@cut "The owner says": [desk_top] the photo of Latif with its gold star
+@cut "Nobody knows": [ledger_cu] the question mark in the ledger
+@cut "no suspects": [desk_top] the empty SUSPECTS card
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a card laid down
+{persona: keeps the books}
+NARRATOR: Quick recap. A vault opposite Harrods has been emptied on a quiet Sunday. The owner says he's a victim. Nobody knows how much is gone. And the police have no suspects.
+~ 0.3
+
+= crest | squad_board | MEDIUM | 4 | the Flying Squad office: a file stamped OPERATION CREST, detectives at the board
+@action: a detective stamps a file OPERATION CREST and pins a photo of the centre's door on the board
+@life: busy: detectives on phones, smoke curling, a typewriter; why: the investigation starts
+@mood: serious
+@feel: detectives: determined; intends: find the gang
+@angle: [squad_wide] EyeLevel, Wide across the office to the photo board
+@move: PushIn on the board
+@cut "the Flying Squad": [stamp_cu] CloseUp: the stamp coming down: OPERATION CREST
+@cut "its armed-robbery detectives": [squad_wide] detectives turning to the board
+@cut "the same squad": [board_cu] CloseUp: an old, dusty BRINK'S-MAT 1983 folder on top of the filing cabinet
+@cast: detectives: three, at the board and the desks
+@talk: NARRATOR (voice-over)
+@look: detectives -> the board
+@body: lead detective: pins the photo on "Crest"
+@motion: detectives: Still; one: Walks (to the board)
+@sound: a rubber stamp thump; a phone ringing
+{why: the police take the case}
+{fact: F-crest}
+{fact: F-squad-bm}
+NARRATOR: At Scotland Yard, the case goes to the Flying Squad, its armed-robbery detectives. The same squad once chased the Brink's-Mat gold. They call this investigation Operation Crest.
+~ 0.3
+
+= silence | squad_board | MEDIUM | 4.5 | detectives waiting by silent phones; the board stays bare; Latif's photo with HELPFUL written under it
+@action: detectives stare at phones that don't ring; a clock spins forward two weeks; a photo of Latif on the board is labelled WITNESS
+@life: quiet: smoke curling, a fly on the window; why: nothing happens
+@mood: tired
+@feel: detectives: tired; intends: find a lead
+@angle: [squad_wide] EyeLevel, Wide
+@move: Hold, the wall clock spinning
+@cut "nothing stirs": [phone_cu] CloseUp: a silent telephone, a fly landing on it
+@cut "someone on the inside": [board_cu] CloseUp: a card on the board: INSIDE HELP?
+@cut "a model of co-operation": [board_cu] Latif's photo pinned up as WITNESS, with a gold star
+@bubble "nothing stirs": detective (unnamed): "Anything?"
+@bubble "someone on the inside": detective 2 (unnamed): "Nothing."
+@cut "For two weeks": [squad_board] the photo board: a snapshot of the polite notice pinned in the middle
+@cast: detectives: two, slumped at desks
+@talk: NARRATOR (voice-over)
+@look: detectives -> the phone
+@body: detective: drums his fingers on "nothing stirs"
+@motion: all: Still
+@state: board: no suspects
+@sound: a clock ticking fast
+{fact: F-two-weeks}
+{fact: F-not-suspect}
+{persona: dry}
+{joke: irony}
+NARRATOR: For two weeks, detectives watch London's criminal underworld, and nothing stirs. They're sure someone on the inside helped. But the owner is a model of co-operation. He isn't even a suspect.
+~ 0.4
+
+= guesses | desk | INSERT | 4 | Sunday newspapers pile up with guesses; one headline is stamped LIBEL, DAMAGES PAID
+@action: newspapers pile up on the desk, each with a confident headline; a red stamp lands on one: WHOLLY UNFOUNDED
+@life: none; why: a prop graphic
+@mood: deadpan
+@angle: [desk_top] TopDown
+@move: PushIn on the stamped paper
+@cut "the newspapers guessed": [desk_top] headlines landing one after another, each with a question mark
+@cut "wholly unfounded": [stamp_cu] CloseUp: the red stamp coming down
+@cut "One Sunday paper": [desk_top] one paper with a huge headline and a question mark
+@cut "Eighteen months later": [desk_top] a calendar flipping from 1987 to 1989
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: newspapers slapping down; one stamp
+{fact: F-libel}
+{past_ok: told as a later outcome}
+{joke: understatement}
+NARRATOR: While the police found nothing, the newspapers guessed. One Sunday paper linked a businessman to the raid. Eighteen months later, he won libel damages, and the paper accepted that the link was wholly unfounded.
+~ 0.3
+
+= print | kb_vault | CLOSEUP | 4 | a box door under a fingerprint brush; a whole print appears
+@action: a detective's brush dusts a box door; a perfect fingerprint appears
+@life: none; why: a close-up on the clue
+@mood: surprised
+@feel: detective: focused; intends: find the clue
+@angle: [box_cu] ExtremeCloseUp on the box door
+@move: PushIn on the print as it appears
+@cut "somebody forgot": [vault_wide] Wide: the detective holding up a magnifying glass, the aisle of smashed doors behind
+@cast: detective: kneeling at the box wall
+@talk: NARRATOR (voice-over)
+@look: detective -> the print
+@body: detective: leans in on "fingerprint"
+@motion: detective: Still (the brush moves)
+@sound: a soft brush; a tiny sting of a chime when the print appears
+{fact: F-print}
+{payoff: no_gloves}
+{joke: reveal}
+{answer: catch}
+{echo_ok: gloves}
+{joke: deadpan}
+NARRATOR: Then, in the vault, they find a fingerprint. In all that careful planning, somebody forgot to wear gloves.
+~ 0.3
+
+= match | squad_board | MEDIUM | 4.5 | ten days of files; a card from Italy; a match
+@action: experts flick through drawers of fingerprint cards; a calendar flips ten days; one card from Italy matches
+@life: busy: two experts with magnifiers, files everywhere; why: the search
+@mood: focused
+@feel: experts: focused; intends: find a match
+@angle: [squad_wide] EyeLevel, Wide: drawers of cards across the office
+@move: PushIn slowly
+@cut "a match": [card_cu] CloseUp: two prints side by side; the lines line up and glow
+@cut "Italy had sent over": [card_cu] the card's envelope with an Italian stamp
+@cut "sitting in a file": [card_cu] CloseUp: a dusty file drawer sliding shut
+@cast: experts: two, at the drawers
+@talk: NARRATOR (voice-over)
+@look: experts -> the cards
+@body: expert: freezes, then lifts one card on "match"
+@motion: experts: Still (hands flick cards)
+@sound: cards flicking; a calendar page tearing per day
+{fact: F-ten-days}
+{payoff: italy_prints}
+NARRATOR: For ten days, experts search the files. At last they find a match, in the fingerprints Italy had sent over months before. Those prints had been sitting in a file all along.
+~ 0.3
+
+= hotel | hotel | WIDE | 4 | Whites Hotel, Bayswater: plain-clothes officers watching from parked cars
+@action: plain-clothes officers in parked cars watch the hotel; one lowers a newspaper
+@life: some: the doorman, a guest with luggage, pigeons on the railings; why: the trail leads here
+@mood: tense
+@feel: officers: focused; intends: find Viccei
+@angle: [hotel_wide] EyeLevel, Wide: the white hotel front across the road
+@move: PushIn slowly on the hotel door
+@cut "Five teams": [board_cu] CloseUp: a web of string on the board, five colours
+@cut "The trail leads": [hotel_wide] a newspaper lowering in a parked car's window
+@cast: officers: in two parked cars, screen left; doorman: at the hotel door
+@talk: NARRATOR (voice-over)
+@look: officers -> the hotel door
+@motion: officers: Still; doorman: Still
+@sound: a car window winding down
+{why: the trail leads to his hotel}
+{fact: F-hotel}
+NARRATOR: The print belongs to Valerio Viccei, the customer from Italy. Five teams start tracing everyone he knows in London. The trail leads them to Whites Hotel, in Bayswater.
+~ 0.3
+
+= ferrari | hotel | MEDIUM | 4 | a new black Ferrari gleams at the kerb; Viccei pats its roof
+@action: Viccei walks round a gleaming black Ferrari and pats its roof
+@life: quiet: a passer-by stopping to stare at the car; why: the car is the subject
+@mood: amused
+@feel: viccei: proud; intends: keep the car
+@angle: [ferrari_low] LowAngle, Medium on the car
+@move: Glide round the car
+@cut "eighty-five thousand pounds": [tag_cu] CloseUp: a price tag on the wing mirror: £85,000
+@cut "Fugitives usually": [hotel_wide] Wide: the whole street turning to look at the car
+@cut "That's two average homes": [desk_top] two little paper houses next to a paper Ferrari
+@cut "A man on the run": [ferrari_low] the Ferrari gleaming at the kerb
+@cast: viccei: beside the car, screen right; passer-by: on the pavement
+@talk: NARRATOR (voice-over)
+@look: viccei -> the car
+@body: viccei: pats the roof on "Ferrari"
+@motion: viccei: Walks (round the car)
+@sound: a hand patting a car roof
+{fact: F-ferrari}
+{persona: notices what things cost}
+{joke: understatement}
+{fact: F-house1987}
+NARRATOR: And then there's the Ferrari. Viccei has bought himself a new black one, for eighty-five thousand pounds. That's two average homes, on wheels.
+NARRATOR: A man on the run, in a Ferrari. Fugitives usually try not to be noticed. This one is hard to miss.
+~ 0.3
+
+= colombia | map | INSERT | 4.5 | the map: a plane icon waiting in London; a car icon on a ship; a calendar ticking a week
+@action: a little plane waits on London with its engines running; a calendar flips seven days while a tiny Ferrari is crated
+@life: none; why: a map graphic
+@mood: amused
+@angle: [map_world] TopDown: London, and a dotted line to Colombia
+@move: Glide along the dotted line, then back to London
+@cut "But he waits": [map_london] CloseUp: the calendar flipping seven pages beside the crated car
+@cut "shipped out there": [map_world] the crate with the car icon
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: seven calendar flips; a plane engine idling
+{fact: F-colombia}
+{joke: irony}
+{persona: dry about a bad deal}
+{echo_ok: car}
+NARRATOR: He has a way out planned: a flight to Colombia. But he waits a whole week. Why? To have the car shipped out there too.
+~ 0.3
+
+= rammed | hotel | MEDIUM | 4 | the Ferrari pulls out; a police car rams it to a stop
+@action: the Ferrari pulls away from the kerb; a police car swerves in and rams its front wing; the Ferrari stops
+@life: none; why: the street freezes
+@mood: shocked
+@feel: viccei: shocked; intends: get away
+@feel: officers: determined; intends: stop him
+@angle: [hotel_road] HighAngle, Medium over the road
+@move: Hold, a small shake on the impact
+@cut "police ram the Ferrari": [impact_cu] CloseUp: the bumpers meet, the Ferrari's wing crumples
+@cut "Inside it": [boot_cu] CloseUp: a bag on the passenger seat, necklaces spilling out
+@cut "He's charged": [squad_int] Medium: a charge sheet slid across a table, ROBBERY and FIREARMS typed on it
+@cast: viccei: in the driver's seat; officers: in the police car, then out of it
+@talk: NARRATOR (voice-over)
+@look: officers -> the Ferrari
+@body: viccei: hands up from the wheel after the impact
+@motion: Ferrari: drives, stops; police car: drives in
+@state: Ferrari: dented; viccei: caught
+@sound: one crunch on the visible impact; tyres
+{fact: F-aug}
+{fact: F-rammed}
+{fact: F-charges}
+NARRATOR: In August, as he tries to drive away, police ram the Ferrari. Inside it, they find two million pounds' worth of jewellery. He's charged with robbery, and with possessing firearms with intent.
+~ 0.4
+
+= haul | squad_board | MEDIUM | 4.5 | a detective lays part of the haul out on a table for the cameras: cash, a necklace, a pistol
+@action: a detective lays out bundles of cash, a sparkling necklace and a pistol on a table; press flashbulbs pop
+@life: busy: photographers with flashbulbs, a detective holding up the necklace; why: the police show what they've found
+@mood: proud
+@feel: detective: proud; intends: show the haul
+@angle: [table_mid] EyeLevel, Medium on the table
+@move: PushIn slowly
+@cut "eight hundred and fifty": [cash_cu] CloseUp: bundles of banknotes stacked high
+@cut "a necklace": [necklace_cu] CloseUp: the necklace lifted to the light
+@cut "a Beretta pistol": [pistol_cu] CloseUp: the pistol in an evidence bag
+@cast: detective: behind the table, centre; photographers: left and right
+@talk: NARRATOR (voice-over)
+@look: photographers -> the table
+@body: detective: lifts the necklace on "necklace"
+@motion: photographers: Still (flashes)
+@sound: a flashbulb pop per visible flash
+{fact: F-display}
+{persona: counts the money}
+NARRATOR: Police later put part of the haul on show for the cameras. On the table are eight hundred and fifty thousand pounds in cash and a necklace worth a million. Next to them lies a Beretta pistol used in the raid.
+~ 0.3
+
+= game | squad_int | MEDIUM | 4 | the interview room: Viccei across the table, calm, almost smiling
+@action: Viccei sits back in the interview room chair, relaxed; a detective writes
+@life: none; why: a quiet room
+@mood: calm (AgainstTheMood: he has just lost)
+@feel: viccei: calm; intends: lose with style
+@feel: detective: focused; intends: take it down
+@angle: [int_mid] EyeLevel, Medium across the table
+@move: PushIn slowly on Viccei
+@cut "It's only a game": [quote_card] a typed card fades up over the scene with the quoted words, credited THE TIMES
+@cast: viccei: seated, screen right; detective: seated, screen left, writing
+@talk: NARRATOR (voice-over)
+@look: viccei -> the detective
+@body: viccei: spreads his hands on "game"
+@motion: all: Still
+@sound: a pen on paper
+{fact: F-game}
+{tense_ok: reported speech}
+NARRATOR: According to The Times, he told the Flying Squad: "It's only a game. You have won." Even under arrest, he keeps the charm.
+~ 0.4
+
+= paid | desk | INSERT | 4.5 | envelopes of cash on the desk: a few fat ones marked PAID, a big sack marked LATER
+@action: a few fat envelopes slide out to the edge of the desk; a large sack stays behind with a label: LATER
+@life: none; why: a prop graphic
+@mood: amused
+@angle: [desk_top] TopDown
+@move: PushIn on the LATER label
+@cut "a hundred thousand each": [desk_top] each envelope gets a £100,000 stamp
+@cut "Later never came": [sack_cu] CloseUp: the LATER label, curling at the edge
+@cut "For an average full-time worker": [desk_top] a pay packet multiplying into ten
+@cut "The rest was to be": [sack_cu] a sack labelled LATER
+@cut "nearly ten years": [desk_top] ten little pay packets in a row
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: envelopes sliding; a stamp
+{fact: F-100k}
+{joke: deadpan}
+{fact: F-wage1987}
+NARRATOR: He had paid the key members of his gang a hundred thousand each. For an average full-time worker, that's nearly ten years' pay. The rest was to be shared out later. Later never came.
+~ 0.3
+
+= brixton | squad_int | MEDIUM | 5 | a prison room turned into an Italian courtroom: judges in robes, an Italian flag, Viccei behind a table
+@action: Italian judges in robes file into a bare prison room; an Italian flag is set up; Viccei sits facing them
+@life: some: lawyers with files, a prison officer at the door; why: an Italian trial inside a London prison
+@mood: serious
+@feel: viccei: calm; intends: be cleared
+@feel: judges: serious; intends: try the case
+@angle: [prison_room] EyeLevel, Wide: the bare room, the little Italian flag
+@move: PushIn slowly
+@cut "set up a court": [flag_cu] CloseUp: the Italian flag on its stand, a prison window behind
+@cut "a 1974 plot": [desk_top] TopDown: a 1974 newspaper with a railway express on it
+@cut "That court acquitted him": [prison_room] the judges rising; Viccei nodding
+@cut "Italian judges and lawyers": [prison_room] judges in robes arriving with briefcases
+@cut "They tried him": [prison_room] Viccei standing to face the bench
+@cast: viccei: seated, screen right; judges: three, behind a table, screen left; prison officer: at the door
+@talk: NARRATOR (voice-over)
+@look: viccei -> the judges
+@motion: all: Still
+@sound: chairs scraping
+{fact: F-brixton}
+{past_ok: told as backstory}
+NARRATOR: Meanwhile, his Italian past caught up with him. While he was on remand, Italian judges and lawyers flew to London and set up a court inside Brixton prison. They tried him over a 1974 plot to blow up a railway express. That court acquitted him.
+~ 0.4
+
+= latif_dock | squad_board | CLOSEUP | 4 | the board: Latif's WITNESS card is turned over; the back reads DEFENDANT
+@action: a detective takes Latif's photo off the WITNESS spot, turns it over, and pins it beside Viccei's
+@life: none; why: the turn
+@mood: grim
+@feel: detective: grim; intends: correct the board
+@angle: [board_cu] CloseUp on the board
+@move: PushIn on the two photos side by side
+@cut "the helpful owner": [board_cu] the gold star falls off Latif's photo
+@cut "The model of co-operation": [board_cu] the card fully turned: DEFENDANT
+@cut "the reports don't say": [desk_top] TopDown: a newspaper report with a blank, torn-out column
+@cut "standing in the dock": [dock_cu] CloseUp: Latif in the dock next to Viccei
+@cut "Now each of them": [bailey] Wide: the empty courtroom, two chairs in the dock
+@cut "Which one was true": [dock_cu] Viccei and Latif, side by side, not looking at each other
+@cast: detective: a hand only
+@talk: NARRATOR (voice-over)
+@body: hand: turns the card on "helpful"
+@sound: a pin pulled; a pin pushed in
+{fact: F-latif}
+{fact: F-trial}
+{joke: reveal}
+{echo_ok: owner}
+{question: truth: Which story was true?}
+NARRATOR: The reports don't say how the police came to doubt the helpful owner. But by the time the case came to trial, he was standing in the dock beside Viccei. The model of co-operation had become a defendant. Now each of them would tell a jury his own story. Which one was true?
+~ 1.0
+
+# CHAPTER: Act VI · A Strange Story
+
+= bailey | bailey | WIDE | 4 | the Old Bailey: Viccei and Latif in the dock; a court calendar flipping forty-six days
+@action: the court calendar flips day after day while the two men sit in the dock
+@life: busy: counsel, jury, a full gallery, the sketch artist; why: the trial is the subject
+@mood: serious
+@feel: viccei: smug; intends: charm the jury
+@feel: latif: worried; intends: be believed
+@angle: [bailey_wide] EyeLevel, Wide: the jury left, the dock right
+@move: PushIn slowly on the dock
+@cut "forty-six days": [calendar_cu] CloseUp: the calendar flipping fast
+@cut "Viccei denies": [dock_cu] CloseUp: Viccei in the dock, standing straight
+@cast: viccei: dock, left of the pair; latif: dock, right of the pair; judge; jury; gallery
+@talk: NARRATOR (voice-over)
+@look: viccei -> the jury; latif -> the floor
+@motion: all: Still
+@sound: calendar pages flicking
+{why: the trial}
+{fact: F-trial}
+{fact: F-defence}
+NARRATOR: At the Old Bailey, London's main criminal courthouse, the trial lasts forty-six days. Viccei denies the charges, and he tells the jury a strange story.
+~ 0.3
+
+= defence | bailey | MEDIUM | 5 | Viccei in the witness box, his hands telling the story; the jury unconvinced
+@action: Viccei speaks from the witness box with big gestures; a juror raises an eyebrow
+@life: quiet: the sketch artist drawing fast; why: all eyes on the witness
+@mood: suspicious
+@feel: viccei: charming; intends: win the jury
+@feel: jury: suspicious; intends: decide
+@angle: [witness_box] Medium on the witness box
+@move: PushIn slowly
+@cut "They showed him maps": [map_plan] TopDown: a floor plan and a typed sheet, GUARDS: IN THE EVENT OF A ROBBERY
+@cut "He found it fascinating": [witness_box] Viccei with a hand on his heart
+@cut "a former soldier": [desk_top] two silhouette cards, SOLDIER and BUSINESSMAN, with question marks
+@cast: viccei: in the witness box; jury: left
+@talk: NARRATOR (voice-over)
+@look: viccei -> the jury; jury -> viccei
+@body: viccei: spreads his hands on "everyone"
+@motion: all: Still (Viccei gestures)
+@sound: a pencil scratching in the gallery
+{fact: F-defence}
+{past_ok: his evidence, reported}
+{joke: irony}
+NARRATOR: Two men, he said, had hired him to lead the job: a former soldier and a businessman. They showed him maps of the centre, and the guards' instructions for a robbery. He found it fascinating, he said. It looked like a joke.
+~ 0.3
+
+= defence2 | bailey | MEDIUM | 4.5 | the floor plan prop: every staff card flips to IN ON IT; insurance forms flutter down; a juror's raised eyebrow
+@action: on a floor-plan graphic every staff card flips to IN ON IT; insurance claim forms flutter down; a juror raises one eyebrow
+@life: quiet: the jury watching; why: the witness's story, pictured
+@mood: suspicious
+@feel: jury: suspicious; intends: decide
+@angle: [desk_top] TopDown: the floor plan with staff cards
+@move: PushIn slowly
+@cut "Everyone who worked": [desk_top] the staff cards flip one by one: IN ON IT
+@cut "inflated insurance claims": [desk_top] claim forms flutter down, each figure bigger than the last
+@cut "He'd been promised": [desk_top] a pie chart with one third shaded
+@cut "a hundred per cent": [juror_cu] CloseUp: a juror's raised eyebrow
+@cast: jury: one juror in close-up
+@talk: NARRATOR (voice-over)
+@look: juror -> the witness box
+@body: juror: raises an eyebrow on "hundred"
+@motion: all: Still
+@sound: papers fluttering
+{fact: F-defence}
+{past_ok: his evidence, reported}
+{tense_ok: reported speech}
+{joke: irony}
+NARRATOR: Everyone who worked at the centre, he said, was in on it. The box holders would make inflated insurance claims, and everyone would be happy. He'd been promised a third. And the chances of success, he'd assured them, were a hundred per cent.
+~ 0.3
+
+= confessed | bailey | MEDIUM | 4 | Viccei in the witness box, shrugging; a stack of five small bank-raid files on the counsel's table
+@action: counsel taps a stack of five thin files; Viccei shrugs and spreads his hands
+@life: quiet: the jury watching; why: the witness under cross-examination
+@mood: amused
+@feel: viccei: smug; intends: explain away his confession
+@angle: [witness_box] Medium on the witness box
+@move: Hold
+@cut "five bank raids": [files_cu] CloseUp: five thin files, each stamped with a London bank's name blurred out
+@cut "a pack of lies": [witness_box] Viccei's open-handed shrug
+@cut "In court, he said": [witness_box] Viccei turning to the jury
+@cut "He had told police": [squad_int] Medium: the interview room, a detective writing fast
+@cut "Then which part": [files_cu] two files side by side, CONFESSION and DENIAL
+@cut "The jury would": [jury_box] the jury, twelve paper faces, watching
+@cast: viccei: in the witness box; counsel: at the table, screen left
+@talk: NARRATOR (voice-over)
+@look: viccei -> counsel
+@body: viccei: shrugs on "lies"
+@motion: all: Still
+@sound: a file tapped on wood
+{fact: F-pack-of-lies}
+{past_ok: his evidence, reported}
+{tense_ok: reported speech}
+{joke: absurd}
+NARRATOR: After his arrest, he had also confessed to five bank raids in London. In court, he said it was only a way to get himself sent back to Italy. He had told police, in his words, "a pack of lies".
+NARRATOR: Then which part was the lie? The jury would have to decide.
+~ 0.3
+
+= latif_def | bailey | MEDIUM | 4 | Latif's barrister on his feet, pointing at Viccei; Viccei shaking his head
+@action: a barrister points across the court at Viccei; Viccei shakes his head
+@life: quiet: the gallery leaning forward; why: the two defendants blame each other
+@mood: tense
+@feel: latif: scared; intends: be seen as a victim
+@feel: viccei: annoyed; intends: deny it
+@angle: [bailey_wide] EyeLevel, Wide: the barrister left, the dock right
+@move: Hold
+@cut "held a gun": [desk_top] TopDown: a sketch-artist drawing of a living room, the barrister's words in a caption, no figures
+@cut "Viccei denied it": [dock_cu] CloseUp: Viccei shaking his head
+@cut "not his style": [dock_cu] Viccei straightening his tie
+@cast: barrister: standing, screen left; latif, viccei: in the dock, screen right
+@talk: NARRATOR (voice-over)
+@look: barrister -> viccei
+@body: barrister: points on "gun"
+@motion: all: Still
+@sound: a murmur in the gallery
+{fact: F-latif-defence}
+{past_ok: the evidence, reported}
+{tense_ok: reported speech}
+{joke: deadpan}
+NARRATOR: Latif's barrister told a different story. He said Viccei had held a gun to Latif's head in Latif's own home, and threatened his family. Viccei denied it. That, he said, was not his style.
+~ 0.3
+
+= witness | bailey | MEDIUM | 4 | the witness box: a figure with his back to us takes the oath; heads in the dock turn
+@action: a defendant leaves the dock and walks to the witness box; the dock watches him go
+@life: quiet: the gallery leaning in; why: a turn in the trial
+@mood: tense
+@feel: dock: angry; intends: stare him down
+@angle: [bailey_wide] EyeLevel, Wide: the dock right, the witness box left
+@move: Follow the figure from the dock to the witness box
+@cut "gave evidence": [witness_box] Medium: the figure, face turned away, hand raised for the oath
+@cut "A week before his": [witness_box] the same figure from behind, a plaster on his nose seen in profile (no injury shown)
+@cut "He got five years": [card_cu] a card stamped 5 YEARS
+@cut "He came to court": [witness_box] the figure in profile, a plaster on his nose
+@cut "The night before": [witness_box] the figure in profile, a plaster on his nose
+@cut "another prisoner threatened": [desk_top] TopDown: a prison corridor plan, two small figures passing
+@cast: witness: unnamed, back to camera; dock: viccei, latif, two shadowed figures
+@talk: NARRATOR (voice-over)
+@look: dock -> the witness
+@motion: witness: Walks (right to left)
+@sound: footsteps on the wooden floor
+{fact: F-crown-witness}
+{fact: F-mann-job}
+{fact: F-attack}
+{fact: F-handlers}
+{serious}
+{past_ok: the trial, reported}
+NARRATOR: One of the defendants, an insurance company associate, changed sides and gave evidence for the prosecution. He got five years. A week before his sentencing, another prisoner threatened him. The night before, that prisoner attacked him in Wandsworth prison. He came to court with a plaster on his nose.
+~ 0.3
+
+= verdict | bailey | MEDIUM | 4 | the jury foreman stands; four figures in the dock; GUILTY
+@action: the foreman stands; the word GUILTY appears four times over the dock
+@life: busy: the whole court still; why: the verdict
+@mood: serious
+@feel: viccei: calm; intends: show nothing
+@feel: latif: shocked; intends: hold on to the rail
+@angle: [jury_box] Medium on the foreman standing
+@move: Hold
+@cut "four men": [dock_cu] CloseUp on the dock: four figures, two named, two faces in shadow
+@cut "neither does Latif's story": [dock_cu] CloseUp: Latif gripping the rail
+@cut "On the thirtieth": [jury_box] the foreman unfolding a slip of paper
+@cast: foreman: standing in the jury box; dock: viccei, latif, two unnamed men (faces in shadow)
+@talk: NARRATOR (voice-over)
+@look: all -> the foreman
+@body: latif: grips the dock rail on "guilty"
+@motion: all: Still
+@sound: a single gasp from the gallery
+{fact: F-four}
+{persona: dry}
+{fact: F-trial}
+{answer: truth}
+NARRATOR: Did the jury believe either of them?
+NARRATOR: The charm doesn't work on the jury, and neither does Latif's story. On the thirtieth of January 1989, four men were found guilty, Viccei and Latif among them.
+~ 0.4
+
+= sentences | bailey | MEDIUM | 4.5 | sentence cards stamp onto the dock: 22 YEARS, 18 YEARS, 16 YEARS
+@action: sentence numbers stamp onto the dock rail in front of each man
+@life: quiet: the court clerk writing; why: the sentences
+@mood: grim
+@feel: viccei: grim; intends: show nothing
+@feel: latif: sad; intends: take it in
+@angle: [dock_cu] CloseUp on the dock
+@move: PushIn on each card in turn
+@cut "Parvez Latif, the owner": [latif_cu] CloseUp: Latif, eyes down, the 18 card in front of him
+@cut "The fake security guard": [dock_cu] the third figure, face in shadow, the 16 card
+@cast: viccei: dock left; latif: next to him; fake guard: third, face in shadow
+@talk: NARRATOR (voice-over)
+@body: latif: lowers his head on "eighteen"
+@motion: all: Still
+@sound: one stamp per card
+{fact: F-viccei-22}
+{fact: F-latif-convicted}
+{fact: F-fake-guard}
+NARRATOR: Valerio Viccei is jailed for twenty-two years. Parvez Latif, the owner, gets eighteen. The fake security guard, sixteen.
+~ 0.4
+
+= charm | bailey | MEDIUM | 4.5 | the judge looking down at Viccei; Viccei almost bowing
+@action: the judge speaks; Viccei gives a small bow; the judge's face doesn't move
+@life: quiet: the sketch artist; why: the judge's words
+@mood: serious
+@feel: judge: stern; intends: name the danger
+@feel: viccei: smug; intends: take the compliment
+@angle: [judge_low] LowAngle, Medium on the judge
+@move: PushIn slowly
+@cut "a man of charm": [dock_cu] CloseUp: Viccei's small bow
+@cut "a dangerous man": [judge_low] the judge, unmoved
+@cut "Those qualities": [judge_low] the judge leaning forward
+@cast: judge: on the bench; viccei: in the dock
+@talk: NARRATOR (voice-over)
+@look: judge -> viccei; viccei -> judge
+@body: viccei: bows on "charm"
+@motion: all: Still
+@sound: the court clock
+{fact: F-charm}
+{tense_ok: reported speech}
+NARRATOR: The judge told Viccei he had seen "a man of charm, courtesy and substantial ability". Those qualities, he said, served "to make you a dangerous man".
+~ 0.4
+
+= betrayal | bailey | MEDIUM | 4 | the judge turns to Latif; Latif stares at the floor
+@action: the judge turns to the second man in the dock; Latif can't meet his eyes
+@life: quiet: the gallery silent; why: the judge's words
+@mood: grim
+@feel: judge: stern; intends: name the betrayal
+@feel: latif: sad; intends: get through it
+@angle: [latif_cu] CloseUp on Latif
+@move: Hold
+@cut "betrayed his customers": [box_cu] CloseUp: a smashed box door in the vault (a memory flash)
+@cut "his own guards": [backroom_door] the back-room door from the robbery (a memory flash)
+@cut "A worse case": [judge_low] LowAngle on the judge
+@cast: judge: on the bench; latif: in the dock
+@talk: NARRATOR (voice-over)
+@look: judge -> latif; latif -> the floor
+@motion: all: Still
+@sound: none (silence)
+{fact: F-betrayal}
+{past_ok: the judge's words, reported}
+{serious}
+NARRATOR (grave): Then he turned to Latif, the owner. Latif had betrayed his customers, he said, and his own guards, who were attacked by the robbers. "A worse case of betrayal of trust will be difficult to imagine."
+~ 0.5
+
+= greed | bailey | CLOSEUP | 4 | the judge's notes: two words underlined, DOMINATED and GREED
+@action: the judge's pen underlines two words on his notes, one after the other
+@life: none; why: a close-up on the judge's reasoning
+@mood: grim
+@angle: [notes_cu] TopDown, CloseUp on the judge's notes
+@move: PushIn on the second word
+@cut "But greed": [notes_cu] the pen underlining GREED twice
+@cast: none (the judge's hand)
+@talk: NARRATOR (voice-over)
+@sound: a pen scratch
+{fact: F-greed}
+{past_ok: the judge's words, reported}
+{persona: weighs the motives like a ledger}
+NARRATOR: He accepted that Latif had been dominated by Viccei's stronger personality. But greed, he said, had played its part too.
+~ 0.4
+
+= recovered | desk | INSERT | 4 | the ledger again: RECOVERED £10.5m; the rest of the page blank
+@action: the pen writes RECOVERED: £10,500,000 under the question mark; the rest of the column stays empty
+@life: none; why: a prop graphic
+@mood: thoughtful
+@angle: [desk_top] TopDown on the ledger
+@move: PushIn on the empty space below
+@cut "The rest": [ledger_cu] CloseUp: the empty column, a long blank
+@cut "the amount recovered": [ledger_cu] the pen writing the figure
+@cut "That's about a third": [desk_top] a pie of paper, one third shaded
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a pen nib
+{fact: F-recovered}
+{fact: F-never-found}
+{persona: the money man and his ledger}
+NARRATOR: He also put the amount recovered at about ten and a half million pounds. That's about a third of the police estimate. The rest, whatever it was worth, was gone.
+~ 1.0
+
+# CHAPTER: End · The Empty Ledger
+
+= commons | commons | INSERT | 4.5 | a Hansard page; a question; a one-word answer
+@action: a Hansard page on the desk; a highlighter runs along the question, then circles the answer: No.
+@life: none; why: a prop graphic
+@mood: deadpan
+@angle: [commons_page] TopDown on the Hansard page
+@move: PushIn on the answer
+@cut "an MP asked": [commons_page] the highlighter running along the question
+@cut "The minister's answer": [commons_page] CloseUp: the word "No." circled
+@cut "It should be properly": [commons_page] the highlighter moving on along the rest of the answer
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a highlighter squeak
+{fact: F-hansard-87}
+{past_ok: the record of a debate}
+{joke: deadpan}
+NARRATOR: Five days after the robbery, an MP asked the government for an urgent review of the private security industry. The minister's answer began with one word. No. It should be properly regulated, he said, but that didn't mean a new law.
+~ 0.4
+
+= licensing | commons | INSERT | 4.5 | a Hansard page from 1989; LICENSING crossed out, SELF-REGULATION written in
+@action: on a Hansard page, the word LICENSING is struck through and SELF-REGULATION written beside it
+@life: none; why: a prop graphic
+@mood: deadpan
+@angle: [commons_page] TopDown
+@move: PushIn on the change
+@cut "In Parliament": [commons_page] the highlighter on the MP's question
+@cut "regulate itself": [commons_page] CloseUp: SELF-REGULATION written in
+@cut "It would discuss": [desk_top] a little round table of paper figures with a teapot
+@cut "an MP passed on": [commons_page] the MP's question highlighted
+@cut "The government preferred": [commons_page] the minister's reply highlighted
+@cut "Improvements to the security": [sign_insert] the polite notice again, a little faded
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a pen striking through
+{fact: F-licensing}
+{past_ok: the record of a debate}
+{joke: irony}
+{joke: callback}
+NARRATOR: The judge was worried that safe deposit centres needed no licence at all. In Parliament, an MP passed on the judge's request to license them. The government preferred the industry to regulate itself. It would discuss bringing the centres into that scheme. Improvements to the security system, then, would be voluntary.
+~ 0.4
+
+= lords | commons | INSERT | 5 | the House of Lords page: a peer's question highlighted; then a 1988 Act of Parliament on the desk
+@action: a highlighter runs along a peer's question; then a printed Act with a red ribbon, 1988, lands on the desk beside the Brink's-Mat gold bar
+@life: none; why: a prop graphic
+@mood: serious
+@angle: [commons_page] TopDown on the Lords page
+@move: PushIn on the highlighted words
+@cut "a peer went further": [commons_page] the highlighter on the peer's question
+@cut "store cocaine": [commons_page] CloseUp: the words "store cocaine" highlighted
+@cut "Money launderers": [commons_page] the next line highlighted
+@cut "The minister also pointed": [act_cu] TopDown: the 1988 Act with its red ribbon
+@cut "the same 1988 law": [desk_top] the Act lands beside the HEATHROW 1983 gold bar
+@cut "It lets courts": [act_cu] CloseUp: a net dropping over a pile of cash on the Act's cover
+@cut "He said the evidence": [commons_page] the peer's words underlined
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a highlighter squeak; the Act landing
+{fact: F-lords}
+{fact: F-cja}
+{past_ok: the record of a debate}
+NARRATOR: In the House of Lords, a peer went further. He said the evidence showed the centre had been used to store cocaine. Money launderers for the American drugs trade had used it too, he said. The minister also pointed to a new law. It was the same 1988 law that ends the Brink's-Mat story. It lets courts confiscate the proceeds of serious crime.
+~ 0.4
+
+= book | desk | INSERT | 4 | a paperback on the desk; its cover figure grows from £40m to £60m
+@action: a book slides onto the desk; on its cover, a price sticker peels off £40m to show £60m beneath
+@life: none; why: a prop graphic
+@mood: amused
+@angle: [desk_top] TopDown on the book
+@move: PushIn on the sticker
+@cut "The Robbery of the Century": [book_cu] CloseUp: the title on the cover
+@cut "sixty million": [book_cu] CloseUp: the sticker peeling to show £60m
+@cut "He published it in 1992": [cell_desk] Medium: a prison cell desk with a typewriter and a stack of pages
+@cut "In prison, Viccei wrote": [desk_top] TopDown: a stack of typed pages, the book cover on top
+@cut "In his version": [book_cu] the cover's price sticker
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a sticker peeling
+{fact: F-book}
+{fact: F-lrb}
+{fact: F-viccei-22}
+{past_ok: what came after}
+{joke: irony}
+NARRATOR: In prison, Viccei wrote a book about the robbery, and called it Knightsbridge: The Robbery of the Century. He published it in 1992, a few years into his sentence in Parkhurst. In his version, the haul grew to as much as sixty million pounds.
+~ 0.3
+
+= rome | map | INSERT | 4 | the map: a small plane flies from England to Rome under guard
+@action: a tiny plane with two guard figures in the window flies from England to Rome
+@life: none; why: a map graphic
+@mood: calm
+@angle: [map_eu] TopDown on Europe
+@move: Glide with the plane, left to right
+@cut "The transfer took": [desk_top] a calendar flipping years, 1989 to 1992
+@cut "taken from Parkhurst": [map_eu] the plane taking off from England, left to right
+@cut "fifty-seven robberies": [map_italy] CloseUp: the plane landing at Rome; the stack of 57 case files is still waiting
+@cut "and finish his sentence": [map_eu] a dotted line from England to Italy, waiting
+@cut "The Italians still": [map_italy] the stack of 57 files
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a small engine
+{fact: F-rome}
+{fact: F-parkhurst}
+{fact: F-hope-italy}
+{fact: F-viccei-57}
+{payoff: italy_files}
+{joke: deadpan}
+{past_ok: what came after}
+NARRATOR: He'd told police he hoped to go home in two or three years, and finish his sentence in Italy. The transfer took nearly four. In November 1992, he was taken from Parkhurst prison under armed guard and flown to Rome. The Italians still wanted to talk to him about those fifty-seven robberies.
+~ 0.4
+
+= italy_life | ascoli | MEDIUM | 4 | an Italian street: a small office with a publisher's nameplate; a man unlocking it in the morning
+@action: a man in a suit unlocks a small office door with a publisher's nameplate; a prison van passes at the end of the street
+@life: quiet: a scooter, swallows; why: his life back in Italy
+@mood: thoughtful
+@feel: viccei: calm; intends: start again
+@angle: [office_door] EyeLevel, Medium on the office door
+@move: PushIn slowly on the nameplate
+@cut "day release": [clock_cu] CloseUp: a wall clock, the hands sweeping from morning to night
+@cut "a publishing business": [office_door] the nameplate, a pile of books inside the window
+@cast: viccei: at the door, screen left
+@talk: NARRATOR (voice-over)
+@look: viccei -> the lock
+@motion: viccei: Still (hands)
+@sound: a key turning
+{fact: F-semiliberty}
+{past_ok: what came after}
+NARRATOR: Back in Italy, he was eventually allowed out on day release. He spent his days outside the prison, and he started a publishing business.
+~ 0.4
+
+= death | desk | INSERT | 4 | the case file on the desk is closed; a date card reads APRIL 2000
+@action: the case file closes slowly; a plain card with a date is laid on top
+@life: none; why: a quiet close
+@mood: serious
+@angle: [desk_top] TopDown on the case file
+@move: Hold
+@cut "he died": [file_cu] CloseUp: the closed file and the date card
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a file closing
+{fact: F-death}
+{fact: F-age45}
+{hold_ok: a quiet beat after a death}
+{serious}
+{past_ok: what came after}
+NARRATOR (quiet): In April 2000, still on day release, he died in a gunfight with an Italian police patrol. It happened in the province of Teramo. He was forty-five.
+~ 1.0
+
+= never_found | kb_vault | WIDE | 4.5 | the vault today: empty walls, the doors repaired; dust in the light
+@action: the vault stands empty, rows of small doors repaired and shut; dust turning in the strip light
+@life: none; why: the place is empty now
+@mood: thoughtful
+@angle: [vault_wide] EyeLevel, Wide down the aisle
+@move: PushIn slowly
+@cut "whose secrets": [box_cu] CloseUp: one small door, slightly ajar, dark inside
+@cut "or even valued": [ledger_cu] the ledger's blank column
+@cast: none
+@talk: NARRATOR (voice-over)
+@state: vault: empty
+@sound: the strip light humming
+{fact: F-never-found}
+{fact: F-bags}
+{payoff: secret_boxes}
+{echo_ok: secrets}
+NARRATOR: Back in Knightsbridge, much of what left that vault has never been found, or even valued. Nobody knows whose secrets went with it.
+~ 0.5
+
+= hatton | map | INSERT | 4.5 | the London map: a pin at Knightsbridge 1987, then a second pin at Hatton Garden 2015; the Brink's-Mat cafe pin glows
+@action: a pin drops on Knightsbridge with 1987; years flip; a second pin drops on Hatton Garden with 2015; a thread runs from it to an old Brink's-Mat pin
+@life: none; why: a map graphic, the series link
+@mood: thoughtful
+@angle: [map_london] TopDown on a map of central London
+@move: Glide from the first pin to the second
+@cut "Hatton Garden": [map_london] the second pin drops
+@cut "Brian Reader": [map_london] the thread to the 1983 Heathrow pin glows
+@cut "Vaults full of secrets": [map_london] both pins glowing side by side
+@cut "In 2015": [map_london] years flipping on a counter, 1987 to 2015
+@cut "One of the men convicted": [desk_top] a 2015 newspaper slides in next to the Brink's-Mat file
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: two pins dropping
+{fact: F-hatton}
+{past_ok: what came after}
+{persona: keeps the series ledger}
+NARRATOR: Safe deposit vaults didn't stop being a target. In 2015, burglars emptied boxes at a vault in Hatton Garden, London's jewellery quarter. One of the men convicted was Brian Reader, who had once handled the Brink's-Mat gold. Vaults full of secrets never stop tempting thieves.
+~ 0.4
+
+= door_again | kb_street | MEDIUM | 4.5 | the opening frame again: the quiet Sunday street opposite Harrods, the notice on the door
+@action: the same shot as the opening; the notice on the glass; the shoppers walk past; this time the camera stays on the door
+@life: quiet: a taxi passing, shoppers at Harrods' windows; why: the ending returns to the opening image
+@mood: thoughtful
+@angle: [street_wide] EyeLevel, Wide across the road, exactly the opening framing
+@move: PushIn slowly toward the door, further than in the opening
+@cut "a polite notice": [sign_insert] Insert: the notice, the tape curling at one corner
+@cut "Behind it": [door_cu] CloseUp: the door handle; behind the glass, hammers swinging in the dark
+@cut "Shoppers at Harrods": [street_wide] the shoppers, backs to the centre
+@cut "Go back to that Sunday": [street_wide] the same wide shot as the opening
+@cast: none (shoppers only, unnamed)
+@talk: NARRATOR (voice-over)
+@sound: a taxi passing
+{persona: closes the file where it opened}
+{joke: callback}
+NARRATOR: Go back to that Sunday in July. Shoppers at Harrods' windows, a taxi going by, and a polite notice on the glass that nobody looks at twice. Behind it, the owner is helping to empty his own vault.
+~ 0.4
+
+= answer | kb_street | WIDE | 5 | the street opposite Harrods again; the notice on the glass door, as in the opening
+@action: the same frame as the opening: the quiet street, the notice taped to the door; a breeze lifts one corner
+@life: quiet: a taxi passing; why: the callback
+@mood: amused
+@angle: [street_wide] EyeLevel, Wide, the opening frame
+@move: PushIn slowly to the notice
+@cut "You become a customer": [door_in] the polished shoes stepping in, as in the opening
+@cut "You find an owner": [office_mid] Latif among the bills (a flash)
+@cut "You tape up": [sign_insert] the notice
+@cut "remember your gloves": [box_cu] the fingerprint glowing on the box door
+@cut "Forget the tunnel": [cutaway_cu] the Baker Street tunnel drawing, crossed out
+@cut "The most secure building": [ad_cu] the advert on the window, MOST SECURE BUILDING IN THE WORLD
+@cut "How do you rob": [street_wide] Wide: the opening frame of the street
+@cut "it turns out": [latif_cu] Latif's photo, the gold star falling off
+@cut "If you rent a box": [box_cu] a little box key turning in a hand
+@cut "Who's on the inside": [door_in] the front door from inside, slowly swinging shut
+@cast: none (a taxi passing)
+@talk: NARRATOR (voice-over)
+@sound: a taxi passing
+{answer: walk_in}
+{payoff: tunnel}
+{joke: callback}
+{echo_ok: security}
+NARRATOR: How do you rob a London vault without breaking in? Forget the tunnel. You become a customer. You find an owner who needs the money. You tape up a polite sign about improving the security. And then, ideally, you remember your gloves.
+~ 0.4
+{persona: closes the books}
+{payoff: most_secure}
+NARRATOR: The most secure building in the world, it turns out, is only as secure as its owner.
+NARRATOR: If you rent a box somewhere, here's a question worth asking. Who's on the inside?
+~ 0.6
+
+= endcard | desk | INSERT | 4 | a new case file slides in, its label still blank
+@action: a new case file slides onto the desk, its label blank
+@life: none; why: end card
+@mood: mischievous
+@angle: [desk_top] TopDown: a fresh case file
+@move: PushIn on the file
+@hold: the end card holds for the subscribe area
+{hold_ok: the end card holds for the subscribe area}
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a file slide
+NARRATOR: That's the Knightsbridge robbery. More heists are on the way. Thanks for watching.
+~ 3.0

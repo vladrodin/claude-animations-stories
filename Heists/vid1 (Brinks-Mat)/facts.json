@@ -1,0 +1,377 @@
+{
+ "_doc": "ids used by {fact} tags in script.txt; from SOURCES.md (C court/archive, P press)",
+ "claims": [
+  {
+   "id": "F-date",
+   "claim": "Saturday 26 Nov 1983, about 06:40, Brink's-Mat warehouse, Unit 7, Heathrow International Trading Estate",
+   "status": "P (all sources); DPP 2/8538 confirms date and place",
+   "sources": "SOURCES \u00a71, DPP 2/8538"
+  },
+  {
+   "id": "F-six",
+   "claim": "Six armed robbers",
+   "status": "P",
+   "sources": "SOURCES \u00a71"
+  },
+  {
+   "id": "F-inside",
+   "claim": "Guard Anthony Black helped the gang: a copy of a key and details of the security",
+   "status": "P (his confession, per WB/Britannica); CoA: 'involved in the robbery'",
+   "sources": "SOURCES \u00a71, \u00a76 Elcombe, \u00a77"
+  },
+  {
+   "id": "F-petrol",
+   "claim": "Guards doused in petrol and threatened with a match to get the vault combinations",
+   "status": "P (guards' own press accounts); which guard varies, so unnamed",
+   "sources": "SOURCES \u00a71, \u00a77"
+  },
+  {
+   "id": "F-expected-cash",
+   "claim": "They expected cash; no figure used",
+   "status": "P",
+   "sources": "SOURCES \u00a73"
+  },
+  {
+   "id": "F-bars",
+   "claim": "Nearly 7,000 gold bars, about three tonnes, plus diamonds",
+   "status": "P",
+   "sources": "SOURCES \u00a73"
+  },
+  {
+   "id": "F-value",
+   "claim": "About \u00a326 million",
+   "status": "C (Hansard 1988); CoA 'some \u00a325m'",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-owner",
+   "claim": "Gold owned by Johnson Matthey Bankers, insured at Lloyd's",
+   "status": "P",
+   "sources": "SOURCES \u00a71"
+  },
+  {
+   "id": "F-largest",
+   "claim": "Britain's biggest robbery at the time ('crime of the century')",
+   "status": "P; Lashmar & Hobbs 2017",
+   "sources": "SOURCES \u00a77"
+  },
+  {
+   "id": "F-sister",
+   "claim": "Black's sister lived with Brian Robinson",
+   "status": "P (consistent, independent)",
+   "sources": "SOURCES \u00a77"
+  },
+  {
+   "id": "F-black-charged",
+   "claim": "Black confessed and named Robinson and McAvoy; charged 6 Dec 1983",
+   "status": "P (Britannica)",
+   "sources": "SOURCES \u00a77"
+  },
+  {
+   "id": "F-black-sentence",
+   "claim": "Black convicted of the robbery; six years, Feb 1984; gave evidence",
+   "status": "C conviction (DPP 2/8538); P sentence",
+   "sources": "SOURCES \u00a76, \u00a77"
+  },
+  {
+   "id": "F-two-25",
+   "claim": "Robinson and McAvoy convicted, Dec 1984, Old Bailey, 25 years each",
+   "status": "C conviction (DPP); P sentence",
+   "sources": "SOURCES \u00a71, \u00a76"
+  },
+  {
+   "id": "F-stamped",
+   "claim": "Bank gold bars carry marks and serial numbers, so they cannot be sold as they are",
+   "status": "P",
+   "sources": "SOURCES \u00a73, OUTLINE"
+  },
+  {
+   "id": "F-smelt-copper",
+   "claim": "The gold was smelted and mixed with copper to disguise it",
+   "status": "P",
+   "sources": "SOURCES \u00a71"
+  },
+  {
+   "id": "F-scadlynn",
+   "claim": "Scadlynn, a Bristol bullion firm; Garth Chappell convicted (10 years, \u00a3200,000 fine); co-owner John Palmer charged and cleared 1987",
+   "status": "C Chappell conviction (DPP 2/9145); P sentence, Palmer acquittal",
+   "sources": "SOURCES \u00a71, \u00a77"
+  },
+  {
+   "id": "F-bank-daily",
+   "claim": "Gold worth hundreds of thousands of pounds a day went through a high-street bank and nobody suspected",
+   "status": "C (Hansard 27 Feb 1990)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-vat-method",
+   "claim": "The gold VAT fraud of the era: charge VAT on bullion, keep it instead of paying it over",
+   "status": "C (Hansard 28 Apr 1982, Wakeham)",
+   "sources": "SOURCES \u00a77"
+  },
+  {
+   "id": "F-vat-conviction",
+   "claim": "Noye, Reader, Chappell, Constantino convicted of conspiracy to handle the gold and conspiracy to evade VAT",
+   "status": "C (DPP 2/9145)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-reader-log",
+   "claim": "Surveillance log 23 Jan 1985: Reader swaps a bag for an envelope at a cafe near Farringdon, returns to Noye's home",
+   "status": "P (peer-reviewed, Lashmar & Hobbs 2017, citing police records)",
+   "sources": "SOURCES \u00a77"
+  },
+  {
+   "id": "F-watched",
+   "claim": "Police were watching Noye's Kent house in Jan 1985",
+   "status": "P",
+   "sources": "SOURCES \u00a71"
+  },
+  {
+   "id": "F-fordham",
+   "claim": "26 Jan 1985: DC John Fordham, an undercover officer, was stabbed in the grounds of Noye's house and died",
+   "status": "C (court outcome; ECHR facts)",
+   "sources": "SOURCES \u00a71, \u00a76"
+  },
+  {
+   "id": "F-noye-acquit",
+   "claim": "Dec 1985: Noye acquitted of murder, self-defence",
+   "status": "C (Noye v UK)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-bars-found",
+   "claim": "Eleven gold bars found at Noye's home",
+   "status": "P",
+   "sources": "SOURCES \u00a71"
+  },
+  {
+   "id": "F-noye-1986",
+   "claim": "1986: Noye 14 years for conspiracy to handle; Reader 8 years",
+   "status": "C (Noye v UK, DPP); P Reader sentence (Lashmar & Hobbs)",
+   "sources": "SOURCES \u00a76, \u00a77"
+  },
+  {
+   "id": "F-burton",
+   "claim": "Gordon Parry paid about \u00a32.7m in cash into a Zurich account code-named 'Burton'",
+   "status": "C (CoA Elcombe 1987)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-relton-admit",
+   "claim": "Solicitor Michael Relton admitted the Burton money was the proceeds of the gold",
+   "status": "C (CoA Elcombe)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-cyclops",
+   "claim": "Cyclops Wharf bought Jan 1986 for \u00a32.7m, sold to Chrysalis Jul 1986 for \u00a34.25m",
+   "status": "C (CoA Elcombe)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-freeze",
+   "claim": "Writ 10 Dec 1986 against 11 defendants; assets frozen; upheld 1987",
+   "status": "C (CoA Elcombe)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-taskforce",
+   "claim": "The Met set up a special task force to follow the laundered money",
+   "status": "C (Hansard 4 Nov 1986)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-laundering",
+   "claim": "Laundering convictions 1988-92: Relton 12 years (1988), Parry 10 (1992), and others",
+   "status": "C convictions (DPP 2/12035); P sentences",
+   "sources": "SOURCES \u00a71, \u00a76"
+  },
+  {
+   "id": "F-abroad",
+   "claim": "Some went into hiding abroad and 'there was nothing we could do'",
+   "status": "C (Hansard 3 Feb 1995)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-missing",
+   "claim": "Much of the gold was never recovered; estimates vary",
+   "status": "P (range)",
+   "sources": "SOURCES \u00a71, \u00a73"
+  },
+  {
+   "id": "F-jewellery",
+   "claim": "It is often said much of it ended up in jewellery",
+   "status": "P soft; said as 'people say'",
+   "sources": "SOURCES \u00a71"
+  },
+  {
+   "id": "F-curse",
+   "claim": "The press called it 'the curse of Brink's-Mat'; police put the deaths down to feuds",
+   "status": "P; no names, no links",
+   "sources": "SOURCES \u00a73"
+  },
+  {
+   "id": "F-parliament-1988",
+   "claim": "14 Jun 1988, Private Security debate: 'In the Brinks-Mat robbery, \u00a326 million of bullion was knocked off.' (Bruce George MP)",
+   "status": "C (Hansard)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-drugs",
+   "claim": "The Brink's-Mat task force helped seize \u00a332.5m of drug assets in the US (Hansard, 2 May 1989)",
+   "status": "C (Hansard)",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-noye-later",
+   "claim": "Noye released 1994; Stephen Cameron killed in an M25 road-rage stabbing 1996; Noye convicted of his murder 14 Apr 2000, life",
+   "status": "C conviction (Noye v UK); P release year and 1996 details",
+   "sources": "SOURCES \u00a71, \u00a76"
+  },
+  {
+   "id": "F-elcombe-law",
+   "claim": "Brink's-Mat Ltd v Elcombe [1988] 1 WLR 1350 is a leading English case on full and frank disclosure when applying for a freezing (Mareva) injunction",
+   "status": "C (the judgment); its standing as a leading case is common legal knowledge; confirm with a textbook citation",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-fordham-age",
+   "claim": "DC John Fordham was 45; he and a colleague were in the garden; he left a widow; a memorial was unveiled at West Kingsdown, 1 Sep 1987",
+   "status": "P, checked: Police Memorial Trust page (age, colleague, memorial); widow: 'Justice not done, says widow', The Press (NZ), 14 Dec 1985 (headline only; page blocked). Number of children NOT confirmed, so not used",
+   "sources": "press; not yet in SOURCES"
+  },
+  {
+   "id": "F-jv",
+   "claim": "Brink's-Mat was a joint venture between the US security firm Brink's and the British firm MAT Transport",
+   "status": "P (Wikipedia, CBC)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-fix",
+   "claim": "Johnson Matthey Bankers was one of five members of the London gold fixing; membership by invitation",
+   "status": "C-adjacent: Hansard 23 Oct 1984 ('other members of the London gold market'); P: Spectator 13 Oct 1984 ('club of five', invitation only); twice-daily fix = general knowledge",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-fareast",
+   "claim": "The gold was reportedly due to be flown to the Far East",
+   "status": "P (BBC-era report quoted by CBC/Macau Daily Times); said as 'according to reports'",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-hood-gun",
+   "claim": "Guard Michael Scouse later said (Channel 5 documentary, via the Mirror) he was hooded, soaked in petrol and had a gun pressed to his ear",
+   "status": "P (his own on-camera account); named only as the one who told it",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-forgot",
+   "claim": "One guard reportedly could not remember his half of the combination from nerves",
+   "status": "P (Mail, others); said as 'the way the story is usually told'",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-christmas",
+   "claim": "A robber reportedly called 'Merry Christmas' to the guards as the gang left",
+   "status": "P (MailOnline, History Hit); said as 'according to several accounts'",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-window",
+   "claim": "The robbery took place between about 06:30 and 08:15",
+   "status": "P (BBC report quoted by CBC)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-jmb-rescue",
+   "claim": "Crisis meeting Sun 30 Sep 1984 with the Governor; Bank of England acquired JMB for \u00a31 on 1 Oct 1984; failure would have hit the London gold market",
+   "status": "C (Hansard written answer, Lawson, 23 Oct 1984)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-jmb-cause",
+   "claim": "JMB's problems were on the commercial lending side (bad loans)",
+   "status": "C (Hansard, 23 Oct 1984)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-airport-review",
+   "claim": "The raid exposed weak security at Heathrow and prompted reviews at airports elsewhere",
+   "status": "P (CBC / encyclopedia summaries)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-cja1988",
+   "claim": "Drug Trafficking Offences Act 1986 confiscation; Criminal Justice Act 1988 Part VI extended confiscation to other indictable offences; further laundering offences followed (CJA 1993)",
+   "status": "C (the statutes, legislation.gov.uk); no causal claim made",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-docklands",
+   "claim": "The Isle of Dogs / Docklands became one of London's most valuable districts",
+   "status": "general knowledge; no figure",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-value-today",
+   "claim": "\u00a326m in 1983 = about \u00a392.2m in September 2026",
+   "status": "C-equivalent: Bank of England inflation calculator, run 12 Nov 2026",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-hatton",
+   "claim": "Two dealers interviewed in 1992 said most of the gold went through Hatton Garden",
+   "status": "P (peer-reviewed: Lashmar & Hobbs 2017, interview quote), attributed",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-reader-2016",
+   "claim": "Reader, 77, pleaded guilty to conspiracy to commit burglary (Hatton Garden, 2015); jailed 6 years 3 months at Woolwich Crown Court, March 2016",
+   "status": "P, checked (Yahoo/AOL/IBTimes reports; judiciary.uk sentencing remarks R v Collins & others)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-robbers-later",
+   "claim": "Robinson and McAvoy served their sentences and were released; McAvoy died in 2023 (reported)",
+   "status": "P (SOURCES \u00a74)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-jmb-50m",
+   "claim": "Johnson Matthey plc injected an additional \u00a350m capital into JMB",
+   "status": "C (Hansard, 23 Oct 1984)",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-kathleen",
+   "claim": "Kathleen McAvoy convicted of conspiracy to handle the proceeds; she was Micky McAvoy's wife",
+   "status": "C conviction (DPP 2/12035); P relationship",
+   "sources": "SOURCES \u00a76"
+  },
+  {
+   "id": "F-costa",
+   "claim": "British fugitives on the Spanish coast; press nickname 'Costa del Crime' (the UK-Spain extradition gap of the late 1970s-1985)",
+   "status": "general knowledge / P; no Brink's-Mat individual named",
+   "sources": "SOURCES \u00a78"
+  },
+  {
+   "id": "F-third-acquitted",
+   "claim": "A third man tried with Robinson and McAvoy in 1984 was acquitted (never named or shown)",
+   "status": "P (consistent)",
+   "sources": "SOURCES \u00a77"
+  },
+  {
+   "id": "F-platinum",
+   "claim": "The haul included platinum; a dealer interviewed in 1992 said some platinum bars were so big they had to be cut up before smelting",
+   "status": "P (SOURCES \u00a71 haul; Lashmar & Hobbs 2017 interview quote, attributed)",
+   "sources": "SOURCES \u00a77"
+  },
+  {
+   "id": "F-knightsbridge-tease",
+   "claim": "Knightsbridge Safe Deposit Centre, 12 Jul 1987: Valerio Viccei and an accomplice came in asking to rent a box, then subdued the staff",
+   "status": "P (Wikipedia, several secondary sources); tease only",
+   "sources": "SOURCES \u00a79"
+  }
+ ]
+}

@@ -1,0 +1,214 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Hand;src:url(../../../../toolkit/fonts/ComicNeue-Bold.ttf)}html,body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+// Brink's-Mat look test v2 (14 Nov 2026): Paper Billions-style flat vector, drawn entirely in code.
+// draw(t) renders the frame at time t (seconds). Timing comes from window.T (word times injected by render.py).
+const C = document.getElementById('c'), X = C.getContext('2d'), W = 1280, H = 720;
+const INK = '#1b1c26';
+const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const lerp = (a, b, u) => a + (b - a) * u;
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function fillStroke(f, lw = 3) { X.fillStyle = f; X.fill(); X.lineWidth = lw; X.strokeStyle = INK; X.stroke(); }
+function glow(x, y, r, col, a) {            // soft lamp pool, added light
+  const g = X.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, col.replace('A', a)); g.addColorStop(1, col.replace('A', 0));
+  X.save(); X.globalCompositeOperation = 'lighter'; X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r); X.restore();
+}
+function tag(x, y, text, u, size = 26) {     // dark name/place tag that pops in (u 0..1)
+  if (u <= 0) return; X.save(); X.translate(x, y); const s = ease(u) * (1 + 0.15 * Math.sin(Math.PI * Math.min(1, u)));
+  X.scale(s, s); X.font = `bold ${size}px Hand`; const w = X.measureText(text).width + 30;
+  rr(-w / 2, -size * 0.85, w, size * 1.7, 6); fillStroke('#20242f', 2.5);
+  X.fillStyle = '#f1e6c8'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(text, 0, 1); X.restore();
+}
+// ---------- the masked robber: round head (knit balaclava with an eye slot), small jacket, stick arms and legs ----------
+function robber(o) {
+  // o: x, y (feet), s (scale), walk (phase, 0 = standing), face (+1 right / -1 left), look (eye offset), eyes (size mult),
+  //    arms: 'down' | 'lift' (reaching down into a box) | 'torch', lean, col (jacket colour), gold (0..1 warm light on the face)
+  const s = o.s || 1, f = o.face || 1, walk = o.walk || 0;
+  X.save(); X.translate(o.x, o.y); X.scale(s, s);
+  const bob = walk ? Math.abs(Math.sin(walk)) * -5 : 0;
+  // legs: two sticks from the hip, swinging
+  const hip = -70 + bob, sw = walk ? Math.sin(walk) * 0.45 : 0;
+  X.lineCap = 'round'; X.strokeStyle = INK; X.lineWidth = 5;
+  for (const k of [1, -1]) {
+    const a = sw * k, fx = Math.sin(a) * 70, fy = hip + Math.cos(a) * 70;
+    X.beginPath(); X.moveTo(k * 9, hip); X.lineTo(k * 9 + fx, fy); X.stroke();
+    X.beginPath(); X.ellipse(k * 9 + fx + 6 * f, fy - 3, 11, 6, 0, 0, 7); fillStroke('#3a2d24', 2.5);
+  }
+  X.save(); X.rotate((o.lean || 0) * f);
+  // body: rounded jacket
+  rr(-30, hip - 78, 60, 84, 22); fillStroke(o.col || '#2c3f63', 3);
+  X.beginPath(); X.moveTo(0, hip - 74); X.lineTo(0, hip + 2); X.lineWidth = 2; X.strokeStyle = 'rgba(0,0,0,.35)'; X.stroke();
+  // arms: sticks with round mittens
+  const arm = (sx, sy, ex, ey) => { X.lineWidth = 5; X.strokeStyle = INK; X.beginPath(); X.moveTo(sx, sy); X.lineTo(ex, ey); X.stroke();
+    X.beginPath(); X.arc(ex, ey, 8.5, 0, 7); fillStroke('#5b4636', 2.5); };
+  const sh = hip - 66;
+  if (o.arms === 'lift') { const u = o.liftU || 0; arm(-22, sh, lerp(-6, 30, u) * f + 40 * f, lerp(sh + 64, sh - 6, u)); arm(22, sh, lerp(30, 64, u) * f + 20 * f, lerp(sh + 60, sh - 2, u)); }
+  else if (o.arms === 'torch') { arm(-26 * f, sh + 4, -34 * f, sh + 58); arm(24 * f, sh + 4, 56 * f, sh + 26);
+    X.save(); X.translate(56 * f, sh + 22); X.rotate(f > 0 ? -0.15 : Math.PI + 0.15); rr(-4, -8, 34, 16, 4); fillStroke('#2a2a2e', 2.5); X.restore(); }
+  else { const sway = walk ? Math.sin(walk) * 16 : Math.sin((o.t || 0) * 1.7) * 2; arm(-26, sh + 4, -34 - sway, sh + 60); arm(26, sh + 4, 34 + sway, sh + 60); }
+  // head: big knit circle, eye slot
+  const hy = hip - 78 - 62;
+  X.beginPath(); X.arc(0, hy, 64, 0, 7); fillStroke('#23232b', 3);
+  X.save(); X.beginPath(); X.arc(0, hy, 62, 0, 7); X.clip();
+  X.strokeStyle = 'rgba(255,255,255,.05)'; X.lineWidth = 3; for (let i = -60; i < 64; i += 11) { X.beginPath(); X.moveTo(i, hy - 70); X.lineTo(i + 4, hy + 70); X.stroke(); }
+  X.restore();
+  // pom-pom knot on top
+  X.beginPath(); X.arc(0, hy - 64, 9, 0, 7); fillStroke('#23232b', 2.5);
+  // eye slot (skin) with two dot eyes
+  const ex = 14 * f + (o.look || 0) * 4;
+  rr(-46 + ex * 0.4, hy - 16, 92, 30, 15); fillStroke('#e8b98f', 2.5);
+  const e = o.eyes || 1;
+  for (const k of [-1, 1]) { X.beginPath(); X.ellipse(ex + k * 19, hy - 1, 5 * e, 6.5 * e, 0, 0, 7); X.fillStyle = INK; X.fill(); }
+  if (o.gold) { X.save(); X.globalCompositeOperation = 'lighter'; const g = X.createLinearGradient(0, hy + 70, 0, hy - 50);
+    g.addColorStop(0, `rgba(255,180,40,${0.55 * o.gold})`); g.addColorStop(1, 'rgba(255,180,40,0)');
+    X.fillStyle = g; X.beginPath(); X.arc(0, hy, 64, 0, 7); X.fill(); X.restore(); }
+  X.restore(); X.restore();
+}
+// ---------- props ----------
+function greyBox(x, y, w, h, lidOpen = 0, gold = 0) {      // front-on storage box; the lid hinges at the back edge and flips up
+  const lh = 16 + Math.sin(lidOpen * Math.PI * 0.5) * h * 0.75;   // closed: a slab seen edge-on; open: the lid stands up behind the rim
+  if (gold > 0) glow(x + w / 2, y - 6, 300, 'rgba(255,185,60,A)', 0.42 * gold);
+  if (lidOpen > 0) { rr(x - 4, y - lh, w + 8, lh, 6); fillStroke('#5f6670', 3);           // the lid's underside, standing up
+    for (let i = 0; i < 6; i++) { rr(x + 12 + i * (w - 24) / 6, y - 14, (w - 24) / 6 - 6, 18, 3); fillStroke('#f4b52e', 2); } } // bars over the rim
+  rr(x, y, w, h, 6); fillStroke('#7b828c', 3);
+  if (gold > 0) { const g = X.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, `rgba(255,190,80,${0.35 * gold})`); g.addColorStop(1, 'rgba(255,190,80,0)');
+    X.fillStyle = g; rr(x, y, w, h, 6); X.fill(); }
+  rr(x + w / 2 - 22, y + h * 0.45, 44, 14, 5); fillStroke('#5c626b', 2.5);
+  if (lidOpen <= 0) { rr(x - 4, y - 16, w + 8, 16, 6); fillStroke('#8d949e', 3); }
+}
+function shelves(x, y, cols, rows, bw, bh) {               // steel shelving full of grey boxes
+  for (let r = 0; r <= rows; r++) { rr(x - 10, y + r * (bh + 24) - 8, cols * (bw + 12) + 14, 8, 2); fillStroke('#4a5260', 2); }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    rr(x + c * (bw + 12), y + r * (bh + 24) + 24 - bh + bh, bw, bh, 4); fillStroke('#7d848f', 2.5);
+    rr(x + c * (bw + 12) + bw / 2 - 10, y + r * (bh + 24) + 24 + bh * 0.4, 20, 7, 3); fillStroke('#5d636c', 2);
+  }
+  for (const k of [0, cols]) { rr(x - 14 + k * (bw + 12), y - 10, 8, rows * (bh + 24) + 30, 2); fillStroke('#3c4350', 2); }
+}
+function vaultDoor(x, y, r, open) {                         // round vault door, swung open toward camera (drawn as an ellipse)
+  X.beginPath(); X.arc(x, y, r + 14, 0, 7); fillStroke('#3d4350', 3);           // frame
+  X.beginPath(); X.arc(x, y, r, 0, 7); X.fillStyle = '#0d0f15'; X.fill();        // dark doorway
+  const sx = lerp(1, 0.28, open), dx = -lerp(0, r * 1.15, open);
+  X.save(); X.translate(x + dx, y); X.scale(sx, 1);
+  X.beginPath(); X.arc(0, 0, r, 0, 7); fillStroke('#9aa0aa', 4);
+  X.beginPath(); X.arc(0, 0, r * 0.72, 0, 7); X.lineWidth = 4; X.strokeStyle = '#6d737d'; X.stroke();
+  X.lineWidth = 6; X.strokeStyle = INK; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + open * 2; X.beginPath(); X.moveTo(0, 0); X.lineTo(Math.cos(a) * r * 0.42, Math.sin(a) * r * 0.42); X.stroke(); }
+  X.beginPath(); X.arc(0, 0, 14, 0, 7); fillStroke('#c9a24a', 3); X.restore();
+}
+// ---------- shots ----------
+function room(t, wallTop, wallCol, floorCol) {
+  X.fillStyle = wallCol; X.fillRect(0, 0, W, wallTop); X.fillStyle = floorCol; X.fillRect(0, wallTop, W, H - wallTop);
+  X.fillStyle = 'rgba(0,0,0,.35)'; X.fillRect(0, wallTop, W, 6);
+}
+function ceilingLamp(x, t, flick = 0) {
+  X.lineWidth = 3; X.strokeStyle = INK; X.beginPath(); X.moveTo(x, 0); X.lineTo(x, 70); X.stroke();
+  X.beginPath(); X.moveTo(x - 40, 100); X.lineTo(x - 18, 70); X.lineTo(x + 18, 70); X.lineTo(x + 40, 100); X.closePath(); fillStroke('#2f5545', 3);
+  const f = 1 - flick * (Math.sin(t * 37) > 0.93 ? 0.4 : 0);
+  X.save(); X.globalCompositeOperation = 'lighter'; X.beginPath(); X.moveTo(x - 38, 100); X.lineTo(x - 260, 650); X.lineTo(x + 260, 650); X.lineTo(x + 38, 100); X.closePath();
+  const g = X.createLinearGradient(0, 100, 0, 650); g.addColorStop(0, `rgba(255,214,140,${0.22 * f})`); g.addColorStop(1, 'rgba(255,214,140,0)'); X.fillStyle = g; X.fill(); X.restore();
+  glow(x, 104, 70, 'rgba(255,220,150,A)', 0.8 * f);
+}
+function shotExterior(t) {                                   // Unit 7 before dawn: drizzle, sodium lamp, a jet passing
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d1424'); g.addColorStop(1, '#1f2a3d'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // distant airport lights
+  for (let i = 0; i < 26; i++) { X.fillStyle = i % 3 ? '#e9d9a0' : '#d65a4a'; X.beginPath(); X.arc(40 + i * 48, 418 + (i % 2) * 4, 2.5, 0, 7); X.fill(); }
+  // the warehouse
+  rr(250, 230, 780, 300, 4); fillStroke('#3a4252', 3);
+  X.beginPath(); X.moveTo(240, 236); X.lineTo(640, 170); X.lineTo(1040, 236); X.closePath(); fillStroke('#2f3644', 3);
+  for (let i = 0; i < 9; i++) { rr(560 + 0, 330 + i * 22, 230, 20, 2); fillStroke('#59616f', 2); }  // roller door slats
+  rr(300, 320, 110, 70, 3); fillStroke('#e8c770', 3);                                          // the one lit window
+  glow(355, 355, 150, 'rgba(255,200,110,A)', 0.35);
+  rr(560, 258, 230, 46, 4); fillStroke('#1f3a6b', 3);
+  X.fillStyle = '#f1e6c8'; X.font = 'bold 30px Hand'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText("BRINK'S-MAT", 675, 282);
+  X.fillStyle = '#e9edf2'; X.font = 'bold 22px Hand'; X.fillText('UNIT 7', 900, 282);
+  // yard, fence, sodium lamp
+  X.fillStyle = '#151b27'; X.fillRect(0, 530, W, 190);
+  X.strokeStyle = '#2b3342'; X.lineWidth = 2; for (let i = 0; i < 40; i++) { X.beginPath(); X.moveTo(i * 34, 560); X.lineTo(i * 34 + 30, 600); X.moveTo(i * 34 + 30, 560); X.lineTo(i * 34, 600); X.stroke(); }
+  X.lineWidth = 6; X.strokeStyle = INK; X.beginPath(); X.moveTo(1120, 640); X.lineTo(1120, 300); X.lineTo(1080, 290); X.stroke();
+  rr(1050, 282, 40, 16, 6); fillStroke('#f0a040', 2.5);
+  const buzz = 0.85 + 0.15 * Math.sin(t * 50) * (Math.sin(t * 3) > 0.6 ? 1 : 0);
+  glow(1070, 300, 300, 'rgba(255,150,40,A)', 0.45 * buzz);
+  // puddle reflection
+  X.beginPath(); X.ellipse(900, 640, 120, 14, 0, 0, 7); X.fillStyle = 'rgba(255,160,60,.18)'; X.fill();
+  // the jet: crosses low on "in the morning", blinking lights
+  const pu = (t - (T.morning - 0.6)) / 3.2;
+  if (pu > 0 && pu < 1) {
+    const px = lerp(-300, W + 300, pu), py = lerp(150, 70, pu);
+    X.save(); X.translate(px, py);
+    X.beginPath(); X.ellipse(0, 0, 150, 22, 0, 0, 7); fillStroke('#c8ced8', 3);
+    X.beginPath(); X.moveTo(-20, 0); X.lineTo(-70, 70); X.lineTo(-30, 70); X.lineTo(30, 4); X.closePath(); fillStroke('#aab1bc', 3);
+    X.beginPath(); X.moveTo(-130, -4); X.lineTo(-160, -50); X.lineTo(-135, -50); X.lineTo(-100, -8); X.closePath(); fillStroke('#aab1bc', 3);
+    const bl = Math.sin(t * 9) > 0.3; if (bl) { glow(-150, -48, 30, 'rgba(255,60,60,A)', 0.9); glow(-60, 70, 26, 'rgba(255,255,255,A)', 0.9); }
+    X.restore();
+  }
+  // drizzle
+  X.strokeStyle = 'rgba(190,205,230,.35)'; X.lineWidth = 1.5;
+  for (let i = 0; i < 160; i++) { const x = (i * 97.3 + t * 60) % W, y = (i * 53.1 + t * 520) % H; X.beginPath(); X.moveTo(x, y); X.lineTo(x - 4, y + 16); X.stroke(); }
+  tag(200, 70, 'HEATHROW, LONDON', (t - T.november) / 0.35);
+  tag(200, 130, 'SAT 26 NOV 1983', (t - T.november - 0.3) / 0.35, 24);
+  tag(1090, 210, '6:40 AM', (t - T.twenty) / 0.35, 28);
+}
+function shotVault(t) {                                      // the vault, front-on: six masked men walk in left to right
+  room(t, 470, '#2a3140', '#1c212b');
+  for (let i = 0; i < 14; i++) { X.strokeStyle = 'rgba(0,0,0,.18)'; X.lineWidth = 2; X.beginPath(); X.moveTo(i * 100, 0); X.lineTo(i * 100, 470); X.stroke(); }
+  vaultDoor(150, 300, 150, 1);
+  shelves(560, 150, 6, 3, 96, 64);
+  ceilingLamp(780, t, 1);
+  const t0 = T.six - 0.2;
+  const cols = ['#2c3f63', '#3a4a3a', '#4a3a52', '#2c3f63', '#55402e', '#34495e'];
+  for (let i = 0; i < 6; i++) {
+    const stopX = 300 + i * 132, start = t0 + (5 - i) * 0.12;          // they walk in as a file, spaced, the leader first
+    const u = Math.max(0, t - start), x = Math.min(stopX, stopX - 860 + u * 330), walking = x < stopX;
+    if (x < -80) continue;
+    X.beginPath(); X.ellipse(x, 640, 50, 9, 0, 0, 7); X.fillStyle = 'rgba(0,0,0,.35)'; X.fill();
+    robber({ x, y: 640, s: 0.95, walk: walking ? u * 9 : 0, face: 1, col: cols[i], look: walking ? 1 : (i < 3 ? 1 : 0.2), t: t + i });
+  }
+  tag(1080, 70, 'SIX MEN', (t - T.six) / 0.35, 28);
+}
+function shotShelves(t) {                                    // closer on the shelves: a torch beam sweeps the grey boxes
+  room(t, 560, '#283040', '#1b2029');
+  X.save(); X.translate(640, 330); X.scale(1.5, 1.5); X.translate(-640, -330); shelves(330, 140, 6, 3, 96, 64); X.restore();
+  // a thought bubble: what they came for (cash), on "came for cash"
+  const ut = (t - T.cash + 0.5) / 0.3;
+  robber({ x: 230, y: 690, s: 1.1, face: 1, arms: 'torch', look: 1, t });
+  const ang = Math.sin((t - T.stack) * 1.6) * 0.25 - 0.1;
+  X.save(); X.globalCompositeOperation = 'lighter'; X.translate(322, 430); X.rotate(ang);
+  const g = X.createLinearGradient(0, 0, 900, 0); g.addColorStop(0, 'rgba(255,240,200,.35)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+  X.fillStyle = g; X.beginPath(); X.moveTo(0, -8); X.lineTo(900, -150); X.lineTo(900, 150); X.lineTo(0, 8); X.fill(); X.restore();
+  if (ut > 0) {
+    X.save(); const s = ease(ut); X.translate(420, 150); X.scale(s, s);
+    for (const [cx, cy, r] of [[-120, 140, 9], [-95, 110, 14]]) { X.beginPath(); X.arc(cx, cy, r, 0, 7); fillStroke('#f3f0e8', 2.5); }
+    X.beginPath(); X.ellipse(0, 20, 120, 80, 0, 0, 7); fillStroke('#f3f0e8', 3);
+    rr(-40, -10, 80, 70, 18); fillStroke('#c9b27a', 3);           // cash bag
+    X.fillStyle = INK; X.font = 'bold 44px Hand'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText('£', 0, 28); X.restore();
+  }
+  tag(1030, 80, 'PLAIN GREY BOXES', (t - T.plain) / 0.35, 26);
+}
+function shotBox(t) {                                        // the reveal: lid flips up, gold light floods the mask
+  room(t, 470, '#252c39', '#1a1f28');
+  shelves(80, 120, 10, 2, 96, 64);
+  X.fillStyle = 'rgba(10,12,18,.45)'; X.fillRect(0, 0, W, 470);              // shelves pushed back into shadow
+  const lid = ease((t - T.found) / 0.45), gold = ease((t - T.found - 0.1) / 0.5);
+  const goldPeak = 1 + 0.35 * Math.max(0, 1 - Math.abs(t - T.gold) / 0.5);
+  X.beginPath(); X.ellipse(640, 640, 260, 26, 0, 0, 7); X.fillStyle = 'rgba(0,0,0,.4)'; X.fill();
+  robber({ x: 640, y: 560, s: 1.6, face: 1, arms: 'lift', liftU: lid, look: 0, eyes: 1 + 0.5 * gold, lean: 0.12 * (1 - lid) - 0.05 * lid, gold: gold * goldPeak, t });
+  greyBox(460, 470, 360, 170, lid, gold * goldPeak);
+  // sparkles off the gold
+  if (gold > 0) for (let i = 0; i < 10; i++) { const a = i * 0.63 + t * 2, r = 120 + 40 * Math.sin(t * 3 + i);
+    const x = 640 + Math.cos(a) * r * 1.6, y = 430 + Math.sin(a) * r * 0.5; X.save(); X.translate(x, y); X.rotate(t * 2 + i);
+    X.fillStyle = `rgba(255,230,140,${0.8 * gold})`; X.fillRect(-1.5, -9, 3, 18); X.fillRect(-9, -1.5, 18, 3); X.restore(); }
+  tag(640, 90, '3 TONNES OF GOLD', (t - T.three) / 0.35, 34);
+}
+const SHOTS = () => [[0, shotExterior, [1.0, 1.06]], [T.six, shotVault, [1.0, 1.05]], [T.stack, shotShelves, [1.02, 1.08]], [T.what, shotBox, [1.0, 1.1]]];
+function draw(t) {
+  const S = SHOTS(); let k = 0; for (let i = 0; i < S.length; i++) if (t >= S[i][0]) k = i;
+  const [t0, fn, [z0, z1]] = S[k], t1 = k + 1 < S.length ? S[k + 1][0] : T.end;
+  const z = lerp(z0, z1, ease((t - t0) / (t1 - t0)));        // slow push on top of the life in the shot
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#000'; X.fillRect(0, 0, W, H);
+  X.save(); X.translate(W / 2, H / 2); X.scale(z, z); X.translate(-W / 2, -H / 2); fn(t); X.restore();
+  const v = X.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)');
+  X.fillStyle = v; X.fillRect(0, 0, W, H);
+}
+window.draw = draw;
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+ "_note": "Knightsbridge narrator = the approved Brink's-Mat setup (Oliver Silk, eleven_v4, inline audio tags from voice_direction.json). Night job 18 Nov 2026.",
+ "model_id": "eleven_v4",
+ "tags": true,
+ "cast": {
+  "NARRATOR": {
+   "voice_id": "jfIS2w2yJi0grJZPyEsk",
+   "name": "Oliver Silk - Deep Gravel Narrative",
+   "post_tempo": 1.0,
+   "pause_cap_s": 0.6,
+   "status": "reused from Brink's-Mat (approved 14/16 Nov 2026)"
+  }
+ },
+ "direction": "voice_direction.json"
+}

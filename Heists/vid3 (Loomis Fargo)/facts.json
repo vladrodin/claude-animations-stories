@@ -1,0 +1,27 @@
+{
+  "episode": "loomis-fargo-1997",
+  "channel": "Stolen Sums",
+  "verified_date": "2026-11-21",
+  "claims": [
+    {"id": "F-date", "claim": "Saturday evening, 4 October 1997, at the Loomis, Fargo & Co. regional vault on Suttle Avenue in Charlotte, North Carolina.", "tag": "C/T"},
+    {"id": "F-ghantt", "claim": "David Scott Ghantt, 28, worked as a vault supervisor earning roughly $8 an hour ($8.15-$8.50) on long 75-to-80 hour shifts.", "tag": "T/P"},
+    {"id": "F-crew", "claim": "Former Loomis coworker Kelly Jane Campbell introduced Ghantt to Steven Eugene Chambers and his wife Michelle Denise Chambers, who lived in a double-wide mobile home near Gastonia/Cramerton, North Carolina.", "tag": "C/T"},
+    {"id": "F-total", "claim": "Working alone on the Saturday shift, Ghantt loaded approximately $17.3 million in bank cash (mostly $20 bills, over a ton of currency) into an unmarked company Ford Econoline van over roughly an hour.", "tag": "C/T"},
+    {"id": "F-vcr", "claim": "Ghantt set the vault timer and removed security VCR tapes, but missed a camera/tape that recorded him loading stacks of cash for over an hour.", "tag": "T/P"},
+    {"id": "F-handoff", "claim": "Ghantt drove the company van to an empty parking lot in northwest Charlotte near Reynolds & Reynolds to transfer the money into private vehicles.", "tag": "T/P"},
+    {"id": "F-left", "claim": "Because the low-denomination bills took up far more weight and volume than planned, the crew left roughly $3.3 million behind in the abandoned company van along with keys, security tapes, and Ghantt's work pistol.", "tag": "C/T"},
+    {"id": "F-discovery", "claim": "When Ghantt did not return home, his wife reported him missing; Loomis Fargo discovered the vault missing millions, and investigators soon found the abandoned company van in Mecklenburg County along Moors Chapel Road.", "tag": "T/P"},
+    {"id": "F-mexico", "claim": "Ghantt kept about $50,000 in cash and fled to Mexico, staying near Cozumel and Playa del Carmen while Chambers and Campbell held the millions back in North Carolina.", "tag": "C/T"},
+    {"id": "F-teller", "claim": "On Monday, 6 October 1997, Michelle Chambers walked into a NationsBank branch in Mount Holly, asked a teller the federal currency reporting limit ($10,000), and deposited $9,500 (some cash still in Loomis bands), prompting a Suspicious Activity Report.", "tag": "C/T"},
+    {"id": "F-mansion", "claim": "Steve and Michelle Chambers moved out of their mobile home into a $635,000 house in gated Cramer Mountain, buying a BMW Z3 roadster, Rolex watch, pool table, jewellery, and cosmetic surgery with cash.", "tag": "C/T"},
+    {"id": "F-stashes", "claim": "Millions were spread across the house, local safe deposit boxes, and 16 secondary accomplices who helped hide or launder the cash.", "tag": "C/T"},
+    {"id": "F-wiretap", "claim": "On 11 February 1998, the FBI activated a federal wiretap on the Chambers phone lines and overheard Steve Chambers recruiting Michael L. McKinney to travel to Mexico and kill Ghantt.", "tag": "C/T"},
+    {"id": "F-arrests", "claim": "On 1 March 1998, Mexican authorities arrested Ghantt in Playa del Carmen in coordination with the FBI before the hit succeeded; federal agents raided and arrested Chambers, Campbell, McKinney, and accomplices across Mecklenburg, Gaston, and Lincoln counties.", "tag": "C/T"},
+    {"id": "F-convictions", "claim": "24 people were convicted in federal court (Western District of North Carolina): 8 primary conspirators and 16 secondary accomplices who hid or laundered cash.", "tag": "C"},
+    {"id": "F-sentences", "claim": "Federal prison sentences: Steve Chambers 11 years 3 months, Michael McKinney 11 years 3 months, Michelle Chambers 7 years 8 months, David Ghantt 7 years 6 months (guilty plea and cooperation), Kelly Campbell 5 years 10 months.", "tag": "C/T"},
+    {"id": "F-recovery", "claim": "Federal authorities recovered about 88% of the $17.3 million through the abandoned van, cash stashes, and auctions of the seized house and cars; roughly $2 million was never recovered.", "tag": "C/T"},
+    {"id": "F-income97", "claim": "1997 U.S. median household income was $37,010 (U.S. Census Bureau).", "tag": "C"},
+    {"id": "F-house97", "claim": "1997 U.S. median new single-family home price was $146,000 (U.S. Census Bureau / HUD).", "tag": "C"},
+    {"id": "F-billwt", "claim": "Every U.S. banknote weighs 1 gram (454 notes per pound, Federal Reserve).", "tag": "C"}
+  ]
+}

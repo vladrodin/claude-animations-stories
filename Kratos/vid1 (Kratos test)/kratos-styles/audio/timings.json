@@ -1,0 +1,26 @@
+{
+  "total_dur": 12.103,
+  "lines": [
+    {
+      "id": "b1",
+      "text": "Surrounded and broken... Kratos was seconds from death.",
+      "start": 0.2,
+      "end": 3.976,
+      "dur": 3.776
+    },
+    {
+      "id": "b2",
+      "text": "So he called out to Ares \u2014 the God of War.",
+      "start": 4.326,
+      "end": 7.419,
+      "dur": 3.093
+    },
+    {
+      "id": "b3",
+      "text": "And the Blades of Chaos were chained to his flesh forever.",
+      "start": 7.769,
+      "end": 11.353,
+      "dur": 3.584
+    }
+  ]
+}

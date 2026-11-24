@@ -1,0 +1,575 @@
+{
+ "_doc": "ids used by {fact} tags in script.txt; from SOURCES.md (C court/archive, T Times trial report, P press, W weak = not narrated)",
+ "claims": [
+  {
+   "id": "F-date",
+   "claim": "Sunday 12 July 1987, London",
+   "status": "C (DPP 2/10137-10190 date); T 17 Dec 1988",
+   "sources": "SOURCES §1, §2"
+  },
+  {
+   "id": "F-harrods",
+   "claim": "The centre stood opposite Harrods, in Knightsbridge",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 12 Nov 1992"
+  },
+  {
+   "id": "F-opened",
+   "claim": "Latif opened the business in 1986 with loans from his family and a bank",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-boxes",
+   "claim": "Only 800 of the centre's 4,000 boxes were rented",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-loss",
+   "claim": "By March 1987 the company had an operating loss of £500,000; Latif heavily in debt",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-latif",
+   "claim": "Parvez Latif, aged 30, managing director and owner of the centre",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 17 Dec 1988"
+  },
+  {
+   "id": "F-latif-convicted",
+   "claim": "Latif convicted; 18 years",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-box-secret",
+   "claim": "A safe-deposit centre rents boxes without knowing what is inside (renters were not always traced; contents valued only by the losers' claims)",
+   "status": "T (judge on uncertain contents; renters not traced)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 12 Nov 1992"
+  },
+  {
+   "id": "F-viccei-ascoli",
+   "claim": "Viccei came from Ascoli, Italy; began his criminal career at 16; by 20 'a minor but effective local Godfather'; at 33 'something of a folk hero in his native Ascoli'; The Times: 'Charming, ruthless and intelligent', 'rarely taking part in a robbery himself'",
+   "status": "T (profile); Il Tempo 2014",
+   "sources": "SOURCES §1, §2"
+  },
+  {
+   "id": "F-viccei-fled",
+   "claim": "In 1985 he fled Italy while on temporary release after convictions for arms and robbery offences",
+   "status": "T (profile)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-viccei-57",
+   "claim": "Italian police wanted to question him about 57 robberies",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 12 Nov 1992"
+  },
+  {
+   "id": "F-viccei-london",
+   "claim": "In London he lived a life of 'parties, fast cars and women'",
+   "status": "T (profile)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-phone",
+   "claim": "Stopped by police in London, he said he had better turn off his car phone, climbed out of the far door and ran off",
+   "status": "T (profile)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-customer",
+   "claim": "Viccei was a customer of the centre; he befriended Latif and studied the building by renting a box",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 17 Dec 1988"
+  },
+  {
+   "id": "F-way-out",
+   "claim": "Spring 1987: Latif desperate; Viccei 'offered a way out'",
+   "status": "T (profile)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-insurance",
+   "claim": "Latif raised his insurance from £1m to £3.5m, checking it covered robbery",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-cameras",
+   "claim": "The video cameras were not recording; the boxes were not linked to any outside alarm",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-only-staff",
+   "claim": "On the day Latif was the only staff member on duty, with the security men",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-posing",
+   "claim": "Viccei and a colleague arrived posing as new customers, produced guns and overpowered the guards",
+   "status": "T; UPI 13 Aug 1987",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-victim",
+   "claim": "Latif played the victim until the guards were locked out of sight, then helped empty the boxes",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-fake-guard",
+   "claim": "A gang member acted as a bogus security guard (convicted; 16 years)",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-sign",
+   "claim": "A notice on the outside door said the centre was closed for 'improvements to our security system'",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-120",
+   "claim": "120 boxes opened with sledgehammers and crowbars",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 12 Nov 1992"
+  },
+  {
+   "id": "F-bags",
+   "claim": "The haul filled seven 6 ft by 4 ft bags",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-haul",
+   "claim": "Cash, jewellery, gold and other valuables",
+   "status": "T; UPI",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); UPI 14 Aug 1987"
+  },
+  {
+   "id": "F-value-range",
+   "claim": "Police £30m; Viccei to police ~£40m; Crown minimum £16m; his book up to £60m",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 12 Nov 1992"
+  },
+  {
+   "id": "F-incapable",
+   "claim": "Judge: 'The precise figure is incapable of ascertaining.'; the judge discounted Viccei's £40m claim",
+   "status": "T (quoted)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-unlawful",
+   "claim": "Judge: evidence showed some property in boxes had been unlawfully held or obtained by renters",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-biggest",
+   "claim": "Press called it among the largest robberies ever: UPI 14 Aug 1987 headline 'History's largest heist nets at least $48 million'; The Times 17 Dec 1988 'Britain's biggest raid'",
+   "status": "P (UPI headline); T",
+   "sources": "SOURCES §3"
+  },
+  {
+   "id": "F-hansard-87",
+   "claim": "17 Jul 1987: an MP asked for an urgent review of private security after the robbery; the minister said no",
+   "status": "C",
+   "sources": "Hansard HC Deb 17 Jul 1987 vol 119 c657W"
+  },
+  {
+   "id": "F-crest",
+   "claim": "Flying Squad investigation 'Operation Crest'",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-two-weeks",
+   "claim": "For two weeks detectives watched the underworld and nothing stirred",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-not-suspect",
+   "claim": "Police believed in an inside link, but Latif was 'a model of co-operation' and not a suspect",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-print",
+   "claim": "A fingerprint in the vault; he forgot to wear gloves",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); T 12 Nov 1992"
+  },
+  {
+   "id": "F-ten-days",
+   "claim": "Experts checked files for 10 days and matched it to Viccei's prints, sent months before from Italy",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-italy-told",
+   "claim": "Italian police had told Scotland Yard they thought Viccei was in London",
+   "status": "T (profile)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-hotel",
+   "claim": "Five teams checked his London contacts, leading to Whites Hotel, Bayswater",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-ferrari",
+   "claim": "He had bought a new black Ferrari for £85,000",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-colombia",
+   "claim": "He was ready to fly to Colombia but delayed a week waiting to export the Ferrari there",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-rammed",
+   "claim": "Police rammed the Ferrari as he tried to drive away; £2m of jewellery inside",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-aug",
+   "claim": "Arrested and charged in August 1987",
+   "status": "P (UPI 13 Aug 1987)",
+   "sources": "SOURCES §1"
+  },
+  {
+   "id": "F-100k",
+   "claim": "He had paid £100,000 each to key gang members; the rest was to be split later",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-game",
+   "claim": "To the Flying Squad: 'It's only a game. You have won.'",
+   "status": "T (reported; no date or setting)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-trial",
+   "claim": "Old Bailey trial, 46 days, ended 30 Jan 1989; judge Mr Justice Lymbery",
+   "status": "T; C (Hansard 9 and 13 Feb 1989)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-defence",
+   "claim": "Viccei told the jury he was hired by two men and everyone who worked there was in on it; chances of success '100 per cent'; they showed him maps of the centre and copies of the guards' instructions for a robbery; 'I was fascinated. It looked like a joke.'; box holders would make greatly inflated insurance claims; 'everyone would be happy'; promised a third of the proceeds; hired by a former soldier ('Gerry') and an Arab businessman",
+   "status": "T (his evidence)",
+   "sources": "The Times 17 Dec 1988"
+  },
+  {
+   "id": "F-latif-defence",
+   "claim": "Latif's counsel suggested Viccei held a gun to Latif's head on a visit to his home and threatened his family; Viccei denied it: 'That is not my style'",
+   "status": "T",
+   "sources": "The Times 22 Dec 1988"
+  },
+  {
+   "id": "F-four",
+   "claim": "Four found guilty at the Old Bailey",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-viccei-22",
+   "claim": "Viccei convicted of robbery and firearms offences; 22 years",
+   "status": "C conviction (DPP); T sentence",
+   "sources": "DPP 2/10137; The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-charm",
+   "claim": "Judge to Viccei: 'a man of charm, courtesy and substantial ability'; these qualities 'make you a dangerous man'",
+   "status": "T (quoted)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-betrayal",
+   "claim": "Judge to Latif: 'A worse case of betrayal of trust will be difficult to imagine'",
+   "status": "T (quoted; OCR 'mist')",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-recovered",
+   "claim": "The judge said the amount recovered was £10.5 million (he added the total was 'still well in excess of £10.5 million' and incapable of ascertaining)",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-licensing",
+   "claim": "Judge concerned there was no licensing; Feb 1989 MP asked for an inquiry citing his licensing request; government: self-regulation, safe deposit centres to be brought into it",
+   "status": "C",
+   "sources": "Hansard HC Deb 9 Feb 1989 vol 146 c758W; The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-book",
+   "claim": "Viccei's book Knightsbridge: The Robbery of the Century (Blake, 1992), written while in prison, claims a haul of up to £60m",
+   "status": "T",
+   "sources": "The Times 12 Nov 1992; krimdok record"
+  },
+  {
+   "id": "F-rome",
+   "claim": "11 Nov 1992: flown under guard from Parkhurst to Rome to serve the rest of his sentence",
+   "status": "T",
+   "sources": "The Times 12 Nov 1992"
+  },
+  {
+   "id": "F-death",
+   "claim": "April 2000: died in a gunfight with Italian police near Teramo, while on day release",
+   "status": "P (Wikipedia; Il Tempo; Mirror 19 Apr 2000)",
+   "sources": "SOURCES §1"
+  },
+  {
+   "id": "F-never-found",
+   "claim": "Much of the haul was never recovered or valued",
+   "status": "T",
+   "sources": "The Times 12 Nov 1992; The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-claims",
+   "claim": "Viccei's counsel: a remarkable difference between the valuers' figures and the losers' claims",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-brinksmat",
+   "claim": "Brink's-Mat (Heathrow, Nov 1983): about £26 million",
+   "status": "C (Hansard 1988), see 2D/Heists/vid1 (Brinks-Mat)/facts.json F-value",
+   "sources": "2D/Heists/vid1 (Brinks-Mat)/SOURCES.md §6"
+  },
+  {
+   "id": "F-display",
+   "claim": "Police displayed part of the haul: £850,000 in cash, a £1 million necklace, a Beretta pistol used in the raid",
+   "status": "T (photo caption)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-brixton",
+   "claim": "After his arrest, an Italian court sat in Brixton prison, with Italian judges and lawyers flown to London, to try him over a 1974 plot to blow up an Italian railway express; it acquitted him",
+   "status": "T",
+   "sources": "The Times 22 Dec 1988"
+  },
+  {
+   "id": "F-crown-witness",
+   "claim": "One defendant became a Crown witness and was given five years",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-greed",
+   "claim": "Judge: Latif had been dominated by Viccei's more powerful personality but was also influenced in fair measure by greed",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-lords",
+   "claim": "13 Feb 1989, Lord Harris: 'clear evidence in the stated case' that the centre was used to store cocaine and cash laundered by the American drugs industry (a claim in debate)",
+   "status": "C (record of a claim)",
+   "sources": "Hansard HL Deb 13 Feb 1989 vol 504 cc2-3"
+  },
+  {
+   "id": "F-cja",
+   "claim": "Earl Ferrers pointed to Part VI of the Criminal Justice Act 1988 (confiscation of the proceeds of serious crime), in force 3 Apr 1989",
+   "status": "C",
+   "sources": "Hansard HL Deb 13 Feb 1989; legislation.gov.uk 1988 c.33 Part VI"
+  },
+  {
+   "id": "F-hope-italy",
+   "claim": "At sentencing, Viccei had told police he hoped to return to Italy in two to three years to serve the rest of his sentence",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-parkhurst",
+   "claim": "Taken from Parkhurst prison under armed guard, Nov 1992",
+   "status": "T",
+   "sources": "The Times 12 Nov 1992"
+  },
+  {
+   "id": "F-ealing",
+   "claim": "The Times profile: the case 'developed into a cross between an Ealing comedy and a western'",
+   "status": "T (the paper's own description)",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-attack",
+   "claim": "A week before sentencing another prisoner threatened the Crown witness; on the Sunday night before sentencing that prisoner attacked him in Wandsworth jail; he appeared with a plaster over his nose",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-working-group",
+   "claim": "Home Office working group (officials, police, industry) set up after an ACPO report; talks on bringing safe deposit centres into self-regulation",
+   "status": "C",
+   "sources": "Hansard HL Deb 13 Feb 1989; HL Deb 27 Feb 1989 vol 504 c927WA"
+  },
+  {
+   "id": "F-tease",
+   "claim": "The Brink's-Mat end card teased 'a London safe-deposit vault, and a robber who simply walked in as a customer'",
+   "status": "own episode",
+   "sources": "2D/Heists/vid1 (Brinks-Mat)/script.txt endcard"
+  },
+  {
+   "id": "F-france",
+   "claim": "The Times: he was suspected of robbery in France and Belgium",
+   "status": "T (profile, 'suspected')",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile)"
+  },
+  {
+   "id": "F-libel",
+   "claim": "Feb 1989: a businessman won libel damages over a July 1987 Observer article linking him to the raid; the paper accepted any link was wholly unfounded",
+   "status": "T",
+   "sources": "The Times 17 Feb 1989"
+  },
+  {
+   "id": "F-pack-of-lies",
+   "claim": "Viccei said he had deliberately confessed to five London bank raids to try to be extradited to Italy: 'I told police a pack of lies'",
+   "status": "T (his evidence)",
+   "sources": "The Times 22 Dec 1988"
+  },
+  {
+   "id": "F-handlers",
+   "claim": "Others convicted of handling smaller sums: a woman who admitted handling £50,000 (18 months suspended); another fined and given a suspended sentence for handling (Feb 1989)",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3 (Tendler; profile); The Times 9 Feb 1989"
+  },
+  {
+   "id": "F-hatton",
+   "claim": "2015 Hatton Garden safe deposit burglary; Brian Reader pleaded guilty, sentenced March 2016 (he was convicted in 1986 over the Brink's-Mat gold)",
+   "status": "C (judiciary.uk sentencing remarks); see 2D/Heists/vid1 (Brinks-Mat) facts F-reader-2016",
+   "sources": "2D/Heists/vid1 (Brinks-Mat)/SOURCES.md §9"
+  },
+  {
+   "id": "F-baker-street",
+   "claim": "1971 Baker Street robbery: a gang tunnelled from a shop two doors away into a Lloyds Bank vault of safe deposit boxes",
+   "status": "P (Wikipedia; Camden New Journal; Crime Magazine; date and shop name vary, not narrated)",
+   "sources": "https://en.wikipedia.org/wiki/Baker_Street_robbery"
+  },
+  {
+   "id": "F-brinksmat-six",
+   "claim": "Brink's-Mat, 26 Nov 1983: six armed, masked robbers, about 06:40",
+   "status": "P (see 2D/Heists/vid1 (Brinks-Mat) facts F-six, F-date)",
+   "sources": "2D/Heists/vid1 (Brinks-Mat)/SOURCES.md §1"
+  },
+  {
+   "id": "F-squad-bm",
+   "claim": "The Flying Squad investigated Brink's-Mat too",
+   "status": "P (see 2D/Heists/vid1 (Brinks-Mat) script 'squad')",
+   "sources": "2D/Heists/vid1 (Brinks-Mat)/SOURCES.md"
+  },
+  {
+   "id": "F-charges",
+   "claim": "Charges: robbery, and possessing firearms or imitation firearms with intent",
+   "status": "C",
+   "sources": "DPP 2/10137-10190 catalogue description"
+  },
+  {
+   "id": "F-mann-job",
+   "claim": "The defendant who became a Crown witness was an insurance company associate",
+   "status": "T",
+   "sources": "The Times 31 Jan 1989 p3"
+  },
+  {
+   "id": "F-ad",
+   "claim": "The centre advertised itself as 'the most secure building in the world'",
+   "status": "P (UPI, contemporary)",
+   "sources": "UPI, 14 Jul 1987, Ed Lion, 'Wealthy, seeking to dodge taxes, get robbed' https://www.upi.com/Archives/1987/07/14/Wealthy-seeking-to-dodge-taxes-get-robbed/1828553233600/"
+  },
+  {
+   "id": "F-first-report",
+   "claim": "UPI, two days after: robbers posing as customers handcuffed three security guards and the vault manager; a third man posed as a guard; nobody was hurt",
+   "status": "P (UPI, contemporary)",
+   "sources": "UPI, 14 Jul 1987, Ed Lion, 'Wealthy, seeking to dodge taxes, get robbed' https://www.upi.com/Archives/1987/07/14/Wealthy-seeking-to-dodge-taxes-get-robbed/1828553233600/"
+  },
+  {
+   "id": "F-detective",
+   "claim": "A Scotland Yard detective inspector: 'It was well-planned and well-thought out'",
+   "status": "P (UPI quote; the officer's name differs between UPI reports, so unnamed)",
+   "sources": "UPI, 14 Jul 1987, Ed Lion, 'Wealthy, seeking to dodge taxes, get robbed' https://www.upi.com/Archives/1987/07/14/Wealthy-seeking-to-dodge-taxes-get-robbed/1828553233600/"
+  },
+  {
+   "id": "F-queue",
+   "claim": "Box holders queued outside to check their boxes",
+   "status": "P (UPI)",
+   "sources": "UPI, 14 Jul 1987, Ed Lion, 'Wealthy, seeking to dodge taxes, get robbed' https://www.upi.com/Archives/1987/07/14/Wealthy-seeking-to-dodge-taxes-get-robbed/1828553233600/"
+  },
+  {
+   "id": "F-taxman",
+   "claim": "UPI: some of the wealthy victims were believed to be hiding money from the tax collector",
+   "status": "P (UPI, attributed)",
+   "sources": "UPI, 14 Jul 1987, Ed Lion, 'Wealthy, seeking to dodge taxes, get robbed' https://www.upi.com/Archives/1987/07/14/Wealthy-seeking-to-dodge-taxes-get-robbed/1828553233600/"
+  },
+  {
+   "id": "F-113",
+   "claim": "The first reports gave 113 boxes looted; the court figure was 120",
+   "status": "P (UPI) / T",
+   "sources": "UPI, 14 Jul 1987, Ed Lion, 'Wealthy, seeking to dodge taxes, get robbed' https://www.upi.com/Archives/1987/07/14/Wealthy-seeking-to-dodge-taxes-get-robbed/1828553233600/; The Times 31 Jan 1989"
+  },
+  {
+   "id": "F-boom",
+   "claim": "1980s: a spate of new private safe deposit centres in London and beyond (Belgravia, Knightsbridge, St John's Wood, Park Lane, Wembley, Hampstead...)",
+   "status": "P (trade history, medium)",
+   "sources": "Metropolitan Safe Deposits, 1 Mar 2016 https://www.metrosafe.co.uk/editorials/news-releases/date/2016/03/01/the-history-of-the-safe-deposit-box/"
+  },
+  {
+   "id": "F-lrb",
+   "claim": "He went into print (1992) after starting his 22-year sentence in Parkhurst",
+   "status": "P",
+   "sources": "Duncan Campbell, London Review of Books vol 17 no 20, 19 Oct 1995 https://www.lrb.co.uk/the-paper/v17/n20/duncan-campbell/tea-leafing"
+  },
+  {
+   "id": "F-semiliberty",
+   "claim": "In Italy he was given semi-liberty (out of prison by day) and set up a publishing business",
+   "status": "P (l'Unità primary scan; Corriere gives other dates, so no date narrated)",
+   "sources": "l'Unità, 19 Apr 2000, pp.10, 14 https://archivio.unita.news/assets/derived/2000/04/19/issue_full.pdf"
+  },
+  {
+   "id": "F-age45",
+   "claim": "Killed 18 Apr 2000 near Sant'Egidio alla Vibrata (Teramo) in a gunfight with a traffic-police patrol; aged 45",
+   "status": "P (l'Unità; Il Tempo 2014)",
+   "sources": "l'Unità, 19 Apr 2000, pp.10, 14 https://archivio.unita.news/assets/derived/2000/04/19/issue_full.pdf"
+  },
+  {
+   "id": "F-book2",
+   "claim": "Live by the Gun, Die by the Gun (John Blake, 2004), written before his death",
+   "status": "P (bibliographic)",
+   "sources": "https://www.abebooks.co.uk/9781857825022/Live-Gun-Blakes-True-Crime-1857825020/plp"
+  },
+  {
+   "id": "F-house1987",
+   "claim": "Average house price in England in 1987: £41,961 (used for 'about twelve / seven hundred / two average homes')",
+   "status": "C (Hansard HC Deb 27 Jun 1988 vol 136 cc155-6W, housing statistics, building society mortgage survey)",
+   "sources": "SOURCES §8"
+  },
+  {
+   "id": "F-wage1987",
+   "claim": "Average gross weekly earnings, full-time adult employees, Great Britain, April 1987: £198.90 (about £10,300 a year; £100,000 = nearly ten years' pay)",
+   "status": "C (Hansard HC Deb 29 Nov 1994 vol 250 c611W, New Earnings Survey)",
+   "sources": "SOURCES §8"
+  }
+ ],
+ "weak_not_narrated": [
+  "bloody fingerprint from a cut finger",
+  "the abandoned drill",
+  "Ferrari Testarossa model",
+  "time of day / found an hour later",
+  "guards handcuffed",
+  "semi-liberty from Oct 1996",
+  "plan to disappear to South America",
+  "O'Donohue 15 years",
+  "largest robbery in history",
+  "Lord Harris cocaine claim"
+ ]
+}

@@ -1,0 +1,142 @@
+{
+  "rover": {
+    "source": "rover",
+    "dur": 20.04,
+    "asl": 2.0,
+    "shots": [
+      {
+        "shot": 1,
+        "t0": 0.0,
+        "t1": 2.5,
+        "dur": 2.5,
+        "pan_x_px_s": 1.04,
+        "pan_y_px_s": 1.68,
+        "zoom_rate": 2.98
+      },
+      {
+        "shot": 2,
+        "t0": 2.5,
+        "t1": 5.04,
+        "dur": 2.54,
+        "pan_x_px_s": 0.04,
+        "pan_y_px_s": -0.84,
+        "zoom_rate": -0.05
+      },
+      {
+        "shot": 3,
+        "t0": 5.04,
+        "t1": 7.21,
+        "dur": 2.17,
+        "pan_x_px_s": 0.05,
+        "pan_y_px_s": 0.05,
+        "zoom_rate": 0.05
+      },
+      {
+        "shot": 4,
+        "t0": 7.21,
+        "t1": 8.29,
+        "dur": 1.08,
+        "pan_x_px_s": 1.12,
+        "pan_y_px_s": -0.16,
+        "zoom_rate": -2.79
+      },
+      {
+        "shot": 5,
+        "t0": 8.29,
+        "t1": 10.71,
+        "dur": 2.42,
+        "pan_x_px_s": -0.15,
+        "pan_y_px_s": 0.32,
+        "zoom_rate": 2.47
+      },
+      {
+        "shot": 6,
+        "t0": 10.71,
+        "t1": 12.96,
+        "dur": 2.25,
+        "pan_x_px_s": -0.1,
+        "pan_y_px_s": -6.45,
+        "zoom_rate": 0.15
+      },
+      {
+        "shot": 7,
+        "t0": 12.96,
+        "t1": 14.21,
+        "dur": 1.25,
+        "pan_x_px_s": 3.29,
+        "pan_y_px_s": 3.9,
+        "zoom_rate": -27.68
+      },
+      {
+        "shot": 8,
+        "t0": 14.21,
+        "t1": 15.17,
+        "dur": 0.96,
+        "pan_x_px_s": 0.02,
+        "pan_y_px_s": 6.93,
+        "zoom_rate": -1.04
+      },
+      {
+        "shot": 9,
+        "t0": 15.17,
+        "t1": 19.67,
+        "dur": 4.5,
+        "pan_x_px_s": -0.15,
+        "pan_y_px_s": -5.05,
+        "zoom_rate": 0.05
+      },
+      {
+        "shot": 10,
+        "t0": 19.67,
+        "t1": 20.04,
+        "dur": 0.38,
+        "pan_x_px_s": -0.97,
+        "pan_y_px_s": 0.73,
+        "zoom_rate": 1.2
+      }
+    ]
+  },
+  "kino": {
+    "source": "kino",
+    "dur": 20.03,
+    "asl": 5.01,
+    "shots": [
+      {
+        "shot": 1,
+        "t0": 0.0,
+        "t1": 4.0,
+        "dur": 4.0,
+        "pan_x_px_s": -0.0,
+        "pan_y_px_s": 0.03,
+        "zoom_rate": 0.02
+      },
+      {
+        "shot": 2,
+        "t0": 4.0,
+        "t1": 14.4,
+        "dur": 10.4,
+        "pan_x_px_s": 0.0,
+        "pan_y_px_s": 0.0,
+        "zoom_rate": 0.0
+      },
+      {
+        "shot": 3,
+        "t0": 14.4,
+        "t1": 17.93,
+        "dur": 3.53,
+        "pan_x_px_s": -0.0,
+        "pan_y_px_s": -0.0,
+        "zoom_rate": 0.0
+      },
+      {
+        "shot": 4,
+        "t0": 17.93,
+        "t1": 20.03,
+        "dur": 2.1,
+        "pan_x_px_s": 0.0,
+        "pan_y_px_s": -0.0,
+        "zoom_rate": -1.37
+      }
+    ]
+  }
+}

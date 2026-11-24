@@ -1,0 +1,15 @@
+{
+ "_note": "Brink's-Mat narrator, picked by the user by ear on 14 Nov 2026 from voice-test/4_oliver.mp3 (ElevenLabs multilingual v2 via Algrow, default settings, no tags). The Kokoro draft takes are kept in voice_kokoro/. 16 Nov 2026: user picked take 2 (voice-test/energy/2_v4_emotion_tags.mp3) -> eleven_v4 with per-line audio tags from voice_direction.json.",
+ "model_id": "eleven_v4",
+ "tags": true,
+ "cast": {
+  "NARRATOR": {
+   "voice_id": "jfIS2w2yJi0grJZPyEsk",
+   "name": "Oliver Silk - Deep Gravel Narrative",
+   "post_tempo": 1.0,
+   "pause_cap_s": 0.6,
+   "status": "picked 14 Nov 2026 (sample: voice-test/4_oliver.mp3)"
+  }
+ },
+ "direction": "voice_direction.json"
+}

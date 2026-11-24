@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Hand;src:url(../../../../toolkit/fonts/ComicNeue-Bold.ttf)}@font-face{font-family:Anton;src:url(../../../../toolkit/fonts/Anton-Regular.ttf)}html,body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../kit/flat.js"></script>
+<script>
+// ART SHEET v3 (15 Nov): our own take after looking at Crayon Capital, NOT a copy of it.
+// Ours: shading comes from the scene's lamp (cool navy shadow + warm rim), gold glints, evidence-card inserts, navy chapter cards with a gold number.
+const GUARD = { col: '#22305a', badge: '#c9a24a', tie: '#141a2c', hair: 'cap' }, BLACK = { col: '#22305a', badge: '#c9a24a', tie: '#141a2c', hair: 'short', hairCol: '#2a1d14', eyes: 'worry' };
+const IMG = {}; for (const n of ['gr_wide_flat', 'gr_low', 'gr_high']) { IMG[n] = new Image(); IMG[n].src = `../art/img/${n}.jpg`; }
+window.ready = Promise.all([...Object.values(IMG).map(im => new Promise(r => { im.complete ? r() : im.onload = r; })), document.fonts.load('bold 30px Hand'), document.fonts.load('60px Anton')]);
+function plBg(name, z = 1, px = 640, py = 360, blur = 0) { X.save(); if (blur) X.filter = `blur(${blur}px)`; X.translate(640, 360); X.scale(z, z); X.translate(-px, -py); X.drawImage(IMG[name], -20, -11, W + 40, H + 23); X.restore(); }
+const dim = o => { X.save(); X.filter = 'brightness(0.86) saturate(0.9)'; o(); X.restore(); };
+function label(x, y, text, size = 22, col = '#9fb0c8') { bigText(x, y, text, size, col, 'left'); }
+function head1(x, y, s, o, ang) { X.save(); X.translate(x, y); X.scale(s, s); head(Object.assign({ hair: 'short', hairCol: '#2a1d14' }, o), 0, o.f ?? 1); if (ang != null) headLight(0, 58, ang); X.restore(); }
+function frame(x, y, w, title, fn) {
+  const s = w / 1280, h = 720 * s; label(x, y - 16, title, 22, '#e9dcb8');
+  X.save(); X.translate(x, y); X.beginPath(); X.rect(0, 0, w, h); X.clip(); X.scale(s, s); X.fillStyle = '#0b0f18'; X.fillRect(0, 0, 1280, 720); fn(); vignette(0.45); X.restore();
+  X.lineWidth = 3; X.strokeStyle = '#3a4560'; X.strokeRect(x, y, w, h);
+}
+
+// ANNOTATION OPTIONS (15 Nov, user: "give a different annotation style"): 4 styles on the same frame
+function annA(x, y, text, kind) {   // A: case-file label, typed, pinned; legal note = red rubber stamp
+  X.save(); X.translate(x, y); X.rotate(kind === 'name' ? -0.03 : 0.025);
+  if (kind === 'legal') { X.font = 'bold 30px "Courier New", monospace'; const w = X.measureText(text).width + 36; X.rotate(-0.08); rr(-w / 2, -26, w, 52, 4); X.lineWidth = 5; X.strokeStyle = '#c0392b'; X.stroke(); X.fillStyle = '#c0392b'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(text, 0, 2); X.restore(); return; }
+  const size = kind === 'name' ? 34 : 26; X.font = `bold ${size}px "Courier New", monospace`; const w = X.measureText(text).width + 44;
+  X.fillStyle = 'rgba(0,0,0,.35)'; X.fillRect(-w / 2 + 6, -size + 8, w, size * 2); rr(-w / 2, -size, w, size * 2, 3); fs('#efe6cf', 3);
+  line(-w / 2 + 14, size - 12, w / 2 - 14, size - 12, 1.5, 'rgba(70,110,170,.4)'); X.fillStyle = '#222'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(text, 0, 2);
+  circ(-w / 2 + 16, -size + 14, 7); fs('#c0392b', 2); X.restore();
+}
+function annB(x, y, text, kind) {   // B: lower-third, condensed caps on a gold bar that wipes in; legal note in a red bar
+  X.save(); X.translate(x, y); const big = kind === 'name', size = big ? 46 : 30; X.font = `${size}px Anton`; const w = X.measureText(text).width;
+  if (kind === 'legal') { rr(-w / 2 - 14, -size * 0.75, w + 28, size * 1.5, 2); fs('#a8261b', 0); bigText(0, 2, text, size, '#fff', 'center', 'Anton'); X.restore(); return; }
+  X.fillStyle = 'rgba(0,0,0,.45)'; X.font = `${size}px Anton`; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(text, 3, 3); bigText(0, 0, text, size, '#f4efe2', 'center', 'Anton');
+  X.fillStyle = '#f2c14e'; X.fillRect(-w / 2, size * 0.62, w, big ? 7 : 5); X.restore();
+}
+function annC(x, y, text, kind, n) {   // C: index tab: black block, hazard-striped edge, number
+  X.save(); X.translate(x, y); const size = kind === 'name' ? 34 : 26; X.font = `${size}px Anton`; const w = X.measureText(text).width + 40, h = size * 1.7;
+  rr(-w / 2 - 34, -h / 2, w + 34, h, 2); fs(kind === 'legal' ? '#7a1d16' : '#111318', 0);
+  X.save(); X.beginPath(); X.rect(-w / 2 - 34, -h / 2, 26, h); X.clip(); X.fillStyle = '#f2c14e'; X.fillRect(-w / 2 - 34, -h / 2, 26, h); X.fillStyle = '#111'; for (let i = -4; i < 6; i++) { X.beginPath(); X.moveTo(-w / 2 - 34, -h / 2 + i * 16); X.lineTo(-w / 2 - 8, -h / 2 + i * 16 - 18); X.lineTo(-w / 2 - 8, -h / 2 + i * 16 - 10); X.lineTo(-w / 2 - 34, -h / 2 + i * 16 + 8); X.fill(); } X.restore();
+  bigText(-w / 2 + 6, 1, text, size, '#f4efe2', 'left', 'Anton'); if (n) bigText(w / 2 - 6, -h / 2 + 12, n, 14, '#f2c14e', 'right', 'Anton'); X.restore();
+}
+function annD(x, y, text, kind) {   // D: masking tape with marker writing; legal note on red tape
+  X.save(); X.translate(x, y); X.rotate(kind === 'name' ? -0.04 : kind === 'legal' ? 0.05 : 0.02); const size = kind === 'name' ? 40 : 28; X.font = `bold ${size}px Hand`; const w = X.measureText(text).width + 50, h = size * 1.6;
+  X.beginPath(); X.moveTo(-w / 2, -h / 2); for (let i = 0; i <= 6; i++) X.lineTo(-w / 2 + (i % 2) * 6, -h / 2 + i * h / 6); for (let i = 6; i >= 0; i--) X.lineTo(w / 2 - (i % 2) * 6, -h / 2 + i * h / 6); X.closePath();
+  X.fillStyle = kind === 'legal' ? 'rgba(200,60,45,.92)' : 'rgba(232,214,160,.93)'; X.fill(); bigText(0, 2, text, size, kind === 'legal' ? '#fff' : '#1b1c26'); X.restore();
+}
+function sample(ann) {
+  plBg('gr_wide_flat', 1.35, 520, 380); window.LIGHT = -2.1;
+  shadowAt(560, 652, 130); X.save(); X.filter = 'brightness(.84) saturate(.88)'; person(Object.assign({ x: 560, y: 650, s: 1.25, t: 1.4, face: 1 }, BLACK)); X.restore(); window.LIGHT = undefined;
+  ann(300, 470, 'ANTHONY BLACK', 'name', '01'); ann(300, 545, 'LATER CONVICTED', 'legal'); ann(870, 300, 'SECURITY GUARD', 'role', '02');
+  ann(1000, 90, 'UNIT 7, HEATHROW', 'place', '03'); ann(960, 630, '3 TONS OF GOLD', 'fact', '04');
+}
+function sheet() {
+  X.fillStyle = '#121826'; X.fillRect(0, 0, 1920, 1080);
+  bigText(40, 44, "BRINK'S-MAT  ·  ANNOTATION OPTIONS", 40, '#f2c14e', 'left', 'Anton');
+  label(700, 46, 'names, the legal note, roles, places and facts in four styles', 22, '#9fb0c8');
+  const fw = 820, opts = [['A', 'case-file label: typed on a card, pinned; the legal note is a red rubber stamp', annA], ['B', 'lower third: tall caps on a gold underline that wipes in; the legal note in a red bar', annB],
+    ['C', 'index tab: black block with a hazard-striped edge and a number', annC], ['D', 'masking tape with marker writing; the legal note on red tape', annD]];
+  opts.forEach(([n, d, f], i) => { const x = 120 + (i % 2) * (fw + 40), y = 112 + Math.floor(i / 2) * 503;
+    bigText(x, y - 34, n, 26, '#f2c14e', 'left', 'Anton'); label(x + 30, y - 32, d, 20, '#e9dcb8');
+    X.save(); X.translate(x, y); X.beginPath(); X.rect(0, 0, fw, fw * 9 / 16); X.clip(); X.scale(fw / 1280, fw / 1280); sample(f); vignette(0.4); X.restore(); X.lineWidth = 3; X.strokeStyle = '#3a4560'; X.strokeRect(x, y, fw, fw * 9 / 16); });
+}
+</script></body></html>

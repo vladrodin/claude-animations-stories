@@ -1,0 +1,210 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../../../../toolkit/fonts/Anton-Regular.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0c10;font-family:"Avenir Next","Helvetica Neue",sans-serif;padding:26px;width:1420px}
+.row{margin-bottom:24px;background:#14171f;border:1px solid #262b36;border-radius:16px;overflow:hidden}
+.row:last-child{margin-bottom:0}
+.hdr{padding:12px 20px;background:#1a1e28;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #262b36}
+.hdr h2{color:#fff;font-size:17px;font-weight:700}
+.hdr span{color:#9aa3ad;font-size:13px}
+.body{display:flex;gap:24px;padding:20px;align-items:center}
+.av{width:260px;height:260px;flex-shrink:0;border-radius:50%;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.bn{width:1066px;height:260px;position:relative;border-radius:12px;overflow:hidden;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+
+/* B1: Medical X-Ray Navy + Bone Cyan + Gold */
+.b1-bn{background:#0c1a29;position:relative}
+.b1-bn .tick-l,.b1-bn .tick-r{position:absolute;top:36px;bottom:36px;width:12px;border-top:2px solid rgba(185,232,255,.28);border-bottom:2px solid rgba(185,232,255,.28)}
+.b1-bn .tick-l{left:40px;border-left:2px solid rgba(185,232,255,.28)}
+.b1-bn .tick-r{right:40px;border-right:2px solid rgba(185,232,255,.28)}
+.b1-bn .tag{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;font-weight:700;color:#78b7d9;letter-spacing:3.2px;margin-bottom:10px;text-transform:uppercase}
+.b1-bn .row-t{display:flex;align-items:center;gap:18px}
+.b1-bn .w1{font-size:66px;font-weight:900;color:#dff5ff;letter-spacing:2px;line-height:1;text-transform:uppercase}
+.b1-bn .w2{font-size:66px;font-weight:900;color:#0c1a29;background:#f5c443;padding:4px 20px 6px;letter-spacing:1px;line-height:1;text-transform:uppercase}
+.b1-bn .sub{margin-top:16px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:600;color:#8ab6d0;letter-spacing:3px;text-transform:uppercase}
+
+/* B2: Vintage Medical Atlas Cream + Surgical Sage + Terracotta */
+.b2-bn{background:#f5efe4;position:relative}
+.b2-bn .border-in{position:absolute;inset:16px;border:1.5px solid rgba(42,71,71,.22);border-radius:6px;pointer-events:none}
+.b2-bn .plate{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px;color:#2a4747;letter-spacing:1.8px;margin-bottom:8px}
+.b2-bn .row-t{display:flex;align-items:baseline;gap:16px}
+.b2-bn .w1{font-family:Georgia,"Times New Roman",serif;font-size:68px;font-weight:700;color:#1b2828;letter-spacing:3px;line-height:1;text-transform:uppercase}
+.b2-bn .w2{font-family:"Avenir Next",sans-serif;font-size:62px;font-weight:900;color:#d95340;letter-spacing:1px;line-height:1;text-transform:uppercase}
+.b2-bn .sub{margin-top:14px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;font-weight:700;color:#2a4747;letter-spacing:3px;text-transform:uppercase}
+
+/* B3: Matte Graphite + Electric Chartreuse (Acid-Lime Clinical) */
+.b3-bn{background:#16171c;position:relative}
+.b3-bn .row-t{display:flex;align-items:center;gap:16px}
+.b3-bn .w1{font-size:66px;font-weight:900;color:#f5f4f0;letter-spacing:-1px;line-height:1;text-transform:uppercase}
+.b3-bn .w2{font-size:66px;font-weight:900;color:#16171c;background:#c8f542;padding:4px 20px 6px;letter-spacing:-1px;line-height:1;text-transform:uppercase}
+.b3-bn .sub{margin-top:18px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:700;color:#8e94a0;letter-spacing:2.8px;text-transform:uppercase}
+.b3-bn .sub b{color:#c8f542}
+
+/* B4: Deep Plum-Indigo + Warm Ivory + Amber Gold */
+.b4-bn{background:#faf6ee;position:relative}
+.b4-bn .row-t{display:flex;align-items:center;gap:16px}
+.b4-bn .w1{font-size:66px;font-weight:900;color:#281b3d;letter-spacing:-1px;line-height:1;text-transform:uppercase}
+.b4-bn .w2{font-size:66px;font-weight:900;color:#faf6ee;background:#281b3d;padding:4px 20px 6px;letter-spacing:-1px;line-height:1;text-transform:uppercase;position:relative}
+.b4-bn .w2::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:5px;background:#f59e3d}
+.b4-bn .sub{margin-top:22px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;font-weight:700;color:#5a4d73;letter-spacing:2.8px;text-transform:uppercase}
+.b4-bn .sub b{color:#d97b1e}
+</style></head><body>
+
+<!-- B1: X-Ray Ribcage with a Solid Gold Bar Inside -->
+<div class="row">
+  <div class="hdr"><h2>B1 · X-Ray Ribcage + Gold Bar Heart (Radiograph Navy & Gold)</h2><span>Medical X-ray anatomy meets heist loot — zero locks, unforgettable at 36px</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#0c1a29"/>
+      <!-- Subtle circular X-ray scope ring -->
+      <circle cx="200" cy="200" r="168" fill="none" stroke="#78b7d9" stroke-opacity="0.22" stroke-width="4" stroke-dasharray="10 10"/>
+      <!-- Spine column -->
+      <rect x="188" y="88" width="24" height="224" rx="12" fill="#234866"/>
+      <!-- 4 clean symmetric pairs of X-ray ribs -->
+      <g fill="none" stroke="#dff5ff" stroke-width="18" stroke-linecap="round">
+        <!-- Rib pair 1 -->
+        <path d="M182 114 C126 114, 102 132, 108 152"/>
+        <path d="M218 114 C274 114, 298 132, 292 152"/>
+        <!-- Rib pair 2 -->
+        <path d="M180 154 C110 154, 88 178, 100 202"/>
+        <path d="M220 154 C290 154, 312 178, 300 202"/>
+        <!-- Rib pair 3 -->
+        <path d="M180 198 C114 198, 94 222, 110 246"/>
+        <path d="M220 198 C286 198, 306 222, 290 246"/>
+        <!-- Rib pair 4 -->
+        <path d="M182 244 C128 244, 114 264, 130 282"/>
+        <path d="M218 244 C272 244, 286 264, 270 282"/>
+      </g>
+      <!-- Glowing solid gold bar sitting right where the heart is! -->
+      <g transform="rotate(-14 206 196)">
+        <polygon points="154,224 262,224 246,168 170,168" fill="#f5c443" stroke="#0c1a29" stroke-width="9" stroke-linejoin="round"/>
+        <polygon points="170,168 246,168 236,184 180,184" fill="#ffe68a"/>
+        <line x1="184" y1="202" x2="232" y2="202" stroke="#c98e14" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </svg></div>
+    <div class="bn b1-bn">
+      <div class="tick-l"></div><div class="tick-r"></div>
+      <div class="tag">SCAN // 01 · REAL HEISTS DISSECTED</div>
+      <div class="row-t">
+        <div class="w1">HEIST</div>
+        <div class="w2">ANATOMY</div>
+      </div>
+      <div class="sub">PLAN · EXECUTION · FATAL FLAW</div>
+    </div>
+  </div>
+</div>
+
+<!-- B2: Scalpel Slicing a Diamond Open (Vintage Medical Atlas Sage & Terracotta) -->
+<div class="row">
+  <div class="hdr"><h2>B2 · Dissected Diamond + Scalpel (Surgical Sage, Cream & Terracotta)</h2><span>Vintage Gray's Anatomy editorial feel — high-brow documentary taste</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#2a4747"/>
+      <!-- Left half of sliced diamond (pulled slightly left) -->
+      <g transform="translate(-8, 6)">
+        <polygon points="116,126 194,126 194,306 76,186" fill="#f5efe4" stroke="#141818" stroke-width="9" stroke-linejoin="round"/>
+        <polygon points="116,126 194,126 194,186 76,186" fill="#ffffff" stroke="#141818" stroke-width="7" stroke-linejoin="round"/>
+        <line x1="142" y1="186" x2="194" y2="306" stroke="#141818" stroke-width="6"/>
+      </g>
+      <!-- Right half of sliced diamond (pulled right + revealing terracotta anatomical core!) -->
+      <g transform="translate(10, -4)">
+        <polygon points="206,126 284,126 324,186 206,306" fill="#e05a47" stroke="#141818" stroke-width="9" stroke-linejoin="round"/>
+        <polygon points="206,126 284,126 324,186 206,186" fill="#f27a68" stroke="#141818" stroke-width="7" stroke-linejoin="round"/>
+        <!-- Inner anatomical cross-section rings inside the cut face -->
+        <circle cx="242" cy="216" r="24" fill="#f5efe4" stroke="#141818" stroke-width="6"/>
+        <circle cx="242" cy="216" r="9" fill="#141818"/>
+      </g>
+      <!-- Crisp vertical dissection cut line -->
+      <line x1="200" y1="74" x2="200" y2="334" stroke="#f5c443" stroke-width="6" stroke-dasharray="12 10" stroke-linecap="round"/>
+    </svg></div>
+    <div class="bn b2-bn">
+      <div class="border-in"></div>
+      <div class="plate">Plate I — Real Robberies, Dissected</div>
+      <div class="row-t">
+        <div class="w1">HEIST</div>
+        <div class="w2">ANATOMY</div>
+      </div>
+      <div class="sub">THE PLAN · THE SCORE · THE FLAW</div>
+    </div>
+  </div>
+</div>
+
+<!-- B3: Half Ski-Mask / Half Mastermind Brain Cutaway (Graphite & Electric Chartreuse) -->
+<div class="row">
+  <div class="hdr"><h2>B3 · Half Mask / Half Brain Cutaway (Graphite & Acid Lime)</h2><span>"Inside the mind of a heist" — electric modern palette that pops on every feed</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#16171c"/>
+      <defs>
+        <clipPath id="b3Left"><rect x="0" y="0" width="200" height="400"/></clipPath>
+        <clipPath id="b3Right"><rect x="200" y="0" width="200" height="400"/></clipPath>
+      </defs>
+      <!-- Left half: sleek charcoal ski-mask silhouette -->
+      <g clip-path="url(#b3Left)">
+        <circle cx="200" cy="200" r="118" fill="#2a2d36" stroke="#f5f4f0" stroke-width="9"/>
+        <!-- Left eye cutout -->
+        <rect x="124" y="168" width="90" height="44" rx="22" fill="#f5f4f0"/>
+        <circle cx="158" cy="190" r="11" fill="#16171c"/>
+      </g>
+      <!-- Right half: bright acid-lime anatomical mastermind cutaway -->
+      <g clip-path="url(#b3Right)">
+        <circle cx="200" cy="200" r="118" fill="#c8f542" stroke="#f5f4f0" stroke-width="9"/>
+        <!-- Clean geometric brain/maze convolutions inside cutaway -->
+        <g fill="none" stroke="#16171c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M214 134 C258 130, 280 158, 256 176 C236 190, 286 198, 280 228 C274 256, 236 266, 214 258"/>
+          <path d="M214 176 C236 176, 242 204, 214 214"/>
+          <circle cx="246" cy="222" r="10" fill="#16171c" stroke="none"/>
+        </g>
+      </g>
+      <!-- Crisp center surgical split line -->
+      <line x1="200" y1="64" x2="200" y2="336" stroke="#f5f4f0" stroke-width="6" stroke-linecap="round"/>
+    </svg></div>
+    <div class="bn b3-bn">
+      <div class="row-t">
+        <div class="w1">HEIST</div>
+        <div class="w2">ANATOMY</div>
+      </div>
+      <div class="sub"><b>01</b> THE PLAN &nbsp;·&nbsp; <b>02</b> THE BREACH &nbsp;·&nbsp; <b>03</b> THE MISTAKE</div>
+    </div>
+  </div>
+</div>
+
+<!-- B4: X-Ray Skeletal Hand Pinching a Glowing Diamond (Deep Plum-Indigo & Amber) -->
+<div class="row">
+  <div class="hdr"><h2>B4 · X-Ray Hand Reaching for Loot (Deep Plum-Indigo, Ivory & Amber)</h2><span>Playful anatomical wit · Unexpected royal-plum & warm ivory palette</span></div>
+  <div class="body">
+    <div class="av"><svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <rect width="400" height="400" fill="#281b3d"/>
+      <!-- Glowing amber diamond floating above fingertips -->
+      <g transform="translate(0, -4)">
+        <polygon points="154,96 246,96 270,130 200,192 130,130" fill="#f59e3d" stroke="#140d21" stroke-width="8" stroke-linejoin="round"/>
+        <polygon points="154,96 200,96 184,130 130,130" fill="#ffd166"/>
+        <line x1="130" y1="130" x2="270" y2="130" stroke="#140d21" stroke-width="5"/>
+      </g>
+      <!-- Clean geometric X-ray bone hand reaching up from bottom -->
+      <g fill="#faf6ee" stroke="#140d21" stroke-width="6" stroke-linejoin="round">
+        <!-- Palm / metacarpal block -->
+        <rect x="148" y="256" width="104" height="72" rx="22"/>
+        <!-- Wrist bones -->
+        <rect x="164" y="336" width="72" height="28" rx="12"/>
+        <!-- 4 finger bone segments reaching toward diamond -->
+        <rect x="128" y="198" width="22" height="54" rx="11" transform="rotate(-16 139 225)"/>
+        <rect x="166" y="182" width="22" height="66" rx="11" transform="rotate(-5 177 215)"/>
+        <rect x="212" y="182" width="22" height="66" rx="11" transform="rotate(5 223 215)"/>
+        <rect x="250" y="198" width="22" height="54" rx="11" transform="rotate(16 261 225)"/>
+      </g>
+      <!-- Subtle knuckle joints -->
+      <g fill="#281b3d">
+        <circle cx="174" cy="278" r="6"/><circle cx="200" cy="274" r="6"/><circle cx="226" cy="278" r="6"/>
+      </g>
+    </svg></div>
+    <div class="bn b4-bn">
+      <div class="row-t">
+        <div class="w1">HEIST</div>
+        <div class="w2">ANATOMY</div>
+      </div>
+      <div class="sub"><b>EVERY MOVE</b> · EVERY FLAW · EXPOSED</div>
+    </div>
+  </div>
+</div>
+
+</body></html>

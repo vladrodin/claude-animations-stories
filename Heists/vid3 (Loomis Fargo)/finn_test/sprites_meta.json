@@ -1,0 +1,26 @@
+{
+  "michelle_walk": {
+    "w": 247,
+    "h": 430
+  },
+  "michelle_stand": {
+    "w": 225,
+    "h": 440
+  },
+  "michelle_ask": {
+    "w": 235,
+    "h": 431
+  },
+  "teller_calm": {
+    "w": 175,
+    "h": 453
+  },
+  "teller_skeptic": {
+    "w": 172,
+    "h": 451
+  },
+  "bystander_shock": {
+    "w": 277,
+    "h": 445
+  }
+}

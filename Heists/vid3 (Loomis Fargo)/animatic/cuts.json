@@ -1,0 +1,13742 @@
+{
+"duration": 1095.331,
+"shots": [
+{
+"id": "van_found",
+"start": 0.0,
+"end": 19.438,
+"plate": "lot_van"
+},
+{
+"id": "van_clues",
+"start": 19.438,
+"end": 35.203,
+"plate": "lot_van"
+},
+{
+"id": "van_math",
+"start": 35.203,
+"end": 51.474,
+"plate": "scale"
+},
+{
+"id": "cold_hook",
+"start": 51.474,
+"end": 66.171,
+"plate": "desk"
+},
+{
+"id": "bank_pipeline",
+"start": 66.171,
+"end": 84.604,
+"plate": "vault_cage"
+},
+{
+"id": "weekend_float",
+"start": 84.604,
+"end": 101.604,
+"plate": "vault_cage"
+},
+{
+"id": "freight_feeling",
+"start": 101.604,
+"end": 116.794,
+"plate": "vault_cage"
+},
+{
+"id": "ghantt_pay",
+"start": 116.794,
+"end": 133.786,
+"plate": "vault_cage"
+},
+{
+"id": "late_lockup",
+"start": 133.786,
+"end": 148.529,
+"plate": "lot_van"
+},
+{
+"id": "inside_access",
+"start": 148.529,
+"end": 163.641,
+"plate": "vault_cage"
+},
+{
+"id": "kelly_intro",
+"start": 163.641,
+"end": 177.247,
+"plate": "trailer_ext"
+},
+{
+"id": "chambers_intro",
+"start": 177.247,
+"end": 191.795,
+"plate": "trailer_ext"
+},
+{
+"id": "michelle_glimpse",
+"start": 191.795,
+"end": 202.803,
+"plate": "trailer_in"
+},
+{
+"id": "napkin_plan",
+"start": 202.803,
+"end": 225.177,
+"plate": "trailer_in"
+},
+{
+"id": "pitch_beach",
+"start": 225.177,
+"end": 240.728,
+"plate": "trailer_in"
+},
+{
+"id": "why_twenties",
+"start": 240.728,
+"end": 263.704,
+"plate": "desk"
+},
+{
+"id": "two_blind_spots",
+"start": 263.704,
+"end": 278.171,
+"plate": "desk"
+},
+{
+"id": "sat_shift",
+"start": 278.171,
+"end": 295.752,
+"plate": "vault_cage"
+},
+{
+"id": "hauling_cubes",
+"start": 295.752,
+"end": 309.872,
+"plate": "vault_bay"
+},
+{
+"id": "loading_grind",
+"start": 309.872,
+"end": 322.682,
+"plate": "vault_bay"
+},
+{
+"id": "gram_math",
+"start": 322.682,
+"end": 339.192,
+"plate": "scale"
+},
+{
+"id": "everyday_wealth",
+"start": 339.192,
+"end": 356.859,
+"plate": "desk"
+},
+{
+"id": "vault_timer_vcr",
+"start": 356.859,
+"end": 370.227,
+"plate": "vault_vcr"
+},
+{
+"id": "missed_camera",
+"start": 370.227,
+"end": 386.531,
+"plate": "vault_vcr"
+},
+{
+"id": "quiet_exit",
+"start": 386.531,
+"end": 400.982,
+"plate": "lot_wide"
+},
+{
+"id": "lot_arrival",
+"start": 400.982,
+"end": 416.139,
+"plate": "lot_wide"
+},
+{
+"id": "trunk_physics",
+"start": 416.139,
+"end": 432.559,
+"plate": "lot_van"
+},
+{
+"id": "transfer_chaos",
+"start": 432.559,
+"end": 450.552,
+"plate": "lot_van"
+},
+{
+"id": "left_behind",
+"start": 450.552,
+"end": 466.573,
+"plate": "lot_van"
+},
+{
+"id": "morning_alarm",
+"start": 466.573,
+"end": 484.272,
+"plate": "vault_cage"
+},
+{
+"id": "fbi_watches_tape",
+"start": 484.272,
+"end": 506.09,
+"plate": "fbi_board"
+},
+{
+"id": "split_math",
+"start": 506.09,
+"end": 524.299,
+"plate": "map"
+},
+{
+"id": "trust_bet",
+"start": 524.299,
+"end": 538.746,
+"plate": "map"
+},
+{
+"id": "mexico_hideout",
+"start": 538.746,
+"end": 554.878,
+"plate": "mexico_room"
+},
+{
+"id": "mexico_wait",
+"start": 554.878,
+"end": 570.261,
+"plate": "mexico_room"
+},
+{
+"id": "launder_problem",
+"start": 570.261,
+"end": 587.421,
+"plate": "desk"
+},
+{
+"id": "normal_rule_split",
+"start": 587.421,
+"end": 600.857,
+"plate": "mexico_room"
+},
+{
+"id": "monday_morning",
+"start": 600.857,
+"end": 618.603,
+"plate": "bank_floor"
+},
+{
+"id": "the_question",
+"start": 618.603,
+"end": 638.338,
+"plate": "bank_counter"
+},
+{
+"id": "nine_five_deposit",
+"start": 638.338,
+"end": 654.247,
+"plate": "bank_counter"
+},
+{
+"id": "sar_explained",
+"start": 654.247,
+"end": 676.51,
+"plate": "bank_counter"
+},
+{
+"id": "trailer_to_mansion",
+"start": 676.51,
+"end": 696.377,
+"plate": "mansion_ext"
+},
+{
+"id": "luxury_spree",
+"start": 696.377,
+"end": 719.494,
+"plate": "mansion_drive"
+},
+{
+"id": "paper_trail",
+"start": 719.494,
+"end": 735.859,
+"plate": "desk"
+},
+{
+"id": "storage_headache",
+"start": 735.859,
+"end": 751.301,
+"plate": "mansion_drive"
+},
+{
+"id": "sixteen_helpers",
+"start": 751.301,
+"end": 771.311,
+"plate": "desk"
+},
+{
+"id": "mexico_calls",
+"start": 771.311,
+"end": 787.299,
+"plate": "mexico_phone"
+},
+{
+"id": "fbi_ledger",
+"start": 787.299,
+"end": 804.632,
+"plate": "fbi_board"
+},
+{
+"id": "warrant_signed",
+"start": 804.632,
+"end": 819.952,
+"plate": "fbi_board"
+},
+{
+"id": "wiretap_on",
+"start": 819.952,
+"end": 836.893,
+"plate": "fbi_wire"
+},
+{
+"id": "dark_turn",
+"start": 836.893,
+"end": 855.568,
+"plate": "fbi_wire"
+},
+{
+"id": "cold_math",
+"start": 855.568,
+"end": 871.669,
+"plate": "fbi_wire"
+},
+{
+"id": "mckinney_hired",
+"start": 871.669,
+"end": 884.085,
+"plate": "fbi_wire"
+},
+{
+"id": "fbi_clock",
+"start": 884.085,
+"end": 900.585,
+"plate": "fbi_board"
+},
+{
+"id": "mexico_knock",
+"start": 900.585,
+"end": 916.315,
+"plate": "mexico_room"
+},
+{
+"id": "nc_raids",
+"start": 916.315,
+"end": 939.116,
+"plate": "mansion_ext"
+},
+{
+"id": "flight_north",
+"start": 939.116,
+"end": 954.079,
+"plate": "map"
+},
+{
+"id": "seizure_sweep",
+"start": 954.079,
+"end": 971.473,
+"plate": "fbi_board"
+},
+{
+"id": "auction_hammer",
+"start": 971.473,
+"end": 984.998,
+"plate": "desk"
+},
+{
+"id": "twenty_four_caught",
+"start": 984.998,
+"end": 1000.062,
+"plate": "fbi_board"
+},
+{
+"id": "court_main",
+"start": 1000.062,
+"end": 1016.213,
+"plate": "court_room"
+},
+{
+"id": "court_rest",
+"start": 1016.213,
+"end": 1031.228,
+"plate": "court_room"
+},
+{
+"id": "recovery_bar",
+"start": 1031.228,
+"end": 1044.54,
+"plate": "desk"
+},
+{
+"id": "missing_two_million",
+"start": 1044.54,
+"end": 1060.435,
+"plate": "desk"
+},
+{
+"id": "final_irony",
+"start": 1060.435,
+"end": 1076.37,
+"plate": "desk"
+},
+{
+"id": "closing_van",
+"start": 1076.37,
+"end": 1095.331,
+"plate": "lot_van"
+}
+],
+"cuts": [
+{
+"t": 0.0,
+"shot": "van_found",
+"angle": "road_wide",
+"desc": "EyeLevel, Wide on the lonely white van parked off Moors Chapel Road"
+},
+{
+"t": 4.919,
+"shot": "van_found",
+"angle": "van_rear",
+"desc": "Medium on the locked steel rear handle as two officers step up"
+},
+{
+"t": 8.917,
+"shot": "van_found",
+"angle": "van_open",
+"desc": "Medium behind the officers as heavy steel doors swing wide"
+},
+{
+"t": 11.793,
+"shot": "van_found",
+"angle": "cash_pile",
+"desc": "CloseUp: packed green bundles of twenties stacked waist-high inside"
+},
+{
+"t": 19.438,
+"shot": "van_clues",
+"angle": "cab_mid",
+"desc": "Medium peeking closely into the open van beside the stacks"
+},
+{
+"t": 24.069,
+"shot": "van_clues",
+"angle": "keys_cu",
+"desc": "CloseUp on a heavy brass ring glinting under the flashlight beam"
+},
+{
+"t": 25.919,
+"shot": "van_clues",
+"angle": "tapes_cu",
+"desc": "CloseUp on black VHS cassettes sitting beside a holstered service pistol"
+},
+{
+"t": 28.607,
+"shot": "van_clues",
+"angle": "lock_cu",
+"desc": "CloseUp on the spotless unscratched steel door latch"
+},
+{
+"t": 33.353,
+"shot": "van_clues",
+"angle": "van_open",
+"desc": "Wide cut back to the open rear doors overflowing with green bills"
+},
+{
+"t": 35.203,
+"shot": "van_math",
+"angle": "desk_top",
+"desc": "FrontOn on the brass balance scale under a warm desk lamp"
+},
+{
+"t": 37.67,
+"shot": "van_math",
+"angle": "scale_pan",
+"desc": "CloseUp on tiny white houses piling up with a $146,000 tag"
+},
+{
+"t": 42.469,
+"shot": "van_math",
+"angle": "van_open",
+"desc": "Quick cut back to the quiet open van doors on the misty road"
+},
+{
+"t": 47.268,
+"shot": "van_math",
+"angle": "cash_pile",
+"desc": "CloseUp on the untouched mountain of currency left on the bumper"
+},
+{
+"t": 51.474,
+"shot": "cold_hook",
+"angle": "desk_top",
+"desc": "TopDown on the green desk"
+},
+{
+"t": 55.678,
+"shot": "cold_hook",
+"angle": "desk_top",
+"desc": "a banded brick stamped $17,300,000 thuds onto the blotter"
+},
+{
+"t": 59.288,
+"shot": "cold_hook",
+"angle": "vhs_cu",
+"desc": "CloseUp: a black VHS cassette slides beside the cash"
+},
+{
+"t": 63.621,
+"shot": "cold_hook",
+"angle": "tape_cu",
+"desc": "CloseUp: a masking-tape tag reading JUST ACT NORMAL slaps across the file"
+},
+{
+"t": 66.171,
+"shot": "bank_pipeline",
+"angle": "depot_wide",
+"desc": "EyeLevel, Wide on the plain Loomis, Fargo warehouse on Suttle Avenue"
+},
+{
+"t": 72.549,
+"shot": "bank_pipeline",
+"angle": "truck_line",
+"desc": "Medium: armored vans queuing neatly outside brick bay doors"
+},
+{
+"t": 78.135,
+"shot": "bank_pipeline",
+"angle": "sign_cu",
+"desc": "CloseUp on a painted metal depot sign reading LOOMIS, FARGO & CO."
+},
+{
+"t": 82.754,
+"shot": "bank_pipeline",
+"angle": "cage_cu",
+"desc": "Medium inside: rows of wire cages packed with strapped green bricks"
+},
+{
+"t": 84.604,
+"shot": "weekend_float",
+"angle": "cage_aisle",
+"desc": "Wide down a narrow aisle flanked by stacked green currency cubes"
+},
+{
+"t": 89.734,
+"shot": "weekend_float",
+"angle": "weekend_float_cut1",
+"desc": "Medium close cut on \"this concrete\" to keep visual rhythm crisp"
+},
+{
+"t": 95.404,
+"shot": "weekend_float",
+"angle": "cal_sat",
+"desc": "Insert: a wall calendar circling SAT OCT 4 in red ink"
+},
+{
+"t": 97.703,
+"shot": "weekend_float",
+"angle": "cage_tall",
+"desc": "TiltUp on a tall wire cage filled right to the crossbar"
+},
+{
+"t": 101.604,
+"shot": "freight_feeling",
+"angle": "vault_wide",
+"desc": "Medium across the concrete vault floor lined with towering cages"
+},
+{
+"t": 104.824,
+"shot": "freight_feeling",
+"angle": "freight_feeling_cut1",
+"desc": "Medium close cut on \"cash stops\" to keep visual rhythm crisp"
+},
+{
+"t": 108.026,
+"shot": "freight_feeling",
+"angle": "cage_cu",
+"desc": "CloseUp on shrink-wrapped bricks of green twenties stacked chest-high"
+},
+{
+"t": 111.357,
+"shot": "freight_feeling",
+"angle": "ghantt_mid",
+"desc": "Medium on David Ghantt in a dark blue uniform shirt, brown mustache, clipboard in hand"
+},
+{
+"t": 114.944,
+"shot": "freight_feeling",
+"angle": "key_cu",
+"desc": "CloseUp on the brass vault ring hanging from his belt"
+},
+{
+"t": 116.794,
+"shot": "ghantt_pay",
+"angle": "ghantt_mid",
+"desc": "Medium on Ghantt holding his pay stub in front of a steel cage"
+},
+{
+"t": 119.211,
+"shot": "ghantt_pay",
+"angle": "stub_insert",
+"desc": "Insert: a pay stub stamped $8.15/HR and 75 HRS"
+},
+{
+"t": 121.409,
+"shot": "ghantt_pay",
+"angle": "clock_spin",
+"desc": "CloseUp on a depot wall clock spinning past midnight"
+},
+{
+"t": 123.469,
+"shot": "ghantt_pay",
+"angle": "desk_calc",
+"desc": "Insert: an adding machine spits paper tape reading 1,000+ YEARS"
+},
+{
+"t": 126.491,
+"shot": "ghantt_pay",
+"angle": "ghantt_pay_cut1",
+"desc": "Medium close cut on \"wage takes\" to keep visual rhythm crisp"
+},
+{
+"t": 133.786,
+"shot": "late_lockup",
+"angle": "lot_ext",
+"desc": "Wide on the dim depot lot at dusk as Ghantt walks left to right"
+},
+{
+"t": 138.059,
+"shot": "late_lockup",
+"angle": "car_old",
+"desc": "Medium on a faded older car parked alone under a dim lamp"
+},
+{
+"t": 139.909,
+"shot": "late_lockup",
+"angle": "pocket_cu",
+"desc": "CloseUp on a thin folded paycheck sticking from his shirt pocket"
+},
+{
+"t": 143.176,
+"shot": "late_lockup",
+"angle": "late_lockup_cut1",
+"desc": "Medium close cut on \"shares one\" to keep visual rhythm crisp"
+},
+{
+"t": 146.679,
+"shot": "late_lockup",
+"angle": "ghantt_cu",
+"desc": "Medium close on Ghantt glancing back at the parked armored trucks"
+},
+{
+"t": 148.529,
+"shot": "inside_access",
+"angle": "check_mid",
+"desc": "Medium on Ghantt standing calmly beside a security panel"
+},
+{
+"t": 151.123,
+"shot": "inside_access",
+"angle": "door_cu",
+"desc": "CloseUp on a heavy steel vault door swinging smoothly on oiled hinges"
+},
+{
+"t": 156.872,
+"shot": "inside_access",
+"angle": "timer_cu",
+"desc": "CloseUp on the brass vault timer dial Ghantt operates every shift"
+},
+{
+"t": 160.394,
+"shot": "inside_access",
+"angle": "cal_cu",
+"desc": "Insert: a shift roster highlighting one quiet Saturday evening slot"
+},
+{
+"t": 163.641,
+"shot": "kelly_intro",
+"angle": "porch_mid",
+"desc": "Medium on Kelly Campbell and Ghantt near a porch rail"
+},
+{
+"t": 165.937,
+"shot": "kelly_intro",
+"angle": "kelly_intro_cut1",
+"desc": "Medium close cut on \"parking lot\" to keep visual rhythm crisp"
+},
+{
+"t": 168.656,
+"shot": "kelly_intro",
+"angle": "kelly_cu",
+"desc": "CloseUp on Kelly Campbell gesturing back toward Charlotte"
+},
+{
+"t": 172.616,
+"shot": "kelly_intro",
+"angle": "shift_card",
+"desc": "Quick flash of a depot shift chart with Saturday evening circled"
+},
+{
+"t": 175.397,
+"shot": "kelly_intro",
+"angle": "ghantt_cu",
+"desc": "Medium on Ghantt nodding fast, smiling back at her"
+},
+{
+"t": 177.247,
+"shot": "chambers_intro",
+"angle": "trailer_wide",
+"desc": "Wide on the double-wide trailer under tall pines"
+},
+{
+"t": 179.097,
+"shot": "chambers_intro",
+"angle": "steve_mid",
+"desc": "Medium on Steve Chambers leaning casually against the wooden railing"
+},
+{
+"t": 181.637,
+"shot": "chambers_intro",
+"angle": "chambers_intro_cut2",
+"desc": "Medium close cut on \"double-wide trailer\" to keep visual rhythm crisp"
+},
+{
+"t": 184.62,
+"shot": "chambers_intro",
+"angle": "hand_empty",
+"desc": "CloseUp on Steve spreading two empty palms with an easy grin"
+},
+{
+"t": 187.257,
+"shot": "chambers_intro",
+"angle": "chambers_intro_cut1",
+"desc": "Medium close cut on \"talk, an\" to keep visual rhythm crisp"
+},
+{
+"t": 189.945,
+"shot": "chambers_intro",
+"angle": "ghantt_mid",
+"desc": "Medium on Ghantt standing on the gravel drive looking up at Steve"
+},
+{
+"t": 191.795,
+"shot": "michelle_glimpse",
+"angle": "kitchen_mid",
+"desc": "Medium across the compact kitchen"
+},
+{
+"t": 193.645,
+"shot": "michelle_glimpse",
+"angle": "michelle_cu",
+"desc": "CloseUp on Michelle smoothing a dish towel beside the mugs"
+},
+{
+"t": 195.951,
+"shot": "michelle_glimpse",
+"angle": "michelle_glimpse_cut4",
+"desc": "Medium close cut on \"her face\""
+},
+{
+"t": 198.15,
+"shot": "michelle_glimpse",
+"angle": "mug_cu",
+"desc": "CloseUp on hot coffee pouring into a chipped ceramic mug"
+},
+{
+"t": 200.953,
+"shot": "michelle_glimpse",
+"angle": "kitchen_wide",
+"desc": "Wide showing the small crew pulling up folding chairs under the bulb"
+},
+{
+"t": 202.803,
+"shot": "napkin_plan",
+"angle": "table_top",
+"desc": "TopDown on the napkin under a warm overhead bulb"
+},
+{
+"t": 206.141,
+"shot": "napkin_plan",
+"angle": "napkin_cu",
+"desc": "CloseUp: a tiny cartoon tunnel gets crossed out with a thick X"
+},
+{
+"t": 211.214,
+"shot": "napkin_plan",
+"angle": "key_cu",
+"desc": "CloseUp: Ghantt's brass keyring lands right beside box one"
+},
+{
+"t": 214.402,
+"shot": "napkin_plan",
+"angle": "napkin_plan_cut1",
+"desc": "Medium close cut on \"a quiet\" to keep visual rhythm crisp"
+},
+{
+"t": 217.663,
+"shot": "napkin_plan",
+"angle": "map_nc_mx",
+"desc": "Quick flash of a red arrow shooting south to Mexico"
+},
+{
+"t": 225.177,
+"shot": "pitch_beach",
+"angle": "kitchen_two",
+"desc": "TwoShot across the laminate counter: Chambers leaning forward, Ghantt smiling"
+},
+{
+"t": 228.021,
+"shot": "pitch_beach",
+"angle": "lot_sketch",
+"desc": "Insert: a crude marker X drawn beside a dark printing building"
+},
+{
+"t": 230.644,
+"shot": "pitch_beach",
+"angle": "pitch_beach_cut5",
+"desc": "Medium close cut on \"the handoff\""
+},
+{
+"t": 233.267,
+"shot": "pitch_beach",
+"angle": "palm_sketch",
+"desc": "Insert: a doodle of a tiny palm tree and a stack of bills"
+},
+{
+"t": 235.962,
+"shot": "pitch_beach",
+"angle": "pitch_beach_cut1",
+"desc": "Medium close cut on \"On the\" to keep visual rhythm crisp"
+},
+{
+"t": 238.656,
+"shot": "pitch_beach",
+"angle": "chambers_cu",
+"desc": "CloseUp on Chambers smiling smoothly across the counter"
+},
+{
+"t": 240.728,
+"shot": "why_twenties",
+"angle": "desk_top",
+"desc": "TopDown on the green ledger blotter comparing two stacks"
+},
+{
+"t": 244.316,
+"shot": "why_twenties",
+"angle": "why_twenties_cut1",
+"desc": "Medium close cut on \"Thieves always\" to keep visual rhythm crisp"
+},
+{
+"t": 248.059,
+"shot": "why_twenties",
+"angle": "stack_100",
+"desc": "CloseUp on a compact neat brick labelled $100 NOTES"
+},
+{
+"t": 250.885,
+"shot": "why_twenties",
+"angle": "atm_cu",
+"desc": "Quick icon of a corner bank machine spitting crisp twenties"
+},
+{
+"t": 255.698,
+"shot": "why_twenties",
+"angle": "stack_20",
+"desc": "Wide pull-back as five towering green columns labelled $20 NOTES dwarf the hundreds"
+},
+{
+"t": 263.704,
+"shot": "two_blind_spots",
+"angle": "desk_top",
+"desc": "TopDown on the green desk under a warm lamp"
+},
+{
+"t": 268.579,
+"shot": "two_blind_spots",
+"angle": "stamp_cu",
+"desc": "CloseUp on two red ink question marks stamped onto the ledger"
+},
+{
+"t": 270.512,
+"shot": "two_blind_spots",
+"angle": "scale_cu",
+"desc": "CloseUp: a single green twenty-dollar note landing gently on the pan"
+},
+{
+"t": 273.376,
+"shot": "two_blind_spots",
+"angle": "two_blind_spots_cut1",
+"desc": "Medium close cut on \"And can\" to keep visual rhythm crisp"
+},
+{
+"t": 276.024,
+"shot": "two_blind_spots",
+"angle": "trailer_ext",
+"desc": "Flash cut of the modest trailer sitting under dark pines"
+},
+{
+"t": 278.171,
+"shot": "sat_shift",
+"angle": "vault_wide",
+"desc": "Wide across the quiet concrete depot; Ghantt small in the centre"
+},
+{
+"t": 280.021,
+"shot": "sat_shift",
+"angle": "clock_cu",
+"desc": "CloseUp on the depot wall clock ticking into the evening shift"
+},
+{
+"t": 284.756,
+"shot": "sat_shift",
+"angle": "sat_shift_cut1",
+"desc": "Medium close cut on \"alone inside\" to keep visual rhythm crisp"
+},
+{
+"t": 289.102,
+"shot": "sat_shift",
+"angle": "cage_cu",
+"desc": "Medium on the quiet steel vault doorway with its green light steady"
+},
+{
+"t": 292.75,
+"shot": "sat_shift",
+"angle": "bay_cu",
+"desc": "Medium: an unmarked white Ford Econoline backs smoothly into the loading bay"
+},
+{
+"t": 295.752,
+"shot": "hauling_cubes",
+"angle": "clock_fast",
+"desc": "Quick insert: the wall clock minute hand sweeps a full circle"
+},
+{
+"t": 299.686,
+"shot": "hauling_cubes",
+"angle": "hauling_cubes_cut1",
+"desc": "Medium close cut on \"from the\" to keep visual rhythm crisp"
+},
+{
+"t": 302.712,
+"shot": "hauling_cubes",
+"angle": "van_full",
+"desc": "CloseUp: banded bundles wedged tight from floor to roof"
+},
+{
+"t": 308.022,
+"shot": "hauling_cubes",
+"angle": "springs_cu",
+"desc": "CloseUp on the rear tires squatting low under the load"
+},
+{
+"t": 309.872,
+"shot": "loading_grind",
+"angle": "cart_1",
+"desc": "Quick flash of a brisk first hand-truck load rolling easily across the floor"
+},
+{
+"t": 313.29,
+"shot": "loading_grind",
+"angle": "clock_40",
+"desc": "CloseUp on the wall clock passing forty minutes"
+},
+{
+"t": 316.699,
+"shot": "loading_grind",
+"angle": "loading_grind_cut1",
+"desc": "Medium close cut on \"his back\" to keep visual rhythm crisp"
+},
+{
+"t": 320.464,
+"shot": "loading_grind",
+"angle": "tire_cu",
+"desc": "CloseUp on the rear tire pressing flat against brushed concrete"
+},
+{
+"t": 322.682,
+"shot": "gram_math",
+"angle": "scale_front",
+"desc": "FrontOn on a clean digital bench scale"
+},
+{
+"t": 326.317,
+"shot": "gram_math",
+"angle": "scale_cu",
+"desc": "ExtremeCloseUp on the readout: 1 NOTE = 1 GRAM \u00b7 454 NOTES = 1 LB"
+},
+{
+"t": 330.22,
+"shot": "gram_math",
+"angle": "lb_stack",
+"desc": "CloseUp on a thick banded brick stamped 1 LB"
+},
+{
+"t": 333.844,
+"shot": "gram_math",
+"angle": "gram_math_cut1",
+"desc": "Medium close cut on \"in twenties\" to keep visual rhythm crisp"
+},
+{
+"t": 337.328,
+"shot": "gram_math",
+"angle": "car_compare",
+"desc": "Wide graphic: a huge green cash block outweighing a parked sedan"
+},
+{
+"t": 339.192,
+"shot": "everyday_wealth",
+"angle": "desk_top",
+"desc": "TopDown on the green ledger desk"
+},
+{
+"t": 344.01,
+"shot": "everyday_wealth",
+"angle": "house_one",
+"desc": "CloseUp on one paper house stamped $146,000 MEDIAN"
+},
+{
+"t": 346.111,
+"shot": "everyday_wealth",
+"angle": "houses_grid",
+"desc": "Pull-back showing 118 miniature homes filling the blotter"
+},
+{
+"t": 348.834,
+"shot": "everyday_wealth",
+"angle": "cal_strip",
+"desc": "CloseUp: a long paper tape marked $37,010/YR \u00d7 467 YEARS"
+},
+{
+"t": 352.802,
+"shot": "everyday_wealth",
+"angle": "everyday_wealth_cut1",
+"desc": "Medium close cut on \"it equals\" to keep visual rhythm crisp"
+},
+{
+"t": 356.859,
+"shot": "vault_timer_vcr",
+"angle": "vcr_mid",
+"desc": "Medium on Ghantt pulling cassettes from a metal security rack"
+},
+{
+"t": 360.763,
+"shot": "vault_timer_vcr",
+"angle": "timer_cu",
+"desc": "CloseUp: a heavy brass vault dial clicking into place"
+},
+{
+"t": 364.009,
+"shot": "vault_timer_vcr",
+"angle": "vcr_cu",
+"desc": "Medium on Ghantt opening a grey metal security locker"
+},
+{
+"t": 365.859,
+"shot": "vault_timer_vcr",
+"angle": "tapes_hand",
+"desc": "CloseUp: two black VHS cassettes sliding cleanly into his grip"
+},
+{
+"t": 370.227,
+"shot": "missed_camera",
+"angle": "bay_high",
+"desc": "HighAngle from the security camera itself, looking down at Ghantt walking away"
+},
+{
+"t": 373.058,
+"shot": "missed_camera",
+"angle": "cam_cu",
+"desc": "CloseUp on the untouched wall camera humming softly"
+},
+{
+"t": 377.734,
+"shot": "missed_camera",
+"angle": "rec_cu",
+"desc": "CloseUp on a spinning VCR tape counter rolling past 01:00:00"
+},
+{
+"t": 386.531,
+"shot": "quiet_exit",
+"angle": "gate_wide",
+"desc": "Wide from outside the depot fence as the white Ford rolls left to right"
+},
+{
+"t": 390.838,
+"shot": "quiet_exit",
+"angle": "street_empty",
+"desc": "Wide on an empty night intersection lit by a single green traffic light"
+},
+{
+"t": 394.702,
+"shot": "quiet_exit",
+"angle": "quiet_exit_cut1",
+"desc": "Medium close cut on \"calm minutes\" to keep visual rhythm crisp"
+},
+{
+"t": 398.057,
+"shot": "quiet_exit",
+"angle": "cab_ghantt",
+"desc": "Medium through the windshield: Ghantt gripping the wheel, exhaling in relief"
+},
+{
+"t": 400.982,
+"shot": "lot_arrival",
+"angle": "lot_wide",
+"desc": "Wide across the industrial tarmac; white truck left, open car trunks right"
+},
+{
+"t": 405.398,
+"shot": "lot_arrival",
+"angle": "lot_sign",
+"desc": "Quick glimpse of a dark printing-plant roofline in the background"
+},
+{
+"t": 411.147,
+"shot": "lot_arrival",
+"angle": "crew_mid",
+"desc": "Medium: Chambers, Campbell, and shadowed helpers popping car trunks"
+},
+{
+"t": 414.289,
+"shot": "lot_arrival",
+"angle": "van_rear",
+"desc": "CloseUp on the bulging steel rear doors trembling slightly"
+},
+{
+"t": 416.139,
+"shot": "trunk_physics",
+"angle": "trunk_compare",
+"desc": "Side-by-side framing: small passenger trunk right, towering packed cargo bay left"
+},
+{
+"t": 418.466,
+"shot": "trunk_physics",
+"angle": "trunk_empty",
+"desc": "CloseUp on a neat little sedan trunk with a dashed volume grid"
+},
+{
+"t": 421.513,
+"shot": "trunk_physics",
+"angle": "van_full",
+"desc": "Wide cut to the floor-to-ceiling green wall packed inside the Ford"
+},
+{
+"t": 424.923,
+"shot": "trunk_physics",
+"angle": "trunk_physics_cut1",
+"desc": "Medium close cut on \"a moving\" to keep visual rhythm crisp"
+},
+{
+"t": 432.559,
+"shot": "transfer_chaos",
+"angle": "lot_mid",
+"desc": "Medium between the open rear doors on the left and a sagging car trunk on the right"
+},
+{
+"t": 435.105,
+"shot": "transfer_chaos",
+"angle": "transfer_chaos_cut1",
+"desc": "Medium close cut on \"bundles as\" to keep visual rhythm crisp"
+},
+{
+"t": 437.719,
+"shot": "transfer_chaos",
+"angle": "trunk_cu",
+"desc": "CloseUp: a trunk lid slams down and springs right back open on packed bundles"
+},
+{
+"t": 440.043,
+"shot": "transfer_chaos",
+"angle": "seat_cu",
+"desc": "CloseUp: green bricks stacked flush against a rear window"
+},
+{
+"t": 442.657,
+"shot": "transfer_chaos",
+"angle": "transfer_chaos_cut2",
+"desc": "Medium close cut on \"inch of\" to keep visual rhythm crisp"
+},
+{
+"t": 445.271,
+"shot": "transfer_chaos",
+"angle": "van_full",
+"desc": "Medium on the huge glowing pile still sitting untouched in the Ford"
+},
+{
+"t": 450.552,
+"shot": "left_behind",
+"angle": "van_open",
+"desc": "Medium looking into the rear of the abandoned Ford Econoline"
+},
+{
+"t": 452.633,
+"shot": "left_behind",
+"angle": "left_behind_cut1",
+"desc": "Medium close cut on \"out of\" to keep visual rhythm crisp"
+},
+{
+"t": 456.701,
+"shot": "left_behind",
+"angle": "cash_pile",
+"desc": "CloseUp: bundled twenties stamped $3,300,000 sitting on the floor"
+},
+{
+"t": 459.309,
+"shot": "left_behind",
+"angle": "left_behind_cut2",
+"desc": "Medium close cut on \"deserted truck\" to keep visual rhythm crisp"
+},
+{
+"t": 462.049,
+"shot": "left_behind",
+"angle": "keys_cu",
+"desc": "CloseUp on brass keys and black cassettes scattered beside the bills"
+},
+{
+"t": 464.723,
+"shot": "left_behind",
+"angle": "gear_cu",
+"desc": "CloseUp on Ghantt's holstered Loomis pistol lying right on the steel deck"
+},
+{
+"t": 466.573,
+"shot": "morning_alarm",
+"angle": "vault_wide",
+"desc": "Wide on the hollowed-out cages inside Suttle Avenue"
+},
+{
+"t": 471.662,
+"shot": "morning_alarm",
+"angle": "phone_cu",
+"desc": "CloseUp: a police dispatch pad stamped MISSING: D. GHANTT"
+},
+{
+"t": 475.421,
+"shot": "morning_alarm",
+"angle": "lock_cu",
+"desc": "CloseUp on the gleaming unscratched steel vault door"
+},
+{
+"t": 480.213,
+"shot": "morning_alarm",
+"angle": "road_wide",
+"desc": "Quick cut back to the white Ford taped off beside Moors Chapel Road"
+},
+{
+"t": 484.272,
+"shot": "fbi_watches_tape",
+"angle": "vcr_screen",
+"desc": "Over-the-shoulder past an unnamed agent toward a glowing green CRT monitor"
+},
+{
+"t": 486.741,
+"shot": "fbi_watches_tape",
+"angle": "fbi_watches_tape_cut1",
+"desc": "Medium close cut on \"recorders and\" to keep visual rhythm crisp"
+},
+{
+"t": 490.146,
+"shot": "fbi_watches_tape",
+"angle": "vcr_hand",
+"desc": "CloseUp on an agent's finger pushing PLAY on a clunky grey VCR"
+},
+{
+"t": 493.842,
+"shot": "fbi_watches_tape",
+"angle": "monitor_cu",
+"desc": "CloseUp on green timecode ticking as cartoon Ghantt waves another brick into frame"
+},
+{
+"t": 498.841,
+"shot": "fbi_watches_tape",
+"angle": "board_blank",
+"desc": "Quick cut to an empty corkboard with Ghantt's photo alone beside two red question marks"
+},
+{
+"t": 506.09,
+"shot": "split_math",
+"angle": "map_wide",
+"desc": "TopDown on the North America map beside a bold pie chart"
+},
+{
+"t": 508.532,
+"shot": "split_math",
+"angle": "split_math_cut1",
+"desc": "Medium close cut on \"the deal\" to keep visual rhythm crisp"
+},
+{
+"t": 511.171,
+"shot": "split_math",
+"angle": "pie_full",
+"desc": "CloseUp on the giant green circle stamped $14,000,000 TAKEN"
+},
+{
+"t": 515.408,
+"shot": "split_math",
+"angle": "sliver_cu",
+"desc": "ExtremeCloseUp on a razor slice marked $50,000"
+},
+{
+"t": 517.352,
+"shot": "split_math",
+"angle": "desk_calc",
+"desc": "Insert: calculator screen flashing 0.35%"
+},
+{
+"t": 524.299,
+"shot": "trust_bet",
+"angle": "map_split",
+"desc": "TopDown comparing the tiny suitcase south against the giant stack north"
+},
+{
+"t": 526.149,
+"shot": "trust_bet",
+"angle": "coin_cu",
+"desc": "CloseUp on a single copper penny sitting beside a giant green note"
+},
+{
+"t": 528.436,
+"shot": "trust_bet",
+"angle": "trust_bet_cut2",
+"desc": "Medium close cut on \"a ton\" to keep visual rhythm crisp"
+},
+{
+"t": 530.582,
+"shot": "trust_bet",
+"angle": "border_cu",
+"desc": "CloseUp on a tiny customs desk next to a one-ton cash block"
+},
+{
+"t": 533.763,
+"shot": "trust_bet",
+"angle": "trust_bet_cut1",
+"desc": "Medium close cut on \"promise. Lie\" to keep visual rhythm crisp"
+},
+{
+"t": 536.896,
+"shot": "trust_bet",
+"angle": "steve_smug",
+"desc": "Quick flash of Chambers grinning wide beside stacked bundles"
+},
+{
+"t": 538.746,
+"shot": "mexico_hideout",
+"angle": "mexico_wide",
+"desc": "Medium across the modest terracotta-tiled hotel room"
+},
+{
+"t": 542.485,
+"shot": "mexico_hideout",
+"angle": "mexico_hideout_cut1",
+"desc": "Medium close cut on \"Cozumel and\" to keep visual rhythm crisp"
+},
+{
+"t": 546.62,
+"shot": "mexico_hideout",
+"angle": "window_cu",
+"desc": "CloseUp through wooden shutters onto a calm turquoise Caribbean street"
+},
+{
+"t": 549.741,
+"shot": "mexico_hideout",
+"angle": "room_cu",
+"desc": "Medium on Ghantt eating a plain meal alone at a small wooden table"
+},
+{
+"t": 554.878,
+"shot": "mexico_wait",
+"angle": "cal_weeks",
+"desc": "Insert: October turning quietly into November on a wall calendar"
+},
+{
+"t": 557.886,
+"shot": "mexico_wait",
+"angle": "mexico_wait_cut2",
+"desc": "Medium close cut on \"run burns\" to keep visual rhythm crisp"
+},
+{
+"t": 560.958,
+"shot": "mexico_wait",
+"angle": "stack_thin",
+"desc": "CloseUp on Ghantt's modest cash stack growing noticeably thinner"
+},
+{
+"t": 564.388,
+"shot": "mexico_wait",
+"angle": "mexico_wait_cut1",
+"desc": "Medium close cut on \"sleeps fine\" to keep visual rhythm crisp"
+},
+{
+"t": 567.889,
+"shot": "mexico_wait",
+"angle": "vault_dream",
+"desc": "Brief daydream cloud of neat stacks sitting locked in a tidy safe"
+},
+{
+"t": 570.261,
+"shot": "launder_problem",
+"angle": "desk_top",
+"desc": "TopDown on the green blotter showing a paper flow chart"
+},
+{
+"t": 574.754,
+"shot": "launder_problem",
+"angle": "bank_icon",
+"desc": "Quick cartoon icon of a calm buttoned-up vault door"
+},
+{
+"t": 578.582,
+"shot": "launder_problem",
+"angle": "launder_problem_cut1",
+"desc": "Medium close cut on \"one boring\" to keep visual rhythm crisp"
+},
+{
+"t": 582.263,
+"shot": "launder_problem",
+"angle": "barrier_cu",
+"desc": "CloseUp on a giant cash stack bouncing off a red FEDERAL WATCH gate"
+},
+{
+"t": 584.692,
+"shot": "launder_problem",
+"angle": "tape_cu",
+"desc": "Masking-tape strip slaps down reading SPEND SLOWLY"
+},
+{
+"t": 587.421,
+"shot": "normal_rule_split",
+"angle": "split_normal",
+"desc": "SplitScreen: plain Mexican room left, glowing trailer right"
+},
+{
+"t": 591.004,
+"shot": "normal_rule_split",
+"angle": "tape_cu",
+"desc": "Insert: a strip of masking tape slaps across the split reading JUST ACT NORMAL"
+},
+{
+"t": 594.594,
+"shot": "normal_rule_split",
+"angle": "normal_rule_split_cut1",
+"desc": "Medium close cut on \"pulls it\" to keep visual rhythm crisp"
+},
+{
+"t": 598.557,
+"shot": "normal_rule_split",
+"angle": "cal_flip",
+"desc": "Quick insert: a wall calendar flipping rapidly from Saturday night to Monday morning"
+},
+{
+"t": 600.857,
+"shot": "monday_morning",
+"angle": "bank_wide",
+"desc": "EyeLevel, Wide across the bright bank lobby toward the teller line on the right"
+},
+{
+"t": 602.707,
+"shot": "monday_morning",
+"angle": "cal_insert",
+"desc": "Insert: a desk calendar flips two pages from SAT OCT 4 to MON OCT 6"
+},
+{
+"t": 605.835,
+"shot": "monday_morning",
+"angle": "monday_morning_cut2",
+"desc": "Medium close cut on \"Michelle walks\" to keep visual rhythm crisp"
+},
+{
+"t": 608.629,
+"shot": "monday_morning",
+"angle": "bank_counter",
+"desc": "Medium across the counter: Michelle facing an unnamed teller behind glass"
+},
+{
+"t": 612.29,
+"shot": "monday_morning",
+"angle": "monday_morning_cut1",
+"desc": "Medium close cut on \"without alerting\" to keep visual rhythm crisp"
+},
+{
+"t": 616.552,
+"shot": "monday_morning",
+"angle": "sign_cu",
+"desc": "CloseUp on a small brass federal banking plaque beside the window"
+},
+{
+"t": 618.603,
+"shot": "the_question",
+"angle": "counter_two",
+"desc": "TwoShot across the glass partition: Michelle left, unnamed teller right"
+},
+{
+"t": 620.453,
+"shot": "the_question",
+"angle": "michelle_cu",
+"desc": "CloseUp on Michelle leaning brightly toward the speaking grille"
+},
+{
+"t": 623.59,
+"shot": "the_question",
+"angle": "the_question_cut1",
+"desc": "Medium close cut on \"the teller\" to keep visual rhythm crisp"
+},
+{
+"t": 626.47,
+"shot": "the_question",
+"angle": "teller_blink",
+"desc": "CloseUp on the teller blinking twice behind the glass"
+},
+{
+"t": 630.123,
+"shot": "the_question",
+"angle": "binder_cu",
+"desc": "CloseUp on a binder page: CURRENCY TRANSACTION REPORT \u2014 $10,000+"
+},
+{
+"t": 638.338,
+"shot": "nine_five_deposit",
+"angle": "counter_cu",
+"desc": "CloseUp on the marble counter as the $9,500 stack slides left to right"
+},
+{
+"t": 640.188,
+"shot": "nine_five_deposit",
+"angle": "cash_slide",
+"desc": "CloseUp: stack tagged $9,500 sliding onto the marble tray"
+},
+{
+"t": 643.11,
+"shot": "nine_five_deposit",
+"angle": "nine_five_deposit_cut2",
+"desc": "Medium close cut on \"under the\" to keep visual rhythm crisp"
+},
+{
+"t": 646.162,
+"shot": "nine_five_deposit",
+"angle": "band_cu",
+"desc": "ExtremeCloseUp on a bright paper currency strap stamped LOOMIS"
+},
+{
+"t": 649.475,
+"shot": "nine_five_deposit",
+"angle": "nine_five_deposit_cut1",
+"desc": "Medium close cut on \"beat the\" to keep visual rhythm crisp"
+},
+{
+"t": 652.397,
+"shot": "nine_five_deposit",
+"angle": "michelle_exit",
+"desc": "Medium: Michelle strolling happily back toward the front door"
+},
+{
+"t": 654.247,
+"shot": "sar_explained",
+"angle": "teller_desk",
+"desc": "Over-the-shoulder behind the unnamed teller as she writes out the report"
+},
+{
+"t": 657.133,
+"shot": "sar_explained",
+"angle": "sar_explained_cut2",
+"desc": "Medium close cut on \"federal limit\" to keep visual rhythm crisp"
+},
+{
+"t": 659.942,
+"shot": "sar_explained",
+"angle": "rule_card",
+"desc": "Insert: crisp ledger note \u2014 DODGING $10,000 ON PURPOSE = STRUCTURING"
+},
+{
+"t": 663.491,
+"shot": "sar_explained",
+"angle": "sar_explained_cut4",
+"desc": "Medium close cut on \"soon as\""
+},
+{
+"t": 667.188,
+"shot": "sar_explained",
+"angle": "sar_cu",
+"desc": "CloseUp on the teller checking boxes on a red-tabbed SAR form"
+},
+{
+"t": 676.51,
+"shot": "trailer_to_mansion",
+"angle": "mansion_wide",
+"desc": "Wide on the grand brick home behind wrought-iron gates in Cramer Mountain"
+},
+{
+"t": 681.315,
+"shot": "trailer_to_mansion",
+"angle": "trailer_to_mansion_cut1",
+"desc": "Medium close cut on \"and Michelle\" to keep visual rhythm crisp"
+},
+{
+"t": 685.969,
+"shot": "trailer_to_mansion",
+"angle": "gate_cu",
+"desc": "CloseUp on shiny wrought-iron gates swinging wide open"
+},
+{
+"t": 690.857,
+"shot": "trailer_to_mansion",
+"angle": "tag_cu",
+"desc": "Insert: torn masking-tape tag reading $635,000 CASH (4.3\u00d7 AVERAGE HOME)"
+},
+{
+"t": 694.503,
+"shot": "trailer_to_mansion",
+"angle": "house_row",
+"desc": "Quick scale insert: four average white homes stacked beside one brick mansion"
+},
+{
+"t": 696.377,
+"shot": "luxury_spree",
+"angle": "drive_mid",
+"desc": "Medium on the circular brick driveway crowded with brand-new toys"
+},
+{
+"t": 700.001,
+"shot": "luxury_spree",
+"angle": "car_cu",
+"desc": "CloseUp on a shiny BMW Z3 roadster sparkling in the sun"
+},
+{
+"t": 701.851,
+"shot": "luxury_spree",
+"angle": "bling_cu",
+"desc": "Quick pop-in props: a gold Rolex, a pool table, and stacks of cash boxes"
+},
+{
+"t": 706.325,
+"shot": "luxury_spree",
+"angle": "luxury_spree_cut1",
+"desc": "Medium close cut on \"They pay\" to keep visual rhythm crisp"
+},
+{
+"t": 710.108,
+"shot": "luxury_spree",
+"angle": "tape_mansion",
+"desc": "Torn masking tape reading JUST ACT NORMAL slaps right onto the gleaming windshield"
+},
+{
+"t": 719.494,
+"shot": "paper_trail",
+"angle": "desk_top",
+"desc": "TopDown on the green desk as public records fan out cleanly"
+},
+{
+"t": 722.711,
+"shot": "paper_trail",
+"angle": "paper_trail_cut1",
+"desc": "Medium close cut on \"In practice\" to keep visual rhythm crisp"
+},
+{
+"t": 725.566,
+"shot": "paper_trail",
+"angle": "deed_cu",
+"desc": "CloseUp on a county land deed stamped $635,000"
+},
+{
+"t": 729.57,
+"shot": "paper_trail",
+"angle": "title_cu",
+"desc": "CloseUp on a bright pink vehicle title for a brand-new BMW Z3"
+},
+{
+"t": 731.42,
+"shot": "paper_trail",
+"angle": "tax_cu",
+"desc": "CloseUp on a blank employment sheet stamped NO REPORTED JOB"
+},
+{
+"t": 735.859,
+"shot": "storage_headache",
+"angle": "closet_mid",
+"desc": "Medium on a hallway closet bursting with cardboard cash boxes"
+},
+{
+"t": 739.16,
+"shot": "storage_headache",
+"angle": "storage_headache_cut1",
+"desc": "Medium close cut on \"stealing it\" to keep visual rhythm crisp"
+},
+{
+"t": 742.59,
+"shot": "storage_headache",
+"angle": "bed_cu",
+"desc": "Quick cartoon cutaway of a mattress perched ten feet high on green stacks"
+},
+{
+"t": 746.842,
+"shot": "storage_headache",
+"angle": "box_cu",
+"desc": "CloseUp: miniature metal bank boxes clicking shut around stacks of bills"
+},
+{
+"t": 749.451,
+"shot": "storage_headache",
+"angle": "desk_top",
+"desc": "TopDown on the ledger showing cash splitting into dozens of small dots"
+},
+{
+"t": 751.301,
+"shot": "sixteen_helpers",
+"angle": "desk_top",
+"desc": "TopDown on the green desk as the network widens across the blotter"
+},
+{
+"t": 755.068,
+"shot": "sixteen_helpers",
+"angle": "crowd_cu",
+"desc": "CloseUp: 16 outer silhouettes lighting up around the core group of 8"
+},
+{
+"t": 758.179,
+"shot": "sixteen_helpers",
+"angle": "sixteen_helpers_cut4",
+"desc": "Medium close cut on \"bills. Now\""
+},
+{
+"t": 761.796,
+"shot": "sixteen_helpers",
+"angle": "map_tri",
+"desc": "Quick flash of Mecklenburg, Gaston, and Lincoln counties lighting up"
+},
+{
+"t": 765.631,
+"shot": "sixteen_helpers",
+"angle": "line_cu",
+"desc": "CloseUp on a red pencil circling the crowded web of 24 names"
+},
+{
+"t": 771.311,
+"shot": "mexico_calls",
+"angle": "split_calls",
+"desc": "SplitScreen: Mexican payphone left, Cramer Mountain game room right"
+},
+{
+"t": 773.711,
+"shot": "mexico_calls",
+"angle": "mexico_calls_cut1",
+"desc": "Medium close cut on \"none of\" to keep visual rhythm crisp"
+},
+{
+"t": 776.574,
+"shot": "mexico_calls",
+"angle": "hand_cu",
+"desc": "CloseUp on a thin folded handful of bills in Ghantt's palm"
+},
+{
+"t": 780.664,
+"shot": "mexico_calls",
+"angle": "booth_cu",
+"desc": "Medium on Ghantt leaning tiredly against the sun-baked phone booth"
+},
+{
+"t": 783.731,
+"shot": "mexico_calls",
+"angle": "chambers_cold",
+"desc": "Medium on Chambers holding a cordless phone, easy smile vanishing"
+},
+{
+"t": 787.299,
+"shot": "fbi_ledger",
+"angle": "board_wide",
+"desc": "FrontOn on the evidence board lit by a bright desk lamp"
+},
+{
+"t": 790.607,
+"shot": "fbi_ledger",
+"angle": "fbi_ledger_cut1",
+"desc": "Medium close cut on \"skipped: keeping\" to keep visual rhythm crisp"
+},
+{
+"t": 794.564,
+"shot": "fbi_ledger",
+"angle": "card_tape",
+"desc": "CloseUp on a grainy frame of Ghantt pinned to cork"
+},
+{
+"t": 796.414,
+"shot": "fbi_ledger",
+"angle": "card_sar",
+"desc": "CloseUp on the NationsBank Suspicious Activity Report pinned right beside it"
+},
+{
+"t": 799.434,
+"shot": "fbi_ledger",
+"angle": "fbi_ledger_cut2",
+"desc": "Medium close cut on \"one corkboard\" to keep visual rhythm crisp"
+},
+{
+"t": 802.741,
+"shot": "fbi_ledger",
+"angle": "yarn_cu",
+"desc": "CloseUp on bright red yarn snapping straight onto Chambers' photo"
+},
+{
+"t": 804.632,
+"shot": "warrant_signed",
+"angle": "desk_warrant",
+"desc": "TopDown on a thick federal warrant folder beside a printed phone log"
+},
+{
+"t": 807.713,
+"shot": "warrant_signed",
+"angle": "warrant_signed_cut3",
+"desc": "Medium close cut on \"Cramer Mountain\""
+},
+{
+"t": 811.145,
+"shot": "warrant_signed",
+"angle": "warrant_signed_cut1",
+"desc": "Medium close cut on \"how fast\" to keep visual rhythm crisp"
+},
+{
+"t": 814.648,
+"shot": "warrant_signed",
+"angle": "stamp_ok",
+"desc": "CloseUp on a heavy rubber stamp landing cleanly on the warrant"
+},
+{
+"t": 819.952,
+"shot": "wiretap_on",
+"angle": "cal_feb",
+"desc": "Insert: a desk calendar page reading FEB 11, 1998"
+},
+{
+"t": 823.872,
+"shot": "wiretap_on",
+"angle": "wiretap_on_cut1",
+"desc": "Medium close cut on \"Chambers telephone\" to keep visual rhythm crisp"
+},
+{
+"t": 827.97,
+"shot": "wiretap_on",
+"angle": "pad_cu",
+"desc": "CloseUp on a neat yellow pad waiting beside a pair of headphones"
+},
+{
+"t": 831.084,
+"shot": "wiretap_on",
+"angle": "wiretap_on_cut2",
+"desc": "Medium close cut on \"the missing\" to keep visual rhythm crisp"
+},
+{
+"t": 834.608,
+"shot": "wiretap_on",
+"angle": "reels_cu",
+"desc": "CloseUp on twin magnetic tape spools rotating smoothly"
+},
+{
+"t": 836.893,
+"shot": "dark_turn",
+"angle": "wire_cu",
+"desc": "Medium close on the listening agent's tense posture and yellow pad"
+},
+{
+"t": 839.601,
+"shot": "dark_turn",
+"angle": "dark_turn_cut2",
+"desc": "Medium close cut on \"On the\" to keep visual rhythm crisp"
+},
+{
+"t": 842.235,
+"shot": "dark_turn",
+"angle": "chambers_dark",
+"desc": "Brief dark shadow silhouette of Chambers clutching a phone"
+},
+{
+"t": 845.997,
+"shot": "dark_turn",
+"angle": "mexico_phone",
+"desc": "Brief quiet flash of Ghantt waiting beside a coastal payphone"
+},
+{
+"t": 849.427,
+"shot": "dark_turn",
+"angle": "dark_turn_cut1",
+"desc": "Medium close cut on \"head. To\" to keep visual rhythm crisp"
+},
+{
+"t": 853.718,
+"shot": "dark_turn",
+"angle": "reels_cu",
+"desc": "ExtremeCloseUp on the dark magnetic tape sliding steadily past the read head"
+},
+{
+"t": 855.568,
+"shot": "cold_math",
+"angle": "pad_dark",
+"desc": "TopDown on the dimly lit yellow transcript pad"
+},
+{
+"t": 858.29,
+"shot": "cold_math",
+"angle": "cold_math_cut2",
+"desc": "Medium close cut on \"brutally simple\" to keep visual rhythm crisp"
+},
+{
+"t": 861.537,
+"shot": "cold_math",
+"angle": "board_dark",
+"desc": "Quick shadowed view of the corkboard linking all the conspirators"
+},
+{
+"t": 865.777,
+"shot": "cold_math",
+"angle": "cold_math_cut1",
+"desc": "Medium close cut on \"the mansion\" to keep visual rhythm crisp"
+},
+{
+"t": 869.819,
+"shot": "cold_math",
+"angle": "pad_dark",
+"desc": "CloseUp as a red line strikes clean through Ghantt's name on the pad"
+},
+{
+"t": 871.669,
+"shot": "mckinney_hired",
+"angle": "board_edge",
+"desc": "Medium on the dark edge of the FBI corkboard as the new card lands"
+},
+{
+"t": 875.418,
+"shot": "mckinney_hired",
+"angle": "card_mck",
+"desc": "CloseUp on the evidence card stamped MICHAEL MCKINNEY"
+},
+{
+"t": 877.84,
+"shot": "mckinney_hired",
+"angle": "mckinney_hired_cut1",
+"desc": "Medium close cut on \"him. The\" to keep visual rhythm crisp"
+},
+{
+"t": 881.993,
+"shot": "mckinney_hired",
+"angle": "map_line",
+"desc": "CloseUp on a stark red line drawn from North Carolina straight south"
+},
+{
+"t": 884.085,
+"shot": "fbi_clock",
+"angle": "fbi_wide",
+"desc": "Wide across the surveillance room; three agents crowding the wall map"
+},
+{
+"t": 887.465,
+"shot": "fbi_clock",
+"angle": "fbi_clock_cut1",
+"desc": "Medium close cut on \"to surface\" to keep visual rhythm crisp"
+},
+{
+"t": 891.071,
+"shot": "fbi_clock",
+"angle": "map_mx",
+"desc": "CloseUp on Mexico's coast as a pin drops onto Playa del Carmen"
+},
+{
+"t": 894.827,
+"shot": "fbi_clock",
+"angle": "fbi_clock_cut2",
+"desc": "Medium close cut on \"phone calls\" to keep visual rhythm crisp"
+},
+{
+"t": 897.982,
+"shot": "fbi_clock",
+"angle": "phone_cu",
+"desc": "CloseUp on an agent dialing an international extension"
+},
+{
+"t": 900.585,
+"shot": "mexico_knock",
+"angle": "cal_mar",
+"desc": "Insert: a desk calendar page reading MARCH 1, 1998"
+},
+{
+"t": 904.452,
+"shot": "mexico_knock",
+"angle": "mexico_knock_cut2",
+"desc": "Medium close cut on \"door and\" to keep visual rhythm crisp"
+},
+{
+"t": 907.271,
+"shot": "mexico_knock",
+"angle": "door_open",
+"desc": "Medium: two unnamed officers stepping steadily across the threshold"
+},
+{
+"t": 910.828,
+"shot": "mexico_knock",
+"angle": "mexico_knock_cut1",
+"desc": "Medium close cut on \"quite like\" to keep visual rhythm crisp"
+},
+{
+"t": 914.465,
+"shot": "mexico_knock",
+"angle": "ghantt_relief",
+"desc": "CloseUp on Ghantt exhaling softly as handcuffs click shut"
+},
+{
+"t": 916.315,
+"shot": "nc_raids",
+"angle": "mansion_wide",
+"desc": "Wide across the Cramer Mountain driveway filled with dark federal sedans"
+},
+{
+"t": 920.031,
+"shot": "nc_raids",
+"angle": "map_nc",
+"desc": "Insert: Mecklenburg, Gaston, and Lincoln counties lighting up on a county map"
+},
+{
+"t": 925.448,
+"shot": "nc_raids",
+"angle": "steps_cu",
+"desc": "Medium: unnamed officers marching down brick steps holding heavy cardboard boxes of twenties"
+},
+{
+"t": 930.042,
+"shot": "nc_raids",
+"angle": "nc_raids_cut1",
+"desc": "Medium close cut on \"and McKinney\" to keep visual rhythm crisp"
+},
+{
+"t": 934.02,
+"shot": "nc_raids",
+"angle": "sprinkler_cu",
+"desc": "CloseUp on a garden sprinkler happily spraying past a row of federal boots"
+},
+{
+"t": 939.116,
+"shot": "flight_north",
+"angle": "map_return",
+"desc": "TopDown on the map as a calm return line links Playa del Carmen back to Charlotte"
+},
+{
+"t": 943.522,
+"shot": "flight_north",
+"angle": "plane_cu",
+"desc": "CloseUp on a tiny plane icon touching down on Charlotte"
+},
+{
+"t": 946.243,
+"shot": "flight_north",
+"angle": "tape_play",
+"desc": "Quick flash of a cassette spool turning on an interview table"
+},
+{
+"t": 951.197,
+"shot": "flight_north",
+"angle": "pad_cu",
+"desc": "CloseUp on a thick stack of statement pages filling with ink"
+},
+{
+"t": 954.079,
+"shot": "seizure_sweep",
+"angle": "desk_top",
+"desc": "TopDown on the evidence desk under a crisp lamp"
+},
+{
+"t": 958.26,
+"shot": "seizure_sweep",
+"angle": "tag_house",
+"desc": "CloseUp on a yellow SEIZED tag snapping onto the Cramer Mountain brick house"
+},
+{
+"t": 961.571,
+"shot": "seizure_sweep",
+"angle": "tag_car",
+"desc": "CloseUp on a seizure sticker landing on the BMW Z3 windshield"
+},
+{
+"t": 967.33,
+"shot": "seizure_sweep",
+"angle": "tag_box",
+"desc": "CloseUp on metal bank boxes popped open and emptied onto evidence trays"
+},
+{
+"t": 971.473,
+"shot": "auction_hammer",
+"angle": "desk_top",
+"desc": "TopDown on the ledger blotter as seized items convert back to green stacks"
+},
+{
+"t": 973.323,
+"shot": "auction_hammer",
+"angle": "gavel_cu",
+"desc": "CloseUp on a small auction gavel striking a brass block"
+},
+{
+"t": 976.451,
+"shot": "auction_hammer",
+"angle": "car_tag",
+"desc": "CloseUp on the BMW Z3 rolling under a bright SOLD auction paddle"
+},
+{
+"t": 979.694,
+"shot": "auction_hammer",
+"angle": "auction_hammer_cut1",
+"desc": "Medium close cut on \"the hammer\" to keep visual rhythm crisp"
+},
+{
+"t": 983.05,
+"shot": "auction_hammer",
+"angle": "bills_return",
+"desc": "Medium: neat strapped stacks sliding back into a Loomis ledger column"
+},
+{
+"t": 984.998,
+"shot": "twenty_four_caught",
+"angle": "desk_top",
+"desc": "TopDown on the evidence desk beside a tall mechanical counter"
+},
+{
+"t": 987.735,
+"shot": "twenty_four_caught",
+"angle": "twenty_four_caught_cut1",
+"desc": "Medium close cut on \"in to\" to keep visual rhythm crisp"
+},
+{
+"t": 990.248,
+"shot": "twenty_four_caught",
+"angle": "docket_cu",
+"desc": "CloseUp on a thick stack of federal indictment folders thudding onto the desk"
+},
+{
+"t": 992.835,
+"shot": "twenty_four_caught",
+"angle": "crowd_cu",
+"desc": "CloseUp on the sixteen outer cards flipping neatly to red stamps"
+},
+{
+"t": 995.053,
+"shot": "twenty_four_caught",
+"angle": "count_cu",
+"desc": "CloseUp on the mechanical counter locking at 24 CONVICTED"
+},
+{
+"t": 1000.062,
+"shot": "court_main",
+"angle": "court_wide",
+"desc": "Wide across the oak courtroom; judge high and centre, ledger bars rising cleanly beside the bench"
+},
+{
+"t": 1004.571,
+"shot": "court_main",
+"angle": "gavel_court",
+"desc": "CloseUp on the federal judge's wooden gavel landing squarely"
+},
+{
+"t": 1006.421,
+"shot": "court_main",
+"angle": "tally_top",
+"desc": "CloseUp: STEVE CHAMBERS \u2014 11 YRS 3 MOS"
+},
+{
+"t": 1010.53,
+"shot": "court_main",
+"angle": "tally_mck",
+"desc": "CloseUp: MICHAEL MCKINNEY \u2014 11 YRS 3 MOS"
+},
+{
+"t": 1013.122,
+"shot": "court_main",
+"angle": "court_main_cut4",
+"desc": "Medium close cut on \"hit, takes\""
+},
+{
+"t": 1016.213,
+"shot": "court_rest",
+"angle": "tally_row3",
+"desc": "CloseUp: MICHELLE CHAMBERS \u2014 7 YRS 8 MOS"
+},
+{
+"t": 1019.172,
+"shot": "court_rest",
+"angle": "tally_row4",
+"desc": "CloseUp: DAVID GHANTT \u2014 7 YRS 6 MOS (COOPERATED)"
+},
+{
+"t": 1024.859,
+"shot": "court_rest",
+"angle": "tally_row5",
+"desc": "CloseUp: KELLY CAMPBELL \u2014 5 YRS 10 MOS"
+},
+{
+"t": 1031.228,
+"shot": "recovery_bar",
+"angle": "desk_top",
+"desc": "TopDown on the dark green ledger desk under the lamp"
+},
+{
+"t": 1033.754,
+"shot": "recovery_bar",
+"angle": "seg_van",
+"desc": "CloseUp on the bottom green block stamped $3.3M VAN"
+},
+{
+"t": 1037.42,
+"shot": "recovery_bar",
+"angle": "recovery_bar_cut1",
+"desc": "Medium close cut on \"the house\" to keep visual rhythm crisp"
+},
+{
+"t": 1041.357,
+"shot": "recovery_bar",
+"angle": "bar_cu",
+"desc": "CloseUp: the green column stops crisply at 88% RECOVERED"
+},
+{
+"t": 1044.54,
+"shot": "missing_two_million",
+"angle": "gap_cu",
+"desc": "ExtremeCloseUp on the unfilled red 12% gap at the top of the green ledger bar"
+},
+{
+"t": 1046.39,
+"shot": "missing_two_million",
+"angle": "pct_cu",
+"desc": "CloseUp on the crisp ledger tally: 12% UNRECOVERED"
+},
+{
+"t": 1049.311,
+"shot": "missing_two_million",
+"angle": "bills_drift",
+"desc": "CloseUp: faint banded bundles fading into dark navy shadow"
+},
+{
+"t": 1052.59,
+"shot": "missing_two_million",
+"angle": "gap_cu",
+"desc": "PullOut slightly on the glowing empty top of the chart"
+},
+{
+"t": 1056.442,
+"shot": "missing_two_million",
+"angle": "missing_two_million_cut4",
+"desc": "Medium close cut on \"to buy\""
+},
+{
+"t": 1060.435,
+"shot": "final_irony",
+"angle": "desk_top",
+"desc": "TopDown on the green ledger blotter under the warm brass lamp"
+},
+{
+"t": 1062.801,
+"shot": "final_irony",
+"angle": "final_irony_cut2",
+"desc": "Medium close cut on \"Over seventeen\" to keep visual rhythm crisp"
+},
+{
+"t": 1065.345,
+"shot": "final_irony",
+"angle": "line_2",
+"desc": "CloseUp on ledger row two: $3,300,000 ABANDONED IN VAN"
+},
+{
+"t": 1067.545,
+"shot": "final_irony",
+"angle": "line_3",
+"desc": "CloseUp on ledger row three: $50,000 CARRIED TO MEXICO"
+},
+{
+"t": 1071.632,
+"shot": "final_irony",
+"angle": "final_irony_cut4",
+"desc": "Medium close cut on \"convictions \u2014 hardly\""
+},
+{
+"t": 1076.37,
+"shot": "closing_van",
+"angle": "road_wide",
+"desc": "Wide on the open white Ford beside Moors Chapel Road, matching shot 1"
+},
+{
+"t": 1079.036,
+"shot": "closing_van",
+"angle": "closing_van_cut2",
+"desc": "Medium close cut on \"hauls out\" to keep visual rhythm crisp"
+},
+{
+"t": 1081.984,
+"shot": "closing_van",
+"angle": "van_open",
+"desc": "Medium on the empty steel cargo bay where $3.3 million once sat"
+},
+{
+"t": 1086.653,
+"shot": "closing_van",
+"angle": "mansion_flash",
+"desc": "Brief ghost flash of the brick house behind iron gates"
+},
+{
+"t": 1090.175,
+"shot": "closing_van",
+"angle": "closing_van_cut1",
+"desc": "Medium close cut on \"in twenties\" to keep visual rhythm crisp"
+},
+{
+"t": 1093.481,
+"shot": "closing_van",
+"angle": "tape_cu",
+"desc": "CloseUp on the torn masking tape stuck to the bumper: JUST ACT NORMAL"
+}
+],
+"words": [
+[
+"dawn",
+0.15
+],
+[
+"on",
+0.431
+],
+[
+"a",
+0.571
+],
+[
+"quiet",
+0.711
+],
+[
+"road",
+1.062
+],
+[
+"outside",
+1.342
+],
+[
+"charlotte",
+1.833
+],
+[
+"north",
+2.605
+],
+[
+"carolina",
+2.956
+],
+[
+"police",
+3.797
+],
+[
+"walk",
+4.218
+],
+[
+"up",
+4.499
+],
+[
+"to",
+4.639
+],
+[
+"a",
+4.779
+],
+[
+"deserted",
+4.919
+],
+[
+"company",
+5.481
+],
+[
+"van",
+5.972
+],
+[
+"expecting",
+6.322
+],
+[
+"an",
+6.954
+],
+[
+"empty",
+7.094
+],
+[
+"shell",
+7.444
+],
+[
+"when",
+8.076
+],
+[
+"they",
+8.356
+],
+[
+"pull",
+8.637
+],
+[
+"open",
+8.917
+],
+[
+"the",
+9.198
+],
+[
+"rear",
+9.408
+],
+[
+"doors",
+9.689
+],
+[
+"over",
+10.18
+],
+[
+"three",
+10.46
+],
+[
+"million",
+10.811
+],
+[
+"dollars",
+11.302
+],
+[
+"stares",
+11.793
+],
+[
+"straight",
+12.214
+],
+[
+"back",
+12.775
+],
+[
+"at",
+13.056
+],
+[
+"them",
+13.196
+],
+[
+"wait",
+13.907
+],
+[
+"is",
+14.134
+],
+[
+"that",
+14.247
+],
+[
+"three",
+14.473
+],
+[
+"million",
+14.757
+],
+[
+"dollars",
+15.153
+],
+[
+"just",
+15.55
+],
+[
+"sitting",
+15.776
+],
+[
+"in",
+16.173
+],
+[
+"the",
+16.286
+],
+[
+"back",
+16.456
+],
+[
+"three",
+17.029
+],
+[
+"point",
+17.355
+],
+[
+"three",
+17.68
+],
+[
+"actually",
+18.136
+],
+[
+"look",
+19.588
+],
+[
+"closer",
+19.866
+],
+[
+"and",
+20.423
+],
+[
+"the",
+20.632
+],
+[
+"mystery",
+20.841
+],
+[
+"gets",
+21.328
+],
+[
+"stranger",
+21.607
+],
+[
+"sitting",
+22.442
+],
+[
+"right",
+22.929
+],
+[
+"beside",
+23.278
+],
+[
+"the",
+23.695
+],
+[
+"cash",
+23.904
+],
+[
+"are",
+24.183
+],
+[
+"vault",
+24.391
+],
+[
+"keys",
+24.739
+],
+[
+"black",
+25.157
+],
+[
+"security",
+25.505
+],
+[
+"tapes",
+26.062
+],
+[
+"and",
+26.549
+],
+[
+"a",
+26.758
+],
+[
+"work",
+26.897
+],
+[
+"pistol",
+27.176
+],
+[
+"nobody",
+27.872
+],
+[
+"pried",
+28.29
+],
+[
+"open",
+28.638
+],
+[
+"a",
+28.916
+],
+[
+"lock",
+29.055
+],
+[
+"here",
+29.334
+],
+[
+"somebody",
+29.891
+],
+[
+"simply",
+30.448
+],
+[
+"walked",
+30.865
+],
+[
+"off",
+31.283
+],
+[
+"and",
+31.492
+],
+[
+"left",
+31.701
+],
+[
+"a",
+31.979
+],
+[
+"fortune",
+32.118
+],
+[
+"sitting",
+32.606
+],
+[
+"like",
+33.093
+],
+[
+"forgotten",
+33.371
+],
+[
+"groceries",
+33.998
+],
+[
+"in",
+35.353
+],
+[
+"1997",
+35.518
+],
+[
+"that",
+36.015
+],
+[
+"leftover",
+36.346
+],
+[
+"pile",
+37.008
+],
+[
+"buys",
+37.339
+],
+[
+"twenty two",
+37.67
+],
+[
+"average",
+38.497
+],
+[
+"american",
+39.076
+],
+[
+"homes",
+39.738
+],
+[
+"why",
+40.483
+],
+[
+"would",
+40.731
+],
+[
+"robbers",
+41.145
+],
+[
+"pull",
+41.724
+],
+[
+"off",
+42.055
+],
+[
+"a",
+42.303
+],
+[
+"silent",
+42.469
+],
+[
+"heist",
+42.965
+],
+[
+"with",
+43.379
+],
+[
+"zero",
+43.71
+],
+[
+"gunfire",
+44.041
+],
+[
+"even",
+44.951
+],
+[
+"stranger",
+45.282
+],
+[
+"why",
+46.109
+],
+[
+"would",
+46.358
+],
+[
+"anyone",
+46.771
+],
+[
+"walk",
+47.268
+],
+[
+"away",
+47.599
+],
+[
+"from",
+47.93
+],
+[
+"twenty two",
+48.261
+],
+[
+"houses",
+49.088
+],
+[
+"sitting",
+49.585
+],
+[
+"in",
+50.164
+],
+[
+"a",
+50.329
+],
+[
+"van",
+50.495
+],
+[
+"the",
+51.624
+],
+[
+"answer",
+51.845
+],
+[
+"sits",
+52.286
+],
+[
+"right",
+52.58
+],
+[
+"on",
+52.948
+],
+[
+"the",
+53.095
+],
+[
+"ledger",
+53.316
+],
+[
+"one",
+54.051
+],
+[
+"lone",
+54.272
+],
+[
+"supervisor",
+54.566
+],
+[
+"clears",
+55.301
+],
+[
+"out",
+55.742
+],
+[
+"seventeen",
+55.963
+],
+[
+"point",
+56.625
+],
+[
+"three",
+56.993
+],
+[
+"million",
+57.36
+],
+[
+"in",
+57.875
+],
+[
+"paper",
+58.022
+],
+[
+"bills",
+58.39
+],
+[
+"he",
+59.052
+],
+[
+"misses",
+59.199
+],
+[
+"a",
+59.64
+],
+[
+"single",
+59.787
+],
+[
+"tape",
+60.229
+],
+[
+"trusts",
+60.67
+],
+[
+"the",
+61.111
+],
+[
+"wrong",
+61.332
+],
+[
+"friends",
+61.7
+],
+[
+"and",
+62.361
+],
+[
+"bets",
+62.582
+],
+[
+"everything",
+62.876
+],
+[
+"on",
+63.612
+],
+[
+"one",
+63.759
+],
+[
+"rule",
+63.979
+],
+[
+"just",
+64.421
+],
+[
+"act",
+64.715
+],
+[
+"normal",
+64.936
+],
+[
+"october",
+66.321
+],
+[
+"1997",
+66.893
+],
+[
+"on",
+67.384
+],
+[
+"suttle",
+67.547
+],
+[
+"avenue",
+68.038
+],
+[
+"in",
+68.528
+],
+[
+"charlotte",
+68.691
+],
+[
+"banks",
+69.754
+],
+[
+"never",
+70.163
+],
+[
+"leave",
+70.572
+],
+[
+"every",
+70.98
+],
+[
+"spare",
+71.389
+],
+[
+"bill",
+71.798
+],
+[
+"inside",
+72.125
+],
+[
+"suburban",
+72.615
+],
+[
+"branches",
+73.269
+],
+[
+"over",
+73.923
+],
+[
+"the",
+74.25
+],
+[
+"weekend",
+74.495
+],
+[
+"armored",
+75.394
+],
+[
+"trucks",
+75.966
+],
+[
+"haul",
+76.457
+],
+[
+"regional",
+76.784
+],
+[
+"cash",
+77.438
+],
+[
+"into",
+77.765
+],
+[
+"a",
+78.092
+],
+[
+"single",
+78.255
+],
+[
+"brick",
+78.746
+],
+[
+"warehouse",
+79.154
+],
+[
+"run",
+79.89
+],
+[
+"by",
+80.135
+],
+[
+"loomis",
+80.299
+],
+[
+"fargo",
+80.953
+],
+[
+"where",
+81.525
+],
+[
+"it",
+81.934
+],
+[
+"waits",
+82.097
+],
+[
+"until",
+82.506
+],
+[
+"monday",
+82.914
+],
+[
+"morning",
+83.405
+],
+[
+"every",
+84.754
+],
+[
+"friday",
+85.137
+],
+[
+"deposits",
+85.75
+],
+[
+"from",
+86.363
+],
+[
+"local",
+86.67
+],
+[
+"branches",
+87.053
+],
+[
+"and",
+87.666
+],
+[
+"stores",
+87.895
+],
+[
+"funnel",
+88.355
+],
+[
+"straight",
+88.815
+],
+[
+"onto",
+89.428
+],
+[
+"this",
+89.734
+],
+[
+"concrete",
+90.041
+],
+[
+"floor",
+90.654
+],
+[
+"fresh",
+91.343
+],
+[
+"bundles",
+91.726
+],
+[
+"for",
+92.263
+],
+[
+"regional",
+92.493
+],
+[
+"atms",
+93.106
+],
+[
+"stack",
+93.412
+],
+[
+"right",
+93.795
+],
+[
+"beside",
+94.178
+],
+[
+"them",
+94.638
+],
+[
+"by",
+95.251
+],
+[
+"saturday",
+95.404
+],
+[
+"night",
+96.017
+],
+[
+"the",
+96.554
+],
+[
+"depot",
+96.783
+],
+[
+"reaches",
+97.166
+],
+[
+"peak",
+97.703
+],
+[
+"volume",
+98.009
+],
+[
+"tens",
+98.469
+],
+[
+"of",
+98.776
+],
+[
+"millions",
+98.929
+],
+[
+"behind",
+99.542
+],
+[
+"plain",
+100.001
+],
+[
+"wire",
+100.385
+],
+[
+"mesh",
+100.691
+],
+[
+"move",
+101.754
+],
+[
+"enough",
+102.02
+],
+[
+"shrink wrapped",
+102.418
+],
+[
+"twenties",
+103.348
+],
+[
+"every",
+103.879
+],
+[
+"shift",
+104.211
+],
+[
+"and",
+104.675
+],
+[
+"cash",
+104.875
+],
+[
+"stops",
+105.14
+],
+[
+"looking",
+105.472
+],
+[
+"like",
+105.937
+],
+[
+"wealth",
+106.203
+],
+[
+"it",
+106.867
+],
+[
+"starts",
+106.999
+],
+[
+"feeling",
+107.398
+],
+[
+"like",
+107.862
+],
+[
+"heavy",
+108.128
+],
+[
+"freight",
+108.46
+],
+[
+"right",
+109.19
+],
+[
+"in",
+109.522
+],
+[
+"the",
+109.655
+],
+[
+"middle",
+109.854
+],
+[
+"of",
+110.253
+],
+[
+"that",
+110.386
+],
+[
+"freight",
+110.651
+],
+[
+"stands",
+111.116
+],
+[
+"david",
+111.514
+],
+[
+"ghantt",
+111.846
+],
+[
+"a",
+112.377
+],
+[
+"twenty eight year old",
+112.51
+],
+[
+"vault",
+113.905
+],
+[
+"supervisor",
+114.237
+],
+[
+"with",
+114.9
+],
+[
+"keys",
+115.166
+],
+[
+"to",
+115.432
+],
+[
+"everything",
+115.564
+],
+[
+"ghantt",
+116.944
+],
+[
+"guards",
+117.356
+],
+[
+"all",
+117.768
+],
+[
+"that",
+117.974
+],
+[
+"cash",
+118.249
+],
+[
+"for",
+118.524
+],
+[
+"roughly",
+118.73
+],
+[
+"eight",
+119.211
+],
+[
+"dollars",
+119.554
+],
+[
+"an",
+120.035
+],
+[
+"hour",
+120.172
+],
+[
+"often",
+120.584
+],
+[
+"pulling",
+120.928
+],
+[
+"seventy five hour",
+121.409
+],
+[
+"weeks",
+122.576
+],
+[
+"on",
+123.194
+],
+[
+"an",
+123.332
+],
+[
+"adding",
+123.469
+],
+[
+"machine",
+123.881
+],
+[
+"earning",
+124.499
+],
+[
+"seventeen",
+124.98
+],
+[
+"million",
+125.598
+],
+[
+"at",
+126.079
+],
+[
+"that",
+126.217
+],
+[
+"wage",
+126.491
+],
+[
+"takes",
+126.766
+],
+[
+"nearly",
+127.11
+],
+[
+"a",
+127.522
+],
+[
+"thousand",
+127.659
+],
+[
+"years",
+128.209
+],
+[
+"of",
+128.552
+],
+[
+"full time",
+128.689
+],
+[
+"work",
+129.308
+],
+[
+"eight",
+130.007
+],
+[
+"bucks",
+130.269
+],
+[
+"an",
+130.531
+],
+[
+"hour",
+130.636
+],
+[
+"to",
+130.845
+],
+[
+"guard",
+130.95
+],
+[
+"twenty",
+131.212
+],
+[
+"million",
+131.527
+],
+[
+"give",
+132.223
+],
+[
+"or",
+132.521
+],
+[
+"take",
+132.67
+],
+[
+"every",
+133.936
+],
+[
+"evening",
+134.293
+],
+[
+"ghantt",
+134.937
+],
+[
+"locks",
+135.365
+],
+[
+"the",
+135.723
+],
+[
+"heavy",
+135.937
+],
+[
+"cages",
+136.294
+],
+[
+"behind",
+136.652
+],
+[
+"him",
+137.08
+],
+[
+"he",
+137.581
+],
+[
+"walks",
+137.724
+],
+[
+"out",
+138.081
+],
+[
+"to",
+138.295
+],
+[
+"an",
+138.438
+],
+[
+"ordinary",
+138.581
+],
+[
+"sedan",
+139.153
+],
+[
+"with",
+139.51
+],
+[
+"a",
+139.796
+],
+[
+"modest",
+139.939
+],
+[
+"paycheck",
+140.368
+],
+[
+"in",
+140.94
+],
+[
+"his",
+141.083
+],
+[
+"shirt",
+141.297
+],
+[
+"pocket",
+141.654
+],
+[
+"anyone",
+142.369
+],
+[
+"in",
+142.798
+],
+[
+"his",
+142.941
+],
+[
+"boots",
+143.155
+],
+[
+"shares",
+143.512
+],
+[
+"one",
+143.941
+],
+[
+"quiet",
+144.155
+],
+[
+"thought",
+144.513
+],
+[
+"what",
+145.156
+],
+[
+"happens",
+145.442
+],
+[
+"if",
+145.942
+],
+[
+"you",
+146.085
+],
+[
+"drive",
+146.299
+],
+[
+"a",
+146.657
+],
+[
+"truck",
+146.8
+],
+[
+"the",
+147.157
+],
+[
+"wrong",
+147.371
+],
+[
+"way",
+147.729
+],
+[
+"outside",
+148.679
+],
+[
+"burglars",
+149.182
+],
+[
+"spend",
+149.757
+],
+[
+"months",
+150.116
+],
+[
+"studying",
+150.548
+],
+[
+"security",
+151.123
+],
+[
+"doors",
+151.698
+],
+[
+"and",
+152.057
+],
+[
+"guard",
+152.273
+],
+[
+"rotations",
+152.632
+],
+[
+"ghantt",
+153.566
+],
+[
+"needs",
+153.998
+],
+[
+"none",
+154.357
+],
+[
+"of",
+154.644
+],
+[
+"that",
+154.788
+],
+[
+"homework",
+155.076
+],
+[
+"he",
+155.938
+],
+[
+"operates",
+156.082
+],
+[
+"the",
+156.657
+],
+[
+"vault",
+156.872
+],
+[
+"timer",
+157.232
+],
+[
+"maps",
+157.735
+],
+[
+"the",
+158.022
+],
+[
+"camera",
+158.238
+],
+[
+"layout",
+158.669
+],
+[
+"and",
+159.244
+],
+[
+"holds",
+159.46
+],
+[
+"the",
+159.819
+],
+[
+"quiet",
+160.035
+],
+[
+"saturday",
+160.394
+],
+[
+"window",
+160.969
+],
+[
+"when",
+161.4
+],
+[
+"every",
+161.688
+],
+[
+"coworker",
+162.047
+],
+[
+"leaves",
+162.622
+],
+[
+"most",
+163.791
+],
+[
+"workers",
+164.065
+],
+[
+"leave",
+164.545
+],
+[
+"that",
+164.887
+],
+[
+"fantasy",
+165.161
+],
+[
+"in",
+165.641
+],
+[
+"the",
+165.778
+],
+[
+"parking",
+165.984
+],
+[
+"lot",
+166.463
+],
+[
+"ghantt",
+166.943
+],
+[
+"keeps",
+167.354
+],
+[
+"it",
+167.697
+],
+[
+"alive",
+167.834
+],
+[
+"because",
+168.176
+],
+[
+"of",
+168.656
+],
+[
+"kelly",
+168.793
+],
+[
+"campbell",
+169.136
+],
+[
+"a",
+169.821
+],
+[
+"former",
+169.958
+],
+[
+"coworker",
+170.369
+],
+[
+"from",
+170.917
+],
+[
+"the",
+171.191
+],
+[
+"depot",
+171.397
+],
+[
+"she",
+172.013
+],
+[
+"knows",
+172.219
+],
+[
+"how",
+172.562
+],
+[
+"the",
+172.767
+],
+[
+"shifts",
+172.973
+],
+[
+"run",
+173.384
+],
+[
+"and",
+173.727
+],
+[
+"she",
+173.932
+],
+[
+"knows",
+174.138
+],
+[
+"someone",
+174.48
+],
+[
+"chasing",
+174.96
+],
+[
+"a",
+175.44
+],
+[
+"much",
+175.577
+],
+[
+"bigger",
+175.851
+],
+[
+"payday",
+176.262
+],
+[
+"enter",
+177.397
+],
+[
+"steve",
+177.767
+],
+[
+"chambers",
+178.138
+],
+[
+"a",
+178.878
+],
+[
+"local",
+179.026
+],
+[
+"hustler",
+179.397
+],
+[
+"living",
+179.915
+],
+[
+"in",
+180.36
+],
+[
+"a",
+180.508
+],
+[
+"double wide",
+180.656
+],
+[
+"trailer",
+181.47
+],
+[
+"outside",
+181.989
+],
+[
+"charlotte",
+182.507
+],
+[
+"steve",
+183.47
+],
+[
+"holds",
+183.841
+],
+[
+"no",
+184.211
+],
+[
+"vault",
+184.359
+],
+[
+"keys",
+184.729
+],
+[
+"of",
+185.026
+],
+[
+"his",
+185.174
+],
+[
+"own",
+185.396
+],
+[
+"what",
+185.914
+],
+[
+"he",
+186.211
+],
+[
+"offers",
+186.359
+],
+[
+"is",
+186.803
+],
+[
+"bold",
+186.951
+],
+[
+"talk",
+187.247
+],
+[
+"an",
+187.692
+],
+[
+"easy",
+187.84
+],
+[
+"pitch",
+188.136
+],
+[
+"and",
+188.655
+],
+[
+"sudden",
+188.877
+],
+[
+"warmth",
+189.321
+],
+[
+"toward",
+189.766
+],
+[
+"a",
+190.21
+],
+[
+"tired",
+190.358
+],
+[
+"guard",
+190.728
+],
+[
+"steve s",
+191.945
+],
+[
+"wife",
+192.422
+],
+[
+"michelle",
+192.831
+],
+[
+"lives",
+193.512
+],
+[
+"in",
+193.852
+],
+[
+"that",
+193.988
+],
+[
+"same",
+194.261
+],
+[
+"trailer",
+194.533
+],
+[
+"keep",
+195.283
+],
+[
+"her",
+195.555
+],
+[
+"face",
+195.76
+],
+[
+"handy",
+196.032
+],
+[
+"for",
+196.373
+],
+[
+"later",
+196.577
+],
+[
+"right",
+197.19
+],
+[
+"now",
+197.531
+],
+[
+"she",
+197.871
+],
+[
+"pours",
+198.075
+],
+[
+"coffee",
+198.416
+],
+[
+"while",
+198.825
+],
+[
+"the",
+199.165
+],
+[
+"others",
+199.37
+],
+[
+"pull",
+199.778
+],
+[
+"up",
+200.051
+],
+[
+"folding",
+200.187
+],
+[
+"chairs",
+200.664
+],
+[
+"to",
+201.073
+],
+[
+"map",
+201.209
+],
+[
+"out",
+201.413
+],
+[
+"a",
+201.617
+],
+[
+"robbery",
+201.754
+],
+[
+"hollywood",
+202.953
+],
+[
+"heists",
+203.605
+],
+[
+"demand",
+204.04
+],
+[
+"blueprints",
+204.475
+],
+[
+"drills",
+205.344
+],
+[
+"and",
+205.924
+],
+[
+"laser",
+206.141
+],
+[
+"grids",
+206.504
+],
+[
+"this",
+207.156
+],
+[
+"room",
+207.446
+],
+[
+"needs",
+207.735
+],
+[
+"none",
+208.098
+],
+[
+"of",
+208.388
+],
+[
+"those",
+208.533
+],
+[
+"since",
+209.04
+],
+[
+"the",
+209.402
+],
+[
+"vault",
+209.619
+],
+[
+"supervisor",
+209.982
+],
+[
+"already",
+210.706
+],
+[
+"holds",
+211.214
+],
+[
+"the",
+211.576
+],
+[
+"keys",
+211.793
+],
+[
+"first",
+212.373
+],
+[
+"load",
+212.88
+],
+[
+"an",
+213.17
+],
+[
+"unmarked",
+213.315
+],
+[
+"truck",
+213.895
+],
+[
+"on",
+214.257
+],
+[
+"a",
+214.402
+],
+[
+"quiet",
+214.547
+],
+[
+"saturday",
+214.909
+],
+[
+"next",
+215.779
+],
+[
+"hand",
+216.213
+],
+[
+"off",
+216.503
+],
+[
+"the",
+216.721
+],
+[
+"cash",
+216.938
+],
+[
+"then",
+217.373
+],
+[
+"hide",
+217.663
+],
+[
+"in",
+217.952
+],
+[
+"mexico",
+218.097
+],
+[
+"hold",
+218.972
+],
+[
+"on",
+219.181
+],
+[
+"no",
+219.494
+],
+[
+"lasers",
+219.598
+],
+[
+"no",
+220.119
+],
+[
+"tunnels",
+220.224
+],
+[
+"that",
+220.798
+],
+[
+"is",
+221.006
+],
+[
+"the",
+221.11
+],
+[
+"whole",
+221.267
+],
+[
+"plan",
+221.528
+],
+[
+"just",
+222.065
+],
+[
+"a",
+222.353
+],
+[
+"key",
+222.497
+],
+[
+"ring",
+222.713
+],
+[
+"and",
+223.001
+],
+[
+"a",
+223.217
+],
+[
+"flight",
+223.361
+],
+[
+"to",
+223.793
+],
+[
+"mexico",
+223.937
+],
+[
+"the",
+225.327
+],
+[
+"route",
+225.54
+],
+[
+"sounds",
+225.894
+],
+[
+"effortless",
+226.32
+],
+[
+"pick",
+227.312
+],
+[
+"a",
+227.596
+],
+[
+"dark",
+227.737
+],
+[
+"printing plant",
+228.021
+],
+[
+"parking",
+229.014
+],
+[
+"lot",
+229.51
+],
+[
+"across",
+229.723
+],
+[
+"town",
+230.148
+],
+[
+"for",
+230.432
+],
+[
+"the",
+230.644
+],
+[
+"handoff",
+230.857
+],
+[
+"send",
+231.637
+],
+[
+"ghantt",
+231.92
+],
+[
+"south",
+232.346
+],
+[
+"to",
+232.7
+],
+[
+"a",
+232.842
+],
+[
+"warm",
+232.984
+],
+[
+"beach",
+233.267
+],
+[
+"in",
+233.622
+],
+[
+"mexico",
+233.764
+],
+[
+"until",
+234.189
+],
+[
+"the",
+234.544
+],
+[
+"headlines",
+234.756
+],
+[
+"fade",
+235.394
+],
+[
+"on",
+235.962
+],
+[
+"the",
+236.103
+],
+[
+"surface",
+236.316
+],
+[
+"chambers",
+236.954
+],
+[
+"makes",
+237.521
+],
+[
+"it",
+237.876
+],
+[
+"sound",
+238.018
+],
+[
+"like",
+238.372
+],
+[
+"zero",
+238.656
+],
+[
+"risk",
+238.939
+],
+[
+"and",
+239.223
+],
+[
+"endless",
+239.435
+],
+[
+"sun",
+239.932
+],
+[
+"one",
+240.878
+],
+[
+"hidden",
+241.107
+],
+[
+"trap",
+241.566
+],
+[
+"sits",
+241.871
+],
+[
+"inside",
+242.177
+],
+[
+"every",
+242.635
+],
+[
+"regional",
+243.017
+],
+[
+"depot",
+243.628
+],
+[
+"thieves",
+244.316
+],
+[
+"always",
+244.85
+],
+[
+"picture",
+245.309
+],
+[
+"neat",
+245.843
+],
+[
+"briefcases",
+246.149
+],
+[
+"packed",
+246.913
+],
+[
+"with",
+247.371
+],
+[
+"crisp",
+247.677
+],
+[
+"hundred dollar",
+248.059
+],
+[
+"bills",
+249.128
+],
+[
+"bank",
+249.816
+],
+[
+"vaults",
+250.121
+],
+[
+"feed",
+250.579
+],
+[
+"everyday",
+250.885
+],
+[
+"atms",
+251.496
+],
+[
+"and",
+251.802
+],
+[
+"shop",
+252.031
+],
+[
+"tills",
+252.336
+],
+[
+"which",
+252.871
+],
+[
+"run",
+253.253
+],
+[
+"mostly",
+253.482
+],
+[
+"on",
+253.941
+],
+[
+"twenties",
+254.093
+],
+[
+"that",
+255.01
+],
+[
+"means",
+255.316
+],
+[
+"five",
+255.698
+],
+[
+"times",
+256.003
+],
+[
+"as",
+256.385
+],
+[
+"much",
+256.538
+],
+[
+"paper",
+256.843
+],
+[
+"for",
+257.225
+],
+[
+"the",
+257.455
+],
+[
+"same",
+257.684
+],
+[
+"sum",
+257.989
+],
+[
+"still",
+258.674
+],
+[
+"it",
+259.085
+],
+[
+"is",
+259.203
+],
+[
+"just",
+259.321
+],
+[
+"paper",
+259.556
+],
+[
+"how",
+260.085
+],
+[
+"heavy",
+260.261
+],
+[
+"can",
+260.555
+],
+[
+"paper",
+260.731
+],
+[
+"be",
+261.025
+],
+[
+"heavier",
+261.498
+],
+[
+"than",
+261.935
+],
+[
+"a",
+262.185
+],
+[
+"compact",
+262.31
+],
+[
+"car",
+262.747
+],
+[
+"those",
+263.854
+],
+[
+"three",
+264.212
+],
+[
+"steps",
+264.57
+],
+[
+"look",
+264.928
+],
+[
+"tidy",
+265.214
+],
+[
+"on",
+265.501
+],
+[
+"paper",
+265.644
+],
+[
+"still",
+266.288
+],
+[
+"nobody",
+266.789
+],
+[
+"in",
+267.219
+],
+[
+"that",
+267.362
+],
+[
+"kitchen",
+267.648
+],
+[
+"checks",
+268.149
+],
+[
+"two",
+268.579
+],
+[
+"basic",
+268.794
+],
+[
+"problems",
+269.152
+],
+[
+"how",
+270.011
+],
+[
+"much",
+270.226
+],
+[
+"space",
+270.512
+],
+[
+"does",
+270.87
+],
+[
+"a",
+271.156
+],
+[
+"vault",
+271.299
+],
+[
+"full",
+271.657
+],
+[
+"of",
+271.944
+],
+[
+"twenties",
+272.087
+],
+[
+"occupy",
+272.66
+],
+[
+"and",
+273.376
+],
+[
+"can",
+273.59
+],
+[
+"a",
+273.805
+],
+[
+"crew",
+273.948
+],
+[
+"from",
+274.235
+],
+[
+"a",
+274.521
+],
+[
+"quiet",
+274.664
+],
+[
+"trailer",
+275.022
+],
+[
+"guard",
+275.523
+],
+[
+"a",
+275.881
+],
+[
+"secret",
+276.024
+],
+[
+"worth",
+276.454
+],
+[
+"millions",
+276.812
+],
+[
+"saturday",
+278.321
+],
+[
+"evening",
+278.967
+],
+[
+"october",
+279.695
+],
+[
+"4",
+280.26
+],
+[
+"1997",
+280.584
+],
+[
+"the",
+281.23
+],
+[
+"rest",
+281.472
+],
+[
+"of",
+281.796
+],
+[
+"the",
+281.957
+],
+[
+"staff",
+282.2
+],
+[
+"heads",
+282.604
+],
+[
+"home",
+283.008
+],
+[
+"leaving",
+283.493
+],
+[
+"ghantt",
+284.058
+],
+[
+"alone",
+284.543
+],
+[
+"inside",
+284.947
+],
+[
+"the",
+285.432
+],
+[
+"suttle",
+285.674
+],
+[
+"avenue",
+286.159
+],
+[
+"depot",
+286.644
+],
+[
+"no",
+287.371
+],
+[
+"glass",
+287.533
+],
+[
+"shatters",
+287.937
+],
+[
+"and",
+288.745
+],
+[
+"no",
+288.987
+],
+[
+"alarm",
+289.149
+],
+[
+"screams",
+289.553
+],
+[
+"he",
+290.442
+],
+[
+"simply",
+290.604
+],
+[
+"backs",
+291.088
+],
+[
+"an",
+291.492
+],
+[
+"unmarked",
+291.654
+],
+[
+"white",
+292.301
+],
+[
+"ford",
+292.705
+],
+[
+"econoline",
+293.028
+],
+[
+"into",
+293.755
+],
+[
+"the",
+294.078
+],
+[
+"loading",
+294.321
+],
+[
+"bay",
+294.886
+],
+[
+"for",
+295.902
+],
+[
+"roughly",
+296.116
+],
+[
+"an",
+296.614
+],
+[
+"hour",
+296.756
+],
+[
+"he",
+297.184
+],
+[
+"hauls",
+297.326
+],
+[
+"shrink wrapped",
+297.682
+],
+[
+"cubes",
+298.679
+],
+[
+"of",
+299.035
+],
+[
+"currency",
+299.177
+],
+[
+"from",
+299.747
+],
+[
+"the",
+300.031
+],
+[
+"cages",
+300.245
+],
+[
+"into",
+300.601
+],
+[
+"the",
+300.886
+],
+[
+"cargo",
+301.099
+],
+[
+"bay",
+301.455
+],
+[
+"most",
+301.954
+],
+[
+"of",
+302.239
+],
+[
+"it",
+302.381
+],
+[
+"is",
+302.523
+],
+[
+"in",
+302.666
+],
+[
+"twenty dollar",
+302.808
+],
+[
+"bills",
+303.734
+],
+[
+"movie",
+304.375
+],
+[
+"robbers",
+304.731
+],
+[
+"toss",
+305.229
+],
+[
+"loot",
+305.514
+],
+[
+"into",
+305.799
+],
+[
+"duffel",
+306.083
+],
+[
+"bags",
+306.51
+],
+[
+"like",
+306.795
+],
+[
+"feathers",
+307.08
+],
+[
+"real",
+307.934
+],
+[
+"paper",
+308.219
+],
+[
+"fights",
+308.575
+],
+[
+"back",
+309.002
+],
+[
+"the",
+310.022
+],
+[
+"first",
+310.235
+],
+[
+"few",
+310.59
+],
+[
+"trips",
+310.803
+],
+[
+"roll",
+311.159
+],
+[
+"easily",
+311.443
+],
+[
+"across",
+311.869
+],
+[
+"the",
+312.295
+],
+[
+"floor",
+312.508
+],
+[
+"by",
+313.148
+],
+[
+"minute",
+313.29
+],
+[
+"forty",
+313.716
+],
+[
+"his",
+314.213
+],
+[
+"shoulders",
+314.426
+],
+[
+"burn",
+315.065
+],
+[
+"and",
+315.35
+],
+[
+"his",
+315.563
+],
+[
+"shirt",
+315.776
+],
+[
+"sticks",
+316.131
+],
+[
+"to",
+316.557
+],
+[
+"his",
+316.699
+],
+[
+"back",
+316.912
+],
+[
+"with",
+317.481
+],
+[
+"every",
+317.765
+],
+[
+"fresh",
+318.12
+],
+[
+"brick",
+318.475
+],
+[
+"he",
+318.83
+],
+[
+"shoves",
+318.972
+],
+[
+"inside",
+319.399
+],
+[
+"the",
+319.967
+],
+[
+"ford",
+320.18
+],
+[
+"squats",
+320.464
+],
+[
+"lower",
+320.89
+],
+[
+"on",
+321.245
+],
+[
+"its",
+321.388
+],
+[
+"springs",
+321.601
+],
+[
+"by",
+322.832
+],
+[
+"federal",
+322.971
+],
+[
+"reserve",
+323.459
+],
+[
+"rules",
+323.947
+],
+[
+"every",
+324.435
+],
+[
+"paper",
+324.783
+],
+[
+"note",
+325.132
+],
+[
+"weighs",
+325.411
+],
+[
+"exactly",
+325.829
+],
+[
+"one",
+326.317
+],
+[
+"gram",
+326.526
+],
+[
+"put",
+327.083
+],
+[
+"four",
+327.292
+],
+[
+"hundred",
+327.571
+],
+[
+"and",
+328.059
+],
+[
+"fifty four",
+328.268
+],
+[
+"notes",
+328.965
+],
+[
+"together",
+329.314
+],
+[
+"for",
+329.871
+],
+[
+"a",
+330.08
+],
+[
+"single",
+330.22
+],
+[
+"pound",
+330.638
+],
+[
+"stack",
+331.265
+],
+[
+"seventeen",
+331.613
+],
+[
+"point",
+332.241
+],
+[
+"three",
+332.589
+],
+[
+"million",
+332.938
+],
+[
+"mostly",
+333.426
+],
+[
+"in",
+333.844
+],
+[
+"twenties",
+333.983
+],
+[
+"add",
+334.68
+],
+[
+"straps",
+334.889
+],
+[
+"and",
+335.307
+],
+[
+"bags",
+335.516
+],
+[
+"and",
+335.935
+],
+[
+"you",
+336.144
+],
+[
+"are",
+336.353
+],
+[
+"hauling",
+336.562
+],
+[
+"over",
+337.05
+],
+[
+"two",
+337.328
+],
+[
+"thousand",
+337.538
+],
+[
+"pounds",
+338.095
+],
+[
+"measure",
+339.342
+],
+[
+"that",
+339.887
+],
+[
+"cargo",
+340.198
+],
+[
+"in",
+340.587
+],
+[
+"everyday",
+340.742
+],
+[
+"1997",
+341.365
+],
+[
+"prices",
+341.676
+],
+[
+"at",
+342.454
+],
+[
+"the",
+342.61
+],
+[
+"median",
+342.843
+],
+[
+"price",
+343.31
+],
+[
+"of",
+343.699
+],
+[
+"a",
+343.855
+],
+[
+"new",
+344.01
+],
+[
+"house",
+344.244
+],
+[
+"that",
+344.788
+],
+[
+"cargo",
+345.1
+],
+[
+"bay",
+345.489
+],
+[
+"holds",
+345.722
+],
+[
+"one",
+346.111
+],
+[
+"hundred",
+346.344
+],
+[
+"and",
+346.889
+],
+[
+"eighteen",
+347.122
+],
+[
+"homes",
+347.745
+],
+[
+"for",
+348.445
+],
+[
+"a",
+348.679
+],
+[
+"typical",
+348.834
+],
+[
+"household",
+349.379
+],
+[
+"earning",
+350.079
+],
+[
+"thirty seven",
+350.624
+],
+[
+"thousand",
+351.557
+],
+[
+"a",
+352.18
+],
+[
+"year",
+352.335
+],
+[
+"it",
+352.802
+],
+[
+"equals",
+352.958
+],
+[
+"four",
+353.425
+],
+[
+"hundred",
+353.736
+],
+[
+"and",
+354.28
+],
+[
+"sixty seven",
+354.514
+],
+[
+"years",
+355.37
+],
+[
+"of",
+355.759
+],
+[
+"pay",
+355.914
+],
+[
+"before",
+357.009
+],
+[
+"pulling",
+357.428
+],
+[
+"out",
+357.917
+],
+[
+"ghantt",
+358.266
+],
+[
+"thinks",
+358.685
+],
+[
+"about",
+359.104
+],
+[
+"evidence",
+359.453
+],
+[
+"he",
+360.291
+],
+[
+"sets",
+360.431
+],
+[
+"the",
+360.71
+],
+[
+"vault",
+360.919
+],
+[
+"timer",
+361.268
+],
+[
+"to",
+361.618
+],
+[
+"delay",
+361.757
+],
+[
+"discovery",
+362.106
+],
+[
+"next",
+363.014
+],
+[
+"he",
+363.433
+],
+[
+"walks",
+363.573
+],
+[
+"to",
+363.922
+],
+[
+"the",
+364.062
+],
+[
+"video",
+364.271
+],
+[
+"cabinet",
+364.62
+],
+[
+"ejects",
+365.249
+],
+[
+"security",
+365.668
+],
+[
+"tapes",
+366.226
+],
+[
+"and",
+366.715
+],
+[
+"tucks",
+366.924
+],
+[
+"them",
+367.274
+],
+[
+"under",
+367.553
+],
+[
+"his",
+367.902
+],
+[
+"arm",
+368.111
+],
+[
+"like",
+368.321
+],
+[
+"a",
+368.6
+],
+[
+"seasoned",
+368.74
+],
+[
+"thief",
+369.299
+],
+[
+"good",
+370.377
+],
+[
+"instinct",
+370.652
+],
+[
+"terrible",
+371.477
+],
+[
+"checklist",
+372.027
+],
+[
+"he",
+372.921
+],
+[
+"misses",
+373.058
+],
+[
+"one",
+373.471
+],
+[
+"recorder",
+373.677
+],
+[
+"high",
+374.502
+],
+[
+"above",
+374.777
+],
+[
+"the",
+375.121
+],
+[
+"bay",
+375.327
+],
+[
+"an",
+375.671
+],
+[
+"untouched",
+375.808
+],
+[
+"tape",
+376.427
+],
+[
+"rolls",
+376.702
+],
+[
+"through",
+377.046
+],
+[
+"the",
+377.527
+],
+[
+"entire",
+377.734
+],
+[
+"hour",
+378.146
+],
+[
+"it",
+378.696
+],
+[
+"films",
+378.834
+],
+[
+"the",
+379.177
+],
+[
+"supervisor",
+379.384
+],
+[
+"stacking",
+380.071
+],
+[
+"millions",
+380.621
+],
+[
+"straight",
+381.171
+],
+[
+"to",
+381.721
+],
+[
+"the",
+381.859
+],
+[
+"roof",
+382.065
+],
+[
+"okay",
+382.765
+],
+[
+"but",
+383.055
+],
+[
+"he",
+383.2
+],
+[
+"pulled",
+383.296
+],
+[
+"all",
+383.586
+],
+[
+"the",
+383.731
+],
+[
+"tapes",
+383.876
+],
+[
+"right",
+384.214
+],
+[
+"almost",
+384.769
+],
+[
+"all",
+385.161
+],
+[
+"of",
+385.357
+],
+[
+"them",
+385.488
+],
+[
+"the",
+386.681
+],
+[
+"depot",
+386.9
+],
+[
+"gate",
+387.264
+],
+[
+"rolls",
+387.556
+],
+[
+"open",
+387.921
+],
+[
+"and",
+388.358
+],
+[
+"ghantt",
+388.577
+],
+[
+"pulls",
+389.014
+],
+[
+"onto",
+389.379
+],
+[
+"suttle",
+389.671
+],
+[
+"avenue",
+390.108
+],
+[
+"no",
+390.838
+],
+[
+"sirens",
+390.983
+],
+[
+"wail",
+391.421
+],
+[
+"no",
+392.004
+],
+[
+"squad",
+392.15
+],
+[
+"cars",
+392.515
+],
+[
+"block",
+392.806
+],
+[
+"the",
+393.171
+],
+[
+"street",
+393.39
+],
+[
+"for",
+394.119
+],
+[
+"a",
+394.338
+],
+[
+"few",
+394.484
+],
+[
+"calm",
+394.702
+],
+[
+"minutes",
+394.994
+],
+[
+"across",
+395.505
+],
+[
+"dark",
+395.942
+],
+[
+"charlotte",
+396.234
+],
+[
+"it",
+397.036
+],
+[
+"looks",
+397.182
+],
+[
+"like",
+397.546
+],
+[
+"the",
+397.838
+],
+[
+"cleanest",
+398.057
+],
+[
+"getaway",
+398.64
+],
+[
+"in",
+399.151
+],
+[
+"american",
+399.296
+],
+[
+"history",
+399.88
+],
+[
+"ghantt",
+401.132
+],
+[
+"steers",
+401.565
+],
+[
+"into",
+401.997
+],
+[
+"a",
+402.285
+],
+[
+"deserted",
+402.43
+],
+[
+"northwest",
+403.006
+],
+[
+"charlotte",
+403.655
+],
+[
+"parking",
+404.304
+],
+[
+"lot",
+404.809
+],
+[
+"beside",
+405.025
+],
+[
+"reynolds",
+405.458
+],
+[
+"and",
+406.034
+],
+[
+"reynolds",
+406.251
+],
+[
+"a",
+406.972
+],
+[
+"local",
+407.116
+],
+[
+"printing",
+407.476
+],
+[
+"plant",
+408.053
+],
+[
+"chambers",
+408.702
+],
+[
+"campbell",
+409.423
+],
+[
+"and",
+410.144
+],
+[
+"the",
+410.36
+],
+[
+"crew",
+410.576
+],
+[
+"wait",
+410.865
+],
+[
+"by",
+411.153
+],
+[
+"private",
+411.297
+],
+[
+"cars",
+411.802
+],
+[
+"with",
+412.09
+],
+[
+"open",
+412.379
+],
+[
+"trunks",
+412.667
+],
+[
+"now",
+413.388
+],
+[
+"comes",
+413.604
+],
+[
+"the",
+413.965
+],
+[
+"test",
+414.181
+],
+[
+"nobody",
+414.469
+],
+[
+"rehearsed",
+414.902
+],
+[
+"an",
+416.289
+],
+[
+"everyday",
+416.434
+],
+[
+"sedan",
+417.015
+],
+[
+"trunk",
+417.377
+],
+[
+"is",
+417.74
+],
+[
+"built",
+417.885
+],
+[
+"for",
+418.248
+],
+[
+"groceries",
+418.466
+],
+[
+"and",
+419.119
+],
+[
+"suitcases",
+419.336
+],
+[
+"it",
+420.28
+],
+[
+"is",
+420.425
+],
+[
+"not",
+420.57
+],
+[
+"built",
+420.787
+],
+[
+"for",
+421.15
+],
+[
+"a",
+421.368
+],
+[
+"one ton",
+421.513
+],
+[
+"cube",
+422.021
+],
+[
+"of",
+422.311
+],
+[
+"twenty dollar",
+422.456
+],
+[
+"bills",
+423.4
+],
+[
+"no",
+424.053
+],
+[
+"one",
+424.198
+],
+[
+"brought",
+424.415
+],
+[
+"a",
+424.923
+],
+[
+"moving",
+425.068
+],
+[
+"van",
+425.504
+],
+[
+"and",
+425.866
+],
+[
+"no",
+426.084
+],
+[
+"one",
+426.229
+],
+[
+"measured",
+426.447
+],
+[
+"a",
+427.027
+],
+[
+"single",
+427.172
+],
+[
+"cubic",
+427.608
+],
+[
+"foot",
+427.971
+],
+[
+"nobody",
+428.701
+],
+[
+"brought",
+429.009
+],
+[
+"a",
+429.369
+],
+[
+"tape",
+429.471
+],
+[
+"measure",
+429.677
+],
+[
+"nobody",
+430.362
+],
+[
+"brought",
+430.717
+],
+[
+"a",
+431.132
+],
+[
+"tape",
+431.25
+],
+[
+"measure",
+431.487
+],
+[
+"they",
+432.709
+],
+[
+"throw",
+432.999
+],
+[
+"open",
+433.363
+],
+[
+"the",
+433.653
+],
+[
+"rear",
+433.871
+],
+[
+"doors",
+434.161
+],
+[
+"and",
+434.524
+],
+[
+"heave",
+434.742
+],
+[
+"bundles",
+435.105
+],
+[
+"as",
+435.613
+],
+[
+"fast",
+435.759
+],
+[
+"as",
+436.049
+],
+[
+"their",
+436.194
+],
+[
+"arms",
+436.557
+],
+[
+"allow",
+436.848
+],
+[
+"the",
+437.501
+],
+[
+"trunks",
+437.719
+],
+[
+"fill",
+438.155
+],
+[
+"up",
+438.445
+],
+[
+"within",
+438.591
+],
+[
+"minutes",
+439.026
+],
+[
+"the",
+439.825
+],
+[
+"back",
+440.043
+],
+[
+"seats",
+440.333
+],
+[
+"disappear",
+440.696
+],
+[
+"next",
+441.35
+],
+[
+"every",
+441.931
+],
+[
+"spare",
+442.294
+],
+[
+"inch",
+442.657
+],
+[
+"of",
+442.947
+],
+[
+"cabin",
+443.093
+],
+[
+"space",
+443.456
+],
+[
+"vanishes",
+443.819
+],
+[
+"yet",
+444.545
+],
+[
+"a",
+444.763
+],
+[
+"giant",
+444.908
+],
+[
+"green",
+445.271
+],
+[
+"hill",
+445.634
+],
+[
+"still",
+445.924
+],
+[
+"glows",
+446.288
+],
+[
+"inside",
+446.651
+],
+[
+"the",
+447.086
+],
+[
+"ford",
+447.304
+],
+[
+"push",
+448.035
+],
+[
+"harder",
+448.27
+],
+[
+"sit",
+448.857
+],
+[
+"on",
+449.034
+],
+[
+"the",
+449.151
+],
+[
+"trunk",
+449.327
+],
+[
+"lid",
+449.621
+],
+[
+"geometry",
+450.702
+],
+[
+"wins",
+451.28
+],
+[
+"the",
+451.57
+],
+[
+"argument",
+451.786
+],
+[
+"out",
+452.654
+],
+[
+"of",
+452.871
+],
+[
+"space",
+453.015
+],
+[
+"and",
+453.377
+],
+[
+"out",
+453.594
+],
+[
+"of",
+453.811
+],
+[
+"time",
+453.955
+],
+[
+"the",
+454.389
+],
+[
+"crew",
+454.606
+],
+[
+"quits",
+454.895
+],
+[
+"loading",
+455.257
+],
+[
+"and",
+455.763
+],
+[
+"speeds",
+455.979
+],
+[
+"off",
+456.413
+],
+[
+"three",
+456.919
+],
+[
+"point",
+457.281
+],
+[
+"three",
+457.642
+],
+[
+"million",
+458.004
+],
+[
+"stays",
+458.51
+],
+[
+"inside",
+458.871
+],
+[
+"that",
+459.305
+],
+[
+"deserted",
+459.594
+],
+[
+"truck",
+460.173
+],
+[
+"right",
+460.823
+],
+[
+"beside",
+461.185
+],
+[
+"the",
+461.618
+],
+[
+"bills",
+461.835
+],
+[
+"lie",
+462.197
+],
+[
+"vault",
+462.414
+],
+[
+"keys",
+462.775
+],
+[
+"stolen",
+463.209
+],
+[
+"tapes",
+463.643
+],
+[
+"and",
+464.149
+],
+[
+"ghantt s",
+464.366
+],
+[
+"own",
+464.944
+],
+[
+"work",
+465.161
+],
+[
+"pistol",
+465.45
+],
+[
+"by",
+466.723
+],
+[
+"sunday",
+466.87
+],
+[
+"morning",
+467.313
+],
+[
+"the",
+467.976
+],
+[
+"quiet",
+468.197
+],
+[
+"ends",
+468.566
+],
+[
+"when",
+469.156
+],
+[
+"ghantt",
+469.45
+],
+[
+"fails",
+469.893
+],
+[
+"to",
+470.261
+],
+[
+"come",
+470.409
+],
+[
+"home",
+470.704
+],
+[
+"his",
+471.146
+],
+[
+"wife",
+471.367
+],
+[
+"reports",
+471.662
+],
+[
+"him",
+472.178
+],
+[
+"missing",
+472.399
+],
+[
+"managers",
+473.21
+],
+[
+"walk",
+473.8
+],
+[
+"into",
+474.094
+],
+[
+"empty",
+474.389
+],
+[
+"cages",
+474.758
+],
+[
+"with",
+475.126
+],
+[
+"zero",
+475.421
+],
+[
+"forced",
+475.716
+],
+[
+"entry",
+476.158
+],
+[
+"soon",
+476.822
+],
+[
+"after",
+477.117
+],
+[
+"officers",
+477.633
+],
+[
+"locate",
+478.222
+],
+[
+"the",
+478.665
+],
+[
+"deserted",
+478.886
+],
+[
+"vehicle",
+479.475
+],
+[
+"off",
+479.991
+],
+[
+"moors",
+480.213
+],
+[
+"chapel",
+480.581
+],
+[
+"road",
+481.023
+],
+[
+"with",
+481.318
+],
+[
+"its",
+481.613
+],
+[
+"leftover",
+481.834
+],
+[
+"millions",
+482.424
+],
+[
+"untouched",
+483.014
+],
+[
+"then",
+484.422
+],
+[
+"federal",
+484.712
+],
+[
+"agents",
+485.219
+],
+[
+"inspect",
+485.654
+],
+[
+"the",
+486.161
+],
+[
+"depot",
+486.378
+],
+[
+"recorders",
+486.741
+],
+[
+"and",
+487.393
+],
+[
+"find",
+487.61
+],
+[
+"the",
+487.9
+],
+[
+"cassette",
+488.117
+],
+[
+"ghantt",
+488.697
+],
+[
+"missed",
+489.132
+],
+[
+"they",
+489.856
+],
+[
+"press",
+490.146
+],
+[
+"play",
+490.508
+],
+[
+"for",
+491.088
+],
+[
+"a",
+491.306
+],
+[
+"full",
+491.45
+],
+[
+"hour",
+491.74
+],
+[
+"the",
+492.175
+],
+[
+"supervisor",
+492.392
+],
+[
+"delivers",
+493.117
+],
+[
+"an",
+493.697
+],
+[
+"instructional",
+493.842
+],
+[
+"video",
+494.784
+],
+[
+"on",
+495.146
+],
+[
+"emptying",
+495.291
+],
+[
+"a",
+495.87
+],
+[
+"vault",
+496.015
+],
+[
+"now",
+496.667
+],
+[
+"the",
+496.885
+],
+[
+"fbi",
+497.102
+],
+[
+"knows",
+497.32
+],
+[
+"their",
+497.682
+],
+[
+"suspect",
+498.044
+],
+[
+"only",
+498.551
+],
+[
+"two",
+498.841
+],
+[
+"blanks",
+499.059
+],
+[
+"remain",
+499.493
+],
+[
+"where",
+500.073
+],
+[
+"he",
+500.435
+],
+[
+"is",
+500.58
+],
+[
+"and",
+500.87
+],
+[
+"who",
+501.087
+],
+[
+"his",
+501.305
+],
+[
+"partners",
+501.522
+],
+[
+"are",
+502.102
+],
+[
+"well",
+502.759
+],
+[
+"that",
+503.22
+],
+[
+"saves",
+503.451
+],
+[
+"us",
+503.74
+],
+[
+"six",
+503.855
+],
+[
+"months",
+504.028
+],
+[
+"of",
+504.374
+],
+[
+"detective",
+504.489
+],
+[
+"work",
+505.009
+],
+[
+"meanwhile",
+506.24
+],
+[
+"ghantt",
+507.004
+],
+[
+"sticks",
+507.421
+],
+[
+"to",
+507.837
+],
+[
+"his",
+507.976
+],
+[
+"end",
+508.185
+],
+[
+"of",
+508.393
+],
+[
+"the",
+508.532
+],
+[
+"deal",
+508.74
+],
+[
+"the",
+509.296
+],
+[
+"crew",
+509.504
+],
+[
+"drives",
+509.782
+],
+[
+"off",
+510.199
+],
+[
+"with",
+510.407
+],
+[
+"roughly",
+510.685
+],
+[
+"fourteen",
+511.171
+],
+[
+"million",
+511.727
+],
+[
+"in",
+512.213
+],
+[
+"loot",
+512.352
+],
+[
+"the",
+512.907
+],
+[
+"man",
+513.116
+],
+[
+"who",
+513.324
+],
+[
+"took",
+513.533
+],
+[
+"every",
+513.81
+],
+[
+"risk",
+514.158
+],
+[
+"heads",
+514.435
+],
+[
+"south",
+514.783
+],
+[
+"with",
+515.13
+],
+[
+"fifty",
+515.408
+],
+[
+"thousand",
+515.755
+],
+[
+"dollars",
+516.311
+],
+[
+"barely",
+516.797
+],
+[
+"a",
+517.214
+],
+[
+"third",
+517.352
+],
+[
+"of",
+517.7
+],
+[
+"one",
+517.839
+],
+[
+"percent",
+518.047
+],
+[
+"wait",
+518.961
+],
+[
+"he",
+519.193
+],
+[
+"did",
+519.309
+],
+[
+"the",
+519.482
+],
+[
+"whole",
+519.656
+],
+[
+"robbery",
+519.946
+],
+[
+"and",
+520.351
+],
+[
+"got",
+520.525
+],
+[
+"fifty",
+520.699
+],
+[
+"grand",
+520.989
+],
+[
+"barely",
+521.63
+],
+[
+"a",
+522.075
+],
+[
+"third",
+522.223
+],
+[
+"of",
+522.593
+],
+[
+"one",
+522.742
+],
+[
+"percent",
+522.964
+],
+[
+"why",
+524.449
+],
+[
+"accept",
+524.657
+],
+[
+"pennies",
+525.073
+],
+[
+"on",
+525.558
+],
+[
+"the",
+525.696
+],
+[
+"dollar",
+525.904
+],
+[
+"you",
+526.597
+],
+[
+"cannot",
+526.805
+],
+[
+"carry",
+527.221
+],
+[
+"a",
+527.567
+],
+[
+"ton",
+527.706
+],
+[
+"of",
+527.914
+],
+[
+"twenties",
+528.052
+],
+[
+"through",
+528.607
+],
+[
+"customs",
+529.092
+],
+[
+"in",
+529.577
+],
+[
+"a",
+529.715
+],
+[
+"carry on",
+529.854
+],
+[
+"bag",
+530.408
+],
+[
+"ghantt",
+530.893
+],
+[
+"leaves",
+531.309
+],
+[
+"the",
+531.725
+],
+[
+"mountain",
+531.933
+],
+[
+"behind",
+532.487
+],
+[
+"on",
+532.903
+],
+[
+"one",
+533.041
+],
+[
+"simple",
+533.249
+],
+[
+"promise",
+533.665
+],
+[
+"lie",
+534.427
+],
+[
+"low",
+534.635
+],
+[
+"let",
+534.981
+],
+[
+"the",
+535.189
+],
+[
+"storm",
+535.397
+],
+[
+"pass",
+535.744
+],
+[
+"and",
+536.159
+],
+[
+"trust",
+536.367
+],
+[
+"a",
+536.714
+],
+[
+"friend",
+536.852
+],
+[
+"to",
+537.268
+],
+[
+"hold",
+537.407
+],
+[
+"the",
+537.684
+],
+[
+"rest",
+537.892
+],
+[
+"ghantt",
+538.896
+],
+[
+"settles",
+539.364
+],
+[
+"along",
+539.91
+],
+[
+"mexico s",
+540.3
+],
+[
+"caribbean",
+540.925
+],
+[
+"coast",
+541.627
+],
+[
+"near",
+542.173
+],
+[
+"cozumel",
+542.485
+],
+[
+"and",
+543.031
+],
+[
+"playa",
+543.265
+],
+[
+"del",
+543.655
+],
+[
+"carmen",
+543.889
+],
+[
+"he",
+544.669
+],
+[
+"blends",
+544.826
+],
+[
+"right",
+545.294
+],
+[
+"into",
+545.684
+],
+[
+"the",
+545.996
+],
+[
+"quiet",
+546.23
+],
+[
+"tourist",
+546.62
+],
+[
+"towns",
+547.166
+],
+[
+"no",
+547.868
+],
+[
+"villas",
+548.024
+],
+[
+"no",
+548.648
+],
+[
+"sports",
+548.805
+],
+[
+"cars",
+549.273
+],
+[
+"no",
+549.741
+],
+[
+"loud",
+549.897
+],
+[
+"parties",
+550.209
+],
+[
+"one",
+551.067
+],
+[
+"lonely",
+551.301
+],
+[
+"fugitive",
+551.769
+],
+[
+"keeps",
+552.393
+],
+[
+"his",
+552.784
+],
+[
+"head",
+553.018
+],
+[
+"down",
+553.33
+],
+[
+"and",
+553.642
+],
+[
+"waits",
+553.876
+],
+[
+"days",
+555.028
+],
+[
+"stretch",
+555.314
+],
+[
+"into",
+555.814
+],
+[
+"quiet",
+556.1
+],
+[
+"weeks",
+556.457
+],
+[
+"living",
+557.1
+],
+[
+"on",
+557.529
+],
+[
+"the",
+557.672
+],
+[
+"run",
+557.886
+],
+[
+"burns",
+558.1
+],
+[
+"through",
+558.458
+],
+[
+"cash",
+558.958
+],
+[
+"even",
+559.386
+],
+[
+"in",
+559.672
+],
+[
+"modest",
+559.815
+],
+[
+"rooms",
+560.244
+],
+[
+"and",
+560.744
+],
+[
+"fifty",
+560.958
+],
+[
+"thousand",
+561.316
+],
+[
+"does",
+561.887
+],
+[
+"not",
+562.173
+],
+[
+"last",
+562.387
+],
+[
+"forever",
+562.673
+],
+[
+"still",
+563.459
+],
+[
+"ghantt",
+563.959
+],
+[
+"sleeps",
+564.388
+],
+[
+"fine",
+564.817
+],
+[
+"at",
+565.102
+],
+[
+"night",
+565.245
+],
+[
+"he",
+565.888
+],
+[
+"assumes",
+566.031
+],
+[
+"fourteen",
+566.531
+],
+[
+"million",
+567.103
+],
+[
+"sits",
+567.603
+],
+[
+"safe",
+567.889
+],
+[
+"and",
+568.175
+],
+[
+"untouched",
+568.389
+],
+[
+"back",
+569.032
+],
+[
+"north",
+569.318
+],
+[
+"down",
+570.411
+],
+[
+"south",
+570.705
+],
+[
+"ghantt",
+571.221
+],
+[
+"pictures",
+571.662
+],
+[
+"his",
+572.251
+],
+[
+"partners",
+572.472
+],
+[
+"guarding",
+573.061
+],
+[
+"the",
+573.65
+],
+[
+"cash",
+573.871
+],
+[
+"like",
+574.165
+],
+[
+"calm",
+574.46
+],
+[
+"swiss",
+574.754
+],
+[
+"bankers",
+575.122
+],
+[
+"back",
+575.932
+],
+[
+"home",
+576.226
+],
+[
+"real",
+576.668
+],
+[
+"money",
+576.962
+],
+[
+"laundering",
+577.331
+],
+[
+"follows",
+578.067
+],
+[
+"one",
+578.582
+],
+[
+"boring",
+578.803
+],
+[
+"rule",
+579.244
+],
+[
+"you",
+579.833
+],
+[
+"never",
+580.054
+],
+[
+"dump",
+580.422
+],
+[
+"heaps",
+580.717
+],
+[
+"of",
+581.085
+],
+[
+"twenties",
+581.232
+],
+[
+"into",
+581.821
+],
+[
+"a",
+582.115
+],
+[
+"checking",
+582.263
+],
+[
+"account",
+582.851
+],
+[
+"overnight",
+583.367
+],
+[
+"you",
+584.029
+],
+[
+"move",
+584.25
+],
+[
+"it",
+584.545
+],
+[
+"quietly",
+584.692
+],
+[
+"in",
+585.354
+],
+[
+"tiny",
+585.502
+],
+[
+"invisible",
+585.796
+],
+[
+"drips",
+586.458
+],
+[
+"every",
+587.571
+],
+[
+"smooth",
+587.961
+],
+[
+"getaway",
+588.429
+],
+[
+"hangs",
+588.974
+],
+[
+"on",
+589.364
+],
+[
+"one",
+589.52
+],
+[
+"dull",
+589.754
+],
+[
+"instruction",
+590.066
+],
+[
+"just",
+591.079
+],
+[
+"act",
+591.391
+],
+[
+"normal",
+591.625
+],
+[
+"down",
+592.405
+],
+[
+"by",
+592.717
+],
+[
+"the",
+592.873
+],
+[
+"coast",
+593.106
+],
+[
+"ghantt",
+593.652
+],
+[
+"actually",
+594.12
+],
+[
+"pulls",
+594.744
+],
+[
+"it",
+595.133
+],
+[
+"off",
+595.289
+],
+[
+"up",
+595.835
+],
+[
+"in",
+595.991
+],
+[
+"north",
+596.147
+],
+[
+"carolina",
+596.537
+],
+[
+"that",
+597.316
+],
+[
+"golden",
+597.628
+],
+[
+"rule",
+598.096
+],
+[
+"lasts",
+598.408
+],
+[
+"forty eight",
+598.798
+],
+[
+"hours",
+599.655
+],
+[
+"monday",
+601.007
+],
+[
+"october",
+601.627
+],
+[
+"6",
+602.17
+],
+[
+"1997",
+602.481
+],
+[
+"just",
+602.791
+],
+[
+"two",
+603.101
+],
+[
+"days",
+603.334
+],
+[
+"after",
+603.644
+],
+[
+"the",
+604.032
+],
+[
+"heist",
+604.265
+],
+[
+"michelle",
+604.963
+],
+[
+"walks",
+605.583
+],
+[
+"into",
+605.971
+],
+[
+"a",
+606.281
+],
+[
+"nationsbank",
+606.436
+],
+[
+"branch",
+607.289
+],
+[
+"in",
+607.755
+],
+[
+"mount",
+607.91
+],
+[
+"holly",
+608.298
+],
+[
+"carrying",
+608.685
+],
+[
+"fresh",
+609.306
+],
+[
+"bills",
+609.694
+],
+[
+"she",
+610.392
+],
+[
+"wants",
+610.625
+],
+[
+"to",
+611.012
+],
+[
+"deposit",
+611.167
+],
+[
+"it",
+611.71
+],
+[
+"without",
+611.865
+],
+[
+"alerting",
+612.408
+],
+[
+"federal",
+613.029
+],
+[
+"investigators",
+613.572
+],
+[
+"how",
+614.89
+],
+[
+"do",
+615.123
+],
+[
+"you",
+615.278
+],
+[
+"learn",
+615.511
+],
+[
+"where",
+615.899
+],
+[
+"the",
+616.286
+],
+[
+"federal",
+616.519
+],
+[
+"tripwire",
+617.062
+],
+[
+"sits",
+617.683
+],
+[
+"apparently",
+618.753
+],
+[
+"you",
+619.575
+],
+[
+"walk",
+619.781
+],
+[
+"straight",
+620.055
+],
+[
+"up",
+620.603
+],
+[
+"to",
+620.74
+],
+[
+"the",
+620.877
+],
+[
+"window",
+621.082
+],
+[
+"and",
+621.493
+],
+[
+"ask",
+621.699
+],
+[
+"michelle",
+622.179
+],
+[
+"asks",
+622.727
+],
+[
+"the",
+623.001
+],
+[
+"teller",
+623.206
+],
+[
+"how",
+623.617
+],
+[
+"much",
+623.823
+],
+[
+"cash",
+624.097
+],
+[
+"someone",
+624.371
+],
+[
+"can",
+624.851
+],
+[
+"deposit",
+625.056
+],
+[
+"before",
+625.536
+],
+[
+"federal",
+625.947
+],
+[
+"paperwork",
+626.426
+],
+[
+"starts",
+627.043
+],
+[
+"the",
+627.728
+],
+[
+"teller",
+627.934
+],
+[
+"gives",
+628.345
+],
+[
+"the",
+628.687
+],
+[
+"honest",
+628.893
+],
+[
+"rule",
+629.304
+],
+[
+"ten",
+629.715
+],
+[
+"thousand",
+629.92
+],
+[
+"dollars",
+630.468
+],
+[
+"triggers",
+630.948
+],
+[
+"a",
+631.496
+],
+[
+"currency",
+631.633
+],
+[
+"transaction",
+632.181
+],
+[
+"report",
+632.935
+],
+[
+"hold",
+633.77
+],
+[
+"on",
+633.987
+],
+[
+"she",
+634.095
+],
+[
+"walked",
+634.258
+],
+[
+"up",
+634.583
+],
+[
+"to",
+634.692
+],
+[
+"a",
+634.8
+],
+[
+"bank",
+634.908
+],
+[
+"teller",
+635.125
+],
+[
+"and",
+635.451
+],
+[
+"just",
+635.613
+],
+[
+"asked",
+635.83
+],
+[
+"ten",
+636.438
+],
+[
+"thousand",
+636.591
+],
+[
+"dollars",
+636.999
+],
+[
+"ma am",
+637.459
+],
+[
+"michelle",
+638.488
+],
+[
+"nods",
+639.045
+],
+[
+"counts",
+639.463
+],
+[
+"out",
+639.881
+],
+[
+"nine",
+640.09
+],
+[
+"thousand",
+640.368
+],
+[
+"five",
+640.925
+],
+[
+"hundred",
+641.204
+],
+[
+"dollars",
+641.691
+],
+[
+"and",
+642.318
+],
+[
+"slides",
+642.527
+],
+[
+"it",
+642.945
+],
+[
+"under",
+643.084
+],
+[
+"the",
+643.432
+],
+[
+"glass",
+643.641
+],
+[
+"worse",
+644.268
+],
+[
+"yet",
+644.616
+],
+[
+"some",
+644.964
+],
+[
+"bills",
+645.243
+],
+[
+"still",
+645.591
+],
+[
+"wear",
+645.939
+],
+[
+"original",
+646.218
+],
+[
+"loomis",
+646.775
+],
+[
+"vault",
+647.192
+],
+[
+"straps",
+647.541
+],
+[
+"satisfied",
+648.237
+],
+[
+"that",
+648.864
+],
+[
+"she",
+649.142
+],
+[
+"just",
+649.351
+],
+[
+"beat",
+649.63
+],
+[
+"the",
+649.908
+],
+[
+"federal",
+650.117
+],
+[
+"system",
+650.605
+],
+[
+"by",
+651.022
+],
+[
+"five",
+651.162
+],
+[
+"hundred",
+651.44
+],
+[
+"bucks",
+651.928
+],
+[
+"she",
+652.415
+],
+[
+"smiles",
+652.624
+],
+[
+"and",
+653.042
+],
+[
+"leaves",
+653.251
+],
+[
+"nobody",
+654.397
+],
+[
+"told",
+654.841
+],
+[
+"her",
+655.136
+],
+[
+"the",
+655.358
+],
+[
+"catch",
+655.58
+],
+[
+"asking",
+656.245
+],
+[
+"for",
+656.689
+],
+[
+"the",
+656.911
+],
+[
+"federal",
+657.133
+],
+[
+"limit",
+657.65
+],
+[
+"and",
+658.02
+],
+[
+"slipping",
+658.242
+],
+[
+"just",
+658.833
+],
+[
+"beneath",
+659.129
+],
+[
+"it",
+659.647
+],
+[
+"is",
+659.794
+],
+[
+"called",
+659.942
+],
+[
+"structuring",
+660.386
+],
+[
+"a",
+661.199
+],
+[
+"federal",
+661.347
+],
+[
+"crime",
+661.865
+],
+[
+"all",
+662.234
+],
+[
+"by",
+662.456
+],
+[
+"itself",
+662.604
+],
+[
+"as",
+663.343
+],
+[
+"soon",
+663.491
+],
+[
+"as",
+663.787
+],
+[
+"michelle",
+663.935
+],
+[
+"walks",
+664.526
+],
+[
+"out",
+664.896
+],
+[
+"the",
+665.266
+],
+[
+"teller",
+665.488
+],
+[
+"flags",
+665.931
+],
+[
+"it",
+666.301
+],
+[
+"filing",
+666.597
+],
+[
+"a",
+667.04
+],
+[
+"suspicious",
+667.188
+],
+[
+"activity",
+667.928
+],
+[
+"report",
+668.519
+],
+[
+"straight",
+668.963
+],
+[
+"to",
+669.554
+],
+[
+"investigators",
+669.702
+],
+[
+"so",
+671.109
+],
+[
+"she",
+671.223
+],
+[
+"beat",
+671.393
+],
+[
+"the",
+671.621
+],
+[
+"system",
+671.791
+],
+[
+"by",
+672.132
+],
+[
+"five",
+672.246
+],
+[
+"hundred",
+672.473
+],
+[
+"bucks",
+672.871
+],
+[
+"yeah",
+673.503
+],
+[
+"i",
+673.858
+],
+[
+"am",
+673.977
+],
+[
+"filing",
+674.095
+],
+[
+"a",
+674.45
+],
+[
+"federal",
+674.569
+],
+[
+"alert",
+674.983
+],
+[
+"right",
+675.279
+],
+[
+"now",
+675.576
+],
+[
+"if",
+676.66
+],
+[
+"that",
+676.815
+],
+[
+"bank",
+677.125
+],
+[
+"visit",
+677.436
+],
+[
+"is",
+677.824
+],
+[
+"clumsy",
+677.979
+],
+[
+"the",
+678.599
+],
+[
+"next",
+678.832
+],
+[
+"move",
+679.143
+],
+[
+"is",
+679.453
+],
+[
+"even",
+679.608
+],
+[
+"louder",
+679.918
+],
+[
+"chambers",
+680.694
+],
+[
+"and",
+681.315
+],
+[
+"michelle",
+681.547
+],
+[
+"leave",
+682.168
+],
+[
+"their",
+682.556
+],
+[
+"double wide",
+682.944
+],
+[
+"behind",
+683.797
+],
+[
+"and",
+684.263
+],
+[
+"buy",
+684.495
+],
+[
+"a",
+684.728
+],
+[
+"brick",
+684.883
+],
+[
+"mansion",
+685.271
+],
+[
+"in",
+685.814
+],
+[
+"cramer",
+685.969
+],
+[
+"mountain",
+686.435
+],
+[
+"an",
+687.211
+],
+[
+"exclusive",
+687.366
+],
+[
+"gated",
+688.064
+],
+[
+"neighborhood",
+688.452
+],
+[
+"the",
+689.693
+],
+[
+"price",
+689.926
+],
+[
+"tag",
+690.314
+],
+[
+"hits",
+690.547
+],
+[
+"six",
+690.857
+],
+[
+"hundred",
+691.09
+],
+[
+"and",
+691.633
+],
+[
+"thirty five",
+691.865
+],
+[
+"thousand",
+692.719
+],
+[
+"over",
+693.339
+],
+[
+"four",
+693.65
+],
+[
+"times",
+693.96
+],
+[
+"a",
+694.348
+],
+[
+"typical",
+694.503
+],
+[
+"1997",
+695.046
+],
+[
+"home",
+695.356
+],
+[
+"real",
+696.527
+],
+[
+"estate",
+696.837
+],
+[
+"is",
+697.303
+],
+[
+"only",
+697.458
+],
+[
+"the",
+697.769
+],
+[
+"warm up",
+698.001
+],
+[
+"next",
+698.855
+],
+[
+"come",
+699.166
+],
+[
+"a",
+699.476
+],
+[
+"shiny",
+699.631
+],
+[
+"bmw",
+700.019
+],
+[
+"convertible",
+700.252
+],
+[
+"a",
+701.261
+],
+[
+"gold",
+701.416
+],
+[
+"rolex",
+701.726
+],
+[
+"watch",
+702.114
+],
+[
+"a",
+702.658
+],
+[
+"pool",
+702.813
+],
+[
+"table",
+703.123
+],
+[
+"jewellery",
+703.667
+],
+[
+"and",
+704.52
+],
+[
+"cosmetic",
+704.753
+],
+[
+"surgery",
+705.374
+],
+[
+"they",
+706.227
+],
+[
+"pay",
+706.538
+],
+[
+"for",
+706.771
+],
+[
+"it",
+707.003
+],
+[
+"from",
+707.159
+],
+[
+"bags",
+707.469
+],
+[
+"of",
+707.779
+],
+[
+"twenties",
+707.935
+],
+[
+"nothing",
+708.866
+],
+[
+"whispers",
+709.409
+],
+[
+"just",
+710.03
+],
+[
+"act",
+710.34
+],
+[
+"normal",
+710.573
+],
+[
+"like",
+711.039
+],
+[
+"trading",
+711.349
+],
+[
+"a",
+711.892
+],
+[
+"trailer",
+712.048
+],
+[
+"for",
+712.591
+],
+[
+"a",
+712.824
+],
+[
+"gated",
+712.979
+],
+[
+"mansion",
+713.367
+],
+[
+"overnight",
+713.91
+],
+[
+"whatever",
+715.069
+],
+[
+"happened",
+715.481
+],
+[
+"to",
+715.894
+],
+[
+"just",
+715.997
+],
+[
+"act",
+716.203
+],
+[
+"normal",
+716.358
+],
+[
+"it",
+716.993
+],
+[
+"lasted",
+717.135
+],
+[
+"forty eight",
+717.559
+],
+[
+"hours",
+718.337
+],
+[
+"people",
+719.644
+],
+[
+"assume",
+720.088
+],
+[
+"green",
+720.532
+],
+[
+"bills",
+720.902
+],
+[
+"leave",
+721.273
+],
+[
+"no",
+721.643
+],
+[
+"footprint",
+721.791
+],
+[
+"in",
+722.753
+],
+[
+"practice",
+722.901
+],
+[
+"every",
+723.641
+],
+[
+"giant",
+724.011
+],
+[
+"purchase",
+724.381
+],
+[
+"creates",
+724.974
+],
+[
+"a",
+725.492
+],
+[
+"public",
+725.64
+],
+[
+"record",
+726.084
+],
+[
+"buy",
+726.824
+],
+[
+"a",
+727.046
+],
+[
+"gated",
+727.194
+],
+[
+"house",
+727.564
+],
+[
+"register",
+728.083
+],
+[
+"a",
+728.675
+],
+[
+"roadster",
+728.823
+],
+[
+"at",
+729.415
+],
+[
+"a",
+729.563
+],
+[
+"car",
+729.711
+],
+[
+"dealership",
+729.933
+],
+[
+"and",
+730.822
+],
+[
+"show",
+731.044
+],
+[
+"zero",
+731.34
+],
+[
+"new",
+731.636
+],
+[
+"income",
+731.858
+],
+[
+"you",
+732.598
+],
+[
+"might",
+732.82
+],
+[
+"as",
+733.19
+],
+[
+"well",
+733.338
+],
+[
+"mail",
+733.634
+],
+[
+"investigators",
+733.93
+],
+[
+"a",
+734.893
+],
+[
+"map",
+735.041
+],
+[
+"hiding",
+736.009
+],
+[
+"millions",
+736.437
+],
+[
+"in",
+737.008
+],
+[
+"paper",
+737.151
+],
+[
+"currency",
+737.508
+],
+[
+"proves",
+738.079
+],
+[
+"harder",
+738.508
+],
+[
+"than",
+738.936
+],
+[
+"stealing",
+739.222
+],
+[
+"it",
+739.793
+],
+[
+"you",
+740.221
+],
+[
+"cannot",
+740.435
+],
+[
+"shove",
+740.864
+],
+[
+"a",
+741.221
+],
+[
+"whole",
+741.363
+],
+[
+"truckload",
+741.72
+],
+[
+"under",
+742.363
+],
+[
+"one",
+742.72
+],
+[
+"mattress",
+742.934
+],
+[
+"chambers",
+743.791
+],
+[
+"packs",
+744.362
+],
+[
+"cartons",
+744.719
+],
+[
+"inside",
+745.218
+],
+[
+"the",
+745.647
+],
+[
+"house",
+745.861
+],
+[
+"rents",
+746.361
+],
+[
+"local",
+746.718
+],
+[
+"safe",
+747.075
+],
+[
+"deposit",
+747.36
+],
+[
+"boxes",
+747.86
+],
+[
+"and",
+748.36
+],
+[
+"starts",
+748.574
+],
+[
+"hunting",
+749.002
+],
+[
+"for",
+749.502
+],
+[
+"new",
+749.716
+],
+[
+"hiding",
+749.93
+],
+[
+"spots",
+750.358
+],
+[
+"the",
+751.451
+],
+[
+"core",
+751.668
+],
+[
+"circle",
+751.957
+],
+[
+"swells",
+752.391
+],
+[
+"to",
+752.826
+],
+[
+"eight",
+752.97
+],
+[
+"plotters",
+753.332
+],
+[
+"and",
+754.055
+],
+[
+"they",
+754.272
+],
+[
+"recruit",
+754.562
+],
+[
+"sixteen",
+755.068
+],
+[
+"friends",
+755.575
+],
+[
+"and",
+756.081
+],
+[
+"relatives",
+756.298
+],
+[
+"to",
+756.949
+],
+[
+"stash",
+757.094
+],
+[
+"and",
+757.456
+],
+[
+"wash",
+757.673
+],
+[
+"the",
+757.962
+],
+[
+"bills",
+758.179
+],
+[
+"now",
+758.83
+],
+[
+"one",
+759.047
+],
+[
+"secret",
+759.264
+],
+[
+"belongs",
+759.698
+],
+[
+"to",
+760.205
+],
+[
+"two",
+760.35
+],
+[
+"dozen",
+760.567
+],
+[
+"people",
+760.928
+],
+[
+"across",
+761.362
+],
+[
+"three",
+761.796
+],
+[
+"counties",
+762.158
+],
+[
+"in",
+763.026
+],
+[
+"heist",
+763.171
+],
+[
+"math",
+763.533
+],
+[
+"every",
+763.967
+],
+[
+"added",
+764.329
+],
+[
+"pair",
+764.69
+],
+[
+"of",
+764.98
+],
+[
+"hands",
+765.124
+],
+[
+"is",
+765.486
+],
+[
+"another",
+765.631
+],
+[
+"leak",
+766.137
+],
+[
+"twenty four",
+766.866
+],
+[
+"people",
+767.457
+],
+[
+"twenty four",
+767.995
+],
+[
+"people",
+768.587
+],
+[
+"cannot",
+768.909
+],
+[
+"keep",
+769.232
+],
+[
+"a",
+769.447
+],
+[
+"surprise",
+769.554
+],
+[
+"party",
+769.984
+],
+[
+"secret",
+770.253
+],
+[
+"down",
+771.461
+],
+[
+"on",
+771.734
+],
+[
+"the",
+771.87
+],
+[
+"mexican",
+772.075
+],
+[
+"coast",
+772.552
+],
+[
+"ghantt",
+773.029
+],
+[
+"sees",
+773.438
+],
+[
+"none",
+773.711
+],
+[
+"of",
+773.983
+],
+[
+"that",
+774.12
+],
+[
+"luxury",
+774.392
+],
+[
+"chambers",
+775.074
+],
+[
+"sends",
+775.619
+],
+[
+"him",
+775.96
+],
+[
+"only",
+776.165
+],
+[
+"a",
+776.437
+],
+[
+"trickle",
+776.574
+],
+[
+"of",
+777.051
+],
+[
+"modest",
+777.187
+],
+[
+"payments",
+777.596
+],
+[
+"while",
+778.142
+],
+[
+"hoarding",
+778.482
+],
+[
+"the",
+779.028
+],
+[
+"fortune",
+779.232
+],
+[
+"back",
+779.709
+],
+[
+"home",
+779.982
+],
+[
+"as",
+780.527
+],
+[
+"winter",
+780.664
+],
+[
+"deepens",
+781.073
+],
+[
+"ghantt",
+781.686
+],
+[
+"keeps",
+782.095
+],
+[
+"calling",
+782.436
+],
+[
+"north",
+782.913
+],
+[
+"with",
+783.254
+],
+[
+"one",
+783.527
+],
+[
+"awkward",
+783.731
+],
+[
+"question",
+784.209
+],
+[
+"where",
+784.89
+],
+[
+"is",
+785.231
+],
+[
+"the",
+785.367
+],
+[
+"rest",
+785.572
+],
+[
+"of",
+785.845
+],
+[
+"his",
+785.981
+],
+[
+"share",
+786.185
+],
+[
+"up",
+787.449
+],
+[
+"in",
+787.598
+],
+[
+"charlotte",
+787.747
+],
+[
+"the",
+788.568
+],
+[
+"fbi",
+788.792
+],
+[
+"does",
+789.015
+],
+[
+"the",
+789.314
+],
+[
+"exact",
+789.538
+],
+[
+"job",
+789.911
+],
+[
+"the",
+790.134
+],
+[
+"crew",
+790.358
+],
+[
+"skipped",
+790.656
+],
+[
+"keeping",
+791.328
+],
+[
+"a",
+791.85
+],
+[
+"tidy",
+791.999
+],
+[
+"ledger",
+792.297
+],
+[
+"pin",
+793.043
+],
+[
+"a",
+793.267
+],
+[
+"deserted",
+793.416
+],
+[
+"truck",
+794.013
+],
+[
+"a",
+794.535
+],
+[
+"missed",
+794.684
+],
+[
+"security",
+795.132
+],
+[
+"tape",
+795.729
+],
+[
+"a",
+796.176
+],
+[
+"mount",
+796.325
+],
+[
+"holly",
+796.698
+],
+[
+"bank",
+797.071
+],
+[
+"alert",
+797.37
+],
+[
+"and",
+797.892
+],
+[
+"a",
+798.116
+],
+[
+"sudden",
+798.265
+],
+[
+"mansion",
+798.712
+],
+[
+"on",
+799.234
+],
+[
+"one",
+799.384
+],
+[
+"corkboard",
+799.607
+],
+[
+"nobody",
+800.577
+],
+[
+"needs",
+801.025
+],
+[
+"a",
+801.398
+],
+[
+"detective",
+801.547
+],
+[
+"badge",
+802.218
+],
+[
+"to",
+802.591
+],
+[
+"connect",
+802.74
+],
+[
+"those",
+803.262
+],
+[
+"dots",
+803.635
+],
+[
+"prosecutors",
+804.782
+],
+[
+"carry",
+805.568
+],
+[
+"that",
+805.926
+],
+[
+"bank",
+806.212
+],
+[
+"alert",
+806.498
+],
+[
+"and",
+806.855
+],
+[
+"the",
+807.07
+],
+[
+"sudden",
+807.284
+],
+[
+"cramer",
+807.713
+],
+[
+"mountain",
+808.142
+],
+[
+"mansion",
+808.714
+],
+[
+"straight",
+809.214
+],
+[
+"to",
+809.786
+],
+[
+"court",
+809.929
+],
+[
+"they",
+810.573
+],
+[
+"show",
+810.859
+],
+[
+"how",
+811.145
+],
+[
+"fast",
+811.359
+],
+[
+"the",
+811.645
+],
+[
+"stolen",
+811.86
+],
+[
+"twenties",
+812.288
+],
+[
+"are",
+812.86
+],
+[
+"spreading",
+813.075
+],
+[
+"a",
+814.004
+],
+[
+"federal",
+814.147
+],
+[
+"judge",
+814.648
+],
+[
+"signs",
+815.005
+],
+[
+"off",
+815.363
+],
+[
+"on",
+815.577
+],
+[
+"the",
+815.72
+],
+[
+"next",
+815.935
+],
+[
+"step",
+816.22
+],
+[
+"listening",
+816.649
+],
+[
+"to",
+817.293
+],
+[
+"every",
+817.436
+],
+[
+"phone",
+817.793
+],
+[
+"call",
+818.151
+],
+[
+"inside",
+818.437
+],
+[
+"the",
+818.866
+],
+[
+"ring",
+819.08
+],
+[
+"on",
+820.102
+],
+[
+"february",
+820.266
+],
+[
+"11",
+820.922
+],
+[
+"1998",
+821.249
+],
+[
+"federal",
+821.741
+],
+[
+"investigators",
+822.315
+],
+[
+"tap",
+823.38
+],
+[
+"the",
+823.626
+],
+[
+"chambers",
+823.872
+],
+[
+"telephone",
+824.528
+],
+[
+"lines",
+825.265
+],
+[
+"agents",
+826.003
+],
+[
+"slip",
+826.494
+],
+[
+"on",
+826.822
+],
+[
+"headphones",
+826.986
+],
+[
+"sharpen",
+827.97
+],
+[
+"their",
+828.543
+],
+[
+"pencils",
+828.953
+],
+[
+"and",
+829.691
+],
+[
+"prepare",
+829.937
+],
+[
+"to",
+830.51
+],
+[
+"trace",
+830.674
+],
+[
+"the",
+831.084
+],
+[
+"missing",
+831.33
+],
+[
+"cash",
+831.904
+],
+[
+"they",
+832.559
+],
+[
+"expect",
+832.887
+],
+[
+"to",
+833.379
+],
+[
+"hear",
+833.543
+],
+[
+"talk",
+833.87
+],
+[
+"about",
+834.198
+],
+[
+"cars",
+834.608
+],
+[
+"and",
+834.936
+],
+[
+"bank",
+835.182
+],
+[
+"accounts",
+835.51
+],
+[
+"instead",
+837.043
+],
+[
+"the",
+837.679
+],
+[
+"listening",
+837.891
+],
+[
+"room",
+838.527
+],
+[
+"goes",
+838.81
+],
+[
+"cold",
+839.093
+],
+[
+"on",
+839.658
+],
+[
+"the",
+839.8
+],
+[
+"line",
+840.012
+],
+[
+"chambers",
+840.436
+],
+[
+"stops",
+841.001
+],
+[
+"sounding",
+841.355
+],
+[
+"like",
+841.92
+],
+[
+"a",
+842.203
+],
+[
+"careless",
+842.344
+],
+[
+"spender",
+842.91
+],
+[
+"he",
+843.688
+],
+[
+"sees",
+843.829
+],
+[
+"ghantt",
+844.112
+],
+[
+"sitting",
+844.536
+],
+[
+"across",
+845.031
+],
+[
+"the",
+845.455
+],
+[
+"border",
+845.667
+],
+[
+"running",
+846.232
+],
+[
+"short",
+846.727
+],
+[
+"on",
+847.08
+],
+[
+"cash",
+847.222
+],
+[
+"and",
+847.646
+],
+[
+"carrying",
+847.858
+],
+[
+"the",
+848.423
+],
+[
+"entire",
+848.636
+],
+[
+"story",
+849.06
+],
+[
+"in",
+849.413
+],
+[
+"his",
+849.554
+],
+[
+"head",
+849.767
+],
+[
+"to",
+850.332
+],
+[
+"chambers",
+850.473
+],
+[
+"the",
+851.18
+],
+[
+"vault",
+851.392
+],
+[
+"supervisor",
+851.746
+],
+[
+"is",
+852.453
+],
+[
+"no",
+852.594
+],
+[
+"longer",
+852.735
+],
+[
+"a",
+853.159
+],
+[
+"partner",
+853.301
+],
+[
+"just",
+853.796
+],
+[
+"a",
+854.078
+],
+[
+"loose",
+854.22
+],
+[
+"end",
+854.573
+],
+[
+"from",
+855.718
+],
+[
+"chambers",
+856.003
+],
+[
+"point",
+856.574
+],
+[
+"of",
+856.931
+],
+[
+"view",
+857.073
+],
+[
+"the",
+857.501
+],
+[
+"problem",
+857.715
+],
+[
+"is",
+858.215
+],
+[
+"brutally",
+858.357
+],
+[
+"simple",
+858.928
+],
+[
+"ghantt",
+859.641
+],
+[
+"loaded",
+860.069
+],
+[
+"the",
+860.497
+],
+[
+"van",
+860.711
+],
+[
+"and",
+861.068
+],
+[
+"ghantt",
+861.282
+],
+[
+"knows",
+861.71
+],
+[
+"every",
+862.067
+],
+[
+"name",
+862.423
+],
+[
+"in",
+862.709
+],
+[
+"the",
+862.851
+],
+[
+"conspiracy",
+863.065
+],
+[
+"if",
+864.064
+],
+[
+"ghantt",
+864.207
+],
+[
+"cracks",
+864.635
+],
+[
+"under",
+865.063
+],
+[
+"pressure",
+865.42
+],
+[
+"the",
+866.133
+],
+[
+"mansion",
+866.347
+],
+[
+"and",
+866.846
+],
+[
+"the",
+867.06
+],
+[
+"fortune",
+867.274
+],
+[
+"vanish",
+867.774
+],
+[
+"chambers",
+868.487
+],
+[
+"decides",
+869.058
+],
+[
+"there",
+869.557
+],
+[
+"is",
+869.914
+],
+[
+"only",
+870.056
+],
+[
+"one",
+870.342
+],
+[
+"way",
+870.556
+],
+[
+"out",
+870.77
+],
+[
+"rather",
+871.819
+],
+[
+"than",
+872.234
+],
+[
+"send",
+872.511
+],
+[
+"ghantt",
+872.788
+],
+[
+"his",
+873.203
+],
+[
+"promised",
+873.411
+],
+[
+"cut",
+873.965
+],
+[
+"chambers",
+874.311
+],
+[
+"recruits",
+874.864
+],
+[
+"michael",
+875.418
+],
+[
+"mckinney",
+875.902
+],
+[
+"to",
+876.456
+],
+[
+"travel",
+876.595
+],
+[
+"south",
+877.01
+],
+[
+"and",
+877.356
+],
+[
+"kill",
+877.564
+],
+[
+"him",
+877.84
+],
+[
+"the",
+878.325
+],
+[
+"jokes",
+878.533
+],
+[
+"stop",
+878.879
+],
+[
+"right",
+879.155
+],
+[
+"there",
+879.502
+],
+[
+"a",
+880.124
+],
+[
+"clumsy",
+880.263
+],
+[
+"cash",
+880.678
+],
+[
+"grab",
+880.955
+],
+[
+"turns",
+881.232
+],
+[
+"into",
+881.578
+],
+[
+"a",
+881.855
+],
+[
+"murder for hire",
+881.993
+],
+[
+"plot",
+883.031
+],
+[
+"now",
+884.235
+],
+[
+"the",
+884.46
+],
+[
+"fbi",
+884.686
+],
+[
+"cannot",
+884.911
+],
+[
+"afford",
+885.362
+],
+[
+"to",
+885.812
+],
+[
+"wait",
+885.963
+],
+[
+"for",
+886.263
+],
+[
+"hidden",
+886.489
+],
+[
+"stashes",
+886.939
+],
+[
+"to",
+887.465
+],
+[
+"surface",
+887.615
+],
+[
+"leave",
+888.442
+],
+[
+"the",
+888.817
+],
+[
+"tap",
+889.043
+],
+[
+"running",
+889.268
+],
+[
+"too",
+889.794
+],
+[
+"long",
+890.019
+],
+[
+"and",
+890.47
+],
+[
+"their",
+890.695
+],
+[
+"key",
+891.071
+],
+[
+"witness",
+891.296
+],
+[
+"dies",
+891.822
+],
+[
+"in",
+892.122
+],
+[
+"a",
+892.273
+],
+[
+"hotel",
+892.423
+],
+[
+"room",
+892.799
+],
+[
+"agents",
+893.399
+],
+[
+"trace",
+893.85
+],
+[
+"ghantt s",
+894.226
+],
+[
+"phone",
+894.827
+],
+[
+"calls",
+895.202
+],
+[
+"straight",
+895.578
+],
+[
+"to",
+896.179
+],
+[
+"playa",
+896.329
+],
+[
+"del",
+896.705
+],
+[
+"carmen",
+896.93
+],
+[
+"and",
+897.381
+],
+[
+"alert",
+897.606
+],
+[
+"mexican",
+897.982
+],
+[
+"authorities",
+898.508
+],
+[
+"at",
+899.334
+],
+[
+"once",
+899.484
+],
+[
+"march",
+900.735
+],
+[
+"1",
+901.152
+],
+[
+"1998",
+901.486
+],
+[
+"mexican",
+902.153
+],
+[
+"police",
+902.737
+],
+[
+"knock",
+903.237
+],
+[
+"on",
+903.654
+],
+[
+"ghantt s",
+903.821
+],
+[
+"door",
+904.488
+],
+[
+"and",
+904.822
+],
+[
+"take",
+905.072
+],
+[
+"him",
+905.406
+],
+[
+"into",
+905.656
+],
+[
+"custody",
+905.99
+],
+[
+"before",
+906.573
+],
+[
+"the",
+907.074
+],
+[
+"hitman",
+907.324
+],
+[
+"reaches",
+907.825
+],
+[
+"him",
+908.408
+],
+[
+"few",
+908.992
+],
+[
+"fugitives",
+909.242
+],
+[
+"ever",
+909.993
+],
+[
+"see",
+910.327
+],
+[
+"luck",
+910.577
+],
+[
+"quite",
+910.911
+],
+[
+"like",
+911.328
+],
+[
+"this",
+911.661
+],
+[
+"getting",
+912.329
+],
+[
+"caught",
+912.912
+],
+[
+"by",
+913.413
+],
+[
+"the",
+913.58
+],
+[
+"fbi",
+913.83
+],
+[
+"likely",
+914.08
+],
+[
+"saves",
+914.58
+],
+[
+"his",
+914.998
+],
+[
+"life",
+915.248
+],
+[
+"back",
+916.465
+],
+[
+"in",
+916.739
+],
+[
+"north",
+916.876
+],
+[
+"carolina",
+917.219
+],
+[
+"on",
+917.768
+],
+[
+"that",
+917.905
+],
+[
+"same",
+918.179
+],
+[
+"day",
+918.454
+],
+[
+"federal",
+918.796
+],
+[
+"teams",
+919.276
+],
+[
+"strike",
+919.619
+],
+[
+"three",
+920.031
+],
+[
+"counties",
+920.374
+],
+[
+"at",
+920.922
+],
+[
+"once",
+921.059
+],
+[
+"mecklenburg",
+921.334
+],
+[
+"gaston",
+922.225
+],
+[
+"and",
+922.774
+],
+[
+"lincoln",
+922.979
+],
+[
+"sedans",
+923.734
+],
+[
+"roll",
+924.145
+],
+[
+"right",
+924.419
+],
+[
+"through",
+924.762
+],
+[
+"the",
+925.242
+],
+[
+"cramer",
+925.448
+],
+[
+"mountain",
+925.86
+],
+[
+"gates",
+926.408
+],
+[
+"officers",
+927.025
+],
+[
+"arrest",
+927.574
+],
+[
+"chambers",
+927.985
+],
+[
+"michelle",
+928.671
+],
+[
+"campbell",
+929.357
+],
+[
+"and",
+930.042
+],
+[
+"mckinney",
+930.248
+],
+[
+"hauling",
+930.934
+],
+[
+"cardboard",
+931.414
+],
+[
+"boxes",
+932.031
+],
+[
+"of",
+932.374
+],
+[
+"bank",
+932.511
+],
+[
+"cash",
+932.785
+],
+[
+"past",
+933.06
+],
+[
+"the",
+933.334
+],
+[
+"ticking",
+933.54
+],
+[
+"lawn",
+934.02
+],
+[
+"sprinklers",
+934.294
+],
+[
+"careful",
+935.404
+],
+[
+"with",
+935.86
+],
+[
+"the",
+936.121
+],
+[
+"evidence",
+936.316
+],
+[
+"boxes",
+936.837
+],
+[
+"watch",
+937.163
+],
+[
+"the",
+937.489
+],
+[
+"sprinklers",
+937.684
+],
+[
+"mexican",
+939.266
+],
+[
+"officers",
+939.754
+],
+[
+"hand",
+940.313
+],
+[
+"ghantt",
+940.592
+],
+[
+"over",
+941.01
+],
+[
+"and",
+941.429
+],
+[
+"federal",
+941.638
+],
+[
+"agents",
+942.127
+],
+[
+"fly",
+942.545
+],
+[
+"him",
+942.755
+],
+[
+"straight",
+942.964
+],
+[
+"back",
+943.522
+],
+[
+"to",
+943.801
+],
+[
+"charlotte",
+943.941
+],
+[
+"once",
+944.848
+],
+[
+"he",
+945.127
+],
+[
+"learns",
+945.267
+],
+[
+"about",
+945.685
+],
+[
+"the",
+946.034
+],
+[
+"murder",
+946.243
+],
+[
+"plot",
+946.662
+],
+[
+"back",
+946.941
+],
+[
+"home",
+947.22
+],
+[
+"loyalty",
+947.639
+],
+[
+"evaporates",
+948.127
+],
+[
+"overnight",
+948.825
+],
+[
+"ghantt",
+949.732
+],
+[
+"pleads",
+950.151
+],
+[
+"guilty",
+950.569
+],
+[
+"and",
+950.988
+],
+[
+"tells",
+951.197
+],
+[
+"prosecutors",
+951.546
+],
+[
+"everything",
+952.314
+],
+[
+"he",
+953.011
+],
+[
+"knows",
+953.151
+],
+[
+"everywhere",
+954.229
+],
+[
+"the",
+954.949
+],
+[
+"stolen",
+955.165
+],
+[
+"twenties",
+955.597
+],
+[
+"went",
+956.173
+],
+[
+"investigators",
+956.604
+],
+[
+"follow",
+957.54
+],
+[
+"with",
+957.972
+],
+[
+"yellow",
+958.26
+],
+[
+"evidence",
+958.692
+],
+[
+"tags",
+959.268
+],
+[
+"they",
+959.844
+],
+[
+"seize",
+960.132
+],
+[
+"the",
+960.492
+],
+[
+"mansion",
+960.707
+],
+[
+"the",
+961.355
+],
+[
+"convertible",
+961.571
+],
+[
+"the",
+962.507
+],
+[
+"watch",
+962.723
+],
+[
+"and",
+963.227
+],
+[
+"the",
+963.443
+],
+[
+"jewellery",
+963.659
+],
+[
+"across",
+964.595
+],
+[
+"all",
+965.026
+],
+[
+"three",
+965.242
+],
+[
+"counties",
+965.602
+],
+[
+"teams",
+966.322
+],
+[
+"crack",
+966.682
+],
+[
+"open",
+967.042
+],
+[
+"safe",
+967.33
+],
+[
+"deposit",
+967.618
+],
+[
+"boxes",
+968.122
+],
+[
+"and",
+968.482
+],
+[
+"pull",
+968.698
+],
+[
+"hidden",
+968.985
+],
+[
+"cartons",
+969.417
+],
+[
+"out",
+969.921
+],
+[
+"of",
+970.137
+],
+[
+"closets",
+970.281
+],
+[
+"then",
+971.623
+],
+[
+"come",
+971.901
+],
+[
+"the",
+972.179
+],
+[
+"government",
+972.388
+],
+[
+"auctions",
+973.084
+],
+[
+"the",
+973.918
+],
+[
+"cramer",
+974.127
+],
+[
+"mountain",
+974.544
+],
+[
+"house",
+975.1
+],
+[
+"the",
+975.587
+],
+[
+"luxury",
+975.796
+],
+[
+"roadster",
+976.213
+],
+[
+"the",
+976.909
+],
+[
+"rolex",
+977.117
+],
+[
+"and",
+977.604
+],
+[
+"the",
+977.813
+],
+[
+"pool",
+978.021
+],
+[
+"table",
+978.3
+],
+[
+"all",
+978.647
+],
+[
+"go",
+978.856
+],
+[
+"under",
+978.995
+],
+[
+"the",
+979.343
+],
+[
+"hammer",
+979.551
+],
+[
+"every",
+980.247
+],
+[
+"flashy",
+980.595
+],
+[
+"toy",
+981.012
+],
+[
+"gets",
+981.221
+],
+[
+"turned",
+981.499
+],
+[
+"straight",
+981.916
+],
+[
+"back",
+982.472
+],
+[
+"into",
+982.751
+],
+[
+"plain",
+983.029
+],
+[
+"cash",
+983.377
+],
+[
+"for",
+983.655
+],
+[
+"the",
+983.863
+],
+[
+"banks",
+984.072
+],
+[
+"all",
+985.148
+],
+[
+"sixteen",
+985.37
+],
+[
+"friends",
+985.887
+],
+[
+"and",
+986.405
+],
+[
+"relatives",
+986.626
+],
+[
+"pulled",
+987.292
+],
+[
+"in",
+987.735
+],
+[
+"to",
+987.883
+],
+[
+"hide",
+988.031
+],
+[
+"and",
+988.326
+],
+[
+"launder",
+988.548
+],
+[
+"the",
+989.066
+],
+[
+"loot",
+989.287
+],
+[
+"land",
+989.583
+],
+[
+"on",
+989.879
+],
+[
+"the",
+990.027
+],
+[
+"same",
+990.248
+],
+[
+"docket",
+990.544
+],
+[
+"eight",
+991.283
+],
+[
+"core",
+991.653
+],
+[
+"plotters",
+991.948
+],
+[
+"plus",
+992.54
+],
+[
+"sixteen",
+992.835
+],
+[
+"secondary",
+993.353
+],
+[
+"helpers",
+994.018
+],
+[
+"add",
+994.536
+],
+[
+"up",
+994.757
+],
+[
+"to",
+994.905
+],
+[
+"twenty four",
+995.053
+],
+[
+"federal",
+995.866
+],
+[
+"convictions",
+996.384
+],
+[
+"all",
+997.197
+],
+[
+"from",
+997.418
+],
+[
+"one",
+997.714
+],
+[
+"quiet",
+997.936
+],
+[
+"saturday",
+998.305
+],
+[
+"shift",
+998.897
+],
+[
+"inside",
+1000.212
+],
+[
+"federal",
+1000.643
+],
+[
+"court",
+1001.147
+],
+[
+"for",
+1001.506
+],
+[
+"the",
+1001.722
+],
+[
+"western",
+1001.937
+],
+[
+"district",
+1002.441
+],
+[
+"of",
+1003.016
+],
+[
+"north",
+1003.16
+],
+[
+"carolina",
+1003.519
+],
+[
+"the",
+1004.238
+],
+[
+"judge",
+1004.454
+],
+[
+"totals",
+1004.813
+],
+[
+"the",
+1005.245
+],
+[
+"bill",
+1005.46
+],
+[
+"chambers",
+1006.035
+],
+[
+"receives",
+1006.611
+],
+[
+"eleven",
+1007.186
+],
+[
+"years",
+1007.617
+],
+[
+"and",
+1007.977
+],
+[
+"three",
+1008.192
+],
+[
+"months",
+1008.552
+],
+[
+"in",
+1008.983
+],
+[
+"federal",
+1009.127
+],
+[
+"prison",
+1009.63
+],
+[
+"mckinney",
+1010.349
+],
+[
+"the",
+1011.068
+],
+[
+"man",
+1011.284
+],
+[
+"who",
+1011.499
+],
+[
+"never",
+1011.715
+],
+[
+"carried",
+1012.075
+],
+[
+"out",
+1012.578
+],
+[
+"the",
+1012.793
+],
+[
+"hit",
+1013.009
+],
+[
+"takes",
+1013.369
+],
+[
+"the",
+1013.728
+],
+[
+"exact",
+1013.944
+],
+[
+"same",
+1014.303
+],
+[
+"term",
+1014.591
+],
+[
+"beside",
+1014.878
+],
+[
+"him",
+1015.31
+],
+[
+"michelle",
+1016.363
+],
+[
+"gets",
+1016.925
+],
+[
+"seven",
+1017.206
+],
+[
+"years",
+1017.557
+],
+[
+"and",
+1017.908
+],
+[
+"eight",
+1018.118
+],
+[
+"months",
+1018.47
+],
+[
+"ghantt",
+1019.172
+],
+[
+"pleads",
+1019.593
+],
+[
+"guilty",
+1020.014
+],
+[
+"cooperates",
+1020.576
+],
+[
+"with",
+1021.278
+],
+[
+"prosecutors",
+1021.559
+],
+[
+"and",
+1022.472
+],
+[
+"receives",
+1022.683
+],
+[
+"seven",
+1023.244
+],
+[
+"and",
+1023.596
+],
+[
+"a",
+1023.806
+],
+[
+"half",
+1023.947
+],
+[
+"years",
+1024.227
+],
+[
+"campbell",
+1024.859
+],
+[
+"the",
+1025.562
+],
+[
+"former",
+1025.772
+],
+[
+"coworker",
+1026.194
+],
+[
+"who",
+1026.755
+],
+[
+"started",
+1026.966
+],
+[
+"the",
+1027.458
+],
+[
+"introductions",
+1027.668
+],
+[
+"draws",
+1028.721
+],
+[
+"five",
+1029.073
+],
+[
+"years",
+1029.353
+],
+[
+"and",
+1029.705
+],
+[
+"ten",
+1029.915
+],
+[
+"months",
+1030.126
+],
+[
+"now",
+1031.378
+],
+[
+"check",
+1031.582
+],
+[
+"the",
+1031.921
+],
+[
+"recovery",
+1032.125
+],
+[
+"column",
+1032.668
+],
+[
+"add",
+1033.347
+],
+[
+"the",
+1033.55
+],
+[
+"abandoned",
+1033.754
+],
+[
+"truck",
+1034.365
+],
+[
+"the",
+1034.84
+],
+[
+"hidden",
+1035.044
+],
+[
+"stashes",
+1035.451
+],
+[
+"and",
+1036.062
+],
+[
+"federal",
+1036.266
+],
+[
+"auctions",
+1036.741
+],
+[
+"of",
+1037.284
+],
+[
+"the",
+1037.42
+],
+[
+"house",
+1037.623
+],
+[
+"cars",
+1038.098
+],
+[
+"and",
+1038.506
+],
+[
+"jewellery",
+1038.709
+],
+[
+"authorities",
+1039.592
+],
+[
+"claw",
+1040.339
+],
+[
+"back",
+1040.61
+],
+[
+"roughly",
+1040.882
+],
+[
+"eighty eight",
+1041.357
+],
+[
+"percent",
+1042.171
+],
+[
+"of",
+1042.647
+],
+[
+"the",
+1042.782
+],
+[
+"stolen",
+1042.986
+],
+[
+"fortune",
+1043.393
+],
+[
+"which",
+1044.69
+],
+[
+"leaves",
+1045.092
+],
+[
+"twelve",
+1045.574
+],
+[
+"percent",
+1046.056
+],
+[
+"unaccounted",
+1046.618
+],
+[
+"for",
+1047.502
+],
+[
+"roughly",
+1048.064
+],
+[
+"two",
+1048.627
+],
+[
+"million",
+1048.868
+],
+[
+"dollars",
+1049.43
+],
+[
+"in",
+1049.992
+],
+[
+"1997",
+1050.153
+],
+[
+"twenties",
+1050.475
+],
+[
+"vanished",
+1051.117
+],
+[
+"into",
+1051.76
+],
+[
+"thin",
+1052.081
+],
+[
+"air",
+1052.403
+],
+[
+"even",
+1052.965
+],
+[
+"after",
+1053.286
+],
+[
+"every",
+1053.688
+],
+[
+"federal",
+1054.09
+],
+[
+"verdict",
+1054.652
+],
+[
+"enough",
+1055.375
+],
+[
+"cash",
+1055.857
+],
+[
+"to",
+1056.179
+],
+[
+"buy",
+1056.339
+],
+[
+"thirteen",
+1056.58
+],
+[
+"average",
+1057.223
+],
+[
+"houses",
+1057.785
+],
+[
+"never",
+1058.268
+],
+[
+"turned",
+1058.669
+],
+[
+"up",
+1059.151
+],
+[
+"again",
+1059.312
+],
+[
+"put",
+1060.585
+],
+[
+"the",
+1060.801
+],
+[
+"whole",
+1061.016
+],
+[
+"episode",
+1061.376
+],
+[
+"on",
+1061.879
+],
+[
+"one",
+1062.023
+],
+[
+"sheet",
+1062.239
+],
+[
+"over",
+1062.886
+],
+[
+"seventeen",
+1063.173
+],
+[
+"million",
+1063.82
+],
+[
+"loaded",
+1064.323
+],
+[
+"over",
+1064.899
+],
+[
+"three",
+1065.186
+],
+[
+"left",
+1065.546
+],
+[
+"in",
+1065.833
+],
+[
+"a",
+1065.977
+],
+[
+"van",
+1066.121
+],
+[
+"and",
+1066.48
+],
+[
+"fifty",
+1066.696
+],
+[
+"thousand",
+1067.055
+],
+[
+"carried",
+1067.63
+],
+[
+"to",
+1068.134
+],
+[
+"mexico",
+1068.278
+],
+[
+"two",
+1068.996
+],
+[
+"dozen",
+1069.212
+],
+[
+"people",
+1069.572
+],
+[
+"end",
+1070.003
+],
+[
+"up",
+1070.219
+],
+[
+"with",
+1070.362
+],
+[
+"federal",
+1070.65
+],
+[
+"convictions",
+1071.153
+],
+[
+"hardly",
+1071.944
+],
+[
+"a",
+1072.375
+],
+[
+"strong",
+1072.519
+],
+[
+"return",
+1072.951
+],
+[
+"for",
+1073.382
+],
+[
+"a",
+1073.598
+],
+[
+"three step",
+1073.741
+],
+[
+"kitchen table",
+1074.46
+],
+[
+"plan",
+1075.395
+],
+[
+"ghantt",
+1076.52
+],
+[
+"breaks",
+1076.952
+],
+[
+"no",
+1077.384
+],
+[
+"lock",
+1077.528
+],
+[
+"fires",
+1077.96
+],
+[
+"no",
+1078.32
+],
+[
+"gun",
+1078.463
+],
+[
+"and",
+1078.823
+],
+[
+"hauls",
+1079.039
+],
+[
+"out",
+1079.399
+],
+[
+"over",
+1079.615
+],
+[
+"a",
+1079.903
+],
+[
+"ton",
+1080.047
+],
+[
+"of",
+1080.263
+],
+[
+"cash",
+1080.407
+],
+[
+"the",
+1080.983
+],
+[
+"plot",
+1081.199
+],
+[
+"fails",
+1081.487
+],
+[
+"on",
+1081.847
+],
+[
+"grade school",
+1081.99
+],
+[
+"math",
+1082.854
+],
+[
+"how",
+1083.43
+],
+[
+"much",
+1083.646
+],
+[
+"paper",
+1083.934
+],
+[
+"fits",
+1084.294
+],
+[
+"in",
+1084.582
+],
+[
+"a",
+1084.726
+],
+[
+"trunk",
+1084.87
+],
+[
+"and",
+1085.374
+],
+[
+"how",
+1085.59
+],
+[
+"loudly",
+1085.805
+],
+[
+"does",
+1086.237
+],
+[
+"a",
+1086.525
+],
+[
+"mansion",
+1086.669
+],
+[
+"scream",
+1087.173
+],
+[
+"beside",
+1087.605
+],
+[
+"a",
+1088.037
+],
+[
+"trailer",
+1088.181
+],
+[
+"if",
+1088.973
+],
+[
+"fourteen",
+1089.117
+],
+[
+"million",
+1089.692
+],
+[
+"in",
+1090.196
+],
+[
+"twenties",
+1090.34
+],
+[
+"lands",
+1090.916
+],
+[
+"in",
+1091.276
+],
+[
+"your",
+1091.42
+],
+[
+"lap",
+1091.708
+],
+[
+"tonight",
+1091.924
+],
+[
+"how",
+1092.572
+],
+[
+"long",
+1092.788
+],
+[
+"can",
+1093.075
+],
+[
+"you",
+1093.291
+],
+[
+"just",
+1093.507
+],
+[
+"act",
+1093.795
+],
+[
+"normal",
+1094.011
+]
+],
+"lines": [
+[
+0.15,
+13.757,
+"NARRATOR"
+],
+[
+13.907,
+16.909,
+"COP"
+],
+[
+17.029,
+18.918,
+"NARRATOR"
+],
+[
+19.588,
+34.903,
+"NARRATOR"
+],
+[
+35.353,
+51.074,
+"NARRATOR"
+],
+[
+51.624,
+65.671,
+"NARRATOR"
+],
+[
+66.321,
+84.304,
+"NARRATOR"
+],
+[
+84.754,
+101.304,
+"NARRATOR"
+],
+[
+101.754,
+116.494,
+"NARRATOR"
+],
+[
+116.944,
+129.857,
+"NARRATOR"
+],
+[
+130.007,
+132.103,
+"EVERYMAN"
+],
+[
+132.223,
+133.266,
+"NARRATOR"
+],
+[
+133.936,
+148.229,
+"NARRATOR"
+],
+[
+148.679,
+163.341,
+"NARRATOR"
+],
+[
+163.791,
+176.947,
+"NARRATOR"
+],
+[
+177.397,
+191.395,
+"NARRATOR"
+],
+[
+191.945,
+202.503,
+"NARRATOR"
+],
+[
+202.953,
+218.822,
+"NARRATOR"
+],
+[
+218.972,
+221.945,
+"EVERYMAN"
+],
+[
+222.065,
+224.657,
+"NARRATOR"
+],
+[
+225.327,
+240.428,
+"NARRATOR"
+],
+[
+240.878,
+258.524,
+"NARRATOR"
+],
+[
+258.674,
+261.378,
+"EVERYMAN"
+],
+[
+261.498,
+263.184,
+"NARRATOR"
+],
+[
+263.854,
+277.671,
+"NARRATOR"
+],
+[
+278.321,
+295.452,
+"NARRATOR"
+],
+[
+295.902,
+309.572,
+"NARRATOR"
+],
+[
+310.022,
+322.382,
+"NARRATOR"
+],
+[
+322.832,
+338.792,
+"NARRATOR"
+],
+[
+339.342,
+356.459,
+"NARRATOR"
+],
+[
+357.009,
+369.927,
+"NARRATOR"
+],
+[
+370.377,
+382.615,
+"NARRATOR"
+],
+[
+382.765,
+384.649,
+"EVERYMAN"
+],
+[
+384.769,
+386.011,
+"NARRATOR"
+],
+[
+386.681,
+400.682,
+"NARRATOR"
+],
+[
+401.132,
+415.839,
+"NARRATOR"
+],
+[
+416.289,
+428.551,
+"NARRATOR"
+],
+[
+428.701,
+430.242,
+"EVERYMAN"
+],
+[
+430.362,
+432.139,
+"NARRATOR"
+],
+[
+432.709,
+447.885,
+"NARRATOR"
+],
+[
+448.035,
+450.032,
+"COP"
+],
+[
+450.702,
+466.173,
+"NARRATOR"
+],
+[
+466.723,
+483.972,
+"NARRATOR"
+],
+[
+484.422,
+502.609,
+"NARRATOR"
+],
+[
+502.759,
+505.47,
+"COP"
+],
+[
+506.24,
+518.811,
+"NARRATOR"
+],
+[
+518.961,
+521.51,
+"EVERYMAN"
+],
+[
+521.63,
+523.779,
+"NARRATOR"
+],
+[
+524.449,
+538.446,
+"NARRATOR"
+],
+[
+538.896,
+554.578,
+"NARRATOR"
+],
+[
+555.028,
+569.961,
+"NARRATOR"
+],
+[
+570.411,
+587.121,
+"NARRATOR"
+],
+[
+587.571,
+600.357,
+"NARRATOR"
+],
+[
+601.007,
+618.303,
+"NARRATOR"
+],
+[
+618.753,
+633.62,
+"NARRATOR"
+],
+[
+633.77,
+636.318,
+"EVERYMAN"
+],
+[
+636.438,
+637.918,
+"TELLER"
+],
+[
+638.488,
+653.947,
+"NARRATOR"
+],
+[
+654.397,
+670.959,
+"NARRATOR"
+],
+[
+671.109,
+673.383,
+"EVERYMAN"
+],
+[
+673.503,
+675.99,
+"TELLER"
+],
+[
+676.66,
+695.977,
+"NARRATOR"
+],
+[
+696.527,
+714.919,
+"NARRATOR"
+],
+[
+715.069,
+716.873,
+"EVERYMAN"
+],
+[
+716.993,
+718.974,
+"NARRATOR"
+],
+[
+719.644,
+735.559,
+"NARRATOR"
+],
+[
+736.009,
+751.001,
+"NARRATOR"
+],
+[
+751.451,
+766.716,
+"NARRATOR"
+],
+[
+766.866,
+770.791,
+"EVERYMAN"
+],
+[
+771.461,
+786.799,
+"NARRATOR"
+],
+[
+787.449,
+804.232,
+"NARRATOR"
+],
+[
+804.782,
+819.652,
+"NARRATOR"
+],
+[
+820.102,
+836.493,
+"NARRATOR"
+],
+[
+837.043,
+855.068,
+"NARRATOR"
+],
+[
+855.718,
+871.269,
+"NARRATOR"
+],
+[
+871.819,
+883.585,
+"NARRATOR"
+],
+[
+884.235,
+900.085,
+"NARRATOR"
+],
+[
+900.735,
+915.915,
+"NARRATOR"
+],
+[
+916.465,
+935.254,
+"NARRATOR"
+],
+[
+935.404,
+938.596,
+"COP"
+],
+[
+939.266,
+953.779,
+"NARRATOR"
+],
+[
+954.229,
+971.073,
+"NARRATOR"
+],
+[
+971.623,
+984.698,
+"NARRATOR"
+],
+[
+985.148,
+999.562,
+"NARRATOR"
+],
+[
+1000.212,
+1015.813,
+"NARRATOR"
+],
+[
+1016.363,
+1030.828,
+"NARRATOR"
+],
+[
+1031.378,
+1044.14,
+"NARRATOR"
+],
+[
+1044.69,
+1060.035,
+"NARRATOR"
+],
+[
+1060.585,
+1075.97,
+"NARRATOR"
+],
+[
+1076.52,
+1094.731,
+"NARRATOR"
+]
+],
+"amp30": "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"
+}

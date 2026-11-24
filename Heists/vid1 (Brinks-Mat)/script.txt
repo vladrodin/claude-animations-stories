@@ -1,0 +1,1548 @@
+# Brink's-Mat: "Three tonnes of gold" (~16 min). Draft 1, 12 Nov 2026. Format: toolkit/scriptfmt.py (as Newton ep2).
+# Look: Paper Billions-style (our own art in that genre): chibi caricatures, mitten hands, black outlines, warm cinematic light,
+# fully illustrated places, every number a physical prop. A new angle every 2-3.5 s. Camera: slow 2.5D pushes ON TOP of life
+# in the scene (user, 12 Nov): the push never replaces something moving. CrashZoom only on deliberate gags.
+# Narrator only. No real person is given invented dialogue (legal care, SOURCES.md §4). Robbers are always masked and never
+# shown as which mask is whom; the other four are never named. Kenneth Noye appears only from 1984 on, only as the convicted
+# handler, and his murder acquittal is stated. DC Fordham's death is never re-enacted: no figures in the garden at night.
+# Every sourced claim carries a {fact} id from facts.json; "C" facts are court/archive, "P" facts press (see facts.json status).
+#
+# Geography:
+#   unit7: the guard room is screen LEFT of the vault door; the loading bay roller door is screen RIGHT. The robbers always
+#          move left -> right (guard room -> vault -> van); the camera never crosses that line inside the warehouse.
+#   bailey: judge high and centre, the dock screen RIGHT, the jury box screen LEFT.
+#   map: Britain left, Switzerland right; money always flows left -> right.
+# VOICES: NARRATOR=bm_lewis@1.0
+# PLACES: unit7=unit7_ext,unit7_guard,unit7_vault,unit7_bay squad=squad_board,squad_int noye=noye_ext,noye_garden
+# DEVICES: desk map title commons
+# TARGET: 950-1000
+# TITLE: Brink's-Mat Script
+# PLACE: unit7 | people 1 | animals 1.5 | props 1.5 | lives: planes [low over the roof, blinking] | floor: the concrete yard and warehouse floor | ambient: drizzle under the sodium lamp, CCTV monitors flickering, the wall clock's second hand | layers: sky and planes / the warehouse and its lamps / the yard, van and people / foreground: a puddle, a security fence, a crate edge
+# PLACE: van | people 1 | animals 1.5 | props 1.5 | lives: wipers [sweeping] | floor: the van floor and the wet road | ambient: rain on the windscreen, street lamps sliding past | layers: the road and lamps / the cab / foreground: the dashboard
+# PLACE: squad | people 1 | animals 1.5 | props 1.5 | lives: smoke [a cigarette curling in an ashtray] | floor: the lino | ambient: a typewriter clacking off, the strip light flickering, a phone ringing | layers: back wall and the photo board / desks and detectives / foreground: a filing cabinet, a mug
+# PLACE: bailey | people 1 | animals 1.5 | props 1.5 | lives: sketch artist [drawing in the gallery] | floor: the panelled courtroom | ambient: the court clock, papers shuffling, a cough | layers: the coat of arms and judge's bench / the dock, jury and counsel / foreground: the rail, a water jug
+# PLACE: smelter | people 1 | animals 1.5 | props 1.5 | lives: furnace [glowing, sparks] | floor: the brick floor | ambient: heat shimmer, a dripping tap | layers: brick wall and shelves / the furnace and the bench / foreground: tongs, a bucket
+# PLACE: scadlynn | people 1 | animals 1.5 | props 1.5 | lives: shop bell [jingling on the door] | floor: the shop floor | ambient: a ticking scale, a bus passing outside | layers: the street through the window / the counter and the safe / foreground: the glass case of rings
+# PLACE: bank | people 1 | animals 1.5 | props 1.5 | lives: queue [customers shuffling] | floor: the bank floor | ambient: the date stamp, a clock, a pen on a chain | layers: the wall and clock / the counter, cashier and queue / foreground: the glass screen
+# PLACE: cafe | people 1 | animals 1.5 | props 1.5 | lives: tea urn [steaming] | floor: the cafe floor | ambient: rain on the window, a radio, cups clinking | layers: the street and the station sign / the tables / foreground: a sauce bottle, a sugar bowl
+# PLACE: noye | people 1 | animals 1.5 | props 1.5 | lives: dogs [heard, a shadow behind the gate] | floor: the gravel drive and the lawn | ambient: bare trees moving, a security light | layers: sky and trees / the house / the drive and gate / foreground: hedge, wall
+# PLACE: fixroom | people 1 | animals 1.5 | props 1.5 | lives: clerk [on the telephone by the wall] | floor: the carpet | ambient: a clock, phones, cigar smoke | layers: panelled wall and portrait / the table and bankers / foreground: a phone, a flag
+# PLACE: boe | people 1 | animals 1.5 | props 1.5 | lives: driver [waiting by a car] | floor: the street and the meeting room | ambient: lit windows, a clock chiming | layers: sky / the columns / the street / foreground: railings
+# PLACE: wharf | people 1 | animals 1.5 | props 1.5 | lives: gulls [wheeling] | floor: the wharf and the river | ambient: cranes turning, the Thames moving | layers: sky and the City / the river / the wharf building / foreground: bollards, rope
+
+# CHAPTER: Cold open
+= vault_door | unit7_vault | CU | 3 | the vault door swings open in the dark; grey boxes on shelves
+@action: a heavy vault door swings open on rows of plain grey boxes
+@life: none; why: the vault alone, the hook
+@mood: suspicious, calm (a quiet before the reveal)
+@angle: [vault_low] LowAngle, CloseUp on the vault door's wheel and hinges, the edge of a gloved hand on the wheel
+@move: PushIn slowly toward the gap as the door opens
+@cut "in the morning": [estate_low] WormsEye from a puddle in the dark yard: rain off the gutter, a jet's lights sliding overhead
+@cut "are inside": [vault_wide] EyeLevel, Wide: masked silhouettes moving left to right through torch beams
+@cut "stack of plain": [vault_shelves] Medium on the shelves of grey boxes, a torch beam sweeping across them; PushIn
+@cut "November": [estate_wide] EyeLevel, Wide: Unit 7 in the dark drizzle, one light on
+@cast: robbers: one gloved hand only (masked figure OffFrame); boxes: stacked on the shelves; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: the torch beam -> the shelves
+@body: the gloved hand spins the wheel on "Saturday"
+@motion: robbers: OffFrame (only the hand); boxes: Still
+@state: vault: shut -> open
+@sound: a heavy metal clunk, a long creak
+{why: cold open: the vault is where the story's gold is found}
+[music heist-tension -24]
+{fact: F-date}
+NARRATOR (calm, documentary): Saturday, the twenty-sixth of November, 1983. Twenty to seven in the morning. Six men are inside a warehouse near Heathrow, looking at a stack of plain grey boxes.
+~ 0.3
+
+= lid_lift | unit7_vault | ECU | 3 | a lid lifts; gold light floods a masked face
+@action: a robber lifts a lid; gold light washes over the mask
+@life: none; why: a close-up on the reveal
+@mood: surprised
+@feel: robbers: surprised; intends: find the cash they came for
+@angle: [box_top] TopDown, CloseUp on one box as the lid lifts
+@move: PushIn on the lid as it opens
+@cut "what they found": [box_top] TopDown: the lid lifts and gold light floods up; PushIn
+@cast: robbers: one masked robber leaning over the box, eyes wide; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: robber -> into the box
+@body: robber: rears back an inch on "gold"
+@motion: robbers: Still (lean and rear only)
+@sound: a soft choir "ahh" swell under the gold light
+{fact: F-expected-cash}
+{fact: F-bars}
+{joke: understatement}
+NARRATOR: They came for cash. What they found was three tonnes of gold.
+~ 0.4
+
+= hook | desk | INSERT | 4 | the gold bars stack themselves into "£26,000,000"; then the hook question
+@action: gold bars drop into a stack that builds the number £26 million
+@life: none; why: a prop graphic
+@mood: amused
+@angle: [desk_top] HighAngle, Medium on a dark green desk under a lamp; gold bars drop from above and click into place
+@move: PullOut as the stack grows into the shape "£26,000,000"
+@cut "with a problem": [desk_bar] CloseUp on one bar's stamped serial number; PushIn
+@cut "when every bar": [desk_bar] ExtremeCloseUp: a magnifying glass slides over the stamp
+@cut "That's the story": [desk_top] Medium: the stack, a question-mark card slaps on top
+@cut "a backyard furnace": [smelter_wide] a two-second glimpse: furnace glow, sparks (teaser)
+@cut "a Swiss account": [desk_card] a glimpse: a plain card typing out a code name (teaser)
+@cut "a bank that was sold": [desk_top] a glimpse: a one-pound coin sliding up to a tiny bank (teaser)
+@cast: none (props)
+@talk: NARRATOR (voice-over)
+@state: desk: the £26m bar stack
+@sound: each bar clinks as it lands; a till "ching" when the number completes
+{fact: F-value}
+{fact: F-stamped}
+{question: sell_gold: How do you sell three tonnes of stolen gold?}
+NARRATOR: Worth about twenty-six million pounds. Which leaves them with a problem. How do you sell three tonnes of stolen gold, when every bar is stamped with a number? That's the story. And it goes to some very strange places: a backyard furnace, a high-street bank, a Swiss account with a very ordinary name, and a bank that was sold for one pound.
+~ 0.5
+
+# CHAPTER: Gold, 1983
+= heathrow | unit7_ext | WIDE | 4 | Heathrow, 1983: jets queuing, cargo sheds, armoured vans
+@action: a busy early-80s Heathrow: jets taxiing, cargo trucks, an armoured van threading between them
+@life: busy: baggage tractors, ground crew waving paddles, a fuel bowser; why: the airport is the subject
+@mood: calm (a busy, ordinary airport)
+@angle: [heathrow_high] HighAngle, Wide over the cargo side of the airport, jets in a row
+@move: PushIn slowly down toward an armoured van
+@cut "airports in the world": [heathrow_low] LowAngle: a jet's belly roaring low over the cargo sheds
+@cut "Cash, diamonds": [van_cu] EyeLevel, Medium: crates going into an armoured van, a diamond-shaped label on one
+@cut "somebody had to guard": [van_cu] CloseUp: a guard's mitten hand locking the van doors
+@cut "One of the firms": [unit7_sign] CloseUp: a sign hung over a warehouse door: BRINK'S-MAT
+@cut "venture between the big": [desk_top] TopDown: two invented company badges slide together and shake mitten hands
+@cut "and a British firm": [desk_top] the second badge, MAT TRANSPORT, gets a little Union flag
+@cast: ground crew: three; guards: one at the van; jets; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: ground crew -> the jets; guard -> the van lock
+@motion: ground crew: Walks; jets: taxi; guards: Still
+@sound: jet engines whining; a reversing beeper
+{why: why there was gold at Heathrow}
+{fact: F-jv}
+NARRATOR: In 1983, Heathrow was one of the busiest airports in the world, and not just for people. Cash, diamonds and precious metals moved through it all the time, and somebody had to guard them in between. One of the firms that did was Brink's-Mat, a joint venture between the big American security company Brink's and a British firm, MAT Transport.
+~ 0.3
+
+= fixing | fixroom | MEDIUM | 4.5 | the London gold fixing: five men round a table, each with a little flag
+@action: five bankers sit round a table; little flags go up and down as they agree a price
+@life: quiet: a clerk with a telephone; why: about the five men
+@mood: calm (AgainstTheMood: an absurdly polite way to run a market)
+@feel: bankers: serious; intends: agree a price
+@angle: [fix_wide] HighAngle, Medium over a polished table: five men in suits, each with a telephone and a tiny flag on a stand
+@move: PushIn slowly
+@cut "That made it very respectable": [fix_banker] CloseUp: the Johnson Matthey banker polishing his spectacles, very proper
+@cut "was one of only five": [fix_flags] CloseUp: the five little flags in a row
+@cut "the club that set": [fix_wide] HighAngle: flags dip one by one; a price board on the wall ticks over
+@cut "It was a very exclusive": [fix_door] EyeLevel, Medium: a brass-plaqued door; a doorman shakes his head at a hopeful little man
+@cut "Membership was by": [fix_door] the door shuts in the little man's face
+@cast: bankers: five round the table; clerk: by the wall
+@talk: NARRATOR (voice-over)
+@look: bankers -> each other's flags
+@body: bankers: lower their flags one by one on "agree"
+@motion: bankers: Still (flags only); clerk: Still
+@sound: a phone ringing; a polite cough
+{why: who owned the gold}
+{fact: F-fix}
+{joke: understatement}
+NARRATOR: The gold itself belonged to Johnson Matthey Bankers. That made it very respectable gold. Johnson Matthey was one of only five banks in the London gold fixing, the club that set the world price of gold, twice a day. It was a very exclusive club. Membership was by invitation only.
+~ 0.3
+
+= bars_explained | desk | INSERT | 4.5 | a single bar under the lamp: its stamps, its purity number, its serial; then a plane icon to the Far East
+@action: one bar turns under the lamp, showing its stamps; a little plane takes off from it toward a map
+@life: none; why: prop graphic
+@mood: thoughtful
+@angle: [desk_bar] CloseUp on one bar turning under the lamp: a maker's stamp, a purity number, a serial number
+@move: Glide round the bar
+@cut "Every bar carries": [desk_bar] ExtremeCloseUp: the maker's stamp
+@cut "a serial number": [desk_bar] ExtremeCloseUp: the serial number
+@cut "And this gold, according": [desk_top] TopDown: the bar on a cargo pallet, a luggage tag tied on
+@cut "was waiting at Heathrow": [map_world] TopDown: a dotted plane line from London heading east
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a soft metallic ring as the bar turns
+{fact: F-stamped}
+{fact: F-fareast}
+{setup: stamped_bars}
+NARRATOR: Bank gold like this is very easy to trust, which is the whole point. Every bar carries the maker's stamp, its purity, and a serial number. And this gold, according to reports at the time, was waiting at Heathrow to be flown out to the Far East.
+~ 0.3
+
+= quiet_sat | unit7_ext | WIDE | 3.5 | the warehouse on a Friday night: a guard locking up, the lights going off one by one
+@action: the warehouse is locked up for the night; lights go off
+@life: quiet: one guard locking up, a cat on a bin; why: closing time
+@mood: calm
+@angle: [estate_wide] EyeLevel, Wide: Unit 7 at night, a guard rattling the door
+@move: PushIn slowly as the lights go off one by one
+@cut "of the most trusted": [vault_shelves] the shelves in the dark, a sliver of gold light under one lid
+@cut "guard on the staff": [estate_phone] EyeLevel, Medium: a guard in a phone box at night, glancing over his shoulder (Black, face half lit)
+@cast: guard: at the door; cat: on a bin; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@motion: guard: Walks (short, to his car); cat: Still
+@sound: keys; a car door
+{joke: irony}
+NARRATOR: So, a weekend at Heathrow. A vault full of the most trusted gold in the world. And a guard on the staff who had already been talking to the wrong people.
+~ 0.4
+
+# CHAPTER: The night
+= estate | unit7_ext | WIDE | 4 | the Heathrow trading estate before dawn; a plane roars low over Unit 7
+@action: a jet passes low over a dull warehouse in the drizzle
+@life: quiet: a security light buzzing, a fox trotting past the fence; why: the place is the subject, but it is 6 am and empty
+@mood: calm (a dull, ordinary place)
+@angle: [estate_wide] EyeLevel, Wide across the wet yard to Unit 7, its sign lit by a sodium lamp
+@move: PushIn slowly toward the sign
+@cut "looks like nothing": [estate_low] WormsEye from a puddle: the warehouse reflected, a plane crossing
+@cut "But it belongs": [unit7_sign] CloseUp on the sign under the sodium lamp, drizzle
+@cut "and inside is a vault": [vault_wide] the vault in the dark, its door shut, a red light blinking
+@cut "on their way in": [heathrow_low] LowAngle: a jet taking off over the warehouse roof
+@cast: fox: trotting along the fence, left to right; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: fox -> ahead
+@motion: fox: Walks
+@state: yard: empty
+@sound: a jet roar overhead; drizzle
+{why: the robbery happens here}
+{fact: F-date}
+{fact: F-owner}
+NARRATOR: Unit 7 of the Heathrow International Trading Estate looks like nothing. A box with a sign on it. But it belongs to the security firm Brink's-Mat, and inside is a vault, used to hold valuables on their way in and out of the airport.
+~ 0.3
+
+= guards_arrive | unit7_guard | MEDIUM | 4 | the guard room: guards arriving, kettle, monitors; one guard, Black, keeps checking his watch
+@action: guards start the morning shift; one of them is jumpy
+@life: some: two guards hanging coats, one filling a kettle; why: about a character, life frames him
+@mood: calm (a dull shift)
+@feel: black: nervous; intends: act normal
+@feel: guards: tired
+@angle: [guard_room] EyeLevel, Medium across the guard room: CCTV monitors on the left wall, the kettle, the door
+@move: PushIn slowly toward the guard at the monitors
+@cut "Anthony Black": [black_cu] CloseUp on Black, three-quarter, glancing at his watch; a bead of sweat
+@cut "He's the inside man": [black_cu] PushIn: he tugs his collar
+@cut "of a key": [key_insert] ExtremeCloseUp: a bar of soap with a key's shape pressed into it, in a mitten hand (tinted flashback)
+@cast: black: at the monitors, left; guards: two at the coat hooks, one at the kettle, right; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: black -> the door (off left), then his watch; guards -> each other
+@body: black: tugs his collar on "inside man"
+@motion: black: Still (fidgets); guards: Walks short sideways to the hooks
+@state: black: on shift
+@sound: the kettle starting to boil
+{intro: BLACK}
+{fact: F-inside}
+NARRATOR: The guards are starting the morning shift. One of them, Anthony Black, has already done some work for somebody else. He's the inside man. He's given a gang a copy of a key, and told them how the security works.
+~ 0.3
+
+= burst_in | unit7_guard | MEDIUM | 3.5 | masked men burst in; the guards' hands go up
+@action: the door bangs open; six masked robbers flood the guard room
+@life: none; why: the robbers are the action (the guards are the cast)
+@mood: panicked
+@feel: guards: scared; intends: survive
+@feel: robbers: determined; intends: take control fast
+@angle: [guard_door] LowAngle from the floor by the kettle: the door crashes open, masked figures pour in left to right
+@move: Settle (a small jolt on the bang, then still)
+@cut "In moments": [guard_room] EyeLevel, Medium: six masks in a line, the guards' hands up
+@cut "on the floor": [guard_high] HighAngle, Wide: guards face down, robbers standing over them
+@cut "Anthony Black among": [black_floor] CloseUp at floor level: Black, cheek on the lino, one eye open, glancing at the masks
+@cast: robbers: six, masked, entering left to right; guards: hands up, then face down; black: among them, playing along; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: robbers -> the guards; guards -> the floor
+@body: guards: hands shoot up on "armed"
+@motion: robbers: Walks (in fast); guards: Still; black: Still
+@state: guards: on the floor, tied
+@sound: a door bang, shouting muffled under the music
+{fact: F-six}
+NARRATOR: Six armed men in masks come through the door. In moments, the guards are tied up on the floor. Anthony Black among them, playing his part.
+~ 0.3
+
+= petrol | unit7_guard | CLOSEUP | 4 | the petrol threat: a can, a box of matches, a guard's face. No fire.
+@action: a robber holds up a petrol can and a box of matches over a guard
+@life: none; why: a frightening close beat
+@mood: grim
+@feel: guards: scared; intends: give them what they want
+@feel: robbers: cold; intends: get the combinations
+@angle: [dial_ecu] ExtremeCloseUp on the vault's combination dial in torchlight
+@move: Hold, then PushIn slowly
+@cut "between two senior guards": [guard_high] HighAngle: a robber points from one guard on the floor to the other
+@cut "can open it alone": [dial_ecu] the dial's numbers split into two glowing halves
+@cut "that the gang poured": [can_insert] CloseUp on the petrol can tipping (liquid only, never on a face)
+@cut "a box of matches": [match_insert] ExtremeCloseUp: a gloved thumb rattling a matchbox; no match struck
+@cut "open the vault": [guard_face] HighAngle, CloseUp on a guard's face on the floor (unnamed), eyes wide, wet hair
+@cast: robbers: one, masked, standing; guards: one on the floor; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: robber -> the guard; guard -> the matchbox
+@body: guard: flinches at the matchbox rattle
+@motion: robbers: Still; guards: Still
+@sound: a matchbox rattle, a low drone
+{serious}
+{fact: F-petrol}
+NARRATOR (grave): The vault has a combination lock, and the numbers are split between two senior guards, so that no one person can open it alone. The guards said later that the gang poured petrol over them, and held up a box of matches. The message was clear. Open the vault.
+~ 0.4
+
+= hood | unit7_guard | CLOSEUP | 4 | a guard with a cloth bag over his head; a gun barrel near his ear (no fire, no harm shown)
+@action: a hooded guard is pushed toward the vault
+@life: none; why: a frightening close beat
+@mood: grim
+@feel: guards: scared; intends: do as he's told
+@angle: [guard_hood] EyeLevel, CloseUp: a guard with a cloth bag over his head, breathing hard (the bag moves)
+@move: PushIn slowly
+@cut "A hood over his head": [guard_hood] Profile, CloseUp: the hood rising and falling with his breath
+@cut "soaked in petrol": [can_insert] CloseUp: drips from the hood's hem onto the floor
+@cut "A gun pressed": [guard_hood] ExtremeCloseUp: the side of the hood, a dark gun barrel near it, out of focus
+@cut "later described": [tv_set] EyeLevel, Medium: a living-room TV showing a documentary interview with an older man (caricature)
+@cast: guards: one, hooded; robbers: one, masked, mostly OffFrame; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: guard -> nothing (hooded)
+@body: guard: shoulders hunched, hands tied in front
+@motion: guards: Still (breathing); robbers: Still
+@sound: muffled breathing; a low drone
+{serious}
+{fact: F-hood-gun}
+NARRATOR (grave): One of the senior guards, Michael Scouse, later described it on television. A hood over his head. Soaked in petrol. A gun pressed to his ear.
+~ 0.4
+
+= forgot | unit7_vault | CLOSEUP | 4 | the combination dial; a shaking finger; a robber's foot tapping
+@action: a guard's shaking hand fumbles the combination dial
+@life: none; why: a close beat
+@mood: panicked
+@feel: guards: panicked; intends: remember the numbers
+@feel: robbers: impatient (angry); intends: get the door open
+@angle: [dial_ecu] ExtremeCloseUp on the vault's combination dial, a shaking mitten finger
+@move: PushIn on the dial
+@cut "told, one of the two": [vault_low] LowAngle, Medium: two guards at the dial, a robber looming
+@cut "that he couldn't remember": [dial_ecu] the dial spins back to zero
+@cut "his half": [guard_face] CloseUp: the guard's face, sweat, eyes darting
+@cut "which is understandable": [vault_low] a robber's boot tapping beside the guard's knees
+@cut "helpful": [vault_low] the boot stops tapping
+@cast: guards: one at the dial; robbers: one standing over him; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: guard -> the dial; robber -> the guard
+@body: guard: hand trembling; robber: foot tapping on "forgot"
+@motion: guards: Still (hand); robbers: Still (foot taps)
+@sound: dial clicks, then a long spin
+{fact: F-forgot}
+{joke: understatement}
+NARRATOR: And then, a hitch. The way the story is usually told, one of the two guards was so frightened that he couldn't remember his half of the combination. Which is understandable. But not, in that moment, helpful.
+~ 0.3
+
+= vault_open | unit7_vault | MEDIUM | 4 | the vault opens; the gang goes looking for cash bags
+@action: the vault door swings open; the robbers pour in, looking for cash
+@life: none; why: inside the vault
+@mood: suspicious
+@feel: robbers: determined; intends: find the cash
+@angle: [vault_wide] EyeLevel, Wide: the vault door opens left to right, the robbers come in past it
+@move: PushIn past the door into the vault
+@cut "A slightly disappointing": [vault_shelves] Medium: a robber weighs a cash bag in his hand, unimpressed
+@cut "but then they look": [box_top] TopDown on the grey boxes (the cold open's frame, now in context)
+@cast: robbers: four inside the vault, masked; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: robbers -> the shelves, then the boxes
+@body: robber: shrugs at the cash bag on "a million or so"
+@motion: robbers: Walks into the vault
+@state: vault: open
+@sound: the vault creak (callback)
+{fact: F-expected-cash}
+{joke: understatement}
+NARRATOR: They're expecting cash. And there is some. A slightly disappointing amount, for a job this size. But then they look in the boxes.
+~ 0.3
+
+= the_gold | unit7_vault | CLOSEUP | 4 | gold, everywhere: the robbers lifting bar after bar, gold light on the masks
+@action: the robbers discover the boxes are full of gold
+@life: none; why: the reveal
+@mood: joyful (AgainstTheMood: a crime, but the gang can't believe its luck)
+@feel: robbers: shocked; intends: take all of it
+@angle: [box_top] TopDown: lids coming off one after another down the row, each one a pool of gold light
+@move: Glide along the row, left to right
+@cut "about three": [vault_shelves] Medium: two robbers lift a box between them and stagger
+@cut "Bullion Bank": [desk_bar] ExtremeCloseUp: an invented bank's stamp on a bar
+@cut "plus a box of diamonds": [box_top] TopDown: a small box tips and diamonds spill, twinkling
+@cut "good measure": [mask_cu] LowAngle, CloseUp: a masked face glowing gold, eyes as wide as coins
+@cast: robbers: three, masked; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: robbers -> the gold, then each other
+@body: robbers: stagger under one box on "three tonnes"
+@motion: robbers: Walks (stagger)
+@sound: lids clattering; the choir "ahh" returns, bigger
+{fact: F-bars}
+{fact: F-owner}
+{joke: reveal}
+NARRATOR: Gold. Nearly seven thousand bars of it. About three tonnes, belonging to the bullion bank Johnson Matthey. Plus a box of diamonds, for good measure.
+~ 0.3
+
+= loading | unit7_bay | MEDIUM | 4 | the loading bay: boxes onto the van; the suspension sinks
+@action: the gang carries boxes to the van; the van sags lower and lower
+@life: none; why: the robbers are the action
+@mood: amused
+@feel: robbers: determined; intends: load it all and go
+@angle: [bay_wide] EyeLevel, Wide: the roller door up, the van backed in, a chain of masked men passing boxes left to right
+@move: PushIn slowly on the van
+@cut "It weighs about": [van_wheel] LowAngle, CloseUp on the rear wheel: the arch sinks with each box
+@cut "much as two family cars": [bay_scale] a seesaw gag: two little family cars on one end, a gold box on the other, the cars flung up
+@cut "the van knows it": [van_wheel] the suspension groans to the bump stop
+@cut "And then they're gone": [bay_wide] Wide: the roller door rattles down behind the tail lights
+@cast: robbers: a chain of five passing boxes; one at the wheel (OffFrame); van: backed into the bay; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: robbers -> the next box
+@body: robber: rubs his back on "heavy"
+@motion: robbers: Walks (short carries); van: Still, then drives out
+@state: vault: emptied; van: loaded -> gone
+@sound: a spring groaning; the roller door rattling down
+{joke: sound gag}
+NARRATOR: Three tonnes is a lot of gold. It weighs about as much as two family cars. It is heavy, and the van knows it. And then they're gone.
+~ 0.3
+
+= xmas | unit7_bay | MEDIUM | 4 | the van pulls out; a masked head leans from the cab; a speech-bubble-free wave; tinsel-coloured light
+@action: as the van leaves, one masked robber calls back to the tied-up guards
+@life: none; why: the robbers are leaving, the guards are tied up
+@mood: amused (AgainstTheMood: cheerful words after a terrifying hour)
+@feel: robbers: smug; intends: leave in style
+@feel: guards: scared
+@angle: [bay_wide] EyeLevel, Wide: the van's tail lights rolling out of the bay, a gloved hand waving from the window
+@move: PushIn slowly on the hand
+@cut "of the gang called back": [bay_wide] the gloved hand waving from the van window
+@cut "Merry Christmas": [guard_high] HighAngle, Medium: the tied guards look at each other in disbelief
+@cut "It was the": [unit7_cal] CloseUp: the guard-room wall calendar: NOVEMBER, a month to go
+@cut "police later said": [guard_room] the wall clock, its hands sweeping
+@cut "six and a quarter": [estate_wide] dawn light over the empty yard, tyre tracks in the wet
+@cast: robbers: one hand from the van window; guards: three, tied on the floor (seen through the doorway); planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: guards -> each other
+@body: guards: heads lift on "Christmas"
+@motion: van: drives out; guards: Still; robbers: Still
+@sound: an engine; a sleigh bell jingle as a sound gag
+{fact: F-christmas}
+{fact: F-window}
+{joke: irony}
+NARRATOR: As they left, according to several accounts, one of the gang called back to the guards: Merry Christmas. It was the twenty-sixth of November. The whole thing, police later said, took place between about half past six and a quarter past eight in the morning.
+~ 0.3
+
+= van_road | van | MEDIUM | 3 | the van on the wet road at dawn, riding low
+@action: the van drives away into the dawn
+@life: quiet: one milk float passing the other way; why: dawn roads are empty
+@mood: calm
+@angle: [van_side] Profile, Medium: the van passing left to right under the street lamps, riding very low
+@move: Follow the van, a slow push as it passes
+@cut "gone before breakfast": [van_rear] Wide from behind: tail lights shrinking down the road
+@cut "In today's money": [van_cab] CloseUp: a masked driver's eyes in the rear-view mirror
+@cut "was the biggest robbery": [van_side] Profile: the van passing a sleepy milk float
+@cut "The papers called it": [newsstand] EyeLevel, Medium: a dawn newsstand, bundles of papers thumped down
+@cast: van: driving; milk float: passing the other way; wipers: OffFrame (inside the van, not in this angle)
+@talk: NARRATOR (voice-over)
+@motion: van: drives (the plate scrolls); milk float: drives; van: Still
+@sound: rain, tyres on a wet road
+{why: the getaway}
+{fact: F-value-today}
+{fact: F-largest}
+{fact: F-value}
+NARRATOR: About twenty-six million pounds, gone before breakfast. In today's money, about ninety million. It was the biggest robbery in British history at the time. The papers called it the crime of the century.
+~ 0.4
+
+= headlines | desk | INSERT | 3.5 | 1983 newspapers slap onto the desk: GOLD HEIST, CRIME OF THE CENTURY
+@action: newspapers drop onto the desk one after another
+@life: none; why: props
+@mood: surprised
+@angle: [desk_top] TopDown: papers land, each headline in our own invented type (no real mastheads)
+@move: PushIn on the top headline
+@cut "and almost nothing else": [desk_top] TopDown: an empty evidence bag drifts onto the papers
+@cut "a family tree": [desk_top] a doodled family tree draws itself on the edge of a paper
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: newspaper slaps
+{joke: irony}
+NARRATOR: The police had a crime scene, six masked men, and almost nothing else. Except a guard with a family tree.
+~ 0.4
+
+# CHAPTER: The inside man
+= squad | squad_board | MEDIUM | 4 | the Flying Squad office: detectives at the photo board, smoke, phones
+@action: detectives pin staff photos to a board
+@life: busy: detectives on phones, one typing, one pinning photos; why: the place is the subject
+@mood: suspicious
+@feel: detective: suspicious; intends: find the way in
+@angle: [squad_wide] EyeLevel, Wide across the office: desks, smoke, the board on the back wall
+@move: PushIn slowly toward the board
+@cut "the armed robbery detectives": [squad_wide] EyeLevel, Medium: detectives in raincoats checking a car-keys board
+@cut "as the Sweeney": [squad_mug] CloseUp: a chipped mug on a desk: THE SWEENEY
+@cut "The gang had a key": [board_cu] CloseUp: a photo of a key pinned to the board
+@cut "someone had let them": [board_cu] a mitten hand taps one photo: Black
+@cut "with the guards": [board_cu] the guards' photos pinned in a row
+@cast: detective: at the board, back three-quarter; others: at desks; smoke: OffFrame (a cigarette curling in the ashtray at the edge of frame)
+@talk: NARRATOR (voice-over)
+@look: detective -> the board
+@body: detective: taps the photo on "let them in"
+@motion: detective: Still; others: Still (typing, phoning)
+@sound: phones, a typewriter
+{why: the investigation}
+NARRATOR: The case went to Scotland Yard's Flying Squad, the armed-robbery detectives, known in London slang as the Sweeney. They started with the obvious question. The gang had a key and knew the routine. So someone had let them in. They started with the guards.
+~ 0.3
+
+= family_tree | squad_board | CLOSEUP | 3.5 | red string from Black's photo to his sister, and from her to Brian Robinson
+@action: red string joins Black to his sister and his sister to Robinson
+@life: none; why: a close-up on the board
+@mood: suspicious
+@angle: [board_cu] CloseUp on the board: string pulled from Black's photo to a woman's silhouette
+@move: Glide along the string, left to right
+@cut "with a man called": [board_cu] the string reaches a photo labelled ROBINSON; PushIn
+@cut "In a robbery": [squad_wide] a detective at the board raises one eyebrow
+@cut "a clue": [board_cu] ExtremeCloseUp: the string twangs
+@cast: none (the board; photos drawn as our caricatures); smoke: OffFrame (a cigarette curling in the ashtray at the edge of frame)
+@talk: NARRATOR (voice-over)
+@sound: a pin pushed in; string pulled taut
+{intro: ROBINSON}
+{fact: F-sister}
+{joke: deadpan}
+NARRATOR: Anthony Black had a sister. And his sister lived with a man called Brian Robinson. In a robbery investigation, that is what is known as a clue.
+~ 0.3
+
+= interview | squad_int | MEDIUM | 4 | the interview room: Black sweating across the table from a detective
+@action: Black is questioned and cracks
+@life: none; why: a closed room, two people
+@mood: grim
+@feel: black: nervous; intends: hold out
+@feel: detective: stern; intends: make him talk
+@angle: [int_ots] OverTheShoulder (of the detective): Black across the table, sweating under the strip light
+@move: PushIn slowly on Black
+@cut "Within days": [int_profile] Profile, Medium: the two across the table, a clock between them
+@cut "He admitted helping": [black_cu] CloseUp: Black's head drops into his mitten hands
+@cut "gave police two names": [int_profile] the detective writes two names on a pad
+@cast: black: seated, right, facing left; detective: seated, left, back to us; smoke: OffFrame (a cigarette curling in the ashtray at the edge of frame)
+@talk: NARRATOR (voice-over)
+@look: black -> the table, then the detective; detective -> black
+@body: black: head drops on "talked"
+@motion: black: Still; detective: Still
+@state: black: confessed
+@sound: the strip light buzz; a clock ticking
+{fact: F-black-charged}
+NARRATOR: Detectives brought Black in. Within days, he talked. He admitted helping the gang, and he gave police two names.
+~ 0.3
+
+= arrests | squad_board | MEDIUM | 3.5 | two caricatures on the board get a red ARRESTED stamp: Robinson, McAvoy
+@action: two photos on the board are stamped ARRESTED
+@life: some: detectives cheering behind; why: about the case, life frames the board
+@mood: proud
+@feel: detective: proud
+@angle: [board_cu] CloseUp: ROBINSON and McAVOY photos side by side
+@move: PushIn
+@cut "Micky McAvoy": [board_cu] a red stamp slams on McAvoy's photo, then Robinson's
+@cut "December": [squad_wide] Wide: a detective lifts the phone, others clapping
+@cast: detectives: three in the background; smoke: OffFrame (a cigarette curling in the ashtray at the edge of frame)
+@motion: detectives: Still
+@talk: NARRATOR (voice-over)
+@sound: two stamp thumps
+{intro: MCAVOY}
+{fact: F-black-charged}
+NARRATOR: Brian Robinson, and Micky McAvoy. By early December, both were under arrest.
+~ 0.3
+
+= black_court | bailey | MEDIUM | 4 | the Old Bailey, February 1984: Black in the dock, then giving evidence
+@action: Black is sentenced and agrees to give evidence
+@life: some: the sketch artist drawing, a clerk; why: about Black, life frames him
+@mood: serious
+@feel: black: sad; intends: get it over with
+@feel: judge: stern
+@angle: [bailey_wide] EyeLevel, Wide: the court, the judge high and centre, Black small in the dock screen right
+@move: PushIn slowly on the dock
+@cut "six years": [judge_low] LowAngle, Medium on the judge, speaking
+@cut "and he agreed": [dock_cu] CloseUp on Black in the dock, eyes down
+@cut "in his position": [witness_box] EyeLevel, Medium: Black walking to the witness box, the gallery watching
+@cast: judge: centre, high; black: in the dock, right; clerk: below the bench; sketch artist: gallery
+@talk: NARRATOR (voice-over)
+@look: judge -> black; black -> his hands
+@body: black: shoulders drop on "six years"
+@motion: all: Still (the artist's hand moves); judge: Still; black: Still; clerk: Still
+@sound: the court clock
+{why: the trials}
+{fact: F-black-sentence}
+NARRATOR: Black was convicted of the robbery and got six years. And he agreed to do something very dangerous for a man in his position. He would give evidence against the others.
+~ 0.3
+
+# CHAPTER: Two men down, no gold
+= trial_84 | bailey | MEDIUM | 4 | Dec 1984: Robinson and McAvoy in the dock; the verdicts; 25 years each
+@action: Robinson and McAvoy are convicted and sentenced
+@life: busy: a full public gallery, reporters scribbling; why: the trial is the subject
+@mood: serious
+@feel: robinson: grim; intends: show nothing
+@feel: mcavoy: angry; intends: show nothing
+@angle: [bailey_wide] EyeLevel, Wide: the court full, the two in the dock screen right
+@move: PushIn on the dock
+@cut "Anthony Black stood": [witness_box] Black in the witness box, gripping the rail
+@cut "against the men": [witness_ots] OverTheShoulder (of Black) toward the dock: two figures watching him
+@cut "were convicted of the": [dock_cu] CloseUp on Robinson and McAvoy, side by side, jaws set
+@cut "years each": [judge_low] LowAngle on the judge looking down
+@cut "A third man": [bailey_wide] Wide: the dock's side door closing (no figure shown)
+@cut "Brian Robinson": [dock_cu] CloseUp on Robinson alone, staring ahead
+@cast: robinson: dock, left of the pair; mcavoy: dock, right of the pair; judge; jury; gallery
+@talk: NARRATOR (voice-over)
+@look: robinson, mcavoy -> the judge; judge -> the dock
+@body: mcavoy: jaw tightens on "twenty-five"
+@motion: all: Still; robinson: Still; mcavoy: Still
+@sound: a murmur through the gallery
+{fact: F-two-25}
+{fact: F-third-acquitted}
+NARRATOR: In December 1984, at the Old Bailey, Anthony Black stood in the witness box and gave evidence against the men he had let in. Brian Robinson and Micky McAvoy were convicted of the robbery. Twenty-five years each. A third man tried with them was acquitted.
+~ 0.3
+
+= jmb_crash | boe | WIDE | 4 | the Bank of England at night, every window lit; a Sunday crisis meeting
+@action: the Bank of England's windows light up one by one on a Sunday night
+@life: quiet: two cars pulling up, a man hurrying in with papers; why: a secret crisis meeting
+@mood: worried
+@feel: bankers: worried; intends: stop a panic
+@angle: [boe_low] LowAngle, Wide on the Bank of England's columns at night, windows lighting up one by one
+@move: PushIn slowly up the columns
+@cut "On Sunday": [boe_car] EyeLevel, Medium: a car pulls up, a man hurries up the steps with papers
+@cut "the governor of the Bank": [boe_room] Medium: a long table, jackets off, coffee cups everywhere
+@cut "sat in a crisis meeting": [boe_room] CloseUp: an overflowing ashtray and cold coffee
+@cut "The bank had": [boe_papers] TopDown: papers stamped CONFIDENTIAL slide across the table
+@cut "serious problems": [boe_room] a banker rubs his eyes
+@cut "about Johnson": [boe_room] CloseUp: the Governor at the head of the table, glasses pushed up
+@cast: bankers: six at the table; driver: by a car outside
+@talk: NARRATOR (voice-over)
+@look: bankers -> the papers, each other
+@body: bankers: one rubs his eyes on "very serious"
+@motion: bankers: Still; driver: Walks
+@sound: a clock chiming late; a phone ringing
+{why: what happened to the gold's owner}
+{fact: F-jmb-rescue}
+NARRATOR: Meanwhile, something odd was happening to the owner of the gold. On Sunday the thirtieth of September 1984, the Governor of the Bank of England sat in a crisis meeting about Johnson Matthey Bankers. The bank had very serious problems, and not because of a robbery.
+~ 0.3
+
+= one_pound | desk | INSERT | 4 | a £1 coin slides across the desk and buys the whole bank (a little JMB building on the desk)
+@action: a one-pound coin slides across the desk and is swapped for a tiny bank building
+@life: none; why: prop graphic
+@mood: amused
+@angle: [desk_top] TopDown: a tiny model of a bank labelled JMB on the desk; a £1 coin slides up to it
+@move: PushIn
+@cut "bad loans": [desk_top] a pile of IOU notes spills out of the little bank's door
+@cut "the whole London": [desk_top] a row of little bank models wobbles like dominoes
+@cut "So on the": [desk_top] a one-pound coin slides up to the JMB model
+@cut "for one": [desk_top] CloseUp: the coin and the bank swap places with a plink
+@cut "Its parent company": [desk_top] a big sack marked £50m thumps down beside the bank
+@cut "to steady things": [desk_top] the wobbling banks settle
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a coin slide; a plink; papers spilling
+{fact: F-jmb-rescue}
+{fact: F-jmb-cause}
+{fact: F-jmb-50m}
+{joke: absurd}
+NARRATOR: Its trouble was bad loans. If it went down, the whole London gold market could be dragged with it. So on the first of October, the Bank of England bought Johnson Matthey Bankers. For one pound. Its parent company had to put in another fifty million pounds just to steady things.
+~ 0.3
+
+= jmb_irony | desk | INSERT | 3.5 | the dotted £26m outline next to the tiny £1 bank
+@action: the empty outline of the stolen stack sits beside the £1 bank
+@life: none; why: prop graphic
+@mood: amused
+@angle: [desk_top] TopDown: the dotted £26m outline on the left, the tiny £1 bank on the right
+@move: PullOut to show both
+@cut "its owner had been": [desk_top] CloseUp on the tiny £1 bank
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a single tick
+{joke: irony}
+NARRATOR: So, in less than a year, the gold had been stolen, its owner had been sold for a pound, and the gold was still nowhere.
+~ 0.4
+
+= parliament | desk | INSERT | 4 | a Hansard page on the desk; a highlighter runs along one line
+@action: a parliamentary record page; a highlighter marks a line
+@life: none; why: prop graphic
+@mood: amused
+@angle: [desk_top] TopDown: an open Hansard-style page (our own layout), lamp light
+@move: PushIn on the highlighted line
+@cut "MPs debating whether": [commons_wide] HighAngle: the Commons, chibi MPs on the green benches waving papers
+@cut "to regulate private security": [commons_mp] EyeLevel, Medium: an MP on his feet, order paper in hand
+@cut "bullion was": [desk_page] CloseUp: the highlighter squeaks along the line
+@cut "knocked off": [desk_page] ExtremeCloseUp on the words
+@cut "which was one way": [commons_wide] the benches murmur, one MP stifling a laugh
+@cut "everybody reached": [desk_top] a mitten hand pulls a file marked BRINK'S-MAT from a tall stack
+@cut "were reminded": [commons_mp] CloseUp on the MP mid-speech, finger raised
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a highlighter squeak
+{fact: F-parliament-1988}
+{joke: deadpan}
+NARRATOR: The robbery became the example everybody reached for. In 1988, MPs debating whether to regulate private security firms were reminded that at Brink's-Mat, twenty-six million pounds of bullion was, in one MP's words, "knocked off". Which was one way of putting it.
+~ 0.4
+
+= no_gold | unit7_vault | WIDE | 3.5 | the empty vault shelf; a single label fluttering
+@action: the empty shelves where the gold was
+@life: none; why: the vault was emptied (@state)
+@mood: sad (AgainstTheMood: the case is "solved", the gold is not)
+@angle: [vault_shelves] EyeLevel, Medium: bare shelves, one paper label stirring in a draught
+@move: PushIn slowly on the empty shelf
+@cut "were in prison": [cell_door] EyeLevel, CloseUp: a cell door slamming
+@cut "but the gold": [desk_top] HighAngle on the desk: the £26m stack now a dotted outline, empty
+@cast: none; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@state: vault: empty
+@sound: a draught; a hollow tick
+{joke: irony}
+NARRATOR: Case closed. Except for one thing. Two men were in prison. But the gold was nowhere.
+~ 0.4
+
+= stamped | desk | INSERT | 4 | the stamped bar: its numbers and marks; why you can't just sell it
+@action: a magnifying glass passes over a bar's stamped marks
+@life: none; why: prop graphic
+@mood: thoughtful
+@angle: [desk_bar] ExtremeCloseUp: a magnifying glass slides over a bar, the serial number swelling in the lens
+@move: Glide with the glass
+@cut "Each one is marked": [desk_bar] ExtremeCloseUp: the serial number swelling in the lens
+@cut "Walk into a dealer": [dealer_counter] EyeLevel, Medium: a chibi dealer squinting at a bar through a loupe
+@cut "in with a confession": [dealer_counter] the dealer's hand creeps to the telephone
+@cut "To sell it": [desk_top] a red STOLEN tag tied on the bar
+@cut "had to stop being": [desk_bar] the bar begins to glow orange (melting tease)
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a soft whoosh as the lens passes
+{fact: F-stamped}
+{payoff: stamped_bars}
+{setup: melt}
+NARRATOR: And gold bars like these aren't anonymous. Each one is marked and numbered. Walk into a dealer with a bar from Brink's-Mat, and you might as well walk in with a confession. To sell it, the gold first had to stop being itself.
+~ 0.5
+
+# CHAPTER: The melting pot
+= recipe | desk | INSERT | 4 | a recipe card: "How to sell stolen gold" with three steps, ticked off as we go
+@action: a recipe card slides in with three blank lines: 1 MELT, 2 SELL, 3 BANK
+@life: none; why: prop graphic, the act's map
+@mood: mischievous
+@angle: [desk_top] TopDown: a cookbook-style card slides onto the desk next to the bar
+@move: PushIn on step 1
+@cut "as it was worked": [desk_top] CloseUp on the card's title: HOW TO SELL STOLEN GOLD
+@cut "Three steps": [desk_top] three blank lines appear: MELT, SELL, BANK
+@cast: none
+@talk: NARRATOR (voice-over)
+@state: recipe card: on the desk, nothing ticked
+@sound: card slide; a pen click
+{joke: absurd}
+NARRATOR (dry): So here is the recipe for selling stolen gold, as it was worked out in 1984. Three steps.
+~ 0.3
+
+= melt | smelter | MEDIUM | 4 | a backroom furnace: bars go into a crucible with copper; the marks melt away
+@action: a gold bar and a lump of copper go into a glowing crucible
+@life: quiet: a cat warming itself by the furnace; why: a close process, one witness
+@mood: focused
+@feel: smelter: focused; intends: make the gold anonymous
+@angle: [smelter_wide] EyeLevel, Medium: a figure in goggles and a leather apron (anonymous, face hidden) at the furnace, sparks rising
+@move: PushIn on the crucible
+@cut "into a furnace": [crucible_top] TopDown into the crucible: the stamped bar sinks, its number softening
+@cut "and with it some copper": [crucible_top] a lump of copper drops in with a splash of sparks
+@cut "so the metal looks": [smelter_wide] the furnace cat squints at the glow
+@cut "Out comes a": [smelter_bench] CloseUp: a rough lump cooling from orange to yellow
+@cut "no numbers": [smelter_bench] ExtremeCloseUp: the smooth lump, no stamp at all
+@cast: smelter: an anonymous figure in goggles (no named person); cat: by the furnace, 1.5x
+@talk: NARRATOR (voice-over)
+@look: smelter -> the crucible; cat -> the sparks
+@body: smelter: pours on "Out comes"
+@motion: smelter: Still (arms pour); cat: Still (tail flicks)
+@state: recipe: step 1
+@sound: furnace roar; a hiss as metal hits the mould
+{why: the gold is melted here}
+{payoff: melt}
+{fact: F-smelt-copper}
+NARRATOR: Step one: melt it. Into a furnace goes a bar, and with it some copper, so the metal looks like any old scrap gold. Out comes a lump with no numbers and no history.
+~ 0.3
+
+= scadlynn | scadlynn | MEDIUM | 4 | a small Bristol bullion shop: the bell, the counter, a safe
+@action: the lumps arrive at a little bullion dealer in Bristol
+@life: some: a customer looking at rings, the shop bell jingling; why: introduces the place, life frames it
+@mood: calm (an ordinary shop)
+@angle: [shop_ext] EyeLevel, Wide: the shop front on a Bristol street, a bus going past, the sign SCADLYNN
+@move: PushIn to the door as the bell jingles
+@cut "to a small bullion": [shop_ext] PushIn on the shop sign, the bell jingling as the door opens
+@cut "which sold it on": [shop_counter] Medium across the counter: a briefcase opens on rough lumps
+@cut "ordinary scrap": [shop_counter] CloseUp on a scale: a lump on the pan, the needle swinging
+@cast: dealer: behind the counter (anonymous; no named person in this shot); customer: at the ring case, left
+@talk: NARRATOR (voice-over)
+@look: dealer -> the briefcase
+@motion: customer: Still; dealer: Still
+@state: recipe: step 2
+@sound: the shop bell; the scale's tick
+{why: the gold is sold here}
+{fact: F-scadlynn}
+NARRATOR: Step two: sell it. Much of the melted gold went to a small bullion firm in Bristol called Scadlynn, which sold it on into the gold market as if it were ordinary scrap.
+~ 0.3
+
+= scadlynn_people | scadlynn | CLOSEUP | 4 | two caricature cards: CHAPPELL (convicted) and PALMER (cleared)
+@action: two name cards on the counter, each with its court outcome stamped on
+@life: none; why: a close on the cards
+@mood: serious
+@angle: [shop_counter] TopDown on the counter: two portrait cards slide in
+@move: PushIn on each card in turn
+@cut "Garth Chappell": [card_cu] CloseUp: the CHAPPELL card
+@cut "was later convicted": [card_cu] a stamp: CONVICTED
+@cut "John Palmer": [card_cu] CloseUp: the PALMER card
+@cut "and a jury cleared": [card_cu] a lighter stamp: CLEARED
+@cast: none (cards)
+@talk: NARRATOR (voice-over)
+@sound: two stamp thumps, the second a lighter tap
+{intro: CHAPPELL}
+{intro: PALMER}
+{fact: F-scadlynn}
+NARRATOR: The firm's director, Garth Chappell, was later convicted. Its co-owner, John Palmer, was charged too, and a jury cleared him.
+~ 0.3
+
+= platinum | smelter | CLOSEUP | 4.5 | a huge platinum bar on the bench, a hacksaw going at it; sparks; the cat unimpressed
+@action: an anonymous figure saws a huge platinum bar into pieces small enough for the crucible
+@life: quiet: the furnace cat watching; why: a close process, one witness
+@mood: amused
+@feel: smelter: tired; intends: get the bar small enough to melt
+@angle: [smelter_bench] EyeLevel, CloseUp on the bench: a fat silvery bar, far too big for the crucible beside it
+@move: PushIn slowly
+@cut "included platinum": [smelter_bench] ExtremeCloseUp: a fat silvery bar, far too big for the crucible beside it
+@cut "and one dealer later": [interview_92] EyeLevel, CloseUp: a cassette recorder on a table, a dealer's mitten hands (no face)
+@cut "bars were so big": [smelter_bench] the bar beside the tiny crucible
+@cut "cut up": [smelter_bench] the hacksaw going back and forth, sparks
+@cut "could even be melted": [crucible_top] a sawn chunk drops into the crucible
+@cut "anything, it turns": [smelter_wide] Medium: the figure slumped on a stool, the cat yawning
+@cast: smelter: anonymous figure in goggles (no named person); cat: by the furnace, 1.5x
+@talk: NARRATOR (voice-over)
+@look: smelter -> the bar; cat -> the sparks
+@body: smelter: rubs his arm on "a lot of work"
+@motion: smelter: Still (arm saws); cat: Still (yawns)
+@sound: a hacksaw rasp; the furnace roar
+{fact: F-platinum}
+{joke: irony}
+NARRATOR: And it wasn't all gold. The haul included platinum, and one dealer later told researchers that some of the platinum bars were so big they had to be cut up before they could even be melted. Hiding three tonnes of anything, it turns out, is a lot of work.
+~ 0.3
+= bank | bank | MEDIUM | 4.5 | a high-street bank: the same man at the counter every day, cash stacking up
+@action: someone withdraws huge sums of cash, day after day, at an ordinary counter
+@life: busy: a queue of shoppers, a pensioner with a pension book, a child with a balloon; why: the ordinary bank is the joke
+@mood: amused
+@feel: cashier: calm (AgainstTheMood: the sums are enormous); intends: do her job
+@angle: [bank_wide] EyeLevel, Wide: the queue, the counters, the clock
+@move: PushIn slowly to one counter
+@cut "Turn it into cash": [bank_counter] OverTheShoulder (of the cashier): banknote bundles stacked on the counter
+@cut "an ordinary high street": [bank_ext] EyeLevel, Wide: a Bristol high street, a bus passing the bank
+@cut "Years later, when Parliament": [commons_wide] HighAngle: the Commons benches
+@cut "one MP used it": [commons_mp] an MP on his feet, pointing
+@cut "Gold worth hundreds": [bank_counter] the cash stack grows
+@cut "of pounds a day": [bank_clock] CloseUp: the wall calendar flips, day after day
+@cut "and nobody suspected": [bank_wide] Wide: the bored queue, nobody looking
+@cut "debating new laws": [commons_wide] papers waved on the green benches
+@cast: cashier: behind the glass; customer: at the counter, hat and coat, face hidden by the cash; queue: five shoppers
+@talk: NARRATOR (voice-over)
+@look: cashier -> the notes she counts; queue -> anywhere but the counter
+@body: cashier: stamps the slip on "every day"
+@motion: cashier: Still (counts, stamps); queue: shuffles; customer: Still; queue: Still
+@state: recipe: step 3
+@sound: the date stamp; notes being counted
+{why: the cash comes out here}
+{fact: F-bank-daily}
+{joke: understatement}
+NARRATOR: Step three: turn it into cash. Money from the gold sales went through an ordinary high-street bank. Years later, when Parliament was debating new laws against money laundering, one MP used it as his example: gold worth hundreds of thousands of pounds a day went through a single branch, and nobody suspected a thing.
+~ 0.3
+
+= vat | desk | INSERT | 4.5 | the bonus step: a price tag with "+ VAT" that peels off and slides into a pocket
+@action: a "+15% VAT" sticker peels off the price tag and drops into a jacket pocket
+@life: none; why: prop graphic
+@mood: mischievous
+@angle: [desk_top] TopDown: a price tag on a gold lump, "+15% VAT" in red
+@move: PushIn on the sticker
+@cut "the classic gold fraud": [desk_top] CloseUp on the red sticker: +15% VAT
+@cut "explained to Parliament": [commons_mp] a minister at the despatch box
+@cut "add the tax": [desk_top] the sticker peels itself off
+@cut "and then simply keep": [desk_top] it drops into a jacket pocket at the edge of the desk
+@cut "The men who handled": [desk_top] four little cut-out figures line up by the tag
+@cut "of cheating the taxman": [desk_top] a red CONVICTED stamp lands
+@cast: none
+@talk: NARRATOR (voice-over)
+@state: recipe: bonus step written in
+@sound: a sticker peel; a coin-drop jingle; a stamp
+{fact: F-vat-method}
+{fact: F-vat-conviction}
+{joke: irony}
+NARRATOR: And there was a bonus step. In those years, the classic gold fraud, as a Treasury minister had explained to Parliament, was to add the tax to the price of the gold, and then simply keep it. The men who handled the Brink's-Mat gold were later convicted of cheating the taxman as well.
+~ 0.4
+
+= vat_how | desk | INSERT | 5 | the VAT chain as a row of chibi dealers passing a gold lump and a tax coin along
+@action: a gold lump passes along a chain of dealers; a tax coin goes the other way and vanishes with one of them
+@life: none; why: an explainer graphic
+@mood: mischievous
+@angle: [desk_top] TopDown: little cut-out dealer figures in a row across the desk, a gold lump hopping from hand to hand, left to right
+@move: Glide along the chain, left to right
+@cut "chain of dealers": [desk_top] Glide along the chain, the gold lump hopping hand to hand
+@cut "the sale": [desk_top] CloseUp: a tax coin passing back the other way
+@cut "One dealer in the chain": [desk_top] CloseUp: the middle dealer, shifty eyes
+@cut "slips away": [desk_top] he grabs the coin and slides off the edge of the desk
+@cut "The customer claims": [desk_top] the last figure waves a tax-refund slip, happy
+@cast: none (cut-out figures on the desk, anonymous)
+@talk: NARRATOR (voice-over)
+@sound: coin clinks; a slide whistle as the dealer slides off
+{fact: F-vat-method}
+{joke: absurd}
+NARRATOR: Here's how it worked. Gold is passed along a chain of dealers, and each one charges tax on the sale. One dealer in the chain collects the tax from his customer, and then slips away without paying it over. The customer claims the tax back as normal.
+~ 0.3
+
+= vat_loser | desk | INSERT | 3.5 | the empty EXCHEQUER square, a tumbleweed; then a tally of £23.5m
+@action: the empty space marked THE EXCHEQUER; a tumbleweed rolls through; a tally appears
+@life: none; why: explainer graphic
+@mood: amused
+@angle: [desk_top] TopDown on the empty square marked THE EXCHEQUER
+@move: PushIn slowly
+@cut "In 1982": [commons_mp] a minister at the despatch box, reading from a paper
+@cut "Parliament that five": [desk_top] five little cut-out figures with swag bags line up
+@cut "cost the country": [desk_top] a chalk tally scratches up the figure
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a wind whistle; chalk
+{fact: F-vat-method}
+{joke: understatement}
+NARRATOR: So the only one who loses is the taxpayer. In 1982 a minister told Parliament that five frauds like this had already cost the country about twenty-three and a half million pounds.
+~ 0.4
+
+= map_trail | map | INSERT | 4 | the map: a gold dotted line from Heathrow to Kent to Bristol
+@action: a dotted gold line draws itself from Heathrow to Kent, then to Bristol
+@life: none; why: the map device
+@mood: thoughtful
+@angle: [map_top] TopDown on the desk map of southern England; pins at Heathrow, Kent and Bristol
+@move: Glide following the line, left to right
+@cut "And by early": [map_top] PushIn on a pin in Kent; a little house icon
+@cut "were watching a house": [noye_gate] EyeLevel, Wide: a big house behind gates, a parked van across the lane
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a pen scratching the line
+NARRATOR: But to work, the recipe needed someone in the middle. And by early 1985, police were watching a house in Kent.
+~ 0.3
+
+= cafe | cafe | MEDIUM | 4 | a cafe by Farringdon station: a bag swapped for an envelope, a watcher behind a newspaper
+@action: under the eyes of a police watcher, a man swaps a bag for an envelope
+@life: some: a waitress with a teapot, a man reading the racing pages; why: an ordinary cafe hides the swap
+@mood: suspicious
+@feel: reader: calm; intends: make the swap unnoticed
+@feel: watcher: suspicious; intends: log everything
+@angle: [cafe_wide] EyeLevel, Wide: the cafe, the station sign through the rainy window
+@move: PushIn slowly on the corner table
+@cut "January": [watcher_cu] CloseUp: a notebook page, the date written in biro
+@cut "man called Brian": [cafe_wide] a man comes in out of the rain, shaking his coat
+@cut "He hands over a bag": [cafe_table] CloseUp under the table: a bag slides one way
+@cut "receives an envelope": [cafe_table] an envelope slides the other way
+@cut "The log does not": [watcher_cu] the notebook: a blank line next to TEA?
+@cut "Then he drives back": [cafe_ext] Wide: a car pulls away in the rain, the watcher at the window
+@cut "to a cafe near": [cafe_ext] EyeLevel, Wide: the station sign in the rain, the cafe's steamed window
+@cast: reader: at the corner table, right; contact: across from him, back to us (unnamed); watcher: by the window, left, behind a newspaper; waitress
+@talk: NARRATOR (voice-over)
+@look: reader -> the contact; watcher -> the table
+@body: reader: slides the bag on "a bag"
+@motion: reader: Still; waitress: Walks behind; contact: Still; watcher: Still
+@sound: cups; the tea urn; rain
+{why: police surveillance}
+{intro: READER}
+{fact: F-reader-log}
+{joke: deadpan}
+NARRATOR: One police surveillance log, from the twenty-third of January 1985, follows a man called Brian Reader to a cafe near Farringdon station. He hands over a bag, and receives an envelope. The log does not record whether anyone had the tea. Then he drives back to the house in Kent.
+~ 0.3
+
+= noye_house | noye_ext | WIDE | 4 | a large Kent house behind gates; a car pulling in; a man getting out
+@action: a car pulls up the gravel drive of a big house; its owner gets out
+@life: quiet: dogs behind the gate, bare trees moving; why: about the owner, a private house
+@mood: suspicious
+@feel: noye: smug; intends: business as usual
+@angle: [noye_gate] EyeLevel, Wide through the gates: the house, the drive, the bare trees
+@move: PushIn through the gate bars (the bars pass the lens: 2.5D)
+@cut "The police believed": [noye_mid] Medium: a man in a sheepskin coat gets out of a car, keys in hand
+@cut "gold into money": [noye_gate] the electric gate closing
+@cast: noye: by his car on the drive; dogs: a shadow behind the side gate
+@talk: NARRATOR (voice-over)
+@look: noye -> the front door
+@motion: noye: Walks (short, to the door); dogs: Still
+@sound: gravel; a dog's bark
+{why: the house under watch}
+{intro: NOYE}
+{fact: F-watched}
+NARRATOR: The house belonged to Kenneth Noye, a businessman. The police believed he was the man in the middle, turning the gold into money.
+~ 0.4
+
+# CHAPTER: The garden
+= garden_night | noye_garden | WIDE | 4 | the garden at night, empty; a security light clicks on over the lawn
+@action: an empty garden at night; a security light comes on
+@life: none; why: a serious beat; nobody is shown
+@mood: grim
+@angle: [garden_wide] EyeLevel, Wide: the dark lawn, the bare trees, the house lights beyond
+@move: PushIn very slowly
+@cut "two undercover officers": [garden_low] LowAngle across the frosty grass toward the bare trees
+@cut "One of them, Detective": [garden_light] the security light clicks on
+@cut "was stabbed there": [garden_wide] the empty lawn under the light, wind in the trees
+@cast: none (no figures: no re-enactment); dogs: OffFrame (heard barking behind the side gate)
+@talk: NARRATOR (voice-over)
+@state: garden: empty
+@sound: wind; a distant dog; the click of the light; the music drops out
+[music_stop]
+{serious}
+{fact: F-fordham}
+NARRATOR (grave, slow): On the night of the twenty-sixth of January 1985, two undercover officers were in the grounds of that house. One of them, Detective Constable John Fordham, was stabbed there, and died.
+~ 0.6
+
+= fordham | desk | INSERT | 3.5 | a framed photo-style portrait of DC Fordham (our art, respectful), a police cap beside it
+@action: a framed portrait on the desk, a police cap beside it
+@life: none; why: a respectful still
+@mood: sad
+@angle: [desk_frame] EyeLevel, CloseUp on the framed portrait, warm lamp light
+@move: PushIn very slowly
+@cut "Since": [memorial] EyeLevel, CloseUp: a memorial stone by a village road, fresh flowers
+@cut "not far from": [memorial_wide] EyeLevel, Wide: the stone by the village road, a car passing slowly
+@hold: a respectful pause, no cut
+@cast: none (a portrait prop, not animated)
+@talk: NARRATOR (voice-over)
+@sound: silence, then a single low note
+{serious}
+{fact: F-fordham-age}
+NARRATOR (quiet): He was forty-five, and left a widow. Since 1987, a memorial to him has stood in the village, not far from where he died.
+~ 1.0
+
+= noye_trial | bailey | MEDIUM | 4 | Dec 1985: Noye in the dock; NOT GUILTY of murder
+@action: Noye is tried for murder and acquitted
+@life: busy: a packed gallery, police officers in uniform along a bench; why: the trial is the subject
+@mood: serious
+@feel: noye: calm; intends: be believed
+@angle: [bailey_wide] EyeLevel, Wide: the court; Noye in the dock, screen right
+@move: PushIn on the jury box, screen left
+@cut "He told": [dock_cu] CloseUp on Noye in the dock, listening
+@cut "and in December": [jury_cu] Medium on the jury foreman standing, a card in hand
+@cut "not guilty": [bailey_wide] Wide: the court murmurs
+@cast: noye: in the dock; jury; judge; officers in the gallery
+@talk: NARRATOR (voice-over)
+@look: noye -> the jury; foreman -> the judge
+@motion: all: Still; noye: Still
+@sound: a murmur, then silence
+{serious}
+{fact: F-noye-acquit}
+NARRATOR: Kenneth Noye was charged with murder. He told the court he had acted in self-defence, and in December 1985 the jury found him not guilty.
+~ 0.4
+
+= bars_found | noye_ext | MEDIUM | 4 | police searching the house; gold bars laid out on a sheet
+@action: police search the house and lay gold bars out on a sheet
+@life: busy: officers carrying boxes, a dog handler, a photographer; why: the search is the subject
+@mood: surprised
+@angle: [noye_mid] EyeLevel, Medium: officers coming out of the house with boxes
+@move: PushIn on a sheet laid on the gravel
+@cut "something else": [bars_top] TopDown on a sheet: gold bars in a row, an officer's hand counting
+@cast: officers: four; photographer: flash going off; dogs: OffFrame (heard barking behind the side gate)
+@talk: NARRATOR (voice-over)
+@look: officers -> the sheet
+@motion: officers: Walks (short carries); photographer: Still
+@sound: camera flash pops
+{fact: F-bars-found}
+NARRATOR: But the search of his home turned up something else. Eleven gold bars.
+~ 0.3
+
+= noye_86 | bailey | MEDIUM | 4 | 1986: Noye, Reader, Chappell and Constantino convicted; Noye 14 years
+@action: four men in the dock are convicted of handling the gold
+@life: some: reporters; why: about the verdict
+@mood: serious
+@feel: noye: grim
+@angle: [bailey_wide] EyeLevel, Wide: four men in the dock
+@move: PushIn on the dock
+@cut "of conspiring to handle": [dock_cu] CloseUp on Noye, jaw set
+@cut "and of the tax": [desk_top] the VAT tag with its CONVICTED stamp
+@cut "Convicted with him": [dock_cu] Glide along the dock
+@cut "Garth Chappell": [dock_cu] CloseUp: Chappell
+@cut "and Matteo": [dock_cu] CloseUp: Constantino
+@cast: noye, reader, chappell, constantino: in the dock, left to right; judge
+@talk: NARRATOR (voice-over)
+@look: all -> the judge
+@motion: all: Still
+@sound: the court clock
+{intro: CONSTANTINO}
+{fact: F-noye-1986}
+{fact: F-vat-conviction}
+{fact: F-scadlynn}
+NARRATOR: In 1986, a jury convicted Kenneth Noye of conspiring to handle the Brink's-Mat gold, and of the tax fraud. He got fourteen years. Convicted with him: Brian Reader, Garth Chappell, and Matteo Constantino.
+~ 0.4
+
+= recipe_ticks | desk | INSERT | 3.5 | the recipe card: all three steps ticked, then a fourth line appears: 4 HIDE IT
+@action: the recipe card's three steps get ticks, then a fourth line writes itself
+@life: none; why: prop graphic
+@mood: mischievous
+@angle: [desk_top] TopDown on the recipe card
+@move: PushIn on the new fourth line
+@cut "which left millions": [desk_top] a pile of cash lands next to the card
+@cut "somewhere to hide": [desk_top] step 4 writes itself: HIDE IT
+@cast: none
+@talk: NARRATOR (voice-over)
+@state: recipe: 3 ticked; step 4 added
+@sound: three ticks; a pen
+[music heist-tension -24]
+{joke: callback}
+NARRATOR: So the gold had been melted, sold and banked. Which left millions of pounds in cash. And cash needs somewhere to hide.
+~ 0.4
+
+# CHAPTER: The money trail
+= wash | desk | INSERT | 5 | a launderette washing machine on the desk: banknotes go in dirty, come out clean
+@action: a toy washing machine on the desk washes a bundle of dirty banknotes; three dials: PLACE, LAYER, BLEND IN
+@life: none; why: an explainer graphic
+@mood: amused
+@angle: [desk_top] EyeLevel, Medium on a toy washing machine under the lamp
+@move: PushIn on the porthole as the notes tumble
+@cut "useless": [desk_wash] CloseUp: a dirty wad of notes with a big question mark over it
+@cut "So first you get": [desk_wash] the dial: PLACE
+@cut "into the system": [desk_wash] notes go into a bank-slot
+@cut "move it around": [desk_wash] the dial clicks to LAYER; the notes spin and split
+@cut "until the trail": [desk_wash] ExtremeCloseUp: a dotted trail tangles into a knot
+@cut "comes back": [desk_wash] the dial: BLEND IN; the door opens on clean, ironed notes
+@cut "a business": [desk_wash] the notes fold themselves into a property card
+@cut "someone asks": [desk_wash] a cut-out shop assistant raises an eyebrow at the notes
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a washing machine churn; a ding at the end
+{joke: absurd}
+NARRATOR: This is what money laundering means. Dirty money is useless, because the moment you spend a lot of it, someone asks where it came from. So first you get it into the system, a bank account somewhere. Then you move it around, between accounts and companies and countries, until the trail is hard to follow. And finally it comes back as something respectable. A business. A building.
+~ 0.4
+
+= recap | desk | INSERT | 4 | the desk so far: the empty stack outline, the recipe card ticked, the stamped bar; a little suitcase packs itself
+@action: the props of the story so far sit on the desk; a tiny suitcase packs itself with banknotes
+@life: none; why: a recap graphic
+@mood: mischievous
+@angle: [desk_top] TopDown: the dotted £26m outline, the ticked recipe card, the stamped bar, all in a row
+@move: Glide along them, left to right
+@cut "sold and banked": [desk_top] CloseUp: the ticked recipe card
+@cut "The robbers are in prison": [cell_door] two cell doors side by side
+@cut "and the handlers": [dock_cu] Glide along the 1986 dock
+@cut "but the money": [desk_top] a tiny suitcase opens
+@cut "on holiday": [desk_top] CloseUp: it snaps shut on a wad of notes and grows a tag: ZURICH
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a suitcase clasp snapping
+{joke: absurd}
+NARRATOR: Quick recap. The gold has been stolen, melted, sold and banked. The robbers are in prison, and the handlers are on their way there. But the money is still out there, and it's about to go on holiday.
+~ 0.3
+
+= suitcase | map | INSERT | 4 | the map again: a line of cash-bundle icons hops from London to Zurich
+@action: cash bundles hop across the map from London to Switzerland
+@life: none; why: the map device
+@mood: mischievous
+@angle: [map_europe] TopDown on a map of Europe; a pin in Zurich
+@move: Glide left to right following the bundles
+@cut "court later set it out": [desk_page] CloseUp: a typed judgment page, a highlighter
+@cut "A man called Gordon": [parry_cu] EyeLevel, Medium: a man with a suitcase at a bank's door
+@cut "cash and paid it into": [map_europe] PushIn on the Zurich pin; a tiny bank icon opens its door
+@cut "got hold of": [desk_top] TopDown: stacks of cash counted into the suitcase
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: little hops, a bank-door ding
+{intro: PARRY}
+{fact: F-burton}
+NARRATOR: Here, for once, we know some of the route, because a court later set it out. A man called Gordon Parry got hold of about two point seven million pounds in cash, and paid it into a bank account in Zurich.
+~ 0.3
+
+= burton | desk | INSERT | 4 | the BURTON card: a Swiss account card with a code name
+@action: a Swiss account card slides in; its name reads BURTON
+@life: none; why: prop graphic
+@mood: amused
+@angle: [desk_top] TopDown: a plain card slides into the lamp light
+@move: PushIn on the code name
+@cut "not the most": [desk_card] ExtremeCloseUp: the code name typing out letter by letter
+@cast: none
+@talk: NARRATOR (voice-over)
+@state: desk: BURTON card
+@sound: typewriter keys
+{fact: F-burton}
+{joke: deadpan}
+NARRATOR: The account had a code name. Burton. Not the most mysterious of code names, but it did the job.
+~ 0.3
+
+= relton | squad_int | MEDIUM | 4 | a solicitor in a pinstripe suit, briefcase on his knees, at the interview table
+@action: a smart solicitor sits at the interview table, the BURTON card in front of him
+@life: none; why: a closed room
+@mood: grim
+@feel: relton: worried; intends: limit the damage
+@angle: [int_ots] OverTheShoulder (of a detective): the solicitor across the table, the BURTON card between them
+@move: PushIn slowly
+@cut "a man whose whole job": [relton_cu] CloseUp: the solicitor adjusts his tie
+@cut "He later admitted": [relton_cu] a single nod, eyes on the card
+@cut "of the stolen gold": [desk_card] CloseUp: the code-name card on the table
+@cut "a London solicitor": [relton_ext] CloseUp: a smart office door with a blank brass plate
+@cut "what the law": [relton_cu] a law book on his knee, closed
+@cast: relton: seated, right, facing left; detective: left, back to us; smoke: OffFrame (a cigarette curling in the ashtray at the edge of frame)
+@talk: NARRATOR (voice-over)
+@look: relton -> the card; detective -> relton
+@body: relton: a single nod on "admitted"
+@motion: relton: Still; detective: Still
+@sound: the strip light buzz (callback to Black's interview)
+{intro: RELTON}
+{fact: F-relton-admit}
+{joke: understatement}
+NARRATOR: The man running the money was a London solicitor, Michael Relton. A man whose whole job was knowing exactly what the law allowed. He later admitted that the Burton money was the proceeds of the stolen gold.
+~ 0.3
+
+= wharf | wharf | WIDE | 4.5 | Cyclops Wharf, Docklands, 1986: a tired riverside site with cranes behind it
+@action: a run-down riverside wharf, cranes turning, gulls overhead
+@life: some: two builders with a wheelbarrow, gulls; why: about the property
+@mood: calm
+@angle: [wharf_wide] EyeLevel, Wide from the river: the wharf, the cranes of a changing Docklands behind
+@move: PushIn across the water
+@cut "In January": [wharf_sign] CloseUp on a weathered sign: CYCLOPS WHARF
+@cut "a piece of land": [wharf_aerial] HighAngle: the wharf from above, the river curving round
+@cut "million pounds": [desk_top] a property card slaps down: CYCLOPS WHARF
+@cut "called Cyclops": [wharf_sign] CloseUp: the sign, a gull landing on it
+@cast: builders: two, left; gulls
+@talk: NARRATOR (voice-over)
+@look: builders -> the wheelbarrow
+@motion: builders: Walks
+@sound: gulls; the river; a crane's horn
+{why: where the money went}
+{fact: F-cyclops}
+NARRATOR: From there, the money came back to London. In January 1986, it bought a piece of land in the Docklands called Cyclops Wharf, for two point seven million pounds.
+~ 0.3
+
+= flip | desk | INSERT | 4 | the property card flips: SOLD £4,250,000; the money made money
+@action: the property card flips over to SOLD and a bigger price
+@life: none; why: prop graphic
+@mood: amused
+@angle: [desk_top] TopDown on the property card
+@move: PushIn as it flips
+@cut "The stolen gold": [desk_top] the card flips: SOLD
+@cut "It was turning a profit": [desk_card] banknotes sprout from the card's edges
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a card flip; a till ching
+{fact: F-cyclops}
+{joke: irony}
+NARRATOR: Six months later, it was sold for four and a quarter million. The stolen gold hadn't just been hidden. It was turning a profit.
+~ 0.4
+
+= taskforce | squad_board | MEDIUM | 4 | the Flying Squad board is now a map of the world, strings going abroad
+@action: detectives pin foreign banks and companies onto a bigger board
+@life: busy: detectives on phones to abroad, clocks for different time zones; why: the task force is the subject
+@mood: determined
+@feel: detective: determined; intends: follow every pound
+@angle: [squad_wide] EyeLevel, Wide: the office, now with a world map pinned up and clocks labelled with cities
+@move: PushIn on the map
+@cut "The gold had been insured": [lloyds] EyeLevel, Wide: an underwriting room, a big bell, men in suits at wooden boxes
+@cut "so it was the insurers": [lloyds] CloseUp: an underwriter signs a very large cheque
+@cut "who wanted it back": [lloyds] he looks up from the cheque, eyes narrowing
+@cut "They went to court": [desk_top] a writ lands with a red ribbon
+@cut "they sued": [desk_top] eleven little name tags fan out
+@cut "and got their assets frozen": [desk_top] the code-name card and the property card frost over
+@cut "themselves": [court_steps] EyeLevel, Wide: lawyers with briefcases hurrying up court steps
+@cast: detectives: four; detective: at the map; smoke: OffFrame (a cigarette curling in the ashtray at the edge of frame)
+@talk: NARRATOR (voice-over)
+@look: detectives -> the phones, the map
+@motion: detectives: Still (phoning, pinning); detective: Still
+@sound: phones in several ring tones; an ice crackle on "frozen"
+{fact: F-taskforce}
+{fact: F-owner}
+{fact: F-freeze}
+NARRATOR: Scotland Yard set up a special team just to follow the money. The gold had been insured at Lloyd's, so it was the insurers who had paid out, and the insurers who wanted it back. They went to court themselves: in December 1986 they sued eleven people, and got their assets frozen.
+~ 0.3
+
+= lawcase | desk | INSERT | 4.5 | a law textbook on the desk, open at "Brink's-Mat v Elcombe"
+@action: a fat law textbook thumps down and falls open at a case name
+@life: none; why: prop graphic
+@mood: amused
+@angle: [desk_top] TopDown: the book falls open, the case name highlighted
+@move: PushIn on the case name
+@cut "ended up famous": [desk_top] a fat law book thumps down and falls open
+@cut "It became a leading": [desk_page] CloseUp: the case name, highlighted
+@cut "to freeze someone's money": [desk_top] a little wallet frosts over
+@cut "law students in": [lecture] HighAngle: a lecture hall of sleepy chibi students
+@cut "England still have": [lecture] CloseUp: a sticky note, IMPORTANT!!
+@cut "The robbers, in": [lecture] a student's notebook doodle of a masked robber
+@cut "contributed to": [lecture] the lecturer taps the board, the doodling student looks up
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a heavy book thump; pages riffling
+{fact: F-elcombe-law}
+{joke: irony}
+NARRATOR: That court fight, Brink's-Mat against Elcombe, ended up famous for a completely different reason. It became a leading case on the rules for asking a judge to freeze someone's money, and law students in England still have to learn it. The robbers, in their way, contributed to legal education.
+~ 0.4
+
+= launder_trials | bailey | MEDIUM | 4.5 | a parade of laundering trials, 1988 to 1992, the court calendar flipping
+@action: a series of laundering trials, the court clock spinning between them
+@life: some: reporters, the sketch artist; why: about the verdicts
+@mood: serious
+@angle: [bailey_wide] EyeLevel, Wide: the dock, a calendar on the wall flipping from 1988 to 1992
+@move: PushIn on the dock as the faces in it change
+@cut "expensive and full": [bailey_desk] towers of paper on the counsel's table, a clerk wobbling under a box
+@cut "Michael": [dock_cu] CloseUp on Relton in the dock
+@cut "Gordon": [dock_cu] CloseUp on Parry in the dock, a different year on the calendar
+@cut "Several others": [dock_cu] Glide along a fuller dock
+@cut "among them Kathleen": [dock_cu] CloseUp on Kathleen McAvoy
+@cast: relton, then parry: in the dock; judge
+@talk: NARRATOR (voice-over)
+@look: the accused -> the judge
+@motion: all: Still
+@sound: calendar pages flicking; the court clock
+{fact: F-laundering}
+{fact: F-kathleen}
+NARRATOR: The laundering trials went on for years. They were slow, expensive, and full of paperwork. Michael Relton got twelve years in 1988. Gordon Parry got ten, in 1992. Several others were convicted with them, among them Kathleen McAvoy, Micky McAvoy's wife.
+~ 0.3
+
+= abroad | map | INSERT | 4 | the map: some pins pull loose and roll off the edge of the map
+@action: a few pins pop out of the map and roll away abroad, off the edge
+@life: none; why: the map device
+@mood: sad
+@angle: [map_europe] TopDown: pins in Britain; a few pop out and roll right, off the map
+@move: PullOut to show the pins have gone
+@cut "An MP told Parliament": [commons_mp] an MP on his feet
+@cut "gone into hiding abroad": [map_europe] pins pop out of Britain and roll away off the map
+@cut "The team's work": [squad_wide] the task-force office, phones ringing
+@cut "Its methods for tracing": [desk_top] a magnifying glass follows a dotted money trail
+@cut "drug traffickers and": [map_world] TopDown: pins appear across the Atlantic
+@cut "helped seize": [desk_top] a seized stack of cash with a customs tag
+@cut "in the United States": [map_world] a pin in America flashes
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: pins popping; a slow roll
+{fact: F-abroad}
+{fact: F-drugs}
+NARRATOR: But not everyone was caught. An MP told Parliament in 1995 that some had simply gone into hiding abroad, and there was nothing police could do. The team's work wasn't wasted, though. Its methods for tracing money were later used against drug traffickers, and by 1989 had helped seize thirty-two and a half million pounds of drug money in the United States.
+~ 0.4
+
+# CHAPTER: What changed
+= costa | map | INSERT | 4 | the map slides south to Spain: a beach with sun loungers and pins in sunglasses
+@action: the map slides to the Spanish coast; little pins in sunglasses lounge on the beach
+@life: none; why: the map device
+@mood: amused
+@angle: [map_europe] TopDown: the map glides south to the Spanish coast
+@move: Glide south, then PushIn on a pin wearing sunglasses on a tiny sun lounger
+@cut "on the Spanish coast": [map_europe] Glide south to the Spanish coast
+@cut "the Costa": [map_europe] PushIn: a pin wearing sunglasses on a tiny sun lounger
+@cut "sea views and": [costa_beach] EyeLevel, Wide: a beach, chibi sunbathers, a newspaper over one face
+@cut "being sent home": [costa_beach] a little boat sails away, nobody on it
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a seagull; a cocktail-glass clink
+{fact: F-costa}
+{joke: absurd}
+NARRATOR: In those years, so many British fugitives had settled on the Spanish coast that the papers gave it a nickname. The Costa del Crime. Sunshine, sea views, and, for a while, very little chance of being sent home.
+~ 0.4
+
+= security | unit7_ext | WIDE | 4 | Unit 7 in a later year: new cameras, double gates, a guard with a clipboard checking IDs
+@action: the warehouse after the robbery: new fences, cameras, ID checks
+@life: some: a guard checking a driver's ID, a camera panning; why: about what changed
+@mood: serious
+@angle: [estate_wide] EyeLevel, Wide: the same frame as the opening, now with a double fence and cameras
+@move: PushIn slowly
+@cut "how weak the security": [estate_fence] CloseUp: a new double fence and a camera on a pole
+@cut "around the world": [map_world] TopDown: little padlock icons appear on airports one after another
+@cut "cargo like this": [heathrow_high] HighAngle: an armoured van with an escort car
+@cast: guard: at the gate; driver: in a van; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@look: guard -> the driver's ID
+@motion: guard: Still; camera on the wall: pans; driver: Still
+@sound: a gate buzzer; a camera whirr
+{why: what the robbery changed}
+{fact: F-airport-review}
+NARRATOR: Brink's-Mat changed a few things. The robbery showed how weak the security around Heathrow's valuables had been, and airports around the world reviewed how they guarded cargo like this.
+~ 0.3
+
+= law | desk | INSERT | 4.5 | an Act of Parliament on the desk, a red ribbon, "1988"; a net drops over a pile of cash
+@action: a printed Act lands on the desk; a net drops over a stack of banknotes
+@life: none; why: prop graphic
+@mood: determined
+@angle: [desk_top] TopDown: a printed Act with a red ribbon lands beside the cash
+@move: PushIn on the title
+@cut "powers to confiscate": [desk_top] a mitten hand in a judge's cuff takes a bundle of cash
+@cut "built mainly for drug": [desk_top] the hand reaches only for a bag labelled DRUGS
+@cut "Act of": [desk_top] a printed Act with a red ribbon lands
+@cut "to the profits of other": [desk_top] a net drops over the cash
+@cut "money laundering offences": [desk_top] the net spreads over the property card and the code-name card
+@cut "had shown exactly": [desk_top] the dotted £26m outline under the net
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a paper thump; a net swish
+{fact: F-cja1988}
+NARRATOR: And the law caught up. Until then, British courts' powers to confiscate criminals' profits had been built mainly for drug cases. The Criminal Justice Act of 1988 widened them to the profits of other serious crimes, and new money-laundering offences followed. Brink's-Mat had shown exactly why that mattered.
+~ 0.3
+
+= docklands | wharf | WIDE | 4 | the Docklands then and now: the tired wharf dissolves into glass towers
+@action: the run-down wharf dissolves into a modern skyline of glass towers
+@life: busy: office workers, a river bus, joggers; why: the place is the subject
+@mood: thoughtful
+@angle: [wharf_wide] EyeLevel, Wide from the river, the same frame as before
+@move: PushIn slowly as the 1986 wharf dissolves into today's towers
+@cut "into land": [wharf_aerial] HighAngle over the 1986 wharf
+@cut "of London": [wharf_wide] the wharf dissolves into today's glass towers
+@cut "was, in hindsight": [wharf_wide] PushIn on the towers' glass
+@cut "a very good investment": [desk_top] the property card's price ticks up and up
+@cut "of the whole story": [wharf_wide] a gull steals a chip from an office worker
+@cast: workers: crowds on the riverside; river bus; gulls: OffFrame (heard over the river)
+@talk: NARRATOR (voice-over)
+@motion: workers: Walks; river bus: sails
+@sound: the river; an office-city hum
+{fact: F-cyclops}
+{fact: F-docklands}
+{joke: deadpan}
+NARRATOR: As for the Docklands, where some of the gold money was turned into land, it became one of the most expensive pieces of London. Whatever was bought there in 1986 was, in hindsight, a very good investment. Which may be the most annoying part of the whole story.
+~ 0.4
+
+# CHAPTER: Never found
+= garden_myth | map | INSERT | 4.5 | police digging up gardens on the map; a dotted line instead running to Hatton Garden
+@action: little police figures dig holes in gardens across the map; a dotted line runs to London's jewellery quarter instead
+@life: none; why: the map device
+@mood: amused
+@angle: [map_top] TopDown on the southern England map: tiny spade icons dig holes in gardens
+@move: Glide to London
+@cut "buried somewhere": [patio] EyeLevel, Medium: a chibi in the dark prising up patio slabs
+@cut "Police did dig": [map_top] little police spades dig holes across the map
+@cut "but two dealers": [interview_92] the cassette recorder, its wheels turning
+@cut "had a different story": [interview_92] ExtremeCloseUp: the record light
+@cut "They said most": [map_top] PushIn on London: a pin marked HATTON GARDEN
+@cut "melted down": [hatton_street] EyeLevel, Wide: a street of jewellers' windows, gold glinting
+@cut "waiting for": [patio] rain begins to fall on the half-lifted slabs
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: spades digging; a jewel "ting"
+{fact: F-hatton}
+{joke: absurd}
+NARRATOR: For years, the popular idea was that the missing gold was buried somewhere, under a patio, waiting for a rainy day. Police did dig up gardens. But two dealers interviewed by researchers in 1992 had a different story. They said most of it went through Hatton Garden, London's jewellery quarter, melted down and passed on through the trade.
+~ 0.3
+
+= ledger | desk | INSERT | 4.5 | the ledger: RECOVERED vs NEVER FOUND, the second figure blurred as a range
+@action: an accounts ledger opens; one column fills, the other stays fuzzy
+@life: none; why: prop graphic
+@mood: thoughtful
+@angle: [desk_top] TopDown: a ledger opens beside the dotted outline of the £26m stack
+@move: PushIn on the NEVER FOUND column
+@cut "You melt it": [desk_top] CloseUp: the recipe card's ticks
+@cut "cash, and you hide": [desk_ledger] the ledger's columns
+@cast: none
+@talk: NARRATOR (voice-over)
+@state: desk: the ledger and the empty stack outline
+@sound: pages turning; a pencil scribbling and erasing
+{fact: F-missing}
+{answer: sell_gold}
+NARRATOR: So that's how you sell three tonnes of stolen gold. You melt it, you sell it a bit at a time, you bank the cash, and you hide it in companies and property.
+~ 0.3
+
+= receipt | desk | INSERT | 4 | the ledger's NEVER FOUND column scribbles and erases; a blank receipt floats down
+@action: a pencil writes and erases figures in the NEVER FOUND column; an empty receipt drifts onto the page
+@life: none; why: prop graphic
+@mood: amused
+@angle: [desk_ledger] CloseUp on the NEVER FOUND column
+@move: PushIn slowly
+@cut "a large part": [desk_ledger] the NEVER FOUND column
+@cut "how much vary": [desk_ledger] the pencil writes, erases, writes
+@cut "to around half": [desk_top] half of the dotted outline greys out
+@cut "Nobody kept": [desk_ledger] a blank receipt drifts down onto the column
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: pencil scratching, rubbing out; paper fluttering
+{fact: F-missing}
+{joke: deadpan}
+NARRATOR: Some of the money was clawed back through the courts. But a large part of it was never found. Estimates of how much vary, from more than ten million pounds' worth to around half of the whole haul. Nobody kept a receipt.
+~ 0.3
+
+= robbers_out | squad_board | CLOSEUP | 4 | the old 1983 board, dusty: ROBINSON and McAVOY photos, a RELEASED label
+@action: the old case board, dusty, gets two RELEASED labels
+@life: none; why: a close on the board
+@mood: thoughtful
+@angle: [board_cu] CloseUp on the faded board, cobwebs on the string
+@move: PushIn slowly
+@cut "were released": [prison_gate] EyeLevel, Wide: a prison gate opening on a grey morning, a silhouette walking out
+@cut "died": [board_cu] a card on the board gets a thin black border
+@cut "As far as the public": [board_cu] the faded board, cobwebs on the string
+@cut "ever told anyone": [board_cu] a hand pins a card with a big question mark
+@cast: none; smoke: OffFrame (a cigarette curling in the ashtray at the edge of frame)
+@talk: NARRATOR (voice-over)
+@sound: a pin; dust
+{fact: F-robbers-later}
+NARRATOR: Robinson and McAvoy served their sentences and were released. McAvoy died in 2023. As far as the public record goes, neither of them ever told anyone where the gold went.
+~ 0.3
+
+= noye_later | bailey | MEDIUM | 4.5 | 2000: Noye in the dock again, the calendar reading 2000
+@action: years later, Noye is in the dock again, for a different case
+@life: busy: a full gallery, reporters; why: the trial is the subject
+@mood: grim
+@feel: noye: grim
+@angle: [bailey_wide] EyeLevel, Wide: the court, the wall calendar flipping to 2000
+@move: PushIn on the dock
+@cut "Two years later": [m25] EyeLevel, Wide: a motorway slip road at dusk, traffic streaming (no figures)
+@cut "was stabbed to death": [m25] CloseUp: flowers tied to a roadside railing
+@cut "attack by": [m25] blue lights reflected in a wet crash barrier
+@cut "was convicted of his murder": [dock_cu] CloseUp on Noye, older, grey at the temples
+@cut "given a life sentence": [judge_low] LowAngle on the judge
+@cut "he was released": [prison_gate] EyeLevel, Wide: a prison gate opening on a grey morning
+@cast: noye: in the dock; judge; jury
+@talk: NARRATOR (voice-over)
+@look: noye -> the jury
+@motion: all: Still; noye: Still
+@sound: calendar pages flicking; then silence
+{serious}
+{fact: F-noye-later}
+NARRATOR (grave): As for Kenneth Noye, he was released from prison in 1994. Two years later, a young man named Stephen Cameron was stabbed to death in a road-rage attack by the M25. In 2000, Noye was convicted of his murder, and given a life sentence.
+~ 0.5
+
+= reader_later | bailey | MEDIUM | 4.5 | 2016: an old man in the dock, a walking stick; the calendar flips to 2016
+@action: decades later, a white-haired Brian Reader in the dock
+@life: busy: a packed gallery, reporters; why: the trial is the subject
+@mood: amused (AgainstTheMood: a pensioner in the dock for a vault burglary)
+@feel: reader: tired; intends: sit it out
+@angle: [bailey_wide] EyeLevel, Wide: the calendar flipping to 2016, an old man in the dock
+@move: PushIn on the dock
+@cut "Thirty years later": [bailey_wide] the wall calendar flips to 2016
+@cut "he was": [dock_cu] CloseUp: Reader, white-haired, a walking frame by the rail
+@cut "safe deposit burglary": [hatton_vault] a neat hole drilled through a vault wall, dust settling
+@cut "never really retire": [dock_cu] Reader stifles a yawn
+@cut "you may remember": [map_top] the HATTON GARDEN pin from before, glinting
+@cut "those dealers said": [interview_92] the cassette recorder again, wheels turning
+@cast: reader: in the dock, older; judge; gallery
+@talk: NARRATOR (voice-over)
+@look: reader -> the judge
+@motion: all: Still; reader: Still
+@sound: calendar pages flicking
+{fact: F-reader-2016}
+{joke: callback}
+NARRATOR: And Brian Reader, the man from the cafe surveillance log? Thirty years later, at seventy-seven, he was jailed for his part in the 2015 Hatton Garden safe deposit burglary. Some people never really retire. Hatton Garden, you may remember, is where those dealers said the Brink's-Mat gold had gone.
+~ 0.4
+
+= curse | desk | INSERT | 4 | newspapers again: THE CURSE OF BRINK'S-MAT, slowly fading
+@action: a newspaper with a "curse" headline fades in and out
+@life: none; why: prop graphic, labelled as press
+@mood: suspicious
+@angle: [desk_top] TopDown: a newspaper with the headline in our invented type
+@move: PushIn slowly, then the page fades
+@cut "violent ends": [desk_top] CloseUp: the headline type
+@cut "it the curse": [desk_top] the headline in big letters
+@cut "a duller explanation": [squad_wide] a detective shrugs and folds the paper
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a low wind
+{fact: F-curse}
+{joke: deadpan}
+NARRATOR: Over the years, several men linked to the case met violent ends, and the papers started calling it the curse of Brink's-Mat. The police had a duller explanation: people fall out over money.
+~ 0.4
+
+= jewellery | bank | MEDIUM | 4 | the high-street again, but a jeweller's window: a ring catching the light
+@action: a gold ring in a shop window glints; a shopper admires it
+@life: some: shoppers passing, a couple at the window; why: an everyday street
+@mood: amused
+@angle: [ring_window] EyeLevel, Medium: a jeweller's window, a couple pointing at a ring
+@move: PushIn on the ring
+@cut "that if you own": [ring_cu] CloseUp: the ring in its box
+@cut "a little of it might": [ring_cu] ExtremeCloseUp: the ring glints, a tiny bar stamp reflected for one frame
+@cut "can prove it": [ring_window] the couple shrug at each other
+@cut "disprove it": [ring_window] the shop's window lights click off
+@cast: couple: at the window, facing it; queue: OffFrame (the street outside, not in this shot)
+@talk: NARRATOR (voice-over)
+@look: couple -> the ring
+@motion: couple: Still (pointing)
+@sound: street noise; a glint "ting"
+{fact: F-jewellery}
+{joke: callback}
+NARRATOR: People like to say that much of the gold ended up in jewellery. That if you own gold made in Britain after 1983, a little of it might be from Heathrow. Nobody can prove it. Nobody can disprove it, either.
+~ 0.4
+
+= dawn | unit7_ext | WIDE | 4 | Unit 7 at dawn again; a plane passes; the yard is empty
+@action: the warehouse at dawn, as in the beginning; a plane passes over
+@life: quiet: the fox again, trotting the other way; why: a callback, the place is empty
+@mood: calm
+@angle: [estate_wide] EyeLevel, Wide: the warehouse in the dawn light, the same frame as the opening
+@move: PullOut slowly
+@cut "It sent people": [cell_door] a cell door, closed
+@cut "and ended up in law": [desk_top] the law textbook, open
+@cut "And more than": [estate_wide] Unit 7 at dawn, the opening frame
+@cut "still out there": [estate_low] WormsEye from the puddle: a plane crosses the reflected sky
+@cast: fox: trotting right to left; planes: OffFrame (heard overhead, not seen (indoors or close))
+@talk: NARRATOR (voice-over)
+@motion: fox: Walks
+@sound: a jet roar fading
+[music heist-theme -20]
+{joke: callback}
+NARRATOR: They came for cash, and found three tonnes of gold. It sent people to prison, sank careers, changed the law, and ended up in law textbooks. And more than forty years on, a good part of it is still out there. Somewhere.
+~ 0.6
+
+# CHAPTER: End card
+= endcard | desk | INSERT | 4 | the next case file slides in: KNIGHTSBRIDGE 1987
+@action: a new case file slides onto the desk
+@life: none; why: end card
+@mood: mischievous
+@angle: [desk_top] TopDown: a case file stamped KNIGHTSBRIDGE, 1987
+@move: PushIn on the file
+@cut "a robber who simply": [desk_file] CloseUp: the file opens a crack on a safe-deposit key
+@hold: the end card holds for the subscribe area
+@cast: none
+@talk: NARRATOR (voice-over)
+@sound: a file slide; a lock clicking
+{fact: F-knightsbridge-tease}
+NARRATOR: Next time: a London safe-deposit vault, and a robber who simply walked in as a customer.
+~ 3.0

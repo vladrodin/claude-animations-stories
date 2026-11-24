@@ -1,0 +1,137 @@
+{
+ "kb_front": {
+  "batch": "1",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/kb_front.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: a quiet Sunday afternoon in July 1987 in Knightsbridge, London. Straight-on, eye-level view across the pavement of a smart Victorian red-brick terrace: the shopfront in the centre is a small, smart safe deposit centre with dark navy panelling, a wide blank fascia board (no lettering), two display windows and a glass front door in the middle; a boutique on the left and a gallery on the right with blank fascias; sash windows above, a Victorian lamp post on the right, black railings, a clean grey pavement in the bottom third (EMPTY), the edge of the road at the very bottom. Soft warm summer light."
+ },
+ "kb_across": {
+  "batch": "1",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/kb_across.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: the view from the safe deposit centre's doorway across the road to the famous grand terracotta department store opposite (ornate terracotta facade, rows of arched warm-lit display windows with mannequins, green awnings, gold trim), on a quiet Sunday in July 1987. On the far left the dark edge of the centre's own door frame in the foreground. A wide grey road across the middle, the far pavement EMPTY, a lamp post on the right. No text on the store."
+ },
+ "kb_lobby": {
+  "batch": "1",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/kb_lobby.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: the small reception lobby of a private safe deposit centre in London, 1987, at night-lit interior. Straight-on, eye-level, wide like a theatre stage. LEFT: the glass street door. CENTRE: a wooden guard desk with three small CCTV monitors on it (screens of grey static), a wall clock above it under a ceiling lamp, a blank brass plaque on the wall. Right of the desk: a plain wooden staff door. RIGHT: a dark stairwell going DOWN to the vault with a brass handrail. A pot plant by the door. Dark teal walls with a brass dado rail, a deep red carpet in the bottom third (EMPTY)."
+ },
+ "kb_door_in": {
+  "batch": "1",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/kb_door_in.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: the inside of the safe deposit centre's glass front door, seen from inside the lobby, eye-level, close: a tall glass door in a brass frame filling the middle of the frame, a heavy brass lock and handle on the right side of the door, intact; through the glass the bright street and the terracotta store across the road in soft focus. Dark teal lobby wall around it, red carpet edge at the bottom."
+ },
+ "kb_vault": {
+  "batch": "1",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/kb_vault.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: inside a modern underground safe deposit vault in London, 1987: a long central aisle in one-point perspective, both side walls lined floor to ceiling with hundreds of small numbered-looking (but no readable numbers) brushed-steel box doors, each with two keyholes; a back wall of more box doors; cold fluorescent strip lights on the ceiling; a polished grey tiled floor, EMPTY. Cool steel-blue light with a few warm reflections."
+ },
+ "kb_vault_wall": {
+  "batch": "1",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/kb_vault_wall.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: inside the same safe deposit vault, a straight-on view of one wall: a grid of hundreds of small brushed-steel box doors, each with two keyholes and a blank label slot, floor to ceiling across the whole frame, a grey tiled floor strip at the bottom (EMPTY), a strip light glow from above."
+ },
+ "office": {
+  "batch": "2",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/office.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: a small cramped office behind the safe deposit centre in 1987: straight-on, eye-level; a window with a half-closed venetian blind on the left, a framed certificate (blank), a wall clock and a wall calendar (blank pages) on a dark green wall, a grey filing cabinet with a kettle on top on the right, a wooden desk in the centre with piles of envelopes and papers, a calculator and a telephone; an empty office chair behind the desk; worn brown carpet in the bottom third (EMPTY). Desk-lamp warm light."
+ },
+ "ascoli": {
+  "batch": "2",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/ascoli.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: the main square of a small Italian hill town in the Marche (Ascoli Piceno style), a sunny morning: warm ochre and terracotta houses with green shutters, washing lines, a stone bell tower with a clock on the right, an arched doorway, cafe tables and chairs, old stone paving in the bottom third (EMPTY), blue sky with swallows (tiny dark birds are allowed)."
+ },
+ "road": {
+  "batch": "2",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/road.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: a quiet residential street in north London at night in the 1980s, light rain: a row of Victorian terraced houses with a few warm lit windows, front walls and hedges, a street lamp on the left throwing an orange pool, wet road surface with reflections in the bottom third (EMPTY), a low garden wall on the right."
+ },
+ "hotel": {
+  "batch": "2",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/hotel.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: the white stucco front of a grand Victorian hotel in Bayswater, London, 1987, daytime: tall white facade with rows of sash windows, a columned porch entrance in the centre, black railings, two plane trees left and right, pavement and road in the bottom third (EMPTY). Soft overcast light."
+ },
+ "italy_street": {
+  "batch": "3",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/italy_street.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: a quiet side street in a small Italian town in the 1990s, warm afternoon: an ochre plastered wall with green-shuttered windows, a small office doorway with a wooden door and a blank brass nameplate, a shop window with stacks of books inside, a flower pot, stone pavement in the bottom third (EMPTY)."
+ },
+ "prison_room": {
+  "batch": "3",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/prison_room.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: a bare, high-ceilinged room inside an old London prison in 1988, set up as a temporary courtroom: painted pale brick walls, a high barred window letting in a beam of light, a long plain wooden judges' table on the left, a heavy steel door on the right, a stand with a small flag holder, a grey floor in the bottom third (EMPTY). Cool institutional light with a warm beam."
+ },
+ "party_door": {
+  "batch": "3",
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "layout/party_door.jpg"
+  ],
+  "prompt": "Background art for a 2D animated money-documentary YouTube video: modern FLAT VECTOR cartoon illustration like an Adobe Illustrator / Kurzgesagt-meets-South-Park explainer background: every object built from simple geometric flat-colour shapes with clean dark outlines, only one flat shadow tone per object, smooth vector gradients for light only, NO texture, NO grime, NO painterly or photographic detail, NO realistic rendering. Simplified and slightly cartoonish proportions, but still plenty of objects and props so the room feels lived-in. Saturated but moody colours. Cinematic lighting: warm lamp light pools and glows against cool dark navy-teal shadows, a few strong light sources. Absolutely NO people, NO characters, NO animals, NO vehicles anywhere. NO text, NO letters, NO numbers, NO logos, NO signs with writing. LAYOUT: the reference image is a rough code-drawn layout of this exact shot. Keep its camera, framing and composition EXACTLY: the same horizon, the same floor line, the same positions and sizes of the doors, windows, desk, stairs and walls, so characters drawn later stand in the same places. Repaint it as a rich, detailed flat vector illustration in the style described. Remove every person, animal, vehicle, letter and number that the reference shows; leave those areas as clean, empty background. SCENE: the entrance of a glamorous London nightclub in 1986 at night: a lit doorway with a warm glowing interior, white columns, potted bay trees, a little red carpet, a wet pavement and kerb in the bottom third (EMPTY), dark brick facade with lit windows above, a street lamp on the left."
+ },
+ "th_a": {
+  "batch": 9,
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "img/kb_door_in.jpg"
+  ],
+  "prompt": "YouTube THUMBNAIL art, 16:9, for a documentary channel about heists, in the SAME flat vector cartoon style, colours and lighting as the reference image: simple geometric flat-colour shapes, clean dark outlines, one flat shadow tone per object, smooth vector glow gradients for light only, no texture, no painterly detail. Character style: a chibi cartoon man with a BIG round head (about half his height), dot eyes, simple small body, simple mitten hands, thick dark outline, not a real person's likeness. Very high contrast, bold and readable at a small size, ONE clear focal point. Leave the TOP THIRD of the image as plain dark background with nothing important in it (big title text will be added there later). NO text, NO letters, NO numbers, NO logos anywhere. SCENE: close-up of the inside of a safe deposit centre's glass front door at dusk: a plain sheet of white paper taped to the glass with masking tape (completely blank, no writing), lit like a spotlight; behind and below it, through a doorway to the vault, a wall of small steel box doors burst open with GOLD light, jewels and banknotes spilling out, and the dark silhouette of a raised sledgehammer mid-swing. The blank taped paper and the gold blast are the brightest things against cold navy darkness."
+ },
+ "th_b": {
+  "batch": 9,
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "img/kb_vault_wall.jpg"
+  ],
+  "prompt": "YouTube THUMBNAIL art, 16:9, for a documentary channel about heists, in the SAME flat vector cartoon style, colours and lighting as the reference image: simple geometric flat-colour shapes, clean dark outlines, one flat shadow tone per object, smooth vector glow gradients for light only, no texture, no painterly detail. Character style: a chibi cartoon man with a BIG round head (about half his height), dot eyes, simple small body, simple mitten hands, thick dark outline, not a real person's likeness. Very high contrast, bold and readable at a small size, ONE clear focal point. Leave the TOP THIRD of the image as plain dark background with nothing important in it (big title text will be added there later). NO text, NO letters, NO numbers, NO logos anywhere. SCENE: inside a safe deposit vault, a whole wall of small steel box doors hanging open and smashed, gold bars, necklaces and bundles of banknotes spilling out in a brilliant warm glow. In the foreground centre a smiling chibi customer in a light cream suit and dark tie, slicked dark hair, holding up one tiny brass box key between two mitten fingers with a sly grin. On the nearest box door beside him, a single glowing white fingerprint. Cold navy-teal vault, warm gold light on his face."
+ }
+}

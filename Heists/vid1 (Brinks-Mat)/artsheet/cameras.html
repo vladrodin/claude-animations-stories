@@ -1,0 +1,92 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Hand;src:url(../../../../toolkit/fonts/ComicNeue-Bold.ttf)}@font-face{font-family:Anton;src:url(../../../../toolkit/fonts/Anton-Regular.ttf)}html,body{margin:0;background:#000}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../kit/flat.js"></script>
+<script>
+// ART SHEET v3 (15 Nov): our own take after looking at Crayon Capital, NOT a copy of it.
+// Ours: shading comes from the scene's lamp (cool navy shadow + warm rim), gold glints, evidence-card inserts, navy chapter cards with a gold number.
+const GUARD = { col: '#22305a', badge: '#c9a24a', tie: '#141a2c', hair: 'cap' }, BLACK = { col: '#22305a', badge: '#c9a24a', tie: '#141a2c', hair: 'short', hairCol: '#2a1d14', eyes: 'worry' };
+const IMG = {}; for (const n of ['gr_wide_flat', 'gr_low', 'gr_high']) { IMG[n] = new Image(); IMG[n].src = `../art/img/${n}.jpg`; }
+window.ready = Promise.all([...Object.values(IMG).map(im => new Promise(r => { im.complete ? r() : im.onload = r; })), document.fonts.load('bold 30px Hand'), document.fonts.load('60px Anton')]);
+function plBg(name, z = 1, px = 640, py = 360, blur = 0) { X.save(); if (blur) X.filter = `blur(${blur}px)`; X.translate(640, 360); X.scale(z, z); X.translate(-px, -py); X.drawImage(IMG[name], -20, -11, W + 40, H + 23); X.restore(); }
+const dim = o => { X.save(); X.filter = 'brightness(0.86) saturate(0.9)'; o(); X.restore(); };
+function label(x, y, text, size = 22, col = '#9fb0c8') { bigText(x, y, text, size, col, 'left'); }
+function head1(x, y, s, o, ang) { X.save(); X.translate(x, y); X.scale(s, s); head(Object.assign({ hair: 'short', hairCol: '#2a1d14' }, o), 0, o.f ?? 1); if (ang != null) headLight(0, 58, ang); X.restore(); }
+function frame(x, y, w, title, fn) {
+  const s = w / 1280, h = 720 * s; label(x, y - 16, title, 22, '#e9dcb8');
+  X.save(); X.translate(x, y); X.beginPath(); X.rect(0, 0, w, h); X.clip(); X.scale(s, s); X.fillStyle = '#0b0f18'; X.fillRect(0, 0, 1280, 720); fn(); vignette(0.45); X.restore();
+  X.lineWidth = 3; X.strokeStyle = '#3a4560'; X.strokeRect(x, y, w, h);
+}
+
+// CAMERA SHEET (15 Nov): the shot library for the episode, each with its move. Same kit, same plates.
+function mark(type) {   // the camera move, drawn in gold over the frame
+  X.save(); X.strokeStyle = 'rgba(242,193,78,.9)'; X.fillStyle = 'rgba(242,193,78,.9)'; X.lineWidth = 6; X.setLineDash([18, 12]);
+  const arrow = (x1, y1, x2, y2) => { X.beginPath(); X.moveTo(x1, y1); X.lineTo(x2, y2); X.stroke(); const a = Math.atan2(y2 - y1, x2 - x1); X.setLineDash([]);
+    X.beginPath(); X.moveTo(x2, y2); X.lineTo(x2 - 30 * Math.cos(a - 0.45), y2 - 30 * Math.sin(a - 0.45)); X.lineTo(x2 - 30 * Math.cos(a + 0.45), y2 - 30 * Math.sin(a + 0.45)); X.closePath(); X.fill(); X.setLineDash([18, 12]); };
+  if (type === 'push' || type === 'pull') { X.strokeRect(150, 90, 980, 540); const k = type === 'push' ? 1 : -1; for (const [x, y, dx, dy] of [[150, 90, 1, 1], [1130, 90, -1, 1], [150, 630, 1, -1], [1130, 630, -1, -1]]) arrow(x + (k < 0 ? dx * 90 : 0), y + (k < 0 ? dy * 60 : 0), x + (k > 0 ? dx * 90 : 0), y + (k > 0 ? dy * 60 : 0)); }
+  if (type === 'track') arrow(300, 680, 980, 680);
+  if (type === 'tilt') arrow(1200, 120, 1200, 600);
+  if (type === 'whip') { X.setLineDash([]); for (let i = 0; i < 6; i++) { X.globalAlpha = 0.5; X.beginPath(); X.moveTo(80, 120 + i * 95); X.lineTo(420 - i * 20, 120 + i * 95); X.stroke(); } X.globalAlpha = 1; arrow(430, 360, 560, 360); }
+  if (type === 'hand') { X.setLineDash([]); X.beginPath(); for (let i = 0; i <= 60; i++) X.lineTo(1000 + i * 4, 660 + Math.sin(i * 0.9) * 12 + Math.sin(i * 2.3) * 5); X.stroke(); }
+  X.restore();
+}
+function frame2(x, y, w, n, title, move, fn, tilt = 0) {
+  const s = w / 1280, h = 720 * s; bigText(x, y - 34, n, 22, '#f2c14e', 'left', 'Anton'); label(x + 28, y - 34, title, 21, '#e9dcb8'); label(x, y - 11, move, 17, '#8fa0ba');
+  X.save(); X.translate(x, y); X.beginPath(); X.rect(0, 0, w, h); X.clip(); X.scale(s, s); X.fillStyle = '#0b0f18'; X.fillRect(0, 0, 1280, 720);
+  X.save(); if (tilt) { X.translate(640, 360); X.rotate(tilt); X.scale(1.18, 1.18); X.translate(-640, -360); } fn(); X.restore(); vignette(0.45); X.restore();
+  X.lineWidth = 3; X.strokeStyle = '#3a4560'; X.strokeRect(x, y, w, h);
+}
+function exterior(t, van1 = true) {
+  nightSky('#0b1222', '#1d2840', 30); skyline(470, '#121a2b', 3, 0.3);
+  X.fillStyle = '#151b26'; X.fillRect(0, 600, 1280, 120);
+  rr(260, 300, 760, 310, 2); fs('#3a4252'); poly([[240, 300], [640, 230], [1040, 300]]); fs('#2e3542');
+  for (let i = 0; i < 3; i++) { rr(320 + i * 230, 420, 170, 190, 2); fs('#4c5466'); for (let k = 1; k < 8; k++) line(322 + i * 230, 420 + k * 24, 488 + i * 230, 420 + k * 24, 2, 'rgba(0,0,0,.35)'); }
+  rr(560, 330, 160, 50, 4); fs('#d8d2c0'); bigText(640, 356, 'UNIT 7', 30, '#222');
+  stripLight(640, 395, 120, t); fence(612); streetLamp(1160, 650, t);
+  if (van1) van(470, 690, 0.95, 1, { lights: 1 }); rain(t, 120, 0.3);
+}
+function sheet(t = 1.3) {
+  X.fillStyle = '#121826'; X.fillRect(0, 0, 1920, 1080);
+  bigText(40, 44, "BRINK'S-MAT  ·  CAMERA SHEET", 40, '#f2c14e', 'left', 'Anton');
+  label(560, 46, 'the shots we cut between, and how each one moves (gold = the camera move)', 22, '#9fb0c8');
+  const fw = 420, gx = 75, gy = 124, cx = fw + 30, ry = 236 + 80, L = -2.3;
+  const F = [
+    ['1', 'establishing, outside', 'slow push in · opens every new place', 'push', () => exterior(t)],
+    ['2', 'wide stage', 'track with the walker · the default', 'track', () => { dim(() => plBg('gr_wide_flat'));
+        [[330, 0], [470, 1]].forEach(([x, b], i) => { shadowAt(x, 642, 100); dim(() => person(Object.assign({ x, y: 640, s: 0.85, t: t + i, light: L, face: 1 }, b ? BLACK : GUARD))); });
+        shadowAt(860, 652, 110); dim(() => robber({ x: 860, y: 650, s: 0.9, t, walk: 1, light: L, face: -1, col: '#2c3f63' })); }],
+    ['3', 'medium, two-shot', 'still · for two people together', 'still', () => { dim(() => plBg('gr_wide_flat', 1.7, 640, 330, 1.5));
+        dim(() => person(Object.assign({ x: 450, y: 800, s: 2.6, t, light: L, face: 1, eyes: 'dot' }, GUARD))); dim(() => person(Object.assign({ x: 840, y: 800, s: 2.6, t: t + 1, light: L, face: -1, mouth: 'smile' }, BLACK))); }],
+    ['4', 'close-up', 'slow push in · a face reacting', 'push', () => { dim(() => plBg('gr_wide_flat', 2.4, 300, 220, 5));
+        dim(() => person(Object.assign({ x: 640, y: 1010, s: 3.3, t, light: -2.8, face: -1, eyes: 'worry', mouth: 'frown' }, BLACK))); glow(140, 200, 400, 'rgba(90,220,200,A)', 0.18); }],
+    ['5', 'extreme close-up', 'hold, then cut hard · tension beats', 'still', () => { X.fillStyle = '#10141c'; X.fillRect(0, 0, 1280, 720);
+        robber({ x: 640, y: 1640, s: 6.2, t: 0.5, light: -2.2, face: 1, look: -2, col: '#2c3f63' }); }],
+    ['6', 'over the shoulder', 'handheld · whose side we are on', 'hand', () => { dim(() => plBg('gr_wide_flat', 1.45, 880, 380));
+        [[640, 0], [780, 1], [920, 0]].forEach(([x, b], i) => { shadowAt(x, 612, 110); dim(() => person(Object.assign({ x, y: 610, s: 0.9, t: t + i, light: L, face: -0.5, pose: 'handsUp', up: 1, eyes: b ? 'worry' : 'wide', mouth: 'o' }, b ? BLACK : GUARD))); });
+        X.save(); X.filter = 'blur(3px) brightness(.85)'; robber({ x: 230, y: 990, s: 2.4, face: 1, back: true, arms: 'point', col: '#2c3f63', t, light: -1.2 }); X.restore(); }],
+    ['7', 'low angle', 'slow push in · power, threat', 'push', () => { dim(() => plBg('gr_low')); dim(() => robber({ x: 640, y: 860, s: 1.9, t, light: -2.0, face: -1, arms: 'point', col: '#3a4a3a' })); }],
+    ['8', 'high angle, overhead', 'slow tilt down · helpless, trapped', 'tilt', () => { dim(() => plBg('gr_high'));
+        [[400, 470], [640, 520], [880, 470]].forEach(([x, y], i) => dim(() => person(Object.assign({ x, y, s: 1.0, t: t + i, pose: 'lie', face: 1, eyes: 'shut' }, GUARD)))); }],
+    ['9', 'CCTV point of view', 'still, timecode running · "what the cameras saw"', 'still', () => {
+        X.save(); X.filter = 'grayscale(1) sepia(1) hue-rotate(70deg) saturate(1.6) brightness(.75) contrast(1.25)'; plBg('gr_wide_flat', 1.1, 640, 380);
+        robber({ x: 520, y: 640, s: 0.8, t, walk: 1, face: 1, col: '#2c3f63' }); robber({ x: 700, y: 650, s: 0.82, t: t + 1, walk: 1, face: 1, col: '#4a3a52' }); X.restore();
+        for (let y = 0; y < 720; y += 6) { X.fillStyle = 'rgba(0,0,0,.22)'; X.fillRect(0, y, 1280, 2); }
+        X.font = 'bold 40px monospace'; X.fillStyle = '#d8ffe0'; X.textAlign = 'left'; X.fillText('CAM 3   26-11-83   06:40:12', 60, 80); circ(1180, 66, 14); fs('#e33', 0); }],
+    ['10', 'Dutch tilt', 'handheld · the moment it goes wrong', 'hand', () => { dim(() => plBg('gr_wide_flat', 1.5, 700, 400));
+        dim(() => person(Object.assign({ x: 860, y: 680, s: 1.25, t, light: L, face: -1, pose: 'handsUp', up: 1, eyes: 'wide', mouth: 'o' }, GUARD)));
+        dim(() => robber({ x: 400, y: 800, s: 1.5, t, light: L, face: 1, arms: 'point', col: '#2c3f63' })); }, -0.13],
+    ['11', 'silhouette in a doorway', 'still · arrivals, the unknown', 'still', () => { X.fillStyle = '#0a0d14'; X.fillRect(0, 0, 1280, 720); X.fillStyle = '#121722'; X.fillRect(0, 560, 1280, 160);
+        poly([[500, 560], [780, 560], [1100, 720], [180, 720]]); X.fillStyle = 'rgba(190,210,235,.18)'; X.fill(); rr(500, 140, 280, 420, 2); fs('#c4d6ea', 4); glow(640, 350, 420, 'rgba(190,215,240,A)', 0.35);
+        X.save(); X.filter = 'brightness(0)'; robber({ x: 570, y: 560, s: 0.95, t, face: 1, col: '#000' }); robber({ x: 712, y: 566, s: 1.0, t: t + 1, face: -1, arms: 'torch', col: '#000' }); X.restore();
+        for (const x of [570, 712]) { poly([[x - 25, 562], [x + 25, 562], [x * 1.25 - 160 + 40, 720], [x * 1.25 - 160 - 40, 720]]); X.fillStyle = 'rgba(0,0,0,.6)'; X.fill(); } }],
+    ['12', 'split screen', 'still · two places at the same time', 'still', () => {
+        X.save(); X.beginPath(); X.rect(0, 0, 636, 720); X.clip(); X.translate(-320, 0); dim(() => plBg('gr_wide_flat', 1.3, 760, 380)); dim(() => person(Object.assign({ x: 700, y: 700, s: 1.2, t, light: L, face: 1, eyes: 'down' }, GUARD))); X.restore();
+        X.save(); X.beginPath(); X.rect(644, 0, 636, 720); X.clip(); X.translate(644 - 330, 0); exterior(t); X.restore();
+        line(640, -10, 640, 730, 8, '#f2c14e'); tag(320, 70, 'INSIDE  06:25', 1, 30); tag(960, 70, 'OUTSIDE  06:25', 1, 30); }],
+  ];
+  F.forEach(([n, ti, mv, mk, fn], i) => { const c = i % 4, r = Math.floor(i / 4); frame2(gx + c * cx, gy + r * ry, fw, n, ti, mv, () => { fn(); if (mk !== 'still') mark(mk); }, n === '10' ? -0.13 : 0); });
+  X.fillStyle = '#18203a'; rr(30, 1004, 1860, 70, 12); X.fill();
+  label(50, 1024, 'RULES   · a new angle at most every ~4 s, cut on a narration word   · every new place opens on its establishing shot   · moves are slow and eased;', 19, '#e9dcb8');
+  label(50, 1056, '          handheld only in the action   · characters keep the same scale between angles   · the robbers are always masked, from every angle   · no shot shows DC Fordham\'s death', 19, '#e9dcb8');
+}
+</script></body></html>

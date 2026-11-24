@@ -1,0 +1,47 @@
+{
+  "total_dur": 25.031,
+  "beats": [
+    {
+      "id": "b1",
+      "text": "The barbarian king swings his hammer straight down. Kratos blocks, and his sword snaps in two.",
+      "start": 0.2,
+      "end": 5.369,
+      "dur": 5.169
+    },
+    {
+      "id": "b2",
+      "text": "For the first time in his life, he looks up at the sky and begs.",
+      "start": 5.589,
+      "end": 8.735,
+      "dur": 3.146
+    },
+    {
+      "id": "b3",
+      "text": "Ares! Destroy my enemies, and my life is yours!",
+      "start": 8.995,
+      "end": 12.054,
+      "dur": 3.059
+    },
+    {
+      "id": "b4",
+      "text": "Ares tears the clouds apart, and drives two burning chains straight into Kratos's arms.",
+      "start": 12.334,
+      "end": 17.224,
+      "dur": 4.89
+    },
+    {
+      "id": "b5",
+      "text": "The iron sears into his flesh. The Blades of Chaos ignite.",
+      "start": 17.424,
+      "end": 20.718,
+      "dur": 3.294
+    },
+    {
+      "id": "b6",
+      "text": "And the barbarian king never finishes his swing.",
+      "start": 20.958,
+      "end": 23.681,
+      "dur": 2.723
+    }
+  ]
+}
