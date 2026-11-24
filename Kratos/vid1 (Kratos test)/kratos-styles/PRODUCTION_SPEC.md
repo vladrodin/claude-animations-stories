@@ -1,5 +1,5 @@
 # Handmade Cutout — Master Video & Script Quality Spec
-*Combining Finn's `10min-story.txt` code-animation engine, `toolkit/SCRIPT_TEMPLATE.md` (R1–R14), and the strongest mechanics from `@roverexplainsthings`, `@KinoMakesSense`, `@WallaceAnimation`, and `@StoryArcadeTV` — built around our locked **#10 Handmade Cutout** (*Don't Starve* / Paper-Diorama) visual identity.*
+*Combining Finn's `10min-story.txt` code-animation engine, `_shared/toolkit/SCRIPT_TEMPLATE.md` (R1–R14), and the strongest mechanics from `@roverexplainsthings`, `@KinoMakesSense`, `@WallaceAnimation`, and `@StoryArcadeTV` — built around our locked **#10 Handmade Cutout** (*Don't Starve* / Paper-Diorama) visual identity.*
 
 ---
 
@@ -61,7 +61,7 @@
 * **Voice-First Word Alignment (`S('exact words', fn)`):**
   * Record/generate voice first (Kokoro free or ElevenLabs `eleven_v4` at ~170–180 WPM), cut dead pauses `>0.24s` to `0.16s` (`0.5s` at chapter breaks), run `faster-whisper` for exact word timestamps. Every shot and cue anchors `0.08s` before its exact spoken word.
 * **Broadcast Sound Mix:**
-  * Real music beds (from `_process/2d-animation-research/sound-pack/` or Pixabay), crossfaded `3s` at big turns, ducked under voice (`30ms` attack / `0.3s` hold / `0.45s` release), swelling at chapter gaps.
+  * Real music beds (from `Animation/_shared/sound-pack/` or Pixabay), crossfaded `3s` at big turns, ducked under voice (`30ms` attack / `0.3s` hold / `0.45s` release), swelling at chapter gaps.
   * Peak-aligned Mixkit SFX on every event (`whoosh`, `pop`, `thud`, `typewriter tick`, `red X hit`, `chain clang`, `blade slash`), `6 dB` quieter under speech.
   * **Hard Audio Gate:** Voice sits **15+ dB** over music+SFX during speech; two-pass `loudnorm` to `-14 LUFS`, true peak `-1 dB`.
 * **Pre-Render Contact-Sheet QA + Motion Blur:**

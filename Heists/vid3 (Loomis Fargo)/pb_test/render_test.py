@@ -6,8 +6,8 @@ import cv2, numpy as np
 from playwright.async_api import async_playwright
 
 DIR = pathlib.Path(__file__).resolve().parent
-MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research")
-sys.path.insert(0, str(MAIN / "toolkit"))
+MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+sys.path.insert(0, str(MAIN / "_shared" / "toolkit"))
 from tk import CHROME
 
 META = json.loads((DIR / "meta.json").read_text())

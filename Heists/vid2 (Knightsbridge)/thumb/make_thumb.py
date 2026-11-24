@@ -2,8 +2,8 @@
 usage: make_thumb.py PLATE OUT.png  ->  1280x720 PNG + a 320x180 preview next to it (how it looks in the YouTube feed)"""
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-H = pathlib.Path(__file__).resolve().parent; ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research")
-FONT = str(ROOT / "toolkit/fonts/Anton-Regular.ttf")
+H = pathlib.Path(__file__).resolve().parent; ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+FONT = str(ROOT / "_shared/toolkit/fonts/Anton-Regular.ttf")
 WORDS = [("CLOSED", (235, 52, 40)), (" FOR SECURITY", (255, 255, 255))]   # red part first, like the reference
 
 def title(img, words, size=118, y=18):

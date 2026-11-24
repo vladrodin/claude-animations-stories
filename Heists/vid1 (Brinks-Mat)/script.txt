@@ -1,4 +1,4 @@
-# Brink's-Mat: "Three tonnes of gold" (~16 min). Draft 1, 12 Nov 2026. Format: toolkit/scriptfmt.py (as Newton ep2).
+# Brink's-Mat: "Three tonnes of gold" (~16 min). Draft 1, 12 Nov 2026. Format: _shared/toolkit/scriptfmt.py (as Newton ep2).
 # Look: Paper Billions-style (our own art in that genre): chibi caricatures, mitten hands, black outlines, warm cinematic light,
 # fully illustrated places, every number a physical prop. A new angle every 2-3.5 s. Camera: slow 2.5D pushes ON TOP of life
 # in the scene (user, 12 Nov): the push never replaces something moving. CrashZoom only on deliberate gags.

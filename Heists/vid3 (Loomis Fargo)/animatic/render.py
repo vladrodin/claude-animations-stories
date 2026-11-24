@@ -7,8 +7,8 @@ from playwright.async_api import async_playwright
 
 H = pathlib.Path(__file__).resolve().parent
 EP = H.parent
-MAIN_ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research")
-sys.path.insert(0, str(MAIN_ROOT / "toolkit"))
+MAIN_ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+sys.path.insert(0, str(MAIN_ROOT / "_shared" / "toolkit"))
 from tk import CHROME
 
 CUTS = json.load(open(H / "cuts.json"))

@@ -15,12 +15,12 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-v3")
+ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v3")
 PARTS = ROOT / "parts"
 AUDIO = ROOT / "audio"
 OUT = ROOT / "out"
 OUT.mkdir(parents=True, exist_ok=True)
-SOUND_PACK = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/sound-pack")
+SOUND_PACK = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/sound-pack")
 
 W, H, FPS = 1280, 720, 30
 FONT_BOLD = "/System/Library/Fonts/Supplemental/Copperplate.ttc"

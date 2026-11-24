@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
-OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-styles/board10")
+OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-styles/board10")
 OUT.mkdir(parents=True, exist_ok=True)
 
 CW, CH = 460, 520

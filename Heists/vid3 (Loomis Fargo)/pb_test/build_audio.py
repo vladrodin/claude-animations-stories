@@ -5,8 +5,8 @@ import numpy as np
 from kokoro_onnx import Kokoro
 
 DIR = pathlib.Path(__file__).resolve().parent
-MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research")
-SFX = MAIN / "sound-pack/sfx"
+MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+SFX = MAIN / "_shared/sound-pack/sfx"
 SR = 24000
 
 # 100% factual Mount Holly Bank scene (zero invented quotes on Michelle; banter strictly on unnamed TELLER + BYSTANDER in line)
@@ -26,8 +26,8 @@ LINES = [
 kokoro_dir = None
 for cand in [
     MAIN / ".venv-voice",
-    MAIN / "toolkit",
-    MAIN / "models",
+    MAIN / "_shared" / "toolkit",
+    MAIN / "_shared" / "models",
     pathlib.Path.home() / ".cache/kokoro",
     MAIN,
 ]:

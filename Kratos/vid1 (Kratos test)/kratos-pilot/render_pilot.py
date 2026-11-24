@@ -8,19 +8,19 @@ Implements Finn's 10min-story.txt physics/graphics/audio laws + PRODUCTION_SPEC.
   - Transitions: Push Left (0.24s) + Ink/Paper Splat Wipe (0.20s in / 0.20s out)
   - World-integrated handmade paper graphics: Place Card, Pointer Tags, Roll-Up Counters,
     Red X, Slamming Stamps, Speech Bubble, Paper Puff Clouds
-  - Real Mixkit music beds + peak-aligned SFX from sound-pack/, ducked under voice & mastered to -14 LUFS
+  - Real Mixkit music beds + peak-aligned SFX from _shared/sound-pack/, ducked under voice & mastered to -14 LUFS
 """
 import argparse, json, math, subprocess
 from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-pilot")
+ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-pilot")
 PARTS = ROOT / "parts"
 AUDIO = ROOT / "audio"
 OUT = ROOT / "out"
 OUT.mkdir(parents=True, exist_ok=True)
-SOUND_PACK = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/sound-pack")
+SOUND_PACK = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/sound-pack")
 
 W, H, FPS = 1280, 720, 30
 INK = (28, 23, 20)
@@ -624,7 +624,7 @@ def frame_at(P, tl, t):
         return apply_splat_wipe(fr_prev, fr, lt / 0.30)
     return fr
 
-# ---------- Broadcast Audio Mix using Real Mixkit sound-pack/ ----------
+# ---------- Broadcast Audio Mix using Real Mixkit _shared/sound-pack/ ----------
 def load_audio_mono(path, sr=24000):
     cmd = ["ffmpeg", "-i", str(path), "-f", "f32le", "-acodec", "pcm_f32le", "-ac", "1", "-ar", str(sr), "-v", "error", "-"]
     raw = subprocess.check_output(cmd)

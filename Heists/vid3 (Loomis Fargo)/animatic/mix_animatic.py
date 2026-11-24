@@ -1,5 +1,5 @@
 """Paper Billions-style continuous music bed + cartoon/documentary SFX mix for Loomis Fargo.
-Builds animatic/mix.wav from animatic/narration.wav + local sound-pack/music/ + sound-pack/sfx/ (0 credits / $0).
+Builds animatic/mix.wav from animatic/narration.wav + local _shared/sound-pack/music/ + _shared/sound-pack/sfx/ (0 credits / $0).
 Mastered to ~-15 LUFS with ducked continuous music bed (zero dead silence) that abruptly cuts to silence + sad piano at dark_turn!"""
 import json, pathlib, subprocess, sys, wave
 import numpy as np
@@ -7,9 +7,9 @@ import numpy as np
 ENABLE_MUSIC = ("--music" in sys.argv)  # Music disabled for now per owner request (pass --music to re-enable)
 
 H = pathlib.Path(__file__).resolve().parent
-MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research")
-MUS = MAIN / "sound-pack/music"
-SFX = MAIN / "sound-pack/sfx"
+MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+MUS = MAIN / "_shared/sound-pack/music"
+SFX = MAIN / "_shared/sound-pack/sfx"
 SR = 24000
 
 CUTS = json.loads((H / "cuts.json").read_text())

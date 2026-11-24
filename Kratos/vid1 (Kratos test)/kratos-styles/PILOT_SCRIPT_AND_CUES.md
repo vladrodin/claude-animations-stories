@@ -54,5 +54,5 @@
 ## Quality Gate Checklist (Before Any Render)
 * **Script:** Present tense 100% locked (R1); zero feeling labels (R5); plain quiet ending button (R11); quoted oath (R12).
 * **Pacing:** 16 shots in ~57s (**3.5s ASL**); visual beat/event every **~1.7s**; zero two consecutive shots in the same framing.
-* **Audio:** Kokoro `am_onyx` (or ElevenLabs) → `faster-whisper` word timestamps → real Mixkit SFX from `sound-pack/` + ducked music bed (`15+ dB` voice clarity, `-14 LUFS`).
+* **Audio:** Kokoro `am_onyx` (or ElevenLabs) → `faster-whisper` word timestamps → real Mixkit SFX from `_shared/sound-pack/` + ducked music bed (`15+ dB` voice clarity, `-14 LUFS`).
 * **Visual QA:** 2-second contact sheet check (no text over faces, grounded contact shadows, zero floating limbs, 4-subframe motion blur at 30fps).

@@ -1,8 +1,8 @@
 # Brief: draw your shots for the Knightsbridge SKETCH (code-drawn, Paper Billions style, 0 gems)
 
 Folder: `2D/Heists/vid2 (Knightsbridge)/animatic/` inside the worktree
-`/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/.claude/worktrees/heist-knightsbridge-89f7f4`.
-Python: `/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/.venv/bin/python` (absolute path; the worktree has no .venv).
+`/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/.claude/worktrees/heist-knightsbridge-89f7f4`.
+Python: `/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/.venv/bin/python` (absolute path; the worktree has no .venv).
 
 This is the SKETCH: the whole ~18-min episode as a code-drawn animatic on a free draft voice, so the user can judge staging and
 pacing before any paid art or voice. It uses exactly the approved Brink's-Mat engine and look, but NO painted plates: every place
@@ -12,7 +12,7 @@ is drawn in code (flat vector sets). Good enough to read clearly; not final poli
 Flat vector cartoon like Paper Billions: round heads, dot eyes, small rounded bodies, STICK arms and legs, front-on "stage" sets
 (a wall band + a floor band, a few flat props), dark navy/teal lit by lamp glows, warm accents, a vignette. Words and numbers are
 PROPS (masking-tape tags, signs, calendars, counters, stamps, cards). Something always moves. Reference frames:
-`/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/_shared/reference/paper-billions/nv_A.png`, `nv_B.png`, `STYLE.md`.
+`/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/reference/paper-billions/nv_A.png`, `nv_B.png`, `STYLE.md`.
 The finished Brink's-Mat drawings to learn from (read, copy helpers into YOUR file with YOUR prefix, never load them):
 `2D/Heists/vid1 (Brinks-Mat)/animatic/angles/a0_open.js` (vault, cold open), `a4_desk.js` (the top-down desk inserts: dk_ helpers),
 `a2_law.js` (Flying Squad room law_squad, photo board, interview room law_int, Old Bailey law_bailey / law_dock / law_judge /

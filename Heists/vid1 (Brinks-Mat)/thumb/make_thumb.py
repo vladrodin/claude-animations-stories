@@ -3,7 +3,7 @@ usage: make_thumb.py PLATE OUT.png  ->  1280x720 PNG + a 320x180 preview next to
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 H = pathlib.Path(__file__).resolve().parent; ROOT = H.parents[3]
-FONT = str(ROOT / "toolkit/fonts/Anton-Regular.ttf")
+FONT = str(ROOT / "_shared/toolkit/fonts/Anton-Regular.ttf")
 WORDS = [("3 TONS", (235, 52, 40)), (" OF GOLD", (255, 255, 255))]   # red part first, like the reference
 
 def title(img, words, size=150, y=26):

@@ -1,7 +1,7 @@
 """Run draw(t) over the whole episode (no encoding) and list every error with its time and cut. usage: scan.py [fps=6]"""
 import json, sys, pathlib, asyncio
 from playwright.async_api import async_playwright
-H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[3] / "toolkit")); from tk import CHROME
+H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[3] / "_shared" / "toolkit")); from tk import CHROME
 D = json.load(open(H / "cuts.json"))["duration"]; FPS = float(sys.argv[1]) if len(sys.argv) > 1 else 6
 async def main():
     async with async_playwright() as p:

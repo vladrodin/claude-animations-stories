@@ -4,7 +4,7 @@ default: full video -> animatic.mp4 (960x540, 24 fps, narration track)."""
 import json, sys, subprocess, base64, pathlib, asyncio
 from playwright.async_api import async_playwright
 H = pathlib.Path(__file__).resolve().parent; EP = H.parent
-sys.path.insert(0, str(EP.parents[2] / "toolkit")); from tk import CHROME
+sys.path.insert(0, str(EP.parents[2] / "_shared" / "toolkit")); from tk import CHROME
 CUTS = json.load(open(H / "cuts.json")); FPS = 24
 arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 async def page(b):

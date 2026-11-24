@@ -13,9 +13,9 @@ import re, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-SRC_V3 = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-v3/parts")
-SRC_PILOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-pilot/parts")
-OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-v4/parts")
+SRC_V3 = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v3/parts")
+SRC_PILOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-pilot/parts")
+OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v4/parts")
 OUT.mkdir(parents=True, exist_ok=True)
 
 for p in SRC_V3.glob("*.png"):

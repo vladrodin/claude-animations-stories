@@ -1,4 +1,4 @@
-# Knightsbridge: "Closed for security" (~17 min). Draft 3 (Paper Billions formula), 17 Nov 2026; draft 1 17 Nov 2026. Format: toolkit/scriptfmt.py (as Brink's-Mat).
+# Knightsbridge: "Closed for security" (~17 min). Draft 3 (Paper Billions formula), 17 Nov 2026; draft 1 17 Nov 2026. Format: _shared/toolkit/scriptfmt.py (as Brink's-Mat).
 # Look: the Brink's-Mat look: flat code-drawn chibi characters on painted flat-vector places, black outlines, every number a prop.
 # A new angle every 2-5 s, cuts on narration words. Camera: slow 2.5D pushes ON TOP of life in the scene; CrashZoom only on gags.
 # Narrator only, no music; sounds only for what is seen. No named real person is given invented words: the only words of Viccei,

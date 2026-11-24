@@ -4,7 +4,7 @@ Writes animatic/cuts.json: {duration, shots:[{id,start,end,plate}], cuts:[{t, sh
 and animatic/narration.wav (every voice line placed at its timeline time). usage: build_cuts.py [--no-audio]"""
 import sys, json, re, pathlib, subprocess
 H = pathlib.Path(__file__).resolve().parent; EP = H.parent
-sys.path.insert(0, str(EP.parents[2] / "toolkit")); import scriptfmt
+sys.path.insert(0, str(EP.parents[2] / "_shared" / "toolkit")); import scriptfmt
 S = scriptfmt.parse(open(EP / "script.txt").read())
 TL = json.load(open(EP / "build/timeline.json")); W = json.load(open(EP / "voice/words.json"))
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()

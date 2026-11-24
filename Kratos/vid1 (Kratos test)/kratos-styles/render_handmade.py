@@ -5,10 +5,10 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image
 
-sys.path.insert(0, "/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-styles")
+sys.path.insert(0, "/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-styles")
 import animate_style2_variants as eng
 
-ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-styles")
+ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-styles")
 HM = ROOT / "handmade"
 OUT = HM / "out"
 OUT.mkdir(parents=True, exist_ok=True)

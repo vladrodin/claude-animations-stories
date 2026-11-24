@@ -7,8 +7,8 @@ import re, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-SRC_PILOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-pilot/parts")
-OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-v3/parts")
+SRC_PILOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-pilot/parts")
+OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v3/parts")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Copy core verified Card #10 limbs/props

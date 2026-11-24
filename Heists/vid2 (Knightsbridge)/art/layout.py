@@ -2,7 +2,7 @@
 import json, sys, base64, pathlib, asyncio
 from playwright.async_api import async_playwright
 H = pathlib.Path(__file__).resolve().parent; A = H.parent / "animatic"
-sys.path.insert(0, str(H.parents[3] / "toolkit")); from tk import CHROME
+sys.path.insert(0, str(H.parents[3] / "_shared" / "toolkit")); from tk import CHROME
 SETS = {
  "kb_front":  "ks_street(5, {notice:0, traffic:0, shoppers:0, queue:0, couple:0})",
  "kb_across": "ks_street(5, {view:'across', traffic:0, shoppers:0})",

@@ -14,7 +14,7 @@ Entries:
 Under the narration effects dip 6 dB and beds 8 dB. The finished mix is raised to -16 LUFS with a -1 dBTP limiter (master step). Prints any sound that ends up buried: an effect > 17 dB or a bed > 22 dB under normal speech (dip included).
 usage: mix_animatic.py"""
 import json, re, pathlib, subprocess, numpy as np, wave
-H = pathlib.Path(__file__).resolve().parent; ROOT = H.parents[3]; SFX = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/sound-pack/sfx")
+H = pathlib.Path(__file__).resolve().parent; ROOT = H.parents[3]; SFX = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/sound-pack/sfx")
 D = json.load(open(H / "cuts.json")); CUTS, SHOTS, WORDS = D["cuts"], {s["id"]: s for s in D["shots"]}, D["words"]
 SR = 48000; N = int((D["duration"] + 1) * SR); W4 = int(0.4 * SR)
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())

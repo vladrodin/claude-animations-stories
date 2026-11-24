@@ -2,7 +2,7 @@
 or another bubble, or two tags overlap, or a tag/bubble/counter runs off the frame edge. usage: check_ui.py [from] [to] [html]  (uses the kit's per-frame UI.rects)"""
 import sys, json, pathlib, asyncio
 from playwright.async_api import async_playwright
-H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[3] / "toolkit")); from tk import CHROME
+H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[3] / "_shared" / "toolkit")); from tk import CHROME
 t0, t1 = float(sys.argv[1]) if len(sys.argv) > 1 else 0, float(sys.argv[2]) if len(sys.argv) > 2 else 1e9
 html = sys.argv[3] if len(sys.argv) > 3 else "index_plates.html"
 JS = """(t) => { draw(t); const R = UI.rects, out = [], hit = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;

@@ -1,7 +1,7 @@
 """Render an art sheet page to PNG (1920x1080). usage: .venv/bin/python render.py [sheet|cameras]"""
 import sys, pathlib, base64
 from playwright.sync_api import sync_playwright
-H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[3] / "toolkit")); from tk import CHROME
+H = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(H.parents[3] / "_shared" / "toolkit")); from tk import CHROME
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=CHROME, args=["--allow-file-access-from-files"]); pg = b.new_page(viewport={"width": 1920, "height": 1080})
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: m.type == "error" and errs.append(m.text))

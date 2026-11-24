@@ -8,8 +8,8 @@ import re, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-SRC_EXACT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-styles/handmade_exact/parts")
-OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-pilot/parts")
+SRC_EXACT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-styles/handmade_exact/parts")
+OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-pilot/parts")
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Copy all 18 verified exact Card #10 parts

@@ -6,8 +6,8 @@ import sys, json, re, pathlib, subprocess, difflib
 
 H = pathlib.Path(__file__).resolve().parent
 EP = H.parent
-MAIN_ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research")
-sys.path.insert(0, str(MAIN_ROOT / "toolkit"))
+MAIN_ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+sys.path.insert(0, str(MAIN_ROOT / "_shared" / "toolkit"))
 import scriptfmt
 
 S = scriptfmt.parse((EP / "script.txt").read_text())

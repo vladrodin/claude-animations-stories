@@ -1,4 +1,4 @@
-# Loomis Fargo (1997): "Too Much Cash" (~16.5 min). Draft 4 (Paper Billions formula, narrator only), 21 Nov 2026. Format: toolkit/scriptfmt.py.
+# Loomis Fargo (1997): "Too Much Cash" (~16.5 min). Draft 4 (Paper Billions formula, narrator only), 21 Nov 2026. Format: _shared/toolkit/scriptfmt.py.
 # Look: Stolen Sums flat code-drawn chibi characters on painted flat-vector places, black outlines, every number a prop, exported at 1920x1080 HD.
 # A new angle every 2-5 s, cuts on narration words. Camera: slow 2.5D pushes ON TOP of life in the scene; CrashZoom only on gags.
 # Narrator only, no music; sounds only for what is seen. No named real person is given invented spoken quotes. Unnamed guards, bank tellers,

@@ -2,7 +2,7 @@
 usage: render.py [--stills t1,t2,...]   (stills -> still_<t>.png)"""
 import json, sys, subprocess, base64, pathlib
 from playwright.sync_api import sync_playwright
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / "toolkit")); from tk import CHROME
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[4] / "_shared" / "toolkit")); from tk import CHROME
 H = pathlib.Path(__file__).resolve().parent; EP = H.parent
 words = json.load(open(EP / "voice/words.json"))
 GAP = 0.45

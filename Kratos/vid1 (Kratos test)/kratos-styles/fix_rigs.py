@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/_process/2d-animation-research/2D/Kratos/vid1 (Kratos test)/kratos-styles")
+ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-styles")
 
 DEFS_MAP = {
     "style1": """
