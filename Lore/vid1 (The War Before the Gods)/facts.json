@@ -1,0 +1,365 @@
+{
+ "note": "Every narrated claim in script.txt carries {fact: Fnn}. Source keys are in SOURCES.md. Claims are our paraphrase of the source; characters' lines will paraphrase the source's own speeches. Scope: Part 1 (owner 26 Nov): Chaos to the Titans locked in Tartarus. Verified line by line online 26 Nov (REFERENCE_CHECK.md).",
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "Before anything there was Chaos, a gap.",
+   "src": [
+    "TH 116"
+   ]
+  },
+  {
+   "id": "F02",
+   "claim": "After Chaos came Gaia (Earth), Tartarus deep below her, and Eros, the loveliest of the gods.",
+   "src": [
+    "TH 116-122"
+   ]
+  },
+  {
+   "id": "F03",
+   "claim": "From Chaos came Erebus (darkness) and Night; Night and Erebus had Aether (bright air) and Day.",
+   "src": [
+    "TH 123-125"
+   ]
+  },
+  {
+   "id": "F04",
+   "claim": "Gaia bore Ouranos (Sky), equal to herself, to cover her on every side; she also bore the Mountains and Pontus (the sea).",
+   "src": [
+    "TH 126-132"
+   ]
+  },
+  {
+   "id": "F05",
+   "claim": "Gaia and Ouranos had twelve Titans: Oceanus, Coeus, Crius, Hyperion, Iapetus, Theia, Rhea, Themis, Mnemosyne, Phoebe, Tethys and, youngest, Kronos.",
+   "src": [
+    "TH 133-137"
+   ]
+  },
+  {
+   "id": "F06",
+   "claim": "Kronos was the youngest and most terrible of her children, and he hated his father.",
+   "src": [
+    "TH 137-138"
+   ]
+  },
+  {
+   "id": "F07",
+   "claim": "Gaia also bore three Cyclopes, Brontes, Steropes and Arges, each with one eye.",
+   "src": [
+    "TH 139-146"
+   ]
+  },
+  {
+   "id": "F08",
+   "claim": "She bore three more sons, Cottus, Briareos and Gyes, each with a hundred arms and fifty heads.",
+   "src": [
+    "TH 147-153"
+   ]
+  },
+  {
+   "id": "F09",
+   "claim": "As each child was born, Ouranos hid them away inside Gaia and would not let them into the light, and he rejoiced in it.",
+   "src": [
+    "TH 154-159"
+   ]
+  },
+  {
+   "id": "F10",
+   "claim": "Gaia groaned, crushed within.",
+   "src": [
+    "TH 159-160"
+   ]
+  },
+  {
+   "id": "F11",
+   "claim": "Gaia made grey adamant and shaped a great sickle, then asked her sons who would punish their father.",
+   "src": [
+    "TH 161-166"
+   ]
+  },
+  {
+   "id": "F12",
+   "claim": "Fear seized them all and none spoke, except Kronos, who said he would do it.",
+   "src": [
+    "TH 167-172"
+   ]
+  },
+  {
+   "id": "F13",
+   "claim": "Gaia hid Kronos in ambush and put the sickle in his hand.",
+   "src": [
+    "TH 173-175"
+   ]
+  },
+  {
+   "id": "F14",
+   "claim": "Ouranos came with the night and lay over the earth; Kronos reached out and cut him with the sickle.",
+   "src": [
+    "TH 176-182"
+   ]
+  },
+  {
+   "id": "F15",
+   "claim": "From the drops of blood that fell on the earth came the Furies, the Giants and the ash-tree nymphs.",
+   "src": [
+    "TH 183-187"
+   ]
+  },
+  {
+   "id": "F16",
+   "claim": "What was cut off fell into the sea; from the white foam Aphrodite was born, came first to Cythera, then to Cyprus.",
+   "src": [
+    "TH 188-200"
+   ]
+  },
+  {
+   "id": "F17",
+   "claim": "Version: Homer makes Aphrodite the daughter of Zeus and Dione.",
+   "src": [
+    "IL 5.370-371"
+   ]
+  },
+  {
+   "id": "F18",
+   "claim": "Ouranos called his sons Titans, saying they had strained to do a terrible thing, and that vengeance would come after.",
+   "src": [
+    "TH 207-210"
+   ]
+  },
+  {
+   "id": "F19",
+   "claim": "Kronos and Rhea had Hestia, Demeter, Hera, Hades, Poseidon and Zeus.",
+   "src": [
+    "TH 453-458"
+   ]
+  },
+  {
+   "id": "F20",
+   "claim": "Kronos swallowed each child as it came from the womb to its mother's knees.",
+   "src": [
+    "TH 459-460"
+   ]
+  },
+  {
+   "id": "F21",
+   "claim": "He did it because Gaia and Ouranos had told him he was fated to be overcome by his own son.",
+   "src": [
+    "TH 461-465"
+   ]
+  },
+  {
+   "id": "F22",
+   "claim": "Rhea's grief was endless; when Zeus was about to be born she begged her parents for a plan.",
+   "src": [
+    "TH 465-473"
+   ]
+  },
+  {
+   "id": "F23",
+   "claim": "They sent her to Lyctus in Crete; Gaia took the baby to raise him and hid him in a cave on Mount Aegaeum.",
+   "src": [
+    "TH 477-484"
+   ]
+  },
+  {
+   "id": "F24",
+   "claim": "Version: Apollodorus puts the cave on Dicte, where the nymphs Adrasteia and Ida fed him on Amalthea's milk and the Curetes clashed spears on shields to hide his crying.",
+   "src": [
+    "AP 1.1.6-1.1.7"
+   ]
+  },
+  {
+   "id": "F25",
+   "claim": "Rhea wrapped a great stone in swaddling clothes and gave it to Kronos, who swallowed it, not knowing his son lived.",
+   "src": [
+    "TH 485-491"
+   ]
+  },
+  {
+   "id": "F26",
+   "claim": "Zeus's strength and limbs grew quickly.",
+   "src": [
+    "TH 492-493"
+   ]
+  },
+  {
+   "id": "F27",
+   "claim": "Tricked by Gaia's advice, Kronos brought up his children again, the stone first, the last thing he had swallowed.",
+   "src": [
+    "TH 494-497"
+   ]
+  },
+  {
+   "id": "F28",
+   "claim": "Version: Apollodorus says Metis gave Kronos a drug that made him vomit them.",
+   "src": [
+    "AP 1.2.1"
+   ]
+  },
+  {
+   "id": "F29",
+   "claim": "Zeus set the stone at Pytho (Delphi) below Parnassus as a sign and a wonder for mortals.",
+   "src": [
+    "TH 498-500"
+   ]
+  },
+  {
+   "id": "F30",
+   "claim": "Centuries later the traveller Pausanias saw a stone at Delphi, oiled every day, which some said was the one Kronos swallowed.",
+   "src": [
+    "PA 10.24.6"
+   ]
+  },
+  {
+   "id": "F31",
+   "claim": "Zeus freed his father's brothers, sons of Ouranos, from their bonds; in thanks they gave him thunder and the lightning bolt.",
+   "src": [
+    "TH 501-506",
+    "TH 139-141"
+   ]
+  },
+  {
+   "id": "F32",
+   "claim": "Version: in Apollodorus the Cyclopes also gave Poseidon a trident and Hades a helmet.",
+   "src": [
+    "AP 1.2.1"
+   ]
+  },
+  {
+   "id": "F33",
+   "claim": "Styx came first of all to Olympus to fight for Zeus, with her children Zeal, Victory, Power and Force; Zeus honoured her and made her the great oath of the gods.",
+   "src": [
+    "TH 383-403"
+   ]
+  },
+  {
+   "id": "F34",
+   "claim": "Oceanus and Tethys took no part; Rhea gave Hera to them to raise while Zeus put Kronos under the earth.",
+   "src": [
+    "AP 1.1.4",
+    "IL 14.200-204"
+   ]
+  },
+  {
+   "id": "F35",
+   "claim": "Version: Aeschylus says Prometheus, on his mother's advice, sided with Zeus.",
+   "src": [
+    "PB 209-223"
+   ]
+  },
+  {
+   "id": "F36",
+   "claim": "The Titans fought from Mount Othrys, the gods from Olympus.",
+   "src": [
+    "TH 632-633"
+   ]
+  },
+  {
+   "id": "F37",
+   "claim": "They fought for ten full years and neither side could win.",
+   "src": [
+    "TH 635-638"
+   ]
+  },
+  {
+   "id": "F38",
+   "claim": "Ouranos had bound the Hundred-Handers below the earth; on Gaia's advice the gods brought them back to the light.",
+   "src": [
+    "TH 617-628"
+   ]
+  },
+  {
+   "id": "F39",
+   "claim": "The gods fed the Hundred-Handers nectar and ambrosia and their spirits rose.",
+   "src": [
+    "TH 639-641"
+   ]
+  },
+  {
+   "id": "F40",
+   "claim": "Zeus asked them to show their strength against the Titans, remembering who freed them.",
+   "src": [
+    "TH 644-653"
+   ]
+  },
+  {
+   "id": "F41",
+   "claim": "Cottus answered that they knew his wisdom and would fight for him.",
+   "src": [
+    "TH 654-663"
+   ]
+  },
+  {
+   "id": "F42",
+   "claim": "Zeus held back his strength no longer: lightning flew from Olympus, the earth burned, the sea boiled.",
+   "src": [
+    "TH 687-712"
+   ]
+  },
+  {
+   "id": "F43",
+   "claim": "The Hundred-Handers threw three hundred rocks at once and buried the Titans under them.",
+   "src": [
+    "TH 713-717"
+   ]
+  },
+  {
+   "id": "F44",
+   "claim": "They sent the Titans under the earth and bound them in chains.",
+   "src": [
+    "TH 717-721"
+   ]
+  },
+  {
+   "id": "F45",
+   "claim": "Tartarus is as far below the earth as the sky is above: a bronze anvil would fall nine days and nights from the sky to earth, and nine more to Tartarus.",
+   "src": [
+    "TH 720-725"
+   ]
+  },
+  {
+   "id": "F46",
+   "claim": "Poseidon set bronze gates on Tartarus; Gyes, Cottus and Briareos guard it.",
+   "src": [
+    "TH 732-735"
+   ]
+  },
+  {
+   "id": "F47",
+   "claim": "Atlas holds up the wide sky at the ends of the earth, by hard necessity, as Zeus assigned him.",
+   "src": [
+    "TH 517-520"
+   ]
+  },
+  {
+   "id": "F48",
+   "claim": "Atlas was a son of Iapetus, brother of Prometheus.",
+   "src": [
+    "TH 507-511"
+   ]
+  },
+  {
+   "id": "F49",
+   "claim": "Zeus, Poseidon and Hades drew lots: Zeus got the sky, Poseidon the sea, Hades the dark below; the earth and Olympus were shared.",
+   "src": [
+    "IL 15.187-193",
+    "AP 1.2.1"
+   ]
+  },
+  {
+   "id": "F50",
+   "claim": "Foreshadow only: Gaia and Ouranos would later warn Zeus too that a son would overthrow him.",
+   "src": [
+    "TH 886-898"
+   ]
+  },
+  {
+   "id": "F51",
+   "claim": "Irony for chapter 4: Hesiod's golden race of men lived when Kronos was king in heaven.",
+   "src": [
+    "WD 109-111"
+   ]
+  }
+ ]
+}

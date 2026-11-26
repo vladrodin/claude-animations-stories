@@ -1,0 +1,4 @@
+{
+ "_about": "This video's sound choices, read by _shared/story-kit/tools/mix.py (its header explains each key). Scenes keep library names; swap them here.",
+ "all": {}, "scene": {}, "beds": {}, "extra_beds": [], "extra_events": [], "classes": {}, "hero": [], "drop": [], "bed_nudge": {}
+}
