@@ -70,7 +70,9 @@ Sentence lengths only where the captions are punctuated (C, W).
   the world. A 15-18 min Part 1 at a turn every 15-25 s needs ~45-60 turns: they must come from Hesiod's own detail (Styx's
   oath, the stone at Delphi, the Hundred-Handers' speech, the anvil, Atlas, the lots), not from padding (§4.1) or invention (§4.3).
 - **One engine across the part.** The pattern viewers notice and quote (R 5.9K, A 672, Kino's whole saga): every king of the
-  cosmos fears his child and tries to stop it. Hesiod builds his poem on it. Three generations = three acts.
+  cosmos turns on his children (Ouranos buries them out of hatred, Kronos swallows them because of a prophecy) and is
+  brought down by a son. Hesiod builds his poem on it. Three generations = three acts. (Corrected 26 Nov, owner: no source
+  says Ouranos feared a child; he hated them, Th. 155.)
 - **Order is the product.** Every strong video tells it in time order; the R comments thank it for exactly that.
 - **Characters with a want beat narrated lists.** TED's and OSP's most-liked comments are about a character (Prometheus, Hades);
   W has none and gets none.
@@ -87,7 +89,7 @@ don't tell us anything about script, and the look is the kind of AI film YouTube
 | Element | Taken from | Why | Our own twist |
 |---|---|---|---|
 | Chronicle in order, from "before anyone", chapter cards ~2 min, each closing on a foreshadow/irony/"but" | **Kino** (K) | proven on the same owner's channel and the same gods-before-Kratos material | chapter numbering continues across parts (Kino) |
-| The engine: fathers who fear their children (Ouranos buries them, Kronos swallows them; later in the saga Zeus swallows Metis) | **Hesiod's Theogony** itself; proven by R and A comments | it is the source's own spine, so the story stays accurate and has one thread | the ending pays it off: the swallowed children win, and the new king inherits the old fear (one forward line) |
+| The engine: kings who turn on their children (Ouranos buries them out of hatred, Kronos swallows them out of fear of the prophecy; later in the saga Zeus swallows Metis) — corrected 26 Nov, owner | **Hesiod's Theogony** itself; proven by R and A comments | it is the source's own spine, so the story stays accurate and has one thread | the ending pays it off: the swallowed children win, and the new king hears the same warning (one forward line) |
 | Turn every 15-25 s, ~158 wpm, ≤3 new names a chapter | **Kino + TED-Ed** | R's 13 s is a recap pace; W's 80 s is padding | 16 min ≈ 2,500 words |
 | Short character lines at the turns (~0.3-0.5 a minute), paraphrased from the speeches Hesiod gives (Gaia's question to her sons, Kronos's answer, Ouranos naming the Titans, Zeus and Cottus before the last battle) | **Kino** (lines at the turns) + **Hesiod** | strong videos give peaks to the characters; Hesiod supplies real speeches, so nothing is invented | speech bubbles, owner OKs each wording (Kratos rule) |
 | One dry aside every ~2 min, about the gods' pettiness or an irony, never near violence or grief | **Extra Mythology** (level) + **OSP** (subject: the irony) | proven at both ends; R's audience dislikes "self-inserted jokes", so keep it rare | no "I", no sarcasm at the viewer, no modern references (OSP's persona stays theirs) |
@@ -112,6 +114,11 @@ culture; from TED-Ed and Extra Mythology in being a long chaptered part. Picture
   Ouranos, Kronos swallowing his children, Zeus's escape and the ten-year war against the Titans. Later parts: Prometheus, the
   heroes, Troy." So Part 1 ends when the Titans are locked below the earth; Typhon and Metis are not in it.
 
+- **Script stage (26 Nov, owner's picks on the structure check):** dry asides about 8, one per chapter, about the gods'
+  pettiness, never near violence or grief; other poets named aloud for 2-3 well-known versions only (Part 1: Aphrodite's
+  mother in Homer, Zeus's cave in Apollodorus, the lots in Homer), other non-Hesiod details cut; the engine is "kings who
+  turn on their children" (no "fear" for Ouranos).
+
 ## 9. Shape of Part 1 (Hesiod's order; to be written at the script stage)
 | Ch | Working title | Covers | Source |
 |---|---|---|---|
@@ -124,6 +131,7 @@ culture; from TED-Ed and Extra Mythology in being a long chaptered part. Picture
 | 7 | The Hundred Hands | Gaia's advice; Zeus frees the Hundred-Handers; his speech and Cottus's reply; Zeus's full might; 300 rocks; the Titans fall | Th. 617-721 |
 | 8 | Below the Earth | the anvil's nine days; Tartarus, bronze gates, the Hundred-Handers on guard; Atlas holds up the sky; the three brothers draw lots. Forward line only: the new king will hear the old prophecy too | Th. 517-520, 722-735; Il. 15.187-193; (foreshadow: Th. 886-900) |
 
-The engine across the part: every king of the cosmos fears his children. Opening (Kino): a world before anything, and a father
-afraid of what he made, an irony seeded in the first ~40 s. Ending (Kino + Extra Mythology): the son who escaped being swallowed
+The engine across the part (owner 26 Nov): every king of the cosmos turns on his children and is brought down by a son;
+Ouranos out of hatred, Kronos out of fear of the prophecy. Opening (Kino): a world before anything, and a father turning on
+what he made, an irony seeded in the first ~40 s. Ending (Kino + Extra Mythology): the son who escaped being swallowed
 is now the king, and the payoff line points at Part 2.

@@ -192,7 +192,7 @@
   },
   {
    "id": "F28",
-   "claim": "Version: Apollodorus says Metis gave Kronos a drug that made him vomit them.",
+   "claim": "Version: Apollodorus says Metis gave Kronos a drug that made him vomit them. (Not used in the script: owner 26 Nov, name only 2-3 well-known versions aloud.)",
    "src": [
     "AP 1.2.1"
    ]
@@ -206,7 +206,7 @@
   },
   {
    "id": "F30",
-   "claim": "Centuries later the traveller Pausanias saw a stone at Delphi, oiled every day, which some said was the one Kronos swallowed.",
+   "claim": "Centuries later the traveller Pausanias saw a stone at Delphi, oiled every day, which some said was the one Kronos swallowed. (Not used in the script: owner 26 Nov, name only 2-3 well-known versions aloud.)",
    "src": [
     "PA 10.24.6"
    ]
@@ -221,7 +221,7 @@
   },
   {
    "id": "F32",
-   "claim": "Version: in Apollodorus the Cyclopes also gave Poseidon a trident and Hades a helmet.",
+   "claim": "Version: in Apollodorus the Cyclopes also gave Poseidon a trident and Hades a helmet. (Not used in the script: owner 26 Nov, name only 2-3 well-known versions aloud.)",
    "src": [
     "AP 1.2.1"
    ]
@@ -235,7 +235,7 @@
   },
   {
    "id": "F34",
-   "claim": "Oceanus and Tethys took no part; Rhea gave Hera to them to raise while Zeus put Kronos under the earth.",
+   "claim": "CORRECTED 26 Nov (lore check): Apollodorus 1.1.4 says Oceanus alone did not join the attack on Ouranos; it says nothing of Oceanus in the war with Zeus. Homer (IL 14.200-204) has Rhea give Hera to Oceanus and Tethys to raise while Zeus put Kronos under the earth. Not used in the script.",
    "src": [
     "AP 1.1.4",
     "IL 14.200-204"
@@ -243,7 +243,7 @@
   },
   {
    "id": "F35",
-   "claim": "Version: Aeschylus says Prometheus, on his mother's advice, sided with Zeus.",
+   "claim": "Version: Aeschylus says Prometheus, on his mother's advice, sided with Zeus. (Not used in the script: owner 26 Nov, name only 2-3 well-known versions aloud.)",
    "src": [
     "PB 209-223"
    ]
@@ -299,7 +299,7 @@
   },
   {
    "id": "F43",
-   "claim": "The Hundred-Handers threw three hundred rocks at once and buried the Titans under them.",
+   "claim": "The Hundred-Handers launched three hundred rocks, one upon another, and overshadowed the Titans with them (corrected 26 Nov at the word-for-word recheck: not 'at once', not 'buried').",
    "src": [
     "TH 713-717"
    ]
@@ -359,6 +359,241 @@
    "claim": "Irony for chapter 4: Hesiod's golden race of men lived when Kronos was king in heaven.",
    "src": [
     "WD 109-111"
+   ]
+  },
+  {
+   "id": "F52",
+   "claim": "Hesiod's golden race lived like gods, without sorrow or toil; the earth bore fruit for them on its own; they died as if overcome by sleep.",
+   "src": [
+    "WD 112-119"
+   ]
+  },
+  {
+   "id": "F53",
+   "claim": "Ouranos bound the Hundred-Handers in cruel bonds because he was jealous of their strength, looks and great size, and made them live under the earth.",
+   "src": [
+    "TH 617-623"
+   ]
+  },
+  {
+   "id": "F54",
+   "claim": "Zeus called all the gods to Olympus: whoever fought with him against the Titans would keep their honours, and whoever had none under Kronos would be given them.",
+   "src": [
+    "TH 389-396"
+   ]
+  },
+  {
+   "id": "F55",
+   "claim": "At the last battle all the gods, male and female, joined the fight; the Hundred-Handers held huge rocks; the sea rang, the earth crashed, Olympus reeled from its base, the quaking reached Tartarus, and the war cry reached the starry sky.",
+   "src": [
+    "TH 666-686"
+   ]
+  },
+  {
+   "id": "F56",
+   "claim": "Atlas stands before the house of Night, where Night and Day greet each other as they pass the great bronze threshold, one going in as the other goes out.",
+   "src": [
+    "TH 744-754"
+   ]
+  },
+  {
+   "id": "F57",
+   "claim": "Rhea begged her parents for a plan to hide the birth, and for retribution on Kronos for his father and for the children he had swallowed.",
+   "src": [
+    "TH 468-473"
+   ]
+  },
+  {
+   "id": "F58",
+   "claim": "Kronos swallowed his children so that no other of Ouranos's line should hold the kingship among the gods.",
+   "src": [
+    "TH 459-462"
+   ]
+  },
+  {
+   "id": "F59",
+   "claim": "After the struggle with the Titans, the gods urged Zeus, at Earth's prompting, to reign over them, and he shared out their honours.",
+   "src": [
+    "TH 881-885"
+   ]
+  },
+  {
+   "id": "F60",
+   "claim": "Gods and men call her Aphrodite, the foam-born, because she grew amid the foam; Eros went with her, and Desire followed her from her birth.",
+   "src": [
+    "TH 195-202"
+   ]
+  },
+  {
+   "id": "F61",
+   "claim": "Theia bore to Hyperion the Sun (Helios), the Moon (Selene) and the Dawn (Eos).",
+   "src": [
+    "TH 371-374"
+   ]
+  },
+  {
+   "id": "F62",
+   "claim": "A bronze fence runs round Tartarus and night spreads round it in three rows like a collar; above it grow the roots of the earth and sea; the Titans are hidden there in a dank place at the ends of the earth and may not go out.",
+   "src": [
+    "TH 726-732"
+   ]
+  },
+  {
+   "id": "F63",
+   "claim": "Prometheus matched himself in wit with Zeus; their contest is the next story in Hesiod (Mecone).",
+   "src": [
+    "TH 533-536"
+   ]
+  },
+  {
+   "id": "F64",
+   "claim": "Hesiod's Theogony (c. 700 BC) is the oldest full Greek telling of the gods' beginnings; it is the base text for this part.",
+   "src": [
+    "TH 116",
+    "SOURCES TH"
+   ]
+  },
+  {
+   "id": "F65",
+   "claim": "Hesiod says the Cyclopes were named Orb-eyed because one round eye was set in their foreheads; strength, might and craft were in their works. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 142-146"
+   ]
+  },
+  {
+   "id": "F66",
+   "claim": "Styx's children Zeal, Victory, Power and Force have no house apart from Zeus and always dwell with him; Zeus kept his promise to them all. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 386-388",
+    "TH 401-403"
+   ]
+  },
+  {
+   "id": "F67",
+   "claim": "A god who pours a libation of Styx's water and swears falsely lies breathless for a full year, without nectar or ambrosia; then for nine years he is cut off from the gods' councils and feasts, and returns in the tenth. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 793-804"
+   ]
+  },
+  {
+   "id": "F68",
+   "claim": "When Cottus finished, the gods applauded and longed for war even more than before, and that day they all, male and female, stirred up battle. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 664-667"
+   ]
+  },
+  {
+   "id": "F69",
+   "claim": "On the other side the Titans eagerly strengthened their ranks, and both sides showed the work of their hands and their might. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 676-677"
+   ]
+  },
+  {
+   "id": "F70",
+   "claim": "The winds brought earthquake and dust storm; the battle turned, though until then both sides had fought on without pause. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 706-711"
+   ]
+  },
+  {
+   "id": "F71",
+   "claim": "Tartarus is a great gulf: whoever got within its gates would not reach the floor in a whole year, but would be carried this way and that by blast upon blast; it is dreadful even to the gods. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 740-743"
+   ]
+  },
+  {
+   "id": "F72",
+   "claim": "Atlas's brother Menoetius was outrageous; Zeus struck him with a thunderbolt and sent him down to Erebus for his mad presumption and pride. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 514-516"
+   ]
+  },
+  {
+   "id": "F73",
+   "claim": "Kronos did not know that in place of the stone his son was left behind, unconquered and untroubled, who would soon overcome him and drive him from his honours. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 487-491"
+   ]
+  },
+  {
+   "id": "F74",
+   "claim": "Kronos brought up his children, beguiled by Earth and vanquished by the arts and might of his own son. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 494-496"
+   ]
+  },
+  {
+   "id": "F75",
+   "claim": "Aphrodite's portion among gods and men: the whispers of maidens, smiles and deceits, sweet delight, love and graciousness. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 203-206"
+   ]
+  },
+  {
+   "id": "F76",
+   "claim": "The Hundred-Handers had lived under the earth, at its far borders, in bitter anguish for a long time. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 620-623"
+   ]
+  },
+  {
+   "id": "F77",
+   "claim": "Hesiod calls Kronos 'the wily' (crooked of counsel) when he takes courage to answer his mother. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 137",
+    "TH 168"
+   ]
+  },
+  {
+   "id": "F78",
+   "claim": "Kronos reached out with his left hand and took the long jagged sickle in his right. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 178-180"
+   ]
+  },
+  {
+   "id": "F79",
+   "claim": "Earth received the drops of blood, and as the seasons turned she bore the Furies, the Giants and the ash nymphs. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 183-187"
+   ]
+  },
+  {
+   "id": "F80",
+   "claim": "Earth and Sky readily heard Rhea and told her all that was fated for Kronos the king and his strong son. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 474-476"
+   ]
+  },
+  {
+   "id": "F82",
+   "claim": "Zeus trusted in the thunder and lightning and by them ruled over mortals and immortals. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 506"
+   ]
+  },
+  {
+   "id": "F83",
+   "claim": "Zeus did as he promised for all who sided with him: after the war he shared out the gods' honours among them. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 402-403",
+    "TH 885"
+   ]
+  },
+  {
+   "id": "F84",
+   "claim": "Styx lives apart from the gods in a glorious house vaulted over with great rocks and propped up to heaven all round with silver pillars. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 775-779"
+   ]
+  },
+  {
+   "id": "F85",
+   "claim": "Night's children Sleep and Death dwell there; Sleep roams peacefully over the earth and is kindly to men; Death has a heart of iron and holds fast whomever he seizes. (added 26 Nov at script stage, read on Perseus, Evelyn-White 1914)",
+   "src": [
+    "TH 758-766"
    ]
   }
  ]

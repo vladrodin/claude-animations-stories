@@ -1,32 +1,1392 @@
-# The War Before the Gods: script v0.1 (26 Nov 2026). Written to _shared/toolkit/SCRIPT_TEMPLATE.md and the channel's script structure (2D/Lore/CHANNEL.md).
+# The War Before the Gods (Part 1): script v1.3 (26 Nov 2026). v1.1 lengthened it with new Hesiod facts; v1.2 fixed the four blind reads (thread, listener, read-aloud, lore); v1.3 applies the owner's picks (about 8 dry asides, one per chapter; only 3 other poets named aloud; "kings who turn on their children") and the second lore check. Older versions: build/script_v1_0.txt, build/script_v1_1.txt, build/script_v1_2a.txt. Written to _shared/toolkit/SCRIPT_TEMPLATE.md, the channel file (2D/Lore/CHANNEL.md) and the channel's measured structure (2D/Lore/SCRIPT_STRUCTURE.md §7 mix, §9 the eight chapters). v1.0 (11 min, too short) is kept in build/script_v1_0.txt.
+# Base text: Hesiod's Theogony (facts.json, SOURCES.md). Later versions are named in the narration (Homer twice, Apollodorus once: owner 26 Nov, only well-known versions aloud), never swapped in. Characters' lines paraphrase speeches Hesiod gives them (Gaia 164-166, Kronos 170-172, Ouranos 207-210, Rhea 468-473, Zeus 390-396 and 644-653, Cottus 655-663).
+# Owner picks (26 Nov): unseen storyteller, third person, plain PAST tense (like Kino and the Kratos pilot: the house check_voice V1 "past tense ≤ 30%" fails on purpose and waits for the owner's OK by name), never says "I", never talks to the viewer, no spoken call to action; 15-18 min.
+# Engine across the part (SCRIPT_STRUCTURE §7): every king of the world turns on his children (Ouranos out of hatred, Kronos because of a warning) and each is brought down by a son. Three generations, one thread; the ending hands the same warning to Zeus. (Lore check 26 Nov: no source says Ouranos feared a child, so the narration never says the fathers were afraid.)
 # Format: _shared/toolkit/scriptfmt.py. Camera: @angle: [view] = the opening view of a shot; @cut "phrase": [view] = a new view
 # landing on that phrase (a new view every ~3 s; cuts closer than 1.85 s become beats inside the view before).
 # Chapters: "# CHAPTER: <name>" before a shot; [card "CHAPTER 1 · NAME"] in the shot shows the banner over the dimmed scene.
-# Times are estimates until voiced (~180 words/min in check_script.py; a storytelling pace runs 155-165).
-# VOICES: NARRATOR=af_heart@1.0
-# PLACES: <place>=<plate>,<plate>
-# NARRATOR: <who tells the story, in one line a first-time viewer understands>
-# PERSONA: <how they talk> | lens: <what they see everything through> | moves: <2-3 signature moves> | never: <what they never do>
-# CAST: <hero>=<who they are> | <name>=<who they are to the hero, in a few words>
-# NAMES: <places, titles and powers that are said but are not characters>
-# DEVICES: <the narrator's place, if seen>
-# TARGET: 160-200
+# Times are estimates until voiced: check_script.py counts ~180 words/min; the channel's storytelling pace is ~158, which makes the voiced film ~13% longer than the estimate. TARGET below is that estimate for a 15-18 min film at 158 wpm (2,370-2,840 words + 0.2 s a line): 840-1000 s.
+# VOICES: NARRATOR=af_heart@1.0 GAIA=bf_emma@1.0 KRONOS=am_onyx@1.0 OURANOS=bm_george@1.0 RHEA=af_sarah@1.0 ZEUS=bm_daniel@1.0 COTTUS=am_fenrir@1.0
+# (the voices above are placeholders: the owner picks every speaker's voice and pace at stage 5)
+# PLACES: void=void,void_light earth=earth_dawn,earth_night deep=deep,deep_cells sea=sea othrys=othrys_hall crete=crete_night,crete_cave delphi=delphi olympus=olympus_hall,olympus_peak field=field_day,field_fire tartarus=tartarus_fall,tartarus_gate edge=world_edge
+# NARRATOR: Storyteller = an unseen teller of the oldest Greek stories, who tells them in order, from the first poet's own lines
+# PERSONA: calm, grave, unhurried; a dry eye for the gods' family habits | lens: a family that repeats its worst mistake, generation after generation; the old poets as witnesses | moves: names the poet plainly where versions differ; one dry line on the gods' pettiness, never near violence or grief; a "still there" link where an ancient source gives one | never: says "I"; talks to the viewer; jokes near violence or grief; invents what the sources don't say; a call to action
+# CAST: Gaia=the Earth, the first mother | Ouranos=the Sky above the Earth, Gaia's son and husband | Kronos=the youngest Titan, a son of Earth and Sky | Rhea=a Titan, Kronos's sister and wife | Zeus=Rhea's youngest child | Styx=a goddess of a river, daughter of Oceanus | Cottus=one of the three hundred-handed giants | Atlas=the son of the Titan Iapetus | Hesiod=a Greek poet, the oldest full telling | Homer=a Greek poet | Apollodorus=a later Greek writer | Prometheus=a young Titan, Atlas's clever brother
+# NAMES: Chaos, Tartarus, Eros, Erebus, Night, Day, Aether, Pontus, Titan, Titans, Oceanus, Coeus, Crius, Hyperion, Iapetus, Theia, Tethys, Themis, Mnemosyne, Phoebe, Cyclopes, Brontes, Steropes, Arges, Thunder, Lightning, Bright, Briareos, Gyes, Furies, Giants, Aphrodite, Desire, Cythera, Cyprus, Dione, Iliad, Hestia, Demeter, Hera, Hades, Poseidon, Sun, Moon, Dawn, Crete, Lyctus, Aegaeum, Dicte, Amalthea, Delphi, Parnassus, Othrys, Olympus, Zeal, Victory, Power, Force, Earth, Sky, Theogony, Mount, Greek, Greeks, Menoetius, Sleep, Death, Erebus, Pytho
+# DEVICES: tag_card
+# TARGET: 840-1000
 
 # CHAPTER: Opening
-= open | <plate> | WIDE | 5 | <the opening image, in one line>
-@action: <what moves on screen>
-@angle: [wide] Wide: <what fills the frame>
-@cut "<a phrase from the line below>": [close] CloseUp: <what fills the frame>
-@move: <Hold | PushIn | PullOut | ...> (<the motion that keeps the shot alive>)
-@cast: <character>: <pose, place in frame>
+= open_void | void | WIDE | 6 | before anything: a gap, then a family whose fathers turned on their children
+@action: total dark; a thin seam of grey light opens like a crack in black glass; far off, shapes of a family form in the light: a giant father of stars, a crowned father, a child running
+@angle: [void_wide] Wide: black emptiness, one faint grey seam across the middle
+@cut "a gap, empty and dark": [seam] Insert: the seam of light widens slowly, dust turning in it
+@cut "Out of that nothing": [family_far] Wide: far shapes rise out of the seam: hills, a sky, small figures
+@cut "turned against their own children": [fathers] Silhouette Wide: two huge shapes, a giant of stars and a crowned king, both looking down at small figures
+@cut "The first father": [father1] Silhouette Wide: the giant of stars presses down; small glowing shapes sink into the ground below him
+@cut "The next one": [father2] Silhouette Medium: the crowned figure tips his head back and swallows a small bundle
+@cut "Both fathers": [both] SplitScreen Medium: the star giant on the left, the crowned swallower on the right, both looking down
+@cut "brought down by a son": [crack] CloseUp: a crack runs through the ground between them
+@cut "One child escaped": [child] Wide: a small figure runs out of a cave into dawn light, alone
+@cut "a war that shook the sky": [war] Wide: lightning across a dark sky over two mountains
+@cut "The oldest full telling": [scroll] Insert: a stone tag: HESIOD, THEOGONY, ABOUT 700 BC
+@cut "a Greek poet named Hesiod": [poet] Medium: a shepherd-poet on a hillside at dusk, a staff across his knees; tag HESIOD
+@cut "What follows is mostly": [title] Wide: the title THE WAR BEFORE THE GODS over the two mountains
+@move: Hold, then PushIn on the seam; Hold on the title
+@cast: none in close (silhouettes only): sky father, crowned father, the running child; hesiod: a poet on a hill
 @talk: NARRATOR (voice-over)
-@look: <who> -> <what>, and on which word
-@body: <who>: <gesture> on "<word>"
-@mood: <feel words>
-@feel: <who>: <feeling>; intends: <what they want this second>
-@life: <quiet|busy>; why: <what else lives in the place>
-@state: <what is true after this shot>
-{why: <why we are in this place>}
-{question: q1: <the question the whole video answers>}
+@look: father1 -> down at the ground; father2 -> up, swallowing; child -> ahead; hesiod -> the sky
+@body: father2: head back on "The next one"; child: runs on "escaped"
+@mood: still, ancient, then ominous on "swallowed his"
+@feel: father2: cold; intends: keep his throne
+@life: none; why: nothing exists yet
+@state: title shown; silhouettes only, no faces yet
+{why: the cold open: before anything, and the engine of the whole part (fathers who turn on their children)}
+{intro: NARRATOR}
 {fact: F01}
-NARRATOR (warm): <the first line>.
+NARRATOR (low, unhurried): Before the gods, before the sky and the ground, there was Chaos: a gap, empty and dark.
+{fact: F02}
+NARRATOR (low): Out of that nothing came a family, and its fathers turned against their own children.
+{setup: engine}
+{fact: F09}
+{fact: F20}
+NARRATOR (low): The first father hid his children inside the earth. The next one swallowed his.
+{persona: a family that repeats its worst mistake}
+NARRATOR (low): Both fathers tried to keep the young ones down. Both were brought down by a son.
+{question: q1: how did the one child who escaped end up ruling them all, and what did it cost?}
+{fact: F25}
+NARRATOR (quiet): One child escaped. His way out led to a war that shook the sky.
+{persona: names the poet plainly}
+{fact: F64}
+NARRATOR (warm): The oldest full telling comes from a Greek poet named Hesiod, some twenty-seven centuries ago. What follows is mostly his telling.
+
+# CHAPTER: CHAPTER 1 · Before Everything
+= c1_first | void_light | WIDE | 6 | the first beings out of Chaos
+@action: the grey seam opens into a pale dawn; a wide, soft ground rises out of the gap; deep inside it a black pit opens; a warm golden glow drifts over the ground
+@angle: [chaos_wide] Wide: the chapter banner CHAPTER 1 · BEFORE EVERYTHING over the dim grey gap
+@cut "Gaia came next": [gaia_rise] Wide: the ground rises out of the dark, hills like a sleeping woman's shoulder; name tag GAIA · THE EARTH
+@cut "the first mother": [gaia_face] Medium: the hills turn out to be a vast woman of earth and grass; her eyes open
+@cut "Deep inside her": [tartarus_far] Cutaway Wide: the ground sliced open: far down, a black pit; tag TARTARUS
+@cut "Then came Eros": [eros] Medium: a warm golden glow drifts across the new ground, the first flowers turning after it; tag EROS · LOVE
+@cut "the loveliest of all": [eros_glow] CloseUp: the glow turns, warm light over the first petals
+@cut "overrule the wisest mind": [mind] Medium: far off, two stern stone faces in the hills soften as the glow passes
+@cut "weak at the knees": [eros_close] CloseUp: the glow passes a single opening bud, which bows
+@move: CraneUp from the gap to the new ground; Hold on the empty land
+@cast: gaia: the land itself, a face in the hills; eros: a golden glow (no body)
+@talk: NARRATOR (voice-over)
+@look: gaia -> up at the empty air; eros -> the ground
+@body: gaia: eyes open on "the first mother"
+@mood: hushed, then warm on "Eros"
+@feel: gaia: calm; intends: wake
+@life: quiet; why: the first ground: dust, then the first flowers turning after Eros
+@state: Gaia: awake (her face in the hills, reused in every earth view); Tartarus: a pit deep inside her; Eros: a drifting glow
+[card "CHAPTER 1 · BEFORE EVERYTHING"]
+{why: the beginning of the world in Hesiod's order: Chaos, then Earth, Tartarus and Eros}
+{intro: GAIA}
+{fact: F02}
+NARRATOR (warm, slow): Gaia came next: the wide Earth, the first mother of almost everything that followed.
+{fact: F02}
+NARRATOR (low): Deep inside her lay Tartarus, the darkest pit there was.
+{fact: F02}
+NARRATOR (warm): Then came Eros, the god of love and the loveliest of all the gods. He could make anyone weak at the knees, god or human, and overrule the wisest mind.
+
+= c1_night | void_light | MED | 5 | darkness and Night, then light and Day
+@action: from the old gap two shadows rise: a heavy darkness and a woman of Night with stars in her hair; between them two bright children open: a clear blue air and the first daylight
+@angle: [shadows] Wide: two shadows lift out of the grey gap
+@cut "Erebus, the darkness": [erebus] Medium: a heavy fog of black with a vague face; tag EREBUS · DARKNESS
+@cut "black Night": [night] Medium: a tall woman of deep blue, stars in her hair; tag NIGHT
+@cut "two children of light": [children] Wide: between them two lights open
+@cut "the bright air": [aether] Medium: a clear blue shine spreads upward; tag AETHER · BRIGHT AIR
+@cut "and Day": [day] Wide: the first daylight spills over Gaia's hills; tag DAY
+@cut "took turns": [pass] Wide: Night walks off the left edge as Day walks in from the right; they nod as they pass
+@cut "her bright child": [nod] CloseUp: the two faces, one dark, one bright, as they pass
+@move: Hold; Glide right on "and Day"
+@cast: erebus: left, a fog; night: centre-left, standing; aether: up, a shine; day: right, a woman of light
+@talk: NARRATOR (voice-over)
+@look: night -> day; day -> night on "took turns"
+@body: night and day: a small nod as they pass on "took turns"
+@mood: hushed, then bright on "and Day"
+@feel: night: calm; intends: give way to her daughter
+@life: quiet; why: the sky is still empty: only light and dark moving
+@state: Night and Day pass each other at the edge of the world (a plant: Atlas stands where they meet in chapter 8)
+{setup: night_day}
+{fact: F03}
+NARRATOR (low): From the old gap itself rose two shadows: Erebus, the darkness, and black Night.
+{fact: F03}
+NARRATOR (warm): Together they had two children of light: Aether, the bright air, and Day.
+{fact: F56}
+NARRATOR (quiet): From then on, Night and Day took turns, the dark mother giving way to her bright child.
+
+= c1_sky | earth_dawn | WIDE | 6 | Gaia makes the Sky, the hills and the Sea
+@action: Gaia, lonely in the light, breathes out; a dome of stars spreads up and over her from edge to edge; long hills push up through her skin, nymphs running in their valleys; a sea rolls out to one side
+@angle: [gaia_alone] Wide: Gaia's land under an empty pale air
+@cut "she gave birth": [sky_born] LowAngle Wide: a dome of stars grows from the horizon and arches over her
+@cut "Ouranos, the Sky": [ouranos] LowAngle Medium: the dome has a face: a huge bearded man of stars, looking down; tag OURANOS · THE SKY
+@cut "as wide as she was": [cover] Wide: the dome meets the ground at every edge; nothing is uncovered
+@cut "long hills": [mountains] Wide: hills push up out of her shoulders; small nymphs run in the valleys
+@cut "and Pontus": [pontus] Wide: a grey sea rolls out across one side; tag PONTUS · THE SEA
+@cut "all on her own": [alone] CloseUp: Gaia's face, alone and pleased with her work
+@cut "Then she married": [wed] Wide: Ouranos lowers over Gaia like a blanket of stars
+@cut "she had made herself": [deadpan_hill] CloseUp: Gaia's face, a small shrug of the hills
+@move: TiltUp with the dome; Hold
+@cast: gaia: the land, face in the hills, looking up; ouranos: the dome of stars, face at its top
+@talk: NARRATOR (voice-over)
+@look: gaia -> ouranos; ouranos -> gaia
+@body: ouranos: lowers on "Then she married"; gaia: a shrug of the hills on "she had made herself"
+@mood: wonder, then tender, then wry
+@feel: gaia: calm; intends: not be alone; ouranos: proud; intends: cover her
+@life: some; why: a new world: nymphs in the hills, the sea's first waves
+@state: Ouranos: the dome over Gaia (from here on, the sky in every earth view has his faint face)
+{why: Gaia's land: where the family begins}
+{intro: OURANOS}
+{fact: F04}
+NARRATOR (warm): The Earth lay alone under empty air, and she gave birth to one who could cover her: Ouranos, the Sky.
+{fact: F04}
+NARRATOR (warm): He was as wide as she was, and covered her on every side.
+{fact: F04}
+NARRATOR (warm): She raised long hills for the nymphs, and Pontus, the restless sea. She did it all on her own.
+{joke: absurd}
+{persona: a dry eye for the gods' family habits}
+NARRATOR (dry): Then she married the Sky that she had made herself.
+
+= c1_titans | earth_night | WIDE | 6 | twelve Titans born
+@action: night under the starry dome; one by one, twelve tall shining figures stand up out of the hills, six men and six women; an old giant with water running off his beard; a quiet young woman
+@angle: [birth_wide] Wide: night; the first shining figure rises from the hills
+@cut "twelve children": [twelve] Wide: twelve figures stand in a row on the hills; tag THE TITANS
+@cut "six sons and six daughters": [rows] Medium: six men on one side, six women on the other
+@cut "a Titan daughter called Rhea": [rhea_first] Medium: a young woman with a steady face; tag RHEA
+@move: Hold; Glide along the row
+@cast: titans: eleven, standing in a row on the hills (a gap at the right end)
+@talk: NARRATOR (voice-over)
+@look: titans -> each other
+@body: rhea: looks up at the sky on "a Titan daughter called Rhea"
+@mood: wonder
+@feel: rhea: calm; intends: look around
+@life: quiet; why: the night of the first births, only the stars watching
+@state: titans: born, standing; one place at the end of the row still empty
+{echo_ok: six}
+{fact: F05}
+NARRATOR (warm): Under that sky, Earth and Sky had twelve children, six sons and six daughters: the Titans.
+{fact: F05}
+NARRATOR (quiet): Among them was a Titan daughter called Rhea. Her turn would come.
+
+= c1_kronos | earth_night | CLOSE | 5 | the youngest: Kronos, who hated his father
+@action: the last place in the row; a smaller, dark-eyed Titan stands up last and looks straight up at the sky; his fists close
+@angle: [kronos_first] CloseUp: the smallest Titan, dark-eyed, standing up last; tag KRONOS
+@cut "a crooked schemer": [kronos_eyes] BigCloseUp: his dark eyes narrowing
+@cut "the most terrible": [kronos_look] LowAngle CloseUp: Kronos's eyes on the starry face above
+@cut "He hated his father": [hate] Wide: from far above, Ouranos's face; the little dark figure far below, staring back
+@cut "from the start": [fists] Insert: his fists close
+@move: PushIn on Kronos
+@cast: kronos: the end of the row, smaller, dark
+@talk: NARRATOR (voice-over)
+@look: kronos -> ouranos on "the most terrible"
+@body: kronos: clenches his fists on "from the start"
+@mood: a chill
+@feel: kronos: angry; intends: stare his father down
+@life: quiet; why: the same night, the row of Titans behind him
+@state: kronos: the youngest, hates Ouranos
+{intro: KRONOS}
+{setup: kronos_hate}
+{fact: F06}
+{fact: F77}
+NARRATOR (low): Last came Kronos, the youngest Titan. He was a crooked schemer, and the most terrible of them all.
+{fact: F06}
+NARRATOR (low): He hated his father from the start.
+
+# CHAPTER: CHAPTER 2 · The Buried Children
+= c2_cyclopes | earth_night | MED | 5 | the Cyclopes are born
+@action: Gaia's hills shake; three huge one-eyed smiths climb out of the ground, sparks in their hair, hammers in their fists
+@angle: [shake] Wide: the chapter banner CHAPTER 2 · THE BURIED CHILDREN; the hills tremble at night
+@cut "three more sons": [cyc_rise] LowAngle Wide: three giants rise, each with one round eye in the middle of his forehead; tag THE CYCLOPES
+@cut "the name meant round-eyed": [cyc_tag] Insert: a stone tag: CYCLOPES · "ROUND-EYED"
+@cut "Brontes, Steropes and Arges": [cyc_names] Medium: three tags pop one by one: BRONTES · THUNDER, STEROPES · LIGHTNING, ARGES · BRIGHT
+@cut "Their parents": [cyc_deadpan] CloseUp: the three single eyes blink at once
+@cut "clever with their hands": [craft] Insert: a giant hand turns a red-hot lump of metal, sparks flying
+@cut "whatever they made": [anvil] Medium: one of them bangs a hammer on a rock; the hills ring
+@move: Hold; CrashZoom on the eyes on "Their parents"
+@cast: cyclopes: three, centre, the size of hills
+@talk: NARRATOR (voice-over)
+@look: cyclopes -> camera on "Their parents" (on purpose, deadpan)
+@body: cyclopes: blink together on "Their parents"; one hammers on "whatever they made"
+@mood: rumbling, wondrous, a beat of dry fun on the names
+@feel: cyclopes: deadpan; intends: be noticed
+@life: quiet; why: night, the hills shaking as each is born
+@state: cyclopes: born (3), smiths
+{echo_ok: three}
+{setup: cyclopes}
+{fact: F07}
+NARRATOR (warm): Gaia bore three more sons, each with a single eye: the Cyclopes.
+{fact: F65}
+NARRATOR (warm): Hesiod says the name meant round-eyed.
+{fact: F07}
+NARRATOR (warm): Their names were Brontes, Steropes and Arges: Thunder, Lightning and Bright.
+{joke: deadpan}
+{persona: a dry eye for the gods' family habits}
+NARRATOR (dry): Their parents were not subtle.
+{fact: F07}
+{fact: F65}
+NARRATOR (warm): They were strong and clever with their hands, and whatever they made had power in it.
+
+= c2_hundred | earth_night | WIDE | 5 | the Hundred-Handers are born
+@action: the ground cracks; three bigger giants burst up, arms everywhere, many heads turning; the Cyclopes step back
+@angle: [hh_rise] LowAngle Wide: three bigger giants burst up out of the ground
+@cut "a hundred arms": [hh_arms] Medium: one of them stretches out his hundred arms like a tree in wind
+@cut "fifty heads": [hh_heads] CloseUp: a crowd of heads on one pair of shoulders, all turning
+@cut "Cottus, Briareos and Gyes": [hh_names] Medium: three tags: COTTUS, BRIAREOS, GYES
+@cut "nobody dared go near them": [space] Wide: the other children keep their distance; a ring of empty ground around the three
+@move: Hold; CraneUp on the arms
+@cast: hundred-handers: three, centre, the biggest things on screen; cyclopes: stepping back, left
+@talk: NARRATOR (voice-over)
+@look: hundred-handers -> up at the sky; cyclopes -> the hundred-handers
+@body: one hundred-hander spreads his arms on "a hundred arms"; cyclopes step back on "nobody dared"
+@mood: huge, uneasy
+@feel: hundred-handers: proud; intends: stand up
+@life: quiet; why: the same night, the hills cracking
+@state: hundred-handers: born (3); a ring of space around them
+{echo_ok: three}
+{setup: hundred}
+{fact: F08}
+NARRATOR (low): Then came three more, the strongest of all, each with a hundred arms and fifty heads.
+{fact: F08}
+NARRATOR (low): They were Cottus, Briareos and Gyes, and nobody dared go near them.
+
+= c2_hidden | earth_night | WIDE | 6 | Ouranos hides every child inside Gaia
+@action: Ouranos's starry face frowns down at the giants; as each child is born he pushes it back down into the ground with a huge hand of stars; the ground closes over them; Ouranos smiles
+@angle: [frown] LowAngle Medium: the face of stars above, frowning at the giants
+@cut "hated them": [hate_look] CloseUp: Ouranos's eyes narrow
+@cut "As each child was born": [push] HighAngle Wide: a hand of stars presses a newborn back into the ground
+@cut "into the dark inside Gaia": [cutaway] Cutaway Wide: the ground sliced open like a map: small shining shapes curled in chambers under the hills
+@cut "never let them out": [shut] Insert: the soil closes over the last shining hand
+@cut "into the light": [light_lost] Wide: dawn light on the empty hills; nobody standing now
+@cut "pleased with what he had done": [smile] CloseUp: Ouranos smiles, satisfied
+@move: Hold; TiltDown into the ground on "into the dark"
+@cast: ouranos: the sky, face and huge starry hand; children: small shining shapes pushed underground
+@talk: NARRATOR (voice-over)
+@look: ouranos -> the children; children -> up at the light as it closes
+@body: ouranos: presses down on "As each child was born"; smiles on "pleased"
+@mood: cold, cruel, quiet
+@feel: ouranos: smug; intends: keep his children out of sight
+@life: none; why: he has buried every child: the hills are empty
+@state: all the children (Titans, Cyclopes, Hundred-Handers) hidden inside Gaia; the hills empty
+{serious}
+{fact: F09}
+NARRATOR (low): Their father hated them from the first.
+{fact: F09}
+NARRATOR (low): As each child was born, Ouranos pushed it back down into the dark inside Gaia.
+{fact: F09}
+NARRATOR (low): He never let them out into the light, and he was pleased with what he had done.
+
+= c2_deep | deep | WIDE | 6 | inside the earth: the buried children, and Gaia's pain
+@action: inside the ground, a vast dark hall of rock packed with giant children curled against each other; the walls creak; Gaia's face appears in the rock, straining, eyes shut; dust falls with each of her groans
+@angle: [deep_wide] Cutaway Wide: inside the earth, a dark hollow packed with curled giants
+@cut "packed in the dark": [packed] Medium: the hundred-handers' arms folded tight, Cyclopes' eyes glowing in the dark
+@cut "Kronos too": [kronos_awake] CloseUp: Kronos, eyes open in the dark
+@cut "Gaia groaned": [groan] Wide: the rock walls creak; dust falls; her face in the stone, straining
+@cut "crushed from within": [crush] BigCloseUp: her stone face, eyes shut tight, a crack running down her cheek
+@cut "cunning and cruel": [eyes_open] CloseUp: her stone eyes open, hard
+@move: Hold; slow PushIn on her face
+@cast: titans, cyclopes, hundred-handers: curled together in the dark; kronos: awake, near the front; gaia: her face in the rock wall
+@talk: NARRATOR (voice-over)
+@look: kronos -> the ceiling; gaia -> inward, then ahead on "cunning and cruel"
+@body: gaia: eyes open on "cunning and cruel"; kronos: lifts his head on "Kronos too"
+@mood: crushed, aching, then a hard turn
+@feel: gaia: sad, then determined; intends: free her children
+@life: none; why: buried children, nothing else alive down here
+@state: gaia: in pain, decided; kronos: awake inside her
+{why: inside Gaia, where the children are kept: the pain that starts the first war in the family}
+{serious}
+{fact: F09}
+NARRATOR (low): Inside the earth, the Titans and their brothers lay packed in the dark.
+{fact: F05}
+NARRATOR (low): Hesiod seems to count every child among them, Kronos too.
+{fact: F10}
+NARRATOR (low, slow): All around them, Gaia groaned, crushed from within by her own children.
+{fact: F11}
+NARRATOR (low): Then she thought of a plan, cunning and cruel.
+
+= c2_metal | deep | MED | 6 | Gaia makes the sickle
+@action: in the deepest rock a grey metal seam glows; Gaia's stone hands pull it out, fold it, hammer it with a boulder; a huge curved sickle takes shape, jagged teeth along its edge
+@angle: [seam] Insert: a vein of grey metal glowing in black rock
+@cut "a hard grey metal": [pull] Medium: two great stone hands pull the vein out like taffy
+@cut "into a great sickle": [hammer] Medium: she hammers it with a boulder, sparks flying
+@cut "a jagged edge": [edge] Insert: the sickle's jagged teeth glint
+@cut "nothing could break": [lift] LowAngle Medium: she lifts it up; it catches the only light in the dark
+@cut "She had a weapon": [hold] Wide: the sickle in her stone hand, the curled children around it waking one by one
+@cut "a son willing to use it": [sons] Medium: the waking sons blink at the blade
+@move: Hold; CrashZoom on the edge
+@cast: gaia: stone hands and face in the rock; the sickle; children waking around her
+@talk: NARRATOR (voice-over)
+@look: gaia -> the sickle; children -> the light of the sickle
+@body: gaia: hammers on "great sickle"; lifts on "nothing could break"
+@mood: grim, forging, rising
+@feel: gaia: determined; intends: arm one of her sons
+@life: none; why: the deep, only her work and her waking children
+@state: the sickle: made, in Gaia's hand (grey, jagged); children: awake, watching
+{setup: sickle}
+{fact: F11}
+NARRATOR (low): Deep within herself, Gaia made a hard grey metal and shaped it into a great sickle.
+{fact: F11}
+NARRATOR (low): She gave it a jagged edge, and nothing could break it.
+{persona: a family that repeats its worst mistake}
+NARRATOR (low): She had a weapon. Now she needed a son willing to use it.
+
+# CHAPTER: CHAPTER 3 · The Sickle
+= c3_ask | deep | MED | 6 | Gaia asks her sons: none answer
+@action: Gaia's face in the rock, the sickle held out; her sons gather in the dark: big Titans, Cyclopes, Hundred-Handers; one by one they look away
+@angle: [ask_wide] Wide: the chapter banner CHAPTER 3 · THE SICKLE; Gaia's face in the wall, the sickle held out to her sons
+@cut "held out the sickle": [held_out] OverTheShoulder (of Gaia): the sickle held out to the crowd of sons
+@cut "My children": [gaia_speaks] CloseUp: Gaia's stone face, eyes on her sons
+@cut "Who will help me": [gaia_ask] BigCloseUp: her eyes moving from son to son
+@cut "Fear took hold": [fear] Medium: the big Titans step back; a hundred-hander folds every one of his arms
+@cut "Not one of them": [silence] Wide: silence; all the sons look at the floor
+@move: Hold; slow PushIn on the sickle while nobody answers
+@cast: gaia: face in the wall, stone hand holding out the sickle; sons: a crowd in front of her; kronos: at the back
+@talk: GAIA -> her sons; NARRATOR (voice-over)
+@look: gaia -> sons; sons -> the floor on "Not one of them"
+@body: sons: step back on "Fear"
+@mood: tense, then a long silence
+@feel: gaia: stern; intends: find one brave son
+@life: quiet; why: the sons crowd in the dark, nobody moves
+@state: nobody has answered
+{fact: F11}
+NARRATOR (low): Gaia called her sons together and held out the sickle.
+{fact: F11}
+GAIA (grave, urgent): My children, your father did the first wrong. Who will help me punish him?
+{fact: F12}
+NARRATOR (low): Fear took hold of them all. Not one of them said a word.
+
+= c3_kronos | deep | CLOSE | 5 | Kronos answers and takes the sickle
+@action: Kronos pushes through the crowd and stands before his mother's face; he answers; she puts the sickle into his hands; she whispers the plan; the stone smiles
+@angle: [kronos_steps] Medium: Kronos pushes through the crowd to the front
+@cut "Mother, I will do it": [kr_close] BigCloseUp: Kronos's eyes, steady
+@cut "He did the first wrong": [kr_answer] CloseUp: Kronos looking up at his mother's stone face
+@cut "Gaia was glad": [gaia_glad] CloseUp: the stone face softens into a smile
+@cut "put the sickle in his hands": [handoff] Insert: the jagged sickle drops into Kronos's hands
+@cut "where to wait": [plan] Medium: her face bends close to his ear, whispering
+@move: Hold; PushIn on Kronos's answer
+@cast: kronos: front, looking up; gaia: stone face filling the wall; the brothers: behind, staring
+@talk: KRONOS -> GAIA; NARRATOR (voice-over)
+@look: kronos -> gaia; gaia -> kronos; brothers -> kronos
+@body: kronos: pushes forward on "the youngest"; grips the sickle on "in his hands"; gaia: leans close on "where to wait"
+@mood: cold resolve
+@feel: kronos: determined; intends: do the deed; gaia: grim; intends: win
+@life: quiet; why: the brothers watch from the dark
+@state: kronos: holding the sickle; the plan told
+{payoff: kronos_hate}
+{fact: F12}
+{fact: F77}
+NARRATOR (low): Then the youngest, Kronos the wily, took courage and stepped forward.
+{fact: F12}
+KRONOS (quiet, cold): Mother, I will do it. I have no respect for our father. He did the first wrong.
+{payoff: sickle}
+{fact: F13}
+NARRATOR (low): Gaia was glad. She put the sickle in his hands and told him where to wait.
+
+= c3_ambush | earth_night | WIDE | 7 | the ambush at night
+@action: nightfall; Kronos crouches in a hidden hollow, the sickle in his hands; the sky of stars comes down, Ouranos lowering himself over the earth like a blanket; his starry body passes over the hollow
+@angle: [dusk] Wide: the land at nightfall; a small hollow, Kronos hidden in it
+@cut "waited in his hiding place": [hide] Medium: Kronos crouched in the hollow, the sickle in his hands
+@cut "the blade ready": [blade] Insert: the jagged blade across his knees
+@cut "Only that Gaia": [gaia_hid] Wide: a memory: Gaia's hand closing the hollow over him
+@cut "Hesiod never says how": [ambush] CloseUp: Kronos's eyes in the dark of the hollow, waiting
+@cut "Ouranos came down": [descends] LowAngle Wide: the sky of stars lowers over the hills
+@cut "bringing the night": [night_falls] Wide: darkness spreads as he comes
+@cut "over the whole earth": [blanket] Wide: the starry body lies across every hill to the horizon
+@cut "reached out": [reach] CloseUp: Kronos's left hand reaches up out of the hollow
+@cut "In his right": [right] Insert: the jagged sickle rising in his right hand against the stars
+@cut "Then he struck": [strike] Silhouette Wide: a flash of grey metal against the stars; then the screen goes dark (nothing shown)
+@move: Hold; TiltUp as the sky lowers; a hard cut to black on the strike
+@cast: kronos: crouched in a hollow, centre; ouranos: the sky, lowering
+@talk: NARRATOR (voice-over)
+@look: kronos -> up at the sky; ouranos -> down at the earth (he doesn't see Kronos)
+@body: kronos: reaches on "reached out"; strikes on "struck"
+@mood: tense, silent, then a sudden flash
+@feel: kronos: focused; intends: strike once
+@life: none; why: night: the world holds its breath
+@state: ouranos: struck (shown only as a flash and black); kronos: still holding the sickle
+{serious}
+{fact: F14}
+NARRATOR (low): At nightfall, Kronos waited in his hiding place, the blade ready.
+{persona: names the poet plainly}
+{fact: F13}
+NARRATOR (quiet): Hesiod never says how he got out of the earth. Only that Gaia had hidden him there in ambush.
+{fact: F14}
+NARRATOR (low, slow): Ouranos came down, bringing the night, and lay over the whole earth.
+{fact: F78}
+NARRATOR (low, slow): From his hiding place, Kronos reached out with his left hand. In his right was the long, jagged sickle.
+{fact: F14}
+NARRATOR (low, slow): Then he struck, and castrated his father.
+~ 0.6
+
+= c3_blood | earth_dawn | WIDE | 6 | what grew from the blood
+@action: grey dawn; the sky has pulled back, high and far; dark drops fall on the hills; where they land, shapes rise: three winged women with fierce faces, armoured giants with spears, slim women of ash wood standing up like young trees
+@angle: [after] Wide: grey dawn; the sky far above now, the hills wet with dark drops
+@cut "as the seasons turned": [seasons] Wide: time-lapse: grass, snow and grass again over the dark spots
+@cut "Every drop of blood": [drops] Insert: dark drops landing in the grass
+@cut "The Furies rose": [furies] Medium: three winged women rise, faces fierce; tag THE FURIES
+@cut "a new race of Giants": [giants] LowAngle Wide: giants in gleaming armour stand up with long spears; tag THE GIANTS
+@cut "nymphs of the ash trees": [nymphs] Medium: slim women grow up out of the ground like ash saplings
+@cut "Even the Sky's blood": [blood_button] Wide: all three groups stand on the hills, the sky far above
+@move: Hold; CraneUp on the Giants
+@cast: furies: left; giants: centre; ash nymphs: right; ouranos: the high, far sky
+@talk: NARRATOR (voice-over)
+@look: furies -> the sky; giants -> ahead; nymphs -> the light
+@body: furies: spread wings on "The Furies rose"
+@mood: dark wonder
+@feel: furies: angry; intends: avenge
+@life: some; why: new beings rising all over the hills
+@state: the sky is high and far now; the Furies, the Giants and the ash nymphs exist (the Giants matter in a later part)
+{serious}
+{fact: F15}
+NARRATOR (low): The Earth took in every drop of blood that fell.
+{fact: F79}
+NARRATOR (low): And as the seasons turned, new beings grew from it.
+{fact: F15}
+NARRATOR (low): The Furies rose, the spirits of revenge. Then a new race of Giants, in gleaming armour, and the nymphs of the ash trees.
+{fact: F15}
+NARRATOR (low): Even the Sky's blood made children.
+
+= c3_foam | sea | WIDE | 6 | Aphrodite rises from the foam
+@action: what was cut falls far out into the sea; white foam spreads on the waves for a long time; a young woman stands up out of the foam and drifts past an island, then steps onto a second shore, where grass grows under her feet; the golden glow of Eros from chapter 1 arrives beside her, then a second glow follows
+@angle: [sea_wide] Wide: the grey sea at dawn; a splash far out
+@cut "far out into the sea": [splash] Wide: the splash fades; the waves carry it away
+@cut "white foam": [foam] Medium: white foam spreads on the water, shining
+@cut "a goddess grew": [rise] Medium: a young woman rises out of the foam; tag APHRODITE
+@cut "past Cythera": [cythera] Wide: she drifts past a small island; tag CYTHERA
+@cut "to Cyprus": [cyprus] Wide: she steps onto the shore of a bigger island; grass grows up under her feet; tag CYPRUS
+@cut "the foam-born": [name] Insert: a stone tag: APHRODITE · "FOAM-BORN"
+@cut "her part": [share] Medium: under a tree, two girls whisper and smile behind their hands
+@cut "their smiles and tricks": [smiles] CloseUp: one of them winks
+@cut "Eros came to her side": [eros] Medium: the golden glow from the first chapter drifts in beside her
+@cut "finally had company": [company] Wide: the glow and the goddess walk up the beach together; a second soft glow follows them; tag DESIRE
+@move: Glide right with the drifting goddess; Hold on the beach
+@cast: aphrodite: in the foam, then on the shore; eros: a golden glow; desire: a second glow
+@talk: NARRATOR (voice-over)
+@look: aphrodite -> the shore, then -> eros
+@body: aphrodite: steps ashore on "to Cyprus"; turns to the glow on "Eros came to her side"
+@mood: calm after the dark, lovely, a warm smile at the end
+@feel: aphrodite: calm; intends: reach the land
+@life: some; why: the sea: waves, gulls, foam
+@state: aphrodite: born, on Cyprus (Hesiod); Eros and Desire with her
+{why: the sea where the cut-off part fell: the birth of Aphrodite}
+{fact: F16}
+NARRATOR (low): What Kronos cut away, he threw far out into the sea.
+{fact: F16}
+NARRATOR (warm): The waves carried it a long time, and in the white foam a goddess grew.
+{fact: F16}
+NARRATOR (warm): She drifted past Cythera to Cyprus, and grass grew up where she stepped.
+{fact: F60}
+NARRATOR (warm): The Greeks called her Aphrodite, the foam-born.
+{fact: F75}
+NARRATOR (warm): Among gods and humans, her part was the whispers of young girls, their smiles and tricks, and sweet delight.
+{fact: F60}
+NARRATOR (warm): Eros came to her side, and Desire followed her.
+{joke: callback}
+{persona: a dry eye for the gods' family habits}
+NARRATOR (dry): The god of love finally had company.
+
+= c3_homer | sea | MED | 5 | Homer's version: a different mother
+@action: the same goddess, now pictured in a second, framed scene: kneeling at the knees of a gentle mother on a mountain; a stone tag in the corner
+@angle: [tag] Insert: a stone tag: HOMER, THE ILIAD
+@cut "a gentler story": [dione] Medium: the goddess kneels at the knees of a gentle mother, who strokes her hair; tag DIONE
+@move: Hold
+@cast: aphrodite: kneeling; dione: seated, a gentle older goddess
+@talk: NARRATOR (voice-over)
+@look: dione -> aphrodite; aphrodite -> dione
+@body: dione: strokes her hair on "a gentler story"
+@mood: soft
+@feel: dione: calm; intends: comfort her daughter
+@life: quiet; why: a calm framed picture of another poet's version
+@state: Homer's version named on a stone tag
+{persona: names the poet plainly}
+{fact: F17}
+NARRATOR (quiet): The poet Homer told a gentler story. In his Iliad, her mother was a goddess called Dione.
+
+= c3_curse | earth_dawn | WIDE | 6 | Ouranos names the Titans and warns of vengeance
+@action: the sky, high and far now, darkens; Ouranos's starry face looks down at his sons standing free on the hills for the first time; he points; his voice rolls like thunder; the sons look up; Kronos turns his back
+@angle: [free] Wide: the Titans stand on the hills in daylight, free for the first time
+@cut "From high above": [face] LowAngle CloseUp: his starry face, far and furious
+@cut "Titans!": [curse] LowAngle Medium: he points down at them, the stars flickering
+@cut "Vengeance will follow": [kronos_up] CloseUp: Kronos looks up, sickle in hand
+@cut "sounded like strainers": [tag] Insert: the word TITANS on a stone tag, under it: "THE STRAINERS"
+@cut "his father's place": [kronos_turn] Medium: Kronos turns his back on the sky and walks off; his brothers follow
+@cut "turn on his own children": [shadow] CloseUp: Kronos's face as he walks, the sky's shadow sliding over it
+@move: Hold; TiltUp to the face
+@cast: ouranos: the high sky, face only; titans: standing free on the hills; kronos: front, sickle on his shoulder
+@talk: OURANOS -> his sons; NARRATOR (voice-over)
+@look: ouranos -> his sons; kronos -> ouranos, then away
+@body: ouranos: points on "Titans!"; kronos: turns his back on "his father's place"
+@mood: thunderous, then cold
+@feel: ouranos: angry; intends: curse them; kronos: cold; intends: ignore him
+@life: quiet; why: the brothers stand together; the hills hush
+@state: titans: free, above ground; kronos: in charge, holding the sickle; the warning given
+{setup: vengeance}
+{fact: F18}
+NARRATOR (low): From high above, Ouranos looked down at his sons and gave them a name.
+{fact: F18}
+OURANOS (thunderous): Titans! You strained to do a terrible thing. Vengeance will follow it.
+{fact: F18}
+NARRATOR (quiet): In Greek, the name sounded like strainers, and he meant it as an insult.
+{persona: a family that repeats its worst mistake}
+NARRATOR (low): Kronos had taken his father's place. In time, he would turn on his own children too.
+
+# CHAPTER: CHAPTER 4 · The Swallowed
+= c4_king | othrys_hall | WIDE | 6 | Kronos rules; the Titans' children; the golden race
+@action: a high stone hall on a mountain; Kronos on a stone throne, the sickle hung on the wall behind him; through the window, the Sun rides up, the Moon sets, a pink Dawn; far below, tiny people in golden fields harvest without effort
+@angle: [hall] Wide: the chapter banner CHAPTER 4 · THE SWALLOWED; a stone hall on a high peak
+@cut "king of the gods": [throne] LowAngle Medium: Kronos on the throne, the sickle on the wall behind him
+@cut "the Sun, the Moon and the Dawn": [lights] Wide: through the window: a bright Sun, a pale Moon, a pink Dawn crossing the sky; tags SUN, MOON, DAWN
+@cut "the first humans": [golden] HighAngle Wide: far below, little people in gold fields, laughing
+@cut "without work or grief": [fields] Medium: fruit falls into their hands; nobody labours
+@cut "falling asleep": [sleep] Medium: an old man lies down in the grass, smiling, and closes his eyes
+@cut "His own children would remember": [irony] CloseUp: Kronos on his throne, eyes cold
+@move: Hold; TiltDown from the peak to the fields
+@cast: kronos: on the throne; people: far below in the fields
+@talk: NARRATOR (voice-over)
+@look: kronos -> ahead, cold; people -> each other
+@body: kronos: taps the arm of his throne on "king of the gods"
+@mood: grand, then golden and easy, then a cold turn
+@feel: kronos: proud; intends: hold his throne; people: joyful; intends: enjoy the day
+@life: busy; why: the golden race in the fields (harvest, dances)
+@state: kronos: king; the sickle on the wall behind his throne
+{why: Kronos's hall, the seat of the new king}
+{fact: F25}
+NARRATOR (warm): Now Kronos was king of the gods.
+{fact: F61}
+NARRATOR (warm): His brother Hyperion and his sister Theia had bright children: the Sun, the Moon and the Dawn.
+{fact: F51}
+{persona: names the poet plainly}
+NARRATOR (warm): Hesiod wrote that the first humans lived in Kronos's time: a golden race, without work or grief.
+{fact: F52}
+NARRATOR (warm): The earth fed them on its own, and they died as if falling asleep.
+NARRATOR (low): For humans, it was a golden time. His own children would remember it differently.
+
+= c4_rhea | othrys_hall | MED | 5 | Kronos and Rhea; the warning from his parents
+@action: Rhea stands at Kronos's side as his queen; then the hall darkens: Gaia's face in the stone floor and Ouranos's face in the far sky speak to Kronos; he listens, still
+@angle: [queen] Medium: Rhea beside the throne, a hand on its arm; tag RHEA
+@cut "his sister Rhea": [rhea_close] CloseUp: Rhea, steady
+@cut "his own parents": [warn] Wide: the hall darkens; Gaia's face in the floor, Ouranos's in the window sky
+@cut "told him what was fated": [fated] Medium: the two great faces lean toward the throne
+@cut "his own son": [prophecy] CloseUp: Kronos's face, still, the light of the two faces on it
+@cut "the vengeance": [hand] Insert: his hand closes on the throne's arm
+@cut "his father had promised": [memory] Insert: a memory: the starry face pointing down: "Titans!"
+@move: Hold; PushIn on Kronos
+@cast: kronos: on the throne; rhea: beside him; gaia: a face in the floor; ouranos: a face in the far sky
+@talk: NARRATOR (voice-over)
+@look: kronos -> gaia's face; rhea -> kronos
+@body: kronos: grips the throne on "the vengeance"
+@mood: ominous
+@feel: kronos: scared (AgainstTheMood: hidden behind a still face); intends: keep his throne
+@life: quiet; why: the hall empties while the prophecy is spoken
+@state: kronos: knows the prophecy; rhea: his queen
+{intro: RHEA}
+{setup: prophecy}
+{fact: F19}
+NARRATOR (quiet): Kronos took his sister Rhea, a Titan, as his wife.
+{fact: F21}
+NARRATOR (low): Then his own parents, Earth and Sky, told him what was fated.
+{fact: F21}
+NARRATOR (low): One day, he would be overthrown by his own son.
+{payoff: vengeance}
+{persona: a family that repeats its worst mistake}
+NARRATOR (low): It sounded a lot like the vengeance his father had promised.
+
+= c4_first | othrys_hall | MED | 6 | Hestia, then Demeter: swallowed
+@action: Rhea holds her first baby on her knees; Kronos rises from the throne, walks over, takes the baby and swallows it whole (only his shadow on the wall); Rhea's arms are empty; the next birth, the same
+@angle: [hestia] Medium: Rhea with a newborn girl on her knees; tag HESTIA
+@cut "still on her mother's knees": [knees] CloseUp: the newborn on Rhea's knees, tiny fists
+@cut "Kronos came": [rise] LowAngle Medium: Kronos rises from the throne and crosses the hall
+@cut "swallowed her whole": [swallow] Silhouette Medium: his shadow on the wall, head back (we never see the child go in)
+@cut "Demeter was next": [demeter] Medium: Rhea with another baby girl; tag DEMETER
+@cut "the same way": [same] Silhouette Medium: the same shadow on the wall
+@cut "No child of his": [throne_again] Medium: Kronos sits back down, the sickle behind him
+@move: Hold
+@cast: rhea: seated, baby on her knees, centre-left; kronos: crossing from the throne
+@talk: NARRATOR (voice-over)
+@look: rhea -> the baby, then -> kronos; kronos -> the baby
+@body: rhea: holds the baby closer on "Kronos came"; kronos: tips his head back on "swallowed"
+@mood: horror, flat and quiet
+@feel: rhea: scared; intends: hold on to her child; kronos: cold; intends: end the threat
+@life: none; why: nobody else in the hall
+@state: hestia: swallowed; demeter: swallowed; rhea: empty arms
+{serious}
+{fact: F19}
+{fact: F20}
+NARRATOR (low): Their first baby was a girl, Hestia. She had only just been born, still on her mother's knees, when Kronos came.
+{fact: F20}
+NARRATOR (low): He took her from Rhea and swallowed her whole.
+{fact: F19}
+NARRATOR (low): Demeter was next, and she went the same way.
+{fact: F58}
+NARRATOR (low): No child of his would ever take his throne.
+
+= c4_more | othrys_hall | MED | 6 | Hera, Hades, Poseidon: swallowed; Rhea's grief
+@action: three more births, faster: each time Rhea holds a newborn up, each time Kronos's shadow takes it; then Rhea alone on the floor of the hall, her face in her hands
+@angle: [hera] Medium: Rhea with a third girl; tag HERA
+@cut "then Hades": [hades] Medium: a boy, black-haired; tag HADES
+@cut "then Poseidon": [poseidon] Medium: a boy with sea-green eyes; tag POSEIDON
+@cut "Five babies": [five] Silhouette Wide: the shadow on the wall, five times quick
+@cut "kept a close watch": [watch] CloseUp: Kronos's eyes on Rhea's belly
+@cut "Rhea's grief": [grief] Wide: Rhea alone on the floor, face in her hands
+@cut "one more": [grief_close] CloseUp: her hand on her belly, the throne a blur behind her
+@move: Hold; slow PullOut on her grief
+@cast: rhea: on the floor, centre; kronos: throne, background, then out of focus
+@talk: NARRATOR (voice-over)
+@look: kronos -> rhea; rhea -> the floor
+@body: rhea: drops to the floor on "Rhea's grief"; hand to her belly on "one more"
+@mood: grief, slow
+@feel: rhea: sad; intends: save the next one
+@life: none; why: the hall emptied of everything but grief
+@state: hestia, demeter, hera, hades, poseidon: inside Kronos; rhea: grieving, pregnant again
+{serious}
+{fact: F19}
+{fact: F20}
+NARRATOR (low): Hera came after them, then Hades, then Poseidon.
+{fact: F20}
+NARRATOR (low): Five babies vanished down the same throat, one after another.
+{fact: F22}
+NARRATOR (low): Kronos kept a close watch on every birth.
+{fact: F22}
+NARRATOR (low, slow): Rhea's grief never ended. And she was carrying one more.
+
+# CHAPTER: CHAPTER 5 · The Stone
+= c5_plea | earth_night | MED | 6 | Rhea begs her parents for a plan
+@action: night; Rhea climbs alone down from the mountain and kneels in the hills; she speaks to the ground and to the sky; Gaia's face rises in the hill, Ouranos's in the stars; they lean in to listen
+@angle: [kneel] Wide: the chapter banner CHAPTER 5 · THE STONE; Rhea kneeling alone on a hill at night, belly round
+@cut "went to her own parents": [faces] Wide: Gaia's face in the hill, Ouranos's in the stars, both turning to her
+@cut "Help me hide this child": [rhea_line] CloseUp: Rhea, eyes wet, looking up
+@cut "make Kronos pay": [pay] BigCloseUp: her eyes hard
+@cut "They listened": [listen] Medium: the two great faces lean together
+@cut "a score to settle": [scar] Wide: the starry face of Ouranos, dark where the cut was
+@cut "everything fate held": [fate] CloseUp: Rhea listening, her hand on her belly, eyes widening
+@move: Hold; PushIn on Rhea
+@cast: rhea: kneeling, centre; gaia: a face in the hill, left; ouranos: a face in the stars, above right
+@talk: RHEA -> GAIA and OURANOS; NARRATOR (voice-over)
+@look: rhea -> up at both faces; gaia and ouranos -> rhea
+@body: rhea: presses her hand to her belly on "this child"
+@mood: desperate, then a turn of hope
+@feel: rhea: determined; intends: save her child; gaia: thoughtful; intends: help her
+@life: quiet; why: night on the hills, crickets
+@state: the plan begins; Gaia and Ouranos on Rhea's side
+{fact: F22}
+NARRATOR (low): When her last baby was near, Rhea went to her own parents, Earth and Sky.
+{fact: F57}
+RHEA (pleading, then hard): Help me hide this child. And make Kronos pay for what he did.
+{fact: F57}
+NARRATOR (low): They listened. Ouranos, too, had a score to settle with the son who cut him.
+{fact: F80}
+NARRATOR (low): They told her everything fate held for Kronos, and for the son she carried.
+
+= c5_crete | crete_night | WIDE | 6 | Gaia takes the baby to a cave in Crete
+@action: a dark island under stars; Rhea arrives at a small town; Gaia, as a vast shape in the night, takes the newborn in her arms and carries him swiftly into the mountains to a cave hidden deep in a wooded slope
+@angle: [island] Wide: an island under stars; place card: CRETE
+@cut "to Lyctus": [town] Medium: a small hill town; tag LYCTUS
+@cut "a boy called Zeus": [newborn] CloseUp: a newborn boy in Rhea's arms; tag ZEUS
+@cut "Gaia took him": [gaia_takes] Wide: the shape of a huge woman of earth lifts the baby out of Rhea's arms
+@cut "through the night": [carry] Wide: she carries him up through dark woods
+@cut "a cave on Mount Aegaeum": [cave] Medium: a cave mouth deep in a wooded mountain; tag MOUNT AEGAEUM
+@move: Glide with Gaia up the mountain
+@cast: rhea: at the town; zeus: newborn; gaia: a huge shape of earth carrying him
+@talk: NARRATOR (voice-over)
+@look: rhea -> zeus; gaia -> the mountain
+@body: gaia: lifts the baby on "Gaia took him"
+@mood: hushed, urgent
+@feel: rhea: worried; intends: keep him alive
+@life: quiet; why: a sleeping island at night (an owl, wind in the trees)
+@state: zeus: hidden in a cave on Crete with Gaia; rhea: returning to Kronos
+{why: Crete, where Zeus is hidden}
+{intro: ZEUS}
+{fact: F23}
+NARRATOR (quiet): Earth and Sky sent her to Lyctus, on the island of Crete.
+{fact: F23}
+NARRATOR (quiet): There her youngest child was born: a boy called Zeus.
+{fact: F23}
+NARRATOR (quiet): Gaia took him to raise, carried him through the night, and hid him in a cave on Mount Aegaeum.
+
+= c5_versions | crete_cave | MED | 6 | Apollodorus's version: Dicte, Amalthea, the clashing shields
+@action: inside the cave; the picture shifts to a second version: the cave on another mountain, two nymphs feeding the baby with milk; armed guards inside the cave clash spears on shields to drown his crying
+@angle: [cave_in] Medium: the baby asleep in the cave
+@cut "Later writers": [tag] Insert: a stone tag: APOLLODORUS, THE LIBRARY
+@cut "Mount Dicte": [dicte] Wide: the same cave, now on another mountain; tag DICTE
+@cut "Two nymphs": [nymphs] Medium: two nymphs feed the baby from a jar of milk; tag AMALTHEA
+@cut "Armed guards": [curetes] Medium: guards in bronze stand inside the cave around the baby, spears up
+@cut "beat their spears": [clash] CloseUp: spear meets shield
+@cut "could not hear him crying": [crying] CloseUp: the baby wails; we hear only bronze
+@move: Hold; CrashZoom on the clash
+@cast: zeus: baby; two nymphs, a jar of milk; guards: inside the cave, around the baby
+@talk: NARRATOR (voice-over)
+@look: nymphs -> zeus; guards -> the cave mouth
+@body: guards: clash on "beat their spears"
+@mood: lively, a little comic
+@feel: zeus: angry; intends: be fed
+@life: busy; why: the guards outside the cave
+@state: zeus: safe, fed, hidden
+{persona: names the poet plainly}
+{fact: F24}
+NARRATOR (warm): Later writers like Apollodorus put the cave on Mount Dicte. In his version, two nymphs fed the baby on milk.
+{fact: F24}
+NARRATOR (warm): Armed guards kept watch over him and beat their spears on their shields.
+{fact: F24}
+NARRATOR (warm): That way, Kronos could not hear him crying.
+
+= c5_stone | othrys_hall | MED | 6 | the stone in swaddling clothes
+@action: back in the hall; Rhea walks in with a bundle in swaddling clothes; Kronos rises; she holds it out; he takes it, weighs it a second, and swallows it; she watches without a flicker
+@angle: [return] Wide: the hall; Rhea walks in holding a bundle; Kronos on the throne
+@cut "a great stone": [inside] Cutaway Insert: through the cloth we see a grey stone, the size of a baby
+@cut "wrapped in baby clothes": [wrapped] Insert: the swaddling cloth tied around it
+@cut "Kronos took it": [take] Medium: Kronos takes the bundle from her hands
+@cut "swallowed it": [gulp] Silhouette Medium: the shadow on the wall, head back, one gulp
+@cut "He never knew": [rhea_face] CloseUp: Rhea's face, steady, eyes on him
+@cut "unbeaten and safe": [cave_cut] Wide: in Crete, the baby asleep in the cave
+@cut "drive him from his throne": [throne_shadow] Medium: the throne, a young man's shadow falling across it
+@cut "eaten a rock": [belly] CloseUp: Kronos pats his stomach and sits back down
+@move: Hold; PushIn on Rhea's face
+@cast: rhea: standing before the throne, then still; kronos: rising, taking the bundle
+@talk: NARRATOR (voice-over)
+@look: kronos -> the bundle; rhea -> kronos
+@body: kronos: tips his head back on "swallowed it"; rhea: doesn't blink on "He never knew"
+@mood: tense, then a quiet triumph
+@feel: rhea: determined (AgainstTheMood: calm face); intends: fool him; kronos: cold; intends: swallow the last threat
+@life: none; why: the hall of the swallowed children, empty but for them
+@state: the stone: inside Kronos (swallowed last); zeus: alive in Crete
+{setup: stone}
+{echo_ok: stone}
+{fact: F25}
+NARRATOR (low): Meanwhile, Kronos was handed a great stone, wrapped in baby clothes.
+{fact: F25}
+NARRATOR (low): Kronos took it and swallowed it, the same as the others.
+{fact: F73}
+NARRATOR (low): He never knew that his son had survived, unbeaten and safe from harm.
+{fact: F73}
+NARRATOR (low): And the boy would soon drive him from his throne.
+{joke: irony}
+NARRATOR (dry): The king of the gods had eaten a rock.
+
+= c5_grows | crete_cave | WIDE | 6 | Zeus grows; Gaia's trick; Kronos vomits them up
+@action: time-lapse in the cave: the baby becomes a boy, then a tall young man; then in the hall, Gaia's face whispers to Kronos from the floor while grown Zeus watches from the shadows; Kronos clutches his belly, heaves; out comes the stone first, then five grown gods, one by one, blinking in the light
+@angle: [grow] Wide: time-lapse: the boy grows tall in the cave mouth, seasons flicker past
+@cut "his strength grew": [man] LowAngle Medium: young Zeus standing, strong, at the cave mouth
+@cut "Years went by": [years] Wide: the seasons flash over Crete
+@cut "Gaia tricked Kronos": [whisper] Medium: in the hall, Gaia's face in the floor whispering up to Kronos on his throne
+@cut "his own son's cunning": [son_shadow] CloseUp: in Crete, young Zeus smiles
+@cut "brought them all back up": [heave] Medium: Kronos doubles over his throne, clutching his belly
+@cut "The stone came first": [stone_out] Insert: the grey stone bounces across the floor
+@cut "the last thing he had swallowed": [five_out] Wide: five grown gods tumble out after it, blinking in the light
+@move: Hold; CrashZoom on the stone
+@cast: zeus: grown, in Crete; gaia: face in the floor; kronos: on his throne, heaving; the five: tumbling out, grown
+@talk: NARRATOR (voice-over)
+@look: kronos -> gaia's face, then -> his belly; the five -> each other
+@body: kronos: doubles over on "brought them all back up"
+@mood: rising, then absurd relief
+@feel: kronos: shocked; intends: get it out; the five: surprised; intends: see the light
+@life: quiet; why: time passing, then the hall
+@state: the five: free, grown, in the hall; the stone: on the floor; zeus: grown
+{payoff: stone}
+{echo_ok: stone}
+{fact: F26}
+NARRATOR (warm): In his cave, Zeus grew quickly, and his strength grew with him.
+{fact: F27}
+NARRATOR (low): Years went by, and Gaia tricked Kronos with clever advice.
+{fact: F74}
+NARRATOR (low): Kronos was beaten by his own son's cunning and strength. He brought them all back up.
+{fact: F27}
+NARRATOR (low): The stone came first, because it was the last thing he had swallowed.
+
+
+= c5_delphi | delphi | WIDE | 5 | the stone set at Delphi
+@action: Zeus carries the stone to a high slope under a mountain and sets it upright in the ground; it stands against the sky; far below, the first people look up at it
+@angle: [carry] Wide: Zeus carries the stone up a mountain slope; place card: DELPHI
+@cut "below Mount Parnassus": [set] Medium: he sets the stone upright in the earth
+@cut "It stood there": [stands] Wide: the stone alone on the slope, clouds passing
+@cut "a sign and a wonder": [sign] LowAngle Medium: the stone stands against the sky
+@cut "for humans": [people] HighAngle Wide: far below, small people stop and look up at it
+@move: Hold; CraneUp from the stone to the sky
+@cast: zeus: setting the stone; people: far below
+@talk: NARRATOR (voice-over)
+@look: zeus -> the stone; people -> the stone
+@body: zeus: sets it down on "below Mount Parnassus"
+@mood: solemn, quietly wondrous
+@feel: zeus: proud; intends: mark his victory
+@life: some; why: the first people passing below the stone
+@state: the stone: at Delphi
+{why: Delphi, where the stone was set up}
+{payoff: stone}
+{fact: F29}
+NARRATOR (warm): Zeus set the stone in the ground at Delphi, below Mount Parnassus.
+{fact: F29}
+NARRATOR (warm): It stood there as a sign and a wonder for humans.
+
+# CHAPTER: CHAPTER 6 · Ten Years
+= c6_thunder | deep_cells | MED | 6 | Zeus frees the Cyclopes; they give him thunder
+@action: deep under the earth, three one-eyed giants in chains in a cell; Zeus breaks the chains; the Cyclopes stand, rub their wrists, then put a crackling bolt of light into his hand
+@angle: [cells] Cutaway Wide: the chapter banner CHAPTER 6 · TEN YEARS; under the earth, the three Cyclopes in chains
+@cut "he needed weapons": [need] Medium: Zeus and his siblings on a ridge, empty-handed, looking at the far dark peak
+@cut "Not every child": [under] Cutaway Wide: the three Cyclopes in chains under the earth
+@cut "still lay in chains": [chains] Insert: chains around one-eyed giants' wrists
+@cut "Zeus broke": [break] Medium: Zeus snaps the chains
+@cut "set his uncles free": [free] Wide: the three giants stand up, stretching
+@cut "Thunder, Lightning and Bright": [names_again] Medium: the three stand up; their tags flash again: THUNDER, LIGHTNING, BRIGHT
+@cut "their names had promised": [forge] Insert: a giant hand at a forge shapes a crackling bolt of light
+@cut "the thunder": [bolt] Insert: the bolt passes from a giant hand to Zeus's
+@cut "the lightning bolt": [bolt_up] LowAngle Medium: Zeus raises it; light on his face
+@cut "Earth had kept hidden": [earth] Wide: Gaia's face in the cell wall, smiling
+@cut "he relied on thunder": [trust] LowAngle Medium: Zeus weighs the bolt in his palm, the light steady
+@cut "with them he ruled": [rule] Wide: storm clouds over the world, lit by his bolt
+@move: Hold; CrashZoom on the bolt
+@cast: cyclopes: three, chained, then standing; zeus: freeing them; gaia: face in the wall
+@talk: NARRATOR (voice-over)
+@look: cyclopes -> zeus; zeus -> the bolt
+@body: zeus: snaps the chains on "Zeus broke"; raises the bolt on "the lightning bolt"
+@mood: dark, then bright
+@feel: zeus: determined; intends: arm himself; cyclopes: joyful; intends: thank him
+@life: none; why: a prison cell under the earth
+@state: cyclopes: free; zeus: holds thunder and lightning (from now on, in every shot)
+{why: the cells under the earth where the Cyclopes still lay}
+{payoff: cyclopes}
+NARRATOR (low): Zeus had his brothers and sisters back. To fight their father, he needed weapons.
+{fact: F31}
+NARRATOR (low): Not every child had gone free. Deep under the earth, the Cyclopes still lay in chains.
+{fact: F31}
+NARRATOR (warm): Zeus broke their chains and set his uncles free.
+{joke: callback}
+{fact: F31}
+NARRATOR (warm): Thunder, Lightning and Bright thanked him with the gifts their names had promised.
+{fact: F31}
+NARRATOR (warm): They gave him the thunder and the lightning bolt, which Earth had kept hidden until then.
+{fact: F82}
+NARRATOR (warm): From then on, he relied on thunder and lightning, and with them he ruled gods and humans.
+
+
+= c6_call | olympus_peak | WIDE | 6 | Zeus calls the gods to Olympus; his promise
+@action: a bright mountain peak above the clouds; Zeus stands on it with the bolt and calls out; his five brothers and sisters gather around him; small gods look up from far valleys; across the plain, the Titans gather on a dark peak
+@angle: [peak] Wide: a bright peak above the clouds; place card: MOUNT OLYMPUS
+@cut "every god to Olympus": [call] LowAngle Medium: Zeus on the peak, the bolt raised
+@cut "Fight with me": [promise] CloseUp: Zeus speaking, light on his face
+@cut "If you had nothing": [low_gods] Wide: small gods in far valleys look up
+@cut "The Titans gathered": [othrys] Medium: the Titans gather on their dark peak, armour on; tag MOUNT OTHRYS
+@cut "Two mountains": [two] Wide: Othrys in shadow on the left, Olympus bright on the right, a plain between them
+@move: Hold; WhipPan from Olympus to Othrys on "The Titans gathered"
+@cast: zeus: on the peak, centre; his siblings: around him; titans: on the far peak
+@talk: ZEUS -> all the gods; NARRATOR (voice-over)
+@look: zeus -> the valleys; low gods -> zeus; titans -> olympus
+@body: zeus: raises the bolt on "every god"; spreads his free hand on "If you had nothing"
+@mood: rousing
+@feel: zeus: determined; intends: win allies
+@life: some; why: gods arriving from every side
+@state: two sides: Olympus (Zeus) against Othrys (the Titans)
+{why: Olympus, the young gods' mountain}
+{fact: F54}
+NARRATOR (warm): Then Zeus called every god to Olympus, the mountain where he made his home.
+{setup: promise}
+{fact: F54}
+ZEUS (ringing): Fight with me against the Titans, and keep your honours. If you had nothing under Kronos, you will have them now.
+{fact: F36}
+NARRATOR (low): The Titans gathered on Mount Othrys. Two mountains faced each other across the plain.
+
+= c6_styx | olympus_hall | MED | 6 | Styx comes first with her four children
+@action: before anyone else, a dark-haired goddess walks up the slope of Olympus out of a mist, four children with her: a fierce boy, a winged girl, a broad boy, a strong girl; Zeus greets her; a dark river flows behind her
+@angle: [first] Wide: a goddess walks out of mist up the slope, a dark river behind her; tag STYX
+@cut "the river Styx": [styx] Medium: Styx, dark-haired, steady
+@cut "Her father Oceanus": [father] Insert: far off, an old giant with a dripping beard nods to her; tag OCEANUS
+@cut "four children": [four] Medium: four children walk with her; tags ZEAL, VICTORY, POWER, FORCE
+@cut "Victory on his side": [nike] CloseUp: the winged girl grins at Zeus
+@cut "in person": [deadpan] CloseUp: Zeus looks at the winged girl, then at the camera (a beat)
+@cut "the great oath": [oath] Wide: Zeus lays his hand on the dark river; the water glows
+@cut "Her four children lived": [kids] Wide: the four children take their places around Zeus's seat
+@move: Hold; Follow her up the slope
+@cast: styx: walking up, centre; her four children: around her; zeus: at the top
+@talk: NARRATOR (voice-over)
+@look: styx -> zeus; zeus -> victory, then the camera on "in person"
+@body: zeus: hand on the river on "the great oath"
+@mood: bright, a little proud
+@feel: styx: determined; intends: join early; zeus: amused; intends: honour her
+@life: some; why: the first allies arriving on Olympus
+@state: styx and her children: on Zeus's side; the Styx: the gods' oath from now on
+{intro: STYX}
+{fact: F33}
+NARRATOR (warm): The first to answer was the goddess of the river Styx. Her father Oceanus had advised her well.
+{fact: F33}
+NARRATOR (warm): She came with her four children: Zeal, Victory, Power and Force.
+{joke: deadpan}
+{persona: a dry eye for the gods' family habits}
+NARRATOR (dry): Zeus now had Victory on his side, in person.
+{fact: F33}
+NARRATOR (warm): He kept his word. He made her river the great oath of the gods, the oath every god swore by.
+{fact: F66}
+NARRATOR (warm): Her four children lived with him from then on, and went wherever he led.
+
+= c6_oath | olympus_hall | MED | 6 | what the oath by the Styx meant
+@action: far away, a house of great rocks on silver pillars, a cold stream falling from a high cliff beside it; then a god on Olympus lies pale and breathless on a bed while the others feast without him; seasons pass outside the window
+@angle: [house] Wide: far from Olympus, a house roofed with great rocks, propped on silver pillars; a cold stream falls from a cliff
+@cut "lived apart from the other gods": [apart] Wide: the lonely house far beyond the clouds
+@cut "held up by silver pillars": [pillars] Medium: the silver pillars, the stream glittering behind them
+@cut "swore by her water and lied": [liar] Medium: a god pours water from a golden jug, swearing, eyes shifty
+@cut "for a whole year": [year] Wide: snow, then flowers, then snow outside his window
+@cut "lay without breath": [breathless] Medium: the same god lies pale and still on a bed
+@cut "no nectar for him": [no_food] CloseUp: an empty golden bowl beside his bed
+@cut "nine more years": [shut_out] Wide: through a doorway, the gods feast; he stands outside, shut out
+@cut "councils and feasts": [door] CloseUp: the door closing in his face
+@move: Hold; slow PushIn on the shut door
+@cast: a nameless god who lied: the example; the gods: feasting
+@talk: NARRATOR (voice-over)
+@look: the liar -> the feast
+@body: the liar: falls back on "lay without breath"
+@mood: grave, cold
+@feel: none; intends: none
+@life: some; why: the feast he is shut out of
+@state: the oath by the Styx explained
+{why: Styx's house and what her oath meant}
+{persona: names the poet plainly}
+{fact: F84}
+NARRATOR (quiet): Hesiod says Styx lived apart from the other gods. Her house was roofed with great rocks and held up by silver pillars.
+{fact: F67}
+NARRATOR (low): If a god swore by her water and lied, he lay without breath for a whole year. There was no nectar for him, and no ambrosia.
+{fact: F67}
+NARRATOR (low): Then for nine more years he was shut out of the gods' councils and feasts.
+
+= c6_ten | field_day | WIDE | 6 | ten years of war, no winner
+@action: the plain between the mountains; the young gods charge down from Olympus, the Titans down from Othrys; they crash together; a counter in the corner ticks the years: 1, 2, 3 ... 10; the line of battle pushes left, then right, then back to the middle
+@angle: [charge] Wide: both armies pour down their mountains onto the plain
+@cut "ten full years": [clash] Wide: the lines crash together; a counter YEARS 1 appears top-right
+@cut "Every day": [push] Wide: the line pushes toward Othrys; the counter rolls 2, 3, 4
+@cut "then back the other": [pushback] Wide: it pushes back toward Olympus; the counter rolls 5, 6, 7
+@cut "bitter anger": [anger] Medium: a Titan and a young god lock spears, faces twisted
+@cut "neither side could win": [even] Wide: the line sits exactly in the middle; the counter reaches 10
+@cut "evenly balanced": [scale] Insert: a bronze scale, both pans level
+@move: Hold; WhipPan left and right with the line
+@cast: young gods: right; titans: left; zeus: front of the young gods, bolt raised
+@talk: NARRATOR (voice-over)
+@look: both armies -> each other
+@body: zeus: throws a bolt on "Every day" (it barely moves the line)
+@mood: grinding, exhausting
+@feel: zeus: tired; intends: break the deadlock
+@life: crowded; why: two armies on the plain
+@state: counter YEARS 10; the war still even
+{why: the plain between Othrys and Olympus, where the war was fought}
+{setup: deadlock}
+{fact: F37}
+NARRATOR (low): Down on the plain, the two sides fought for ten full years.
+{fact: F37}
+NARRATOR (low): Every day, the line of battle moved one way, then back the other.
+{fact: F37}
+NARRATOR (low): They fought in bitter anger, and the hard struggle had no end.
+{fact: F37}
+NARRATOR (low): In all that time, neither side could win.
+{fact: F37}
+NARRATOR (low): The war hung evenly balanced, and both sides were worn out.
+
+# CHAPTER: CHAPTER 7 · The Hundred Hands
+= c7_advice | olympus_hall | MED | 6 | Gaia's advice: free the Hundred-Handers
+@action: Zeus in the hall on Olympus, worn out; the stone floor ripples and Gaia's face rises in it; she tells him about the three giants still chained under the earth; Zeus looks down through the floor (a cutaway) and sees them
+@angle: [tired] Medium: the chapter banner CHAPTER 7 · THE HUNDRED HANDS; Zeus slumped in the hall, the bolt on his knees
+@cut "Something had to change": [stare] CloseUp: Zeus staring at the bolt on his knees
+@cut "Gaia came to Zeus": [gaia_floor] HighAngle Medium: Gaia's face rises in the stone floor
+@cut "as she once had to Kronos": [memory_k] Insert: a memory: the sickle held out in the dark
+@cut "She reminded him": [remind] CloseUp: Gaia's stone eyes on Zeus
+@cut "the three giants": [below] Cutaway Wide: far below, three giants with a hundred arms each, chained in the dark
+@cut "Ouranos had chained them": [why_chained] Medium: a memory: the starry hand of Ouranos binding them
+@cut "jealous": [jealous] CloseUp: in the memory, Ouranos's narrowed eyes on their size
+@cut "at the far edge of the world": [edge_dark] Wide: the dark rim of the world, far down
+@cut "in bitter grief": [grief] Medium: in the dark, fifty heads hang low on one giant's shoulders
+@cut "the war was his": [hope] Medium: Gaia's face, hard and sure
+@cut "exactly how": [zeus_up] CloseUp: Zeus lifts his head
+@move: Hold; TiltDown through the floor on "the three giants"
+@cast: zeus: seated; gaia: face in the floor; hundred-handers: chained far below
+@talk: NARRATOR (voice-over)
+@look: zeus -> gaia; gaia -> zeus
+@body: zeus: lifts his head on "exactly how"
+@mood: weary, then a spark of hope
+@feel: zeus: tired, then determined; intends: end the war
+@life: quiet; why: a tired hall after ten years
+@state: zeus: knows where the Hundred-Handers are
+{echo_ok: three}
+NARRATOR (low): Something had to change.
+{persona: a family that repeats its worst mistake}
+{fact: F38}
+NARRATOR (low): At last, Gaia came to Zeus with advice, as she once had to Kronos.
+{fact: F38}
+NARRATOR (low): She reminded him of the three giants with a hundred arms, still chained below the earth.
+{fact: F53}
+NARRATOR (low): Ouranos had chained them long ago, jealous of their strength and size.
+{fact: F76}
+NARRATOR (low): They had lived there ever since, at the far edge of the world, in bitter grief.
+{payoff: hundred}
+{fact: F38}
+NARRATOR (warm): With them, Gaia said, the war was his. And she told him exactly how.
+
+= c7_free | deep_cells | WIDE | 6 | the gods bring them up; nectar and ambrosia
+@action: the young gods break the chains of the three giants deep below and lead them up into the light; on Olympus, a feast: the giants eat gods' food from golden bowls; their many heads lift, their eyes brighten
+@angle: [deep] Cutaway Wide: the young gods climb down to the chained giants
+@cut "broke the chains": [chains] Medium: Zeus snaps the chains with a bolt
+@cut "back into the light": [up] LowAngle Wide: the three giants climb into daylight, shielding fifty pairs of eyes each
+@cut "nectar and ambrosia": [feast] Medium: on Olympus, golden bowls; the giants eat; tags NECTAR, AMBROSIA
+@cut "their spirits rose": [heads] CloseUp: fifty heads lift at once, smiling
+@cut "Before a battle, a meal": [table] Wide: the long table, the giants taking up most of it
+@cut "welcome a guest": [bowls] CloseUp: a hundred hands reach for one more bowl
+@move: CraneUp with the giants into the light; Hold on the feast
+@cast: zeus and the young gods: breaking chains; cottus, briareos, gyes: rising, then feasting
+@talk: NARRATOR (voice-over)
+@look: giants -> the light; zeus -> the giants
+@body: giants: shield their eyes on "back into the light"
+@mood: rising, warm
+@feel: cottus: joyful; intends: eat; zeus: smug; intends: win them over
+@life: some; why: a feast on Olympus
+@state: hundred-handers: free, on Olympus, fed
+{fact: F38}
+NARRATOR (warm): Zeus and his brothers and sisters went down, broke the chains, and brought the giants back into the light.
+{fact: F39}
+NARRATOR (warm): They fed them nectar and ambrosia, the food of the gods, and their spirits rose.
+{joke: understatement}
+{persona: a dry eye for the gods' family habits}
+NARRATOR (dry): Before a battle, a meal. The family had finally learned how to welcome a guest.
+
+= c7_speech | olympus_hall | MED | 6 | Zeus's speech; Cottus's answer
+@action: at the end of the feast, Zeus stands; the three giants turn all their heads to him; he speaks; Cottus answers, his hundred hands on his chest; the gods around the table cheer
+@angle: [stand] Medium: Zeus stands at the head of the table, bolt in hand
+@cut "Children of Earth and Sky": [zeus_line] CloseUp: Zeus speaking
+@cut "we have fought the Titans for years": [years] Wide: through the hall door, smoke over the far plain
+@cut "Show them your strength": [giants_turn] Wide: all the heads of the three giants turn to him
+@cut "Remember who brought you": [zeus_close] BigCloseUp: Zeus's eyes
+@cut "Cottus, the first": [cottus] LowAngle Medium: Cottus stands, a hundred hands on his chest; tag COTTUS
+@cut "We know your wisdom": [cottus_close] CloseUp: one of Cottus's faces, solemn
+@cut "You brought us out of the dark": [memory_dark] Insert: a memory: chains falling away in the dark
+@cut "We will fight": [cottus_fist] Medium: Cottus raises a hundred fists
+@cut "The gods cheered": [cheer] Wide: the gods at the table cheer, bowls raised
+@move: Hold; PushIn on Zeus, then on Cottus
+@cast: zeus: standing, head of the table; cottus: standing across from him; briareos and gyes: beside Cottus; the young gods: around the table
+@talk: ZEUS -> the hundred-handers; COTTUS -> ZEUS; NARRATOR (voice-over)
+@look: zeus -> cottus; cottus -> zeus; the gods -> cottus
+@body: cottus: hands on his chest on "We know your wisdom"; the gods: raise their bowls on "The gods cheered"
+@mood: solemn, then roaring
+@feel: zeus: determined; intends: win their help; cottus: serious; intends: pledge himself
+@life: busy; why: every god at the table
+@state: the hundred-handers: sworn to Zeus
+{intro: COTTUS}
+{fact: F40}
+NARRATOR (low): Then Zeus stood up and spoke to the giants.
+{fact: F40}
+ZEUS (grave): Children of Earth and Sky, we have fought the Titans for years. Show them your strength. Remember who brought you back to the light.
+{fact: F41}
+NARRATOR (low): Cottus, the first of the three, answered him.
+{fact: F41}
+COTTUS (slow, solemn): We know your wisdom, son of Kronos. You brought us out of the dark. We will fight the Titans for you.
+{fact: F68}
+NARRATOR (warm): The gods cheered his words. They wanted war now more than ever.
+
+= c7_battle | field_fire | WIDE | 6 | the last battle begins: the world shakes
+@action: the plain; the three giants stride into the front line, rocks in every hand; gods and goddesses charge on both sides; the sea far off rings, the ground cracks, Olympus itself sways on its base, a tremor runs down into the dark below; the war cry rises to the stars
+@angle: [front] Wide: the giants step into the front line, a rock in each of their hands
+@cut "Gods and goddesses": [charge] Wide: both sides charge across the plain, goddesses among the gods
+@cut "the Titans closed their ranks": [titan_ranks] Wide: the Titans lock shields in a long line, spears forward
+@cut "The sea rang": [sea] Wide: far off, the sea heaves and roars
+@cut "the earth crashed": [ground] Insert: the ground cracks under running feet
+@cut "Olympus shook": [olympus] Wide: the bright mountain sways on its base
+@cut "down to Tartarus": [tremor] Cutaway Wide: a tremor runs down through the earth into the black pit
+@cut "the war cry": [cry] Wide: the shout of both armies rises into the starry sky
+@move: Hold; DutchTilt as Olympus shakes
+@cast: hundred-handers: front line, rocks in hand; young gods and goddesses: behind them; titans: charging from the left
+@talk: NARRATOR (voice-over)
+@look: both sides -> each other
+@body: hundred-handers: lift rocks on "a rock in every hand"; titans: lock shields on "closed their ranks"
+@mood: thunderous
+@feel: titans: determined; intends: break the line; hundred-handers: angry; intends: crush them
+@life: crowded; why: the whole war on one plain
+@state: the battle at full force; the world shaking
+{serious}
+{fact: F55}
+NARRATOR (low): On the plain that day, the three giants took the front, a rock in every hand. Gods and goddesses charged on both sides.
+{fact: F69}
+NARRATOR (low): Across the plain, the Titans closed their ranks, just as eager.
+{fact: F55}
+NARRATOR (low): The sea rang, and the earth crashed. Olympus shook to its roots.
+{fact: F55}
+NARRATOR (low): The tremor reached all the way down to Tartarus, and the war cry rose to the stars.
+
+= c7_zeus | field_fire | WIDE | 6 | Zeus holds back no longer
+@action: Zeus steps forward out of the line and lets go: bolt after bolt from his hand, the forest catches fire, the sea boils, steam and flame roll over the Titans, who shield their eyes, blinded; the heat rolls down to the old grey gap of Chaos
+@angle: [step] LowAngle Medium: Zeus steps out in front, the bolt blazing
+@cut "his strength no longer": [unleash] Wide: bolts pour from his hand in a storm
+@cut "hurling lightning": [hurl] Medium: Zeus mid-throw
+@cut "bolt after bolt": [bolts] Medium: Zeus throwing, one bolt after another
+@cut "From the sky and from Olympus": [descend] LowAngle Wide: Zeus strides down from the bright peak, lightning in both hands
+@cut "a whirling flame": [flame] Insert: a bolt spinning, wrapped in flame
+@cut "The great woods crackled": [forest] Wide: the woods across the plain catch fire
+@cut "The whole land seethed": [seethe] Wide: the plain smokes and bubbles
+@cut "the sea boiled": [boil] Wide: the sea boils, steam rising
+@cut "strong as they were": [strong] CloseUp: a huge Titan squinting, arm over his eyes
+@cut "The glare blinded": [blind] Medium: Titans throw their arms up against the glare
+@cut "Even Chaos": [chaos] Wide: the old grey gap from the opening, glowing with heat
+@cut "Earth and Sky were crashing": [crash] Wide: the whole sky bright white, the ground buckling
+@move: Hold; CrashZoom on "his strength no longer"; Shake on every bolt
+@cast: zeus: front, centre; titans: left, shielding their eyes
+@talk: NARRATOR (voice-over)
+@look: zeus -> the titans; titans -> away from the glare
+@body: zeus: throws on "bolt after bolt"
+@mood: overwhelming, blazing
+@feel: zeus: angry; intends: end the war
+@life: crowded; why: the battle
+@state: the plain on fire; the titans blinded
+{serious}
+{fact: F42}
+NARRATOR (low): Then Zeus held back his strength no longer.
+{fact: F42}
+NARRATOR (low): From the sky and from Olympus he came at once, hurling lightning.
+{fact: F42}
+NARRATOR (low): Lightning flew from his hand, bolt after bolt, with thunder and a whirling flame.
+{fact: F42}
+NARRATOR (low): The great woods crackled with fire. The whole land seethed, and the sea boiled.
+{fact: F42}
+NARRATOR (low): The glare blinded the Titans, strong as they were. Even Chaos, the old gap from the beginning, was seized by the heat.
+{fact: F42}
+NARRATOR (low): It looked as if Earth and Sky were crashing together.
+
+= c7_rocks | field_fire | WIDE | 6 | three hundred rocks; the Titans fall
+@action: the three giants, side by side, throw rocks with all their hands: three hundred rocks in the air, one upon another, like a cloud; they fall until the Titans vanish under a shadow of stone; dust settles
+@angle: [winds] Wide: dust storms roll across the plain, the ground shaking
+@cut "the battle began to turn": [turn] Wide: the Titans' line bends backwards for the first time
+@cut "hundred-handed giants threw": [throw] LowAngle Wide: the three giants throw with every hand
+@cut "three hundred rocks": [cloud] Wide: a cloud of rocks blots out the sky; a counter ROCKS 300 pops top-right
+@cut "one upon another": [again] Wide: another cloud follows, then another
+@cut "covered the Titans": [shadow] HighAngle Wide: the Titans vanish under the falling stone
+@cut "When the dust cleared": [dust] Wide: dust settles over a hill of stone where the Titans' army stood
+@cut "had lost": [silence] Medium: on the hill of rocks, one Titan helmet rolls to a stop
+@cut "a single day": [sunset] Wide: the sun sets over the hill of stone
+@move: Hold; CraneUp over the hill of rocks
+@cast: cottus, briareos, gyes: throwing, front; titans: under the rocks
+@talk: NARRATOR (voice-over)
+@look: hundred-handers -> the titans
+@body: hundred-handers: throw on "three hundred rocks"
+@mood: crushing, then silence
+@feel: cottus: focused; intends: bury them
+@life: none; why: the field after the rocks: nothing moves
+@state: titans: beaten, under the rocks; counter ROCKS 300
+{payoff: deadlock}
+{serious}
+{fact: F70}
+NARRATOR (low): The winds stirred up earthquakes and dust storms, and at last, the battle began to turn.
+{fact: F43}
+NARRATOR (low): Then the hundred-handed giants threw: three hundred rocks, one upon another.
+{fact: F43}
+NARRATOR (low): The rocks covered the Titans in their shadow.
+{fact: F44}
+{fact: F68}
+NARRATOR (low, slow): When the dust cleared, the Titans had lost. Ten years of war had ended in a single day.
+
+# CHAPTER: CHAPTER 8 · Below the Earth
+= c8_chains | field_day | MED | 6 | the Titans bound and sent below
+@action: the hill of rocks; the giants pull the beaten Titans out one by one and bind them in heavy chains; then the ground opens and the chained Titans are pushed down into it
+@angle: [pull] Medium: the chapter banner CHAPTER 8 · BELOW THE EARTH; the giants pull a Titan out of the rocks
+@cut "what to do with the losers": [losers] Wide: Zeus stands over the hill of rocks, the beaten Titans below
+@cut "bitter chains": [bind] Insert: heavy chains snapped on a Titan's wrists
+@cut "sent under the earth": [open] Wide: the ground opens in a black crack
+@cut "as far below the earth": [down] HighAngle Wide: the chained Titans pushed down into the crack
+@cut "to Tartarus": [deep] TopDown Wide: the black pit far below, the Titans falling toward it
+@move: Hold; TiltDown into the crack
+@cast: hundred-handers: binding; titans: chained, in a line; zeus: watching from the side
+@talk: NARRATOR (voice-over)
+@look: titans -> the ground; zeus -> the crack
+@body: titans: stumble on "under the earth"
+@mood: grim, final
+@feel: titans: sad; intends: endure
+@life: some; why: the gods gather to watch the Titans go
+@state: titans: chained, sent below
+{serious}
+NARRATOR (low): The war was over. What remained was what to do with the losers.
+{fact: F44}
+NARRATOR (low): For all their courage, the Titans were beaten, bound in bitter chains, and sent under the earth.
+{fact: F45}
+NARRATOR (low): The gods sent them to Tartarus, as far below the earth as the sky is above it.
+
+= c8_anvil | tartarus_fall | WIDE | 6 | how deep Tartarus is: the anvil
+@action: a bronze anvil drops out of the night sky; a day-and-night counter ticks: it falls past the moon, past clouds, nine days and nights; it lands on earth on the tenth; then the ground opens and it falls again into the dark, another nine; on the tenth day it reaches a black floor
+@angle: [tag] Insert: a stone tag: HESIOD, THEOGONY
+@cut "a bronze anvil": [anvil_sky] Wide: a bronze anvil drops out of the starry sky; a counter DAYS 1
+@cut "nine days and nights": [falling] Wide: it falls past clouds; the counter rolls to 9
+@cut "hit the earth": [land] Insert: it slams into the earth; DAY 10
+@cut "Dropped from there": [falling2] Wide: the ground opens and it falls again into the dark; the counter restarts
+@cut "reach Tartarus": [floor] TopDown Wide: on the tenth day it hits a black floor deep under everything; the Titans in chains look up
+@move: Follow the anvil down; Hold on the floor
+@cast: the anvil; titans: chained, far below
+@talk: NARRATOR (voice-over)
+@look: titans -> the anvil as it lands
+@body: titans: flinch on "reach Tartarus"
+@mood: awe, deep
+@feel: titans: grim; intends: endure
+@life: none; why: the empty fall
+@state: the depth of Tartarus shown; the titans at the bottom
+{why: Tartarus, the pit from chapter 1: now the Titans' prison}
+{setup: tartarus}
+{fact: F45}
+NARRATOR (quiet): Hesiod measured that distance with an anvil.
+{fact: F45}
+NARRATOR (quiet): A bronze anvil dropped from the sky would fall nine days and nights, and hit the earth on the tenth.
+{fact: F45}
+NARRATOR (quiet): Dropped from there, it would fall nine more, and reach Tartarus on the tenth day.
+
+= c8_gates | tartarus_gate | WIDE | 6 | the fence, the dark, the bronze gates
+@action: deep in the dark, a bronze fence rings a black pit; night coils round it in three bands like a collar; far above, the roots of the land and the sea hang down; Poseidon heaves two huge bronze gates shut; a wall runs round
+@angle: [fence] Wide: a bronze fence round a black pit, deep under everything
+@cut "night wound round it": [collar] Wide: three bands of night coil round the pit like a collar
+@cut "the roots of the land": [roots] Wide: far above, roots of the land and the sea hang down
+@cut "Poseidon set": [gates] LowAngle Wide: Poseidon heaves two huge bronze gates shut; tag POSEIDON
+@cut "a wall ran": [wall] Wide: a wall runs all the way round the gates
+@move: Hold; TiltUp to the roots
+@cast: poseidon: at the gates
+@talk: NARRATOR (voice-over)
+@look: poseidon -> the gates
+@body: poseidon: pushes the gates shut on "Poseidon set"
+@mood: final
+@feel: poseidon: focused; intends: shut it for good
+@life: none; why: the gates, nothing else
+@state: tartarus: shut with bronze gates and a wall
+{payoff: tartarus}
+{fact: F62}
+NARRATOR (low): A fence of bronze ran round it, and night wound round it three times, like a collar.
+{fact: F62}
+NARRATOR (low): Above it hung the roots of the land and the sea. The Titans could not climb out.
+{fact: F46}
+NARRATOR (low): Poseidon set gates of bronze on it, and a wall ran all the way around.
+
+= c8_gulf | tartarus_gate | WIDE | 6 | the gulf behind the gates; the Hundred-Handers on guard
+@action: behind the gates, a great black gulf; a tiny falling figure tumbles, thrown left and right by storm winds, the floor never coming; then at the gates, the three hundred-handed giants take their places, arms folded
+@angle: [gulf] TopDown Wide: behind the bronze gates, a great black gulf
+@cut "would not reach the floor": [tumble] Wide: a tiny figure tumbling, the floor never coming; a counter DAYS 1 ... 365
+@cut "Storm after storm": [storms] Wide: winds throw the falling figure left and right
+@cut "Even the gods": [gods_look] Medium: on the gates' edge, Poseidon steps back from the drop
+@cut "the three giants": [guards] Wide: the three hundred-handed giants take their places by the gates
+@cut "The first father had chained them": [memory] Medium: a memory: the starry hand of Ouranos binding them
+@cut "Now they guarded it": [guard] CloseUp: Cottus at the gate, a hundred arms folded
+@move: Hold; Follow the falling figure; PushIn on Cottus
+@cast: poseidon: at the edge; cottus, briareos, gyes: on guard
+@talk: NARRATOR (voice-over)
+@look: poseidon -> the gulf; cottus -> the camera on "Now they guarded it" (a beat)
+@body: poseidon: steps back on "Even the gods"; cottus: folds his arms on "Now they guarded it"
+@mood: dread, then a dry turn
+@feel: cottus: smug; intends: keep them in
+@life: none; why: only the guards stand here
+@state: tartarus: shut, guarded by the hundred-handers
+{fact: F71}
+NARRATOR (low): Behind the gates lay a great gulf. Anyone who fell in would not reach the floor for a whole year.
+{fact: F71}
+NARRATOR (low): Storm after storm would throw them about on the way. Even the gods dreaded it.
+{fact: F46}
+NARRATOR (low): And the three giants stood guard there.
+{joke: irony}
+{persona: a family that repeats its worst mistake}
+{fact: F53}
+NARRATOR (dry): The first father had chained them under the earth. Now they guarded it.
+
+= c8_atlas | world_edge | WIDE | 6 | Atlas holds up the sky, where Night and Day pass
+@action: at the far edge of the world, a giant Titan stands with the sky on his head and hands; beside him, a dark doorway: Night walks out of it while Day walks in, and they nod to each other as they pass him
+@angle: [edge] Wide: the far edge of the world; a giant Titan holding up the sky
+@cut "Atlas, the son of Iapetus": [atlas] LowAngle Medium: Atlas, straining, the sky on his head and hands; tag ATLAS
+@cut "At the edge of the earth": [wide_edge] Wide: Atlas tiny against the curve of the world, the sky resting on him
+@cut "forced to hold": [strain] CloseUp: his face, set, sweat on his brow
+@cut "never said why": [tag] Insert: a stone tag: HESIOD, THEOGONY; no reason given
+@cut "His brother Menoetius": [menoetius] Medium: a proud Titan, chin up; tag MENOETIUS
+@cut "struck him with a thunderbolt": [bolt] Silhouette Wide: a bolt strikes; the figure drops into the dark
+@cut "Beside Atlas": [pass] Wide: by his side, Night walks out of a dark doorway while Day walks in; they nod as they pass
+@cut "since the beginning": [morning] Wide: the light changes as they pass; Atlas holds on
+@cut "Sleep and Death": [twins] Medium: two shadowy brothers in the dark doorway: one soft-faced, one cold; tags SLEEP, DEATH
+@cut "Sleep moved gently": [sleep] Wide: the soft-faced one drifts over a sleeping village
+@cut "a heart of iron": [death] CloseUp: the cold one's face, still as metal
+@cut "never let go": [grip] Insert: an iron hand closing
+@move: Hold; Settle
+@cast: atlas: centre, holding the sky; night and day: passing at his side, at the doorway
+@talk: NARRATOR (voice-over)
+@look: atlas -> ahead; night -> day; day -> night
+@body: night and day: nod as they pass on "Beside Atlas"
+@mood: vast, patient
+@feel: atlas: tired; intends: hold on
+@life: quiet; why: the edge of the world: only Night and Day pass here
+@state: atlas: holding up the sky (forever)
+{why: the edge of the world, where Atlas holds up the sky}
+{payoff: night_day}
+{intro: ATLAS}
+{fact: F47}
+{fact: F48}
+NARRATOR (low): Hesiod tells of a Titan's son here too: Atlas, the son of Iapetus.
+{fact: F47}
+NARRATOR (low): At the edge of the earth, he was forced to hold up the wide sky.
+{persona: names the poet plainly}
+{fact: F47}
+NARRATOR (quiet): Hesiod never said why Zeus chose him.
+{fact: F72}
+NARRATOR (low): His brother Menoetius fared worse. For his pride, Zeus struck him with a thunderbolt and sent him down into the dark.
+{fact: F56}
+NARRATOR (warm): Beside Atlas, Night and Day still passed each other at the door, as they had since the beginning.
+{fact: F85}
+NARRATOR (quiet): Night's children, Sleep and Death, lived nearby. Sleep moved gently over the earth and was kind to humans.
+{fact: F85}
+NARRATOR (low): Death had a heart of iron. Whoever he caught, he never let go.
+
+= c8_lots | olympus_peak | MED | 6 | the brothers draw lots; Zeus king
+@action: on Olympus, the three brothers stand around a bronze helmet; each draws a lot; Zeus draws the sky (a bolt), Poseidon the sea (a wave), Hades the dark below (a black stone); then the gods lead Zeus to a new throne
+@angle: [lots] Medium: Zeus, Poseidon and Hades around a bronze helmet
+@cut "In Homer's telling": [homer2] Insert: a stone tag: HOMER, THE ILIAD
+@cut "drew lots": [draw] Insert: three hands draw three tokens
+@cut "Zeus drew the sky": [zeus_lot] CloseUp: Zeus's token: a bolt
+@cut "Poseidon the sea": [pos_lot] CloseUp: Poseidon's token: a wave
+@cut "Hades got the dark below": [hades_lot] CloseUp: Hades's token: a black stone; he looks at it, deadpan
+@cut "a second draw": [hades_face] CloseUp: Hades pockets the token without a word
+@cut "belonged to all three": [shared] Wide: the earth below and Olympus around them
+@cut "Zeus to be their king": [throne] LowAngle Medium: Zeus on a new throne, bolt in hand, the gods around him
+@cut "At Gaia's urging": [urge] Wide: Gaia's face in the mountain, nodding
+@cut "as he had promised": [honours] Wide: one by one, gods step up and receive a token from Zeus; Styx and her children first
+@cut "every god who had fought": [honours2] Medium: small gods from far valleys step up too
+@move: Hold; PushIn on Hades's token
+@cast: zeus, poseidon, hades: around the helmet; then zeus on the throne, the gods around him
+@talk: NARRATOR (voice-over)
+@look: hades -> his token; the gods -> zeus on "Zeus to be their king"
+@body: hades: deadpan at his token on "the dark below"; the gods: bow on "Zeus to be their king"
+@mood: settled, a beat of dry fun, then grand
+@feel: hades: deadpan; intends: accept it; zeus: proud; intends: take the throne
+@life: some; why: the new king's court gathers
+@state: zeus: king; poseidon: the sea; hades: the dark below
+{answer: q1}
+{persona: names the poet plainly}
+{fact: F49}
+NARRATOR (warm): In Homer's telling, the three brothers drew lots for the world.
+{fact: F49}
+NARRATOR (warm): Zeus drew the sky, and Poseidon the sea. Hades got the dark below.
+{joke: deadpan}
+{persona: a dry eye for the gods' family habits}
+NARRATOR (dry): Hades did not ask for a second draw.
+{fact: F49}
+{fact: F59}
+NARRATOR (warm): The earth and Olympus belonged to all three. Back in Hesiod's telling, at Gaia's urging, the gods asked Zeus to be their king.
+{payoff: promise}
+{fact: F83}
+NARRATOR (warm): And as he had promised, he shared out the honours among every god who had fought for him.
+
+= c8_end | olympus_hall | MED | 6 | the old warning comes to the new king; forward line
+@action: night in the new king's hall; Zeus alone on his throne; the stone floor ripples; Gaia's face rises, and Ouranos's face in the window sky; they speak to him; Zeus's hand closes on the throne's arm, the same grip as his father's; then far off, at the edge of the hall, the young Titan Prometheus watches him
+@angle: [alone] Wide: night; Zeus alone on his throne
+@cut "Earth and Sky": [warning] Wide: the hall darkens; Gaia's face in the floor, Ouranos's in the window sky
+@cut "A son of his": [zeus_face] CloseUp: Zeus's face, still, the light of the two faces on it
+@cut "The child who escaped": [grip] Insert: Zeus's hand closes on the throne's arm, the same grip as his father's
+@cut "the old family warning": [three] SplitScreen Medium: three thrones side by side: Ouranos's of stars, Kronos's of stone, Zeus's of light; the same hand on each arm
+@cut "Three kings": [three_kings] Wide: the three thrones in a row, dimming one by one
+@cut "The first two": [two_fell] SplitScreen Medium: the star giant falling back into the sky; the crowned king dragged into the dark
+@cut "And Prometheus": [prom] Wide: at the edge of the hall, Prometheus watches the new king
+@cut "matching wits with Zeus": [prom_close] CloseUp: Prometheus's face, thinking
+@move: Hold; PushIn on the grip; Hold on Prometheus
+@cast: zeus: on the throne, centre; gaia: face in the floor; ouranos: face in the sky; prometheus: at the edge of the hall
+@talk: NARRATOR (voice-over)
+@look: zeus -> gaia's face; prometheus -> zeus
+@body: zeus: grips the throne on "The child who escaped"
+@mood: a chill, then a quiet forward pull
+@feel: zeus: worried (AgainstTheMood: a still face); intends: keep his throne; prometheus: thoughtful; intends: test him
+@life: none; why: the king alone at night
+@state: zeus: king, warned; prometheus: watching (Part 2)
+{payoff: prophecy}
+{payoff: engine}
+{fact: F50}
+NARRATOR (low): Before long, Earth and Sky gave him the warning Kronos had heard. A son of his might take his throne.
+{fact: F50}
+NARRATOR (low, slow): The child who escaped was king now, and the old family warning had passed to him.
+{persona: a family that repeats its worst mistake}
+NARRATOR (low): Three kings in three generations. The first two had each been brought down by a son.
+{fact: F63}
+NARRATOR (quiet): And Prometheus, Atlas's clever brother, would soon be matching wits with Zeus.
