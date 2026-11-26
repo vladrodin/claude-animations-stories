@@ -1,0 +1,21 @@
+L02
+  script : He didn't notice. Mortals never look down.
+  whisper: He didn't notice. Mortals never looked down.
+L05
+  script : Kratos was also the boldest captain Sparta had. At first, he led only fifty soldiers. Then hundreds. Then thousands, and every win only made him want more.
+  whisper: Kratos was also the boldest Captain Sparta had. At first, he led only 50 soldiers, then hundreds, then thousands, and every win only made him want more.
+L16
+  script : Ares! Destroy my enemies, and my life is yours!
+  whisper: Aries, destroy my enemies and my life is yours.
+L17
+  script : And Ares heard it.
+  whisper: And Aries heard it.
+L18
+  script : The sky split open, and Ares stepped down. He saw a mortal who would give anything to win, and the makings of a god.
+  whisper: The sky split open and Aries stepped down. He saw a mortal who would give anything to win and the makings of a god.
+L20
+  script : My life is yours, Ares. From this day, I shall carry forth your will.
+  whisper: My life is yours Aries, from this day I shall carry forth your will.
+L22
+  script : Ares held up his end of the deal. With a few blows of fire, the army about to slaughter Kratos and his men was gone. All except its king.
+  whisper: Aries held up his end of the deal. With a few blows of fire, the army about to slaughter Kratos and his men was gone. All except its king.

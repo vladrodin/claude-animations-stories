@@ -1,0 +1,120 @@
+<title>Gaia Voice Samples</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column of carved stone tablets, one tablet per voice, two takes side by side */
+:root{
+  --bg:#ebe6dc; --stone:#d4cdc0; --edge:#8f8678; --ink:#2c2622; --muted:#5e554c; --red:#a8281f; --redtext:#6a120c;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1a17;--stone:#2f2a25;--edge:#544b41;--ink:#ece5d8;--muted:#b3a897;--red:#d0473b;--redtext:#f08a7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1a17;--stone:#2f2a25;--edge:#544b41;--ink:#ece5d8;--muted:#b3a897;--red:#d0473b;--redtext:#f08a7f;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 56px}
+main{max-width:860px;margin:0 auto;display:grid;gap:28px}
+h1{font-family:var(--display);font-weight:400;font-size:2.6rem;letter-spacing:.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1 span{color:var(--red)}
+h2{font-family:var(--display);font-weight:400;font-size:1.5rem;letter-spacing:.03em;margin:0;text-transform:uppercase}
+p{margin:0;max-width:65ch}
+.intro{display:grid;gap:12px}
+.lines{display:grid;gap:8px;border-left:3px solid var(--red);padding-left:14px;color:var(--muted);font-style:italic}
+.tablets{display:grid;gap:14px}
+.tab{background:var(--stone);border:2px solid var(--edge);border-radius:4px;padding:16px 18px;display:grid;gap:12px}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+.name{font-family:var(--display);font-size:1.45rem;letter-spacing:.04em}
+.acc{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.pick{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--redtext);border:1.5px solid var(--red);padding:1px 8px;border-radius:3px}
+.note{color:var(--muted);font-size:.9rem}
+.takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.take{display:grid;gap:6px;min-width:0}
+.take b{font-weight:600;font-size:.85rem}
+.take small{color:var(--muted);font-variant-numeric:tabular-nums}
+audio{width:100%;height:36px}
+.rule{height:2px;background:var(--red);width:64px}
+.ask{background:var(--stone);border:2px solid var(--red);border-radius:4px;padding:16px 18px;display:grid;gap:8px}
+.ask ol{margin:0;padding-left:20px;display:grid;gap:4px}
+</style>
+<main>
+  <header class="intro">
+    <h1>Who should be the voice of <span>Gaia</span>?</h1>
+    <div class="rule"></div>
+    <p>Free Kokoro voices for "The Oath to Ares". Each voice reads two lines from the approved script. Every voice has two takes: its normal speed, and a slower storytelling pace. Kokoro's normal speed runs at about 200–225 words a minute, which would make the film about 2:10 long. The slower take aims at about 165 words a minute, the pace of the channel we copy, which gives a film of about 2:55.</p>
+    <div class="lines">
+      <p>"The earth saw every mortal who walked on it. It watched one more closely than the rest: Kratos, the youngest captain in Sparta's army."</p>
+      <p>"The barbarians' king, a giant in furs, knocked Kratos down. For the first time, he could not win."</p>
+    </div>
+  </header>
+
+  <section class="tablets" aria-label="Gaia voices">
+    <article class="tab">
+      <div class="head"><span class="name">EMMA</span><span class="acc">British</span><span class="pick">draft pick</span></div>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="gaia_bf_emma.mp3"></audio><small>226 words a minute · film about 2:10</small></div>
+        <div class="take"><b>Storytelling pace</b><audio controls preload="none" src="gaia_bf_emma_slow.mp3"></audio><small>161 words a minute · film about 2:55</small></div>
+      </div>
+    </article>
+    <article class="tab">
+      <div class="head"><span class="name">ISABELLA</span><span class="acc">British</span></div>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="gaia_bf_isabella.mp3"></audio><small>222 words a minute · film about 2:10</small></div>
+        <div class="take"><b>Storytelling pace</b><audio controls preload="none" src="gaia_bf_isabella_slow.mp3"></audio><small>161 words a minute · film about 2:55</small></div>
+      </div>
+    </article>
+    <article class="tab">
+      <div class="head"><span class="name">ALICE</span><span class="acc">British</span></div>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="gaia_bf_alice.mp3"></audio><small>200 words a minute · film about 2:25</small></div>
+        <div class="take"><b>Storytelling pace</b><audio controls preload="none" src="gaia_bf_alice_slow.mp3"></audio><small>179 words a minute · film about 2:40</small></div>
+      </div>
+    </article>
+    <article class="tab">
+      <div class="head"><span class="name">HEART</span><span class="acc">American</span></div>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="gaia_af_heart.mp3"></audio><small>203 words a minute · film about 2:20</small></div>
+        <div class="take"><b>Storytelling pace</b><audio controls preload="none" src="gaia_af_heart_slow.mp3"></audio><small>182 words a minute · film about 2:35</small></div>
+      </div>
+    </article>
+    <article class="tab">
+      <div class="head"><span class="name">BELLA</span><span class="acc">American</span></div>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="gaia_af_bella.mp3"></audio><small>198 words a minute · film about 2:25</small></div>
+        <div class="take"><b>Storytelling pace</b><audio controls preload="none" src="gaia_af_bella_slow.mp3"></audio><small>176 words a minute · film about 2:40</small></div>
+      </div>
+    </article>
+    <article class="tab">
+      <div class="head"><span class="name">NICOLE</span><span class="acc">American, soft and breathy</span></div>
+      <p class="note">Already slow at normal speed, so there is only one take.</p>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="gaia_af_nicole.mp3"></audio><small>158 words a minute · film about 3:00</small></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="tablets" aria-label="Wife voices">
+    <h2>The wife's line</h2>
+    <div class="lines"><p>"The glory of Sparta? You did this for yourself." (quiet, steady)</p></div>
+    <article class="tab">
+      <div class="head"><span class="name">SARAH</span><span class="acc">American</span><span class="pick">draft pick</span></div>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="wife_af_sarah.mp3"></audio><small>2.2 seconds</small></div>
+        <div class="take"><b>Slower</b><audio controls preload="none" src="wife_af_sarah_slow.mp3"></audio><small>2.5 seconds</small></div>
+      </div>
+    </article>
+    <article class="tab">
+      <div class="head"><span class="name">NOVA</span><span class="acc">American</span></div>
+      <div class="takes">
+        <div class="take"><b>Normal speed</b><audio controls preload="none" src="wife_af_nova.mp3"></audio><small>2.3 seconds</small></div>
+        <div class="take"><b>Slower</b><audio controls preload="none" src="wife_af_nova_slow.mp3"></audio><small>2.7 seconds</small></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="ask">
+    <h2>What I need from you</h2>
+    <ol>
+      <li>Which voice and which take for Gaia.</li>
+      <li>Which voice and which take for the wife.</li>
+    </ol>
+    <p class="note">Kratos stays the deep voice from the look test. All of these are free; nothing here costs money.</p>
+  </section>
+</main>

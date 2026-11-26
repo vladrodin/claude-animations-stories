@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>The Oath to Ares: sketch animatic (1920x1080, 30 fps)</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../../../../_shared/toolkit/fonts/EBGaramond.ttf'); font-weight: 400 900; }
+html, body { margin: 0; background: #111; }
+canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!-- the channel kit and the approved look (loaded, never copied) -->
+<script src="../../kit/kr.js"></script>
+<script src="../../styles/chibi.js"></script>
+<script src="../../styles/chibi2.js"></script>
+<script src="../../look-test-2/cues.js"></script>
+<!-- this video -->
+<script src="build/timing.js"></script>
+<script src="build/timeline.js"></script>
+<script src="places.js"></script>
+<script src="cast.js"></script>
+<script src="engine.js"></script>
+<!-- one file per scene -->
+<script src="scenes/a0_open.js"></script>
+<script src="scenes/a1_fifty.js"></script>
+<script src="scenes/a1_loyal.js"></script>
+<script src="scenes/a1_wife.js"></script>
+<script src="scenes/a2_horde.js"></script>
+<script src="scenes/a2_massacre.js"></script>
+<script src="scenes/a2_king.js"></script>
+<script src="scenes/a2_oath.js"></script>
+<script src="scenes/a3_sky.js"></script>
+<script src="scenes/a3_smash.js"></script>
+<script src="scenes/a3_blades.js"></script>
+<script src="scenes/a3_king.js"></script>
+<script src="scenes/end_count.js"></script>
+<script>
+window.READY = false;
+Promise.all([document.fonts.load('40px Anton'), document.fonts.load('46px Hand'), document.fonts.load('800 50px Garamond')]).then(() => {
+  plan(); window.EVENTS = EV; window.AMB = AMB; window.END = END; window.TLV = ALLV.map(v => ({ v: v.v, t: v.t, t1: v.t1, shot: v.shot.id }));
+  draw(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = true; });
+window.draw = draw; window.UNDRAWN = UNDRAWN;
+</script></body></html>

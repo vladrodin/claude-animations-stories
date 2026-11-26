@@ -1,0 +1,56 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>The Oath to Ares: sketch animatic (1920x1080, 30 fps)</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../../../../../_shared/toolkit/fonts/EBGaramond.ttf'); font-weight: 400 900; }
+html, body { margin: 0; background: #111; }
+canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!-- the channel kit and the approved look (loaded, never copied) -->
+<script src="../../../kit/kr.js"></script>
+<script src="../../../styles/chibi.js"></script>
+<script src="../../../styles/chibi2.js"></script>
+<script src="../../../look-test-2/cues.js"></script>
+<!-- this video -->
+<script src="../build/timing.js"></script>
+<script src="../build/timeline.js"></script>
+<script src="../places.js"></script>
+<script src="../cast.js"></script>
+<script src="../engine.js"></script>
+<!-- one file per scene -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+window.READY = false;
+Promise.all([document.fonts.load('40px Anton'), document.fonts.load('46px Hand'), document.fonts.load('800 50px Garamond')]).then(() => {
+  plan(); window.EVENTS = EV; window.AMB = AMB; window.END = END; window.TLV = ALLV.map(v => ({ v: v.v, t: v.t, t1: v.t1, shot: v.shot.id }));
+  draw(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = true; });
+window.draw = draw; window.UNDRAWN = UNDRAWN;
+</script></body></html>
+<script>
+// smoke test: each place at zoom 0.5 in a 3x3 grid... drawn one at a time via ?p=
+window.testDraw = (name, t) => { X.setTransform(1,0,0,1,0,0); X.fillStyle='#000'; X.fillRect(0,0,1920,1080);
+  if (name === 'cast') { cam(1, 0.5, 0.5); PLACES.sparta_day(t, {});
+    KRATOS({ t, x: 260, y: 960, s: 1, R: 'point', L: 'hips', brow: 'angry', acc: ['vein'] });
+    KRATOS({ t, x: 560, y: 960, s: 1, chains: true, blades: 'hang', R: 'rest', L: 'rest', eyes: 'half', mouth: 'smirk' });
+    SOLDIER({ t, x: 820, y: 960, s: 0.8, shield: 'side', spear: true, R: 'hold', L: 'hold' });
+    WIFE({ t, x: 1060, y: 960, s: 1, daughter: true, R: 'rest', brow: 'flat' });
+    BARB({ t, x: 1300, y: 960, s: 0.85, torch: true, R: 'up', L: 'hold' });
+    KING({ t, x: 1600, y: 960, s: 0.7, hammer: -0.3, R: 'up', L: 'rest' });
+    ARES({ t, x: 1830, y: 960, s: 0.8, R: 'present', L: 'rest' }); }
+  else { cam(1, 0.5, 0.5); PLACES[name](t, { eye: 1, city: 1, soldier: 0.4, torches: 1, tear: 1, pile: [1200, 940], seam: 0.6, gate: true, crow: [0, 99] }); }
+  finish(t); };
+</script>

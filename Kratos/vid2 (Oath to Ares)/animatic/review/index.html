@@ -1,0 +1,195 @@
+<title>Oath to Ares Sketch Notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a screening desk. The film on the left with its scene strip and the line being spoken; the notebook on the right. Stacks on phones. */
+:root{
+  --bg:#ebe6dc; --panel:#f7f4ee; --ink:#231f1a; --muted:#6c6358; --line:#d5cdbf;
+  --stone:#ddd6c8; --blood:#a3241b; --blood-soft:#f3dcd8; --olive:#5d6b3a; --screen:#16130f;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#161411; --panel:#211e1a; --ink:#ece6db; --muted:#a59b8c; --line:#3a352e;
+  --stone:#3a352e; --blood:#e0574a; --blood-soft:#3d1f1b; --olive:#a7b97a; --screen:#000; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#161411; --panel:#211e1a; --ink:#ece6db; --muted:#a59b8c; --line:#3a352e;
+  --stone:#3a352e; --blood:#e0574a; --blood-soft:#3d1f1b; --olive:#a7b97a; --screen:#000; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+h1{font:400 clamp(26px,3.4vw,38px)/1.05 var(--display);letter-spacing:.02em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0}
+.film{min-width:0;display:flex;flex-direction:column;gap:12px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:900px){.film{position:static}}
+video{width:100%;aspect-ratio:16/9;max-width:100%;background:var(--screen);border-radius:6px;display:block}
+.now{display:flex;gap:10px;align-items:baseline;min-height:3.2em;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.now .who{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);flex:none;padding-top:3px}
+.now .who.char{color:var(--blood)}
+.now q{quotes:"\201C" "\201D";font-size:16px}
+.strip{display:flex;gap:2px;height:44px;position:relative;border-radius:5px;overflow:hidden}
+.seg{flex:1 1 0;min-width:0;border:0;padding:0 4px;background:var(--stone);color:var(--ink);font:500 11px/1.15 var(--body);text-align:left;cursor:pointer;overflow:hidden;
+  display:flex;align-items:center;transition:background .15s}
+.seg span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seg:hover,.seg:focus-visible{background:var(--line)}
+.seg.on{background:var(--olive);color:var(--panel)}
+.seg .n{display:none}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--blood);pointer-events:none;left:0}
+.scene-label{font:500 12px/1 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){.seg span{display:none}.seg .n{display:inline;margin:auto}}
+.notes{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column}
+.notes h2{font:400 22px/1 var(--display);letter-spacing:.03em;margin:0}
+.nhead{padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)}
+.add{font:600 15px/1 var(--body);background:var(--blood);color:#fff;border:0;border-radius:6px;padding:12px 14px;cursor:pointer;text-align:left}
+.add kbd{font:500 11px var(--mono);opacity:.85;margin-left:6px;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:1px 4px}
+.add:focus-visible,.seg:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+label.small{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+textarea{width:100%;font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px 10px;resize:vertical;min-height:62px}
+.list{display:flex;flex-direction:column;padding:8px 16px 4px;gap:0;overflow:auto;max-height:min(62vh,760px)}
+@media (max-width:900px){.list{max-height:none}}
+.note{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.note:last-child{border-bottom:0}
+.nrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.t{font:500 13px/1 var(--mono);font-variant-numeric:tabular-nums;background:var(--blood-soft);color:var(--blood);border:0;border-radius:4px;padding:5px 7px;cursor:pointer}
+.sc{color:var(--muted);font-size:13px;flex:1;min-width:0}
+.del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:13px;padding:4px}
+.del:hover{color:var(--blood)}
+.quote{font-size:13px;color:var(--muted);margin:0}
+.quote q{quotes:"\201C" "\201D"}
+.empty{color:var(--muted);padding:18px 0;margin:0}
+.foot{padding:12px 16px 16px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.copy{font:600 14px/1 var(--body);background:var(--ink);color:var(--panel);border:0;border-radius:6px;padding:11px 14px;cursor:pointer}
+.status{color:var(--muted);font-size:13px}
+#copybox{width:100%;min-height:120px;font:13px/1.4 var(--mono)}
+.help{color:var(--muted);font-size:13px;margin:0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.plates{grid-column:1/-1;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+.plates h2{font:400 22px/1 var(--display);letter-spacing:.03em;margin:0 0 6px}
+.plates p{color:var(--muted);margin:0 0 12px;max-width:80ch}
+.plates .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.plates figure{margin:0}.plates img{width:100%;border-radius:5px;display:block}
+.plates figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>The Oath to Ares · Sketch</h1>
+    <p class="sub">Gate 1 review, round 5 · 2:41 · scratch voices, no music. New: the sound pass from your picks. The big blows are rebuilt in layers with a short hush before each one (the king's hammer, the sky tearing, Ares, the second and third fists, the Blades, the king's fall). The first fist is back to its round 4 sound. The siren after it and the swish at every change of place are gone. Same picture as round 4. Background test below the notes.</p>
+  </header>
+
+  <section class="film" aria-label="The film">
+    <video id="v" src="oath_sketch.mp4" controls preload="metadata" playsinline></video>
+    <div class="now" aria-live="polite"><span class="who" id="who">Narrator</span><q id="line">Press play.</q></div>
+    <div class="strip" id="strip" role="group" aria-label="Scenes"><div class="head" id="head"></div></div>
+    <div class="scene-label"><span id="scene">Opening: the earth watches</span><span id="clock">0:00 / 2:41</span></div>
+  </section>
+
+  <section class="notes" aria-label="Your notes">
+    <div class="nhead">
+      <h2>Your notes</h2>
+      <button class="add" id="add" type="button">Add a note at <span id="addt">0:00</span><kbd>N</kbd></button>
+      <p class="help">The film pauses and the note keeps the time, the scene and the line being spoken. Click a time to jump back to it.</p>
+      <label class="small" for="overall">Overall</label>
+      <textarea id="overall" placeholder="Your overall impression, or: Approved."></textarea>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="foot">
+      <button class="copy" id="copy" type="button">Copy notes</button>
+      <span class="status" id="status">Notes stay in this browser. Paste them into the chat when you're done.</span>
+      <textarea id="copybox" hidden readonly aria-label="Notes to copy"></textarea>
+    </div>
+  </section>
+  <section class="plates" aria-label="Background test">
+    <h2>Background test: the wife's home at dusk</h2>
+    <p>One painted background (37 gems), in our look, with no characters in it. Below it, the same shots with the real code-drawn Kratos and his wife standing on it. It is not in the film yet. In close-ups the painting is enlarged about 3×, so it goes soft there; for close-ups we'd add a closer painting or a deliberate soft-focus blur.</p>
+    <div class="row">
+      <figure><img src="plate_home_dusk.jpg" alt="Painted dusk courtyard of a Greek house with a stone wall, amphorae, a loom and distant Sparta"><figcaption>The painting on its own</figcaption></figure>
+      <figure><img src="plate_test_041.0.jpg" alt="Kratos and his wife in the doorway, on the painted background"><figcaption>0:41 wide shot with the characters</figcaption></figure>
+      <figure><img src="plate_test_046.5.jpg" alt="Close shot of Kratos and his wife on the painted background"><figcaption>0:46 closer shot: softer background</figcaption></figure>
+    </div>
+  </section>
+</div>
+
+<script>
+const SCENES=[
+ [0,"Opening: the earth watches"],[21.11,"Fifty men become thousands"],[32.95,"The shield wall and the march home"],
+ [40.5,"His wife at the door"],[60.55,"The horde on the hill"],[68.62,"The line breaks"],[72.96,"The barbarian king"],
+ [79.34,"The oath"],[93.31,"The sky tears open"],[114.46,"Ares sweeps the horde away"],[123.11,"The Blades and the chains"],
+ [139.24,"The king's head"],[142.75,"Ending: the eye closes"]];
+const END=161.17;
+const WHO={NARRATOR:"Narrator",KRATOS:"Kratos",WIFE:"His wife"};
+let LINES=[];
+const v=document.getElementById('v'), $=id=>document.getElementById(id);
+const fmt=t=>{t=Math.max(0,t);return Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0")};
+const sceneAt=t=>{let i=0;for(let k=0;k<SCENES.length;k++)if(t>=SCENES[k][0])i=k;return i};
+const lineAt=t=>{let best=null;for(const l of LINES){if(l.t0<=t+0.05)best=l;else break}
+  if(best&&t>best.t1+2.5)return null;return best};
+
+// scene strip
+const strip=$('strip');
+SCENES.forEach(([t0,name],i)=>{const t1=i+1<SCENES.length?SCENES[i+1][0]:END;const b=document.createElement('button');
+  b.type='button';b.className='seg';b.style.flexGrow=(t1-t0).toFixed(2);b.title=name+" ("+fmt(t0)+")";
+  b.innerHTML='<span></span><b class="n">'+(i+1)+'</b>';b.querySelector('span').textContent=name;
+  b.onclick=()=>{v.currentTime=t0+0.05};strip.insertBefore(b,$('head'))});
+const segs=[...strip.querySelectorAll('.seg')];
+
+// notes state
+const KEY='oath-sketch-notes-v5';
+let S={overall:"",notes:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$('overall').value=S.overall;$('overall').oninput=e=>{S.overall=e.target.value;save()};
+
+function render(){
+  const L=$('list');L.innerHTML='';
+  if(!S.notes.length){const p=document.createElement('p');p.className='empty';
+    p.textContent='No notes yet. Pause on anything you want changed and press "Add a note".';L.appendChild(p);return}
+  S.notes.sort((a,b)=>a.t-b.t).forEach(n=>{
+    const d=document.createElement('div');d.className='note';
+    d.innerHTML='<div class="nrow"><button class="t" type="button"></button><span class="sc"></span><button class="del" type="button" aria-label="Delete note">Delete</button></div>'+
+      (n.line?'<p class="quote"><span class="w"></span> <q></q></p>':'')+'<textarea></textarea>';
+    d.querySelector('.t').textContent=fmt(n.t);d.querySelector('.t').onclick=()=>{v.currentTime=n.t;v.pause()};
+    d.querySelector('.sc').textContent=n.scene;
+    if(n.line){d.querySelector('.w').textContent=n.who+':';d.querySelector('q').textContent=n.line}
+    const ta=d.querySelector('textarea');ta.id='note-'+n.id;ta.value=n.text;ta.placeholder='What should change here?';
+    ta.oninput=()=>{n.text=ta.value;save()};
+    d.querySelector('.del').onclick=()=>{S.notes=S.notes.filter(x=>x!==n);save();render()};
+    L.appendChild(d)});
+}
+function addNote(){
+  v.pause();const t=Math.round(v.currentTime*10)/10, l=lineAt(t);
+  const n={id:Date.now().toString(36),t,scene:SCENES[sceneAt(t)][1],who:l?(WHO[l.who]||l.who):"",line:l?l.text:"",text:""};
+  S.notes.push(n);save();render();const ta=document.getElementById('note-'+n.id);if(ta){ta.focus();ta.scrollIntoView({block:'nearest'})}
+}
+$('add').onclick=addNote;
+document.addEventListener('keydown',e=>{if((e.key==='n'||e.key==='N')&&!/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();addNote()}});
+
+function notesText(){
+  const out=["Gate 1 notes, round 5: The Oath to Ares sketch",""];
+  if(S.overall.trim())out.push("Overall: "+S.overall.trim(),"");
+  S.notes.slice().sort((a,b)=>a.t-b.t).forEach(n=>{
+    out.push(fmt(n.t)+" · "+n.scene+(n.line?" · "+n.who+': "'+n.line+'"':""));
+    out.push("  → "+(n.text.trim()||"(no text)"),"")});
+  if(!S.overall.trim()&&!S.notes.length)out.push("(no notes)");
+  return out.join("\n").trim();
+}
+$('copy').onclick=()=>{const txt=notesText();
+  navigator.clipboard.writeText(txt).then(()=>{$('status').textContent='Copied. Paste it into the chat.';$('copybox').hidden=true})
+  .catch(()=>{const b=$('copybox');b.hidden=false;b.value=txt;b.focus();b.select();$('status').textContent='Select all and copy this text, then paste it into the chat.'})};
+
+// playback readouts
+function tick(){const t=v.currentTime||0,i=sceneAt(t);
+  segs.forEach((s,k)=>s.classList.toggle('on',k===i));
+  $('head').style.left=(Math.min(t,END)/END*100)+'%';
+  $('scene').textContent=SCENES[i][1];$('clock').textContent=fmt(t)+" / "+fmt(END);$('addt').textContent=fmt(t);
+  const l=lineAt(t);$('who').textContent=l?(WHO[l.who]||l.who):'';$('who').className='who'+(l&&l.who!=='NARRATOR'?' char':'');
+  $('line').textContent=l?l.text:(t<0.3?'Press play.':'…');
+}
+v.addEventListener('timeupdate',tick);v.addEventListener('seeked',tick);
+(function loop(){if(!v.paused)tick();requestAnimationFrame(loop)})();
+fetch('lines.json').then(r=>r.json()).then(d=>{LINES=d;tick()}).catch(()=>{});
+render();tick();
+</script>

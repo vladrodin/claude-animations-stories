@@ -1,0 +1,87 @@
+<title>Oath to Ares Sound Picks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a listening bench. One row per sound: the new take beside the library sound it would replace, then your pick. */
+:root{
+  --bg:#ebe6dc; --panel:#f7f4ee; --ink:#231f1a; --muted:#6c6358; --line:#d5cdbf; --blood:#a3241b; --blood-soft:#f3dcd8; --olive:#4f5d2f; --olive-soft:#e3e7d2;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#161411; --panel:#211e1a; --ink:#ece6db; --muted:#a59b8c; --line:#3a352e; --blood:#e0574a; --blood-soft:#3d1f1b; --olive:#b4c585; --olive-soft:#2c3320; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#161411; --panel:#211e1a; --ink:#ece6db; --muted:#a59b8c; --line:#3a352e; --blood:#e0574a; --blood-soft:#3d1f1b; --olive:#b4c585; --olive-soft:#2c3320; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font:400 clamp(28px,4vw,40px)/1.05 var(--display);letter-spacing:.02em;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:70ch}
+.rows{display:flex;flex-direction:column;gap:12px}
+h2.group{font:400 18px/1 var(--display);letter-spacing:.04em;color:var(--muted);margin:10px 0 0}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+.what h2{font:400 22px/1.1 var(--display);letter-spacing:.03em;margin:0 0 4px}
+.what p{margin:0;color:var(--muted);font-size:14px}
+.take{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.take.new .tag{color:var(--blood)}
+audio{width:100%;max-width:100%}
+.note{font-size:13px;color:var(--muted);margin:0}
+.pick{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.pick span{font-size:13px;color:var(--muted);margin-right:4px}
+.pick label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.pick input{accent-color:var(--blood)}
+.pick label:has(input:checked){background:var(--olive-soft);border-color:var(--olive)}
+.pick input:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.foot{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.foot label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+textarea{width:100%;font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px 10px;min-height:70px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 14px/1 var(--body);background:var(--ink);color:var(--panel);border:0;border-radius:6px;padding:11px 14px;cursor:pointer}
+.status{color:var(--muted);font-size:13px}
+#copybox{min-height:120px;font:13px/1.4 var(--mono)}
+</style>
+
+<div class="wrap">
+  <h1>Oath to Ares · Sound Picks</h1>
+  <p class="lede">The 24 new sounds for the film, made with PixelLab, each beside the library sound it replaces. Both are set to the same loudness. Pick one per row; "Redo" means make a new take. Rows you leave empty count as "use the new one". Then copy your picks into the chat.</p>
+  <div class="rows" id="rows"></div>
+  <div class="foot">
+    <label for="overall">Overall</label>
+    <textarea id="overall" placeholder="Anything that sounded fake, too loud, or wrong for the scene?"></textarea>
+    <div class="bar"><button id="copy" type="button">Copy picks</button><span class="status" id="status">Picks stay in this browser.</span></div>
+    <textarea id="copybox" hidden readonly aria-label="Picks to copy"></textarea>
+  </div>
+</div>
+
+<script>
+const ROWS=[[1, "Barbarian horde war roar", "The horde on the hill, the charge", "tavern crowd"], [2, "Spartan battle shout", "The Spartans charging, the shield wall", "tavern crowd"], [3, "Barbarian ring jeering", "The ring around Kratos and the king", "fair crowd"], [4, "Army marching in step", "The march home, the march east", "heavy grass step"], [5, "Kratos's footstep", "Kratos walking", "heavy grass step"], [6, "Sword swing", "The fighting", "dagger woosh"], [7, "Spear thrust", "The line breaking", "shovel stab"], [8, "Shields raised together", "Shields go up or down", "metal tap pin"], [9, "Shield dropped on dirt", "Dropped shields", "metal plate drop"], [10, "War-hammer swing", "The king's hammer", "whoosh air"], [11, "War hammer slams the ground", "The king's hammer hit", "impact big"], [12, "Body falls in mud", "Bodies and the king falling", "body fall heavy"], [13, "The sky tears open", "The sky opens", "thunder rumble"], [14, "Wall of fire sweeps the field", "Ares's sweep", "fire flame burning"], [15, "Ares arrives", "Ares appears", "boom epic afar"], [16, "Blades land in mud", "The Blades fall", "metal plate drop"], [17, "Chains sear his arms", "The chains burn into his arms", "kettle boiling"], [18, "Blades burst into flame", "The Blades ignite", "fire crackle"], [19, "Close thunder crack", "Storm flashes", "thunder rumble"], [20, "Distant rolling thunder", "The storm building", "thunder distant"], [21, "Rain on the battlefield (loop)", "The night battle", "rain light loop"], [22, "After the battle (loop)", "The smoke field, the end", "fire crackle"], [23, "Wind over the hills (loop)", "Gaia's hills, the march", "wind blowing"], [24, "Sparta at dusk (loop)", "Sparta, his home", "fair crowd"]];
+const GROUPS={1:"Army and battle",13:"Ares and the Blades",19:"Storm and places"};
+const KEY='oath-sound-picks-v1'; let S={overall:"",pick:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0'), rowsEl=document.getElementById('rows');
+ROWS.forEach(([i,name,use,old])=>{
+  if(GROUPS[i]){const g=document.createElement('h2');g.className='group';g.textContent=GROUPS[i];rowsEl.appendChild(g)}
+  const d=document.createElement('section');d.className='row';d.setAttribute('aria-label',name);
+  d.innerHTML=`<div class="what"><h2></h2><p></p></div>
+  <div class="take new"><span class="tag">New (PixelLab)</span><audio controls preload="none" src="n${pad(i)}.mp3"></audio></div>
+  <div class="take"><span class="tag t2"></span><audio controls preload="none" src="o${pad(i)}.mp3"></audio></div>
+  <div class="pick" role="radiogroup"><span>Use:</span>
+   <label><input type="radio" name="p${i}" id="p${i}_new" value="New"> New</label>
+   <label><input type="radio" name="p${i}" id="p${i}_old" value="Library"> Library</label>
+   <label><input type="radio" name="p${i}" id="p${i}_redo" value="Redo"> Redo</label></div>`;
+  d.querySelector('h2').textContent=name;d.querySelector('.what p').textContent=use;d.querySelector('.t2').textContent='Library now: '+old;
+  d.querySelectorAll('input').forEach(x=>{if(S.pick[i]===x.value)x.checked=true;x.onchange=()=>{S.pick[i]=x.value;save()}});
+  rowsEl.appendChild(d)});
+document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
+const ov=document.getElementById('overall');ov.value=S.overall;ov.oninput=()=>{S.overall=ov.value;save()};
+document.getElementById('copy').onclick=()=>{
+  const out=["Sound picks: Oath to Ares",""];ROWS.forEach(([i,name])=>out.push(name+": "+(S.pick[i]||"New (default)")));
+  if(S.overall.trim())out.push("","Overall: "+S.overall.trim());const txt=out.join("\n");
+  navigator.clipboard.writeText(txt).then(()=>{document.getElementById('status').textContent='Copied. Paste it into the chat.'})
+  .catch(()=>{const b=document.getElementById('copybox');b.hidden=false;b.value=txt;b.focus();b.select();document.getElementById('status').textContent='Select all and copy this text.'})};
+</script>

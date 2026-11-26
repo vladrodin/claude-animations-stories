@@ -1,0 +1,91 @@
+<title>Oath to Ares Sound Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: a listening bench. One row per sound: the new take beside the library sound it would replace, then your pick. */
+:root{
+  --bg:#ebe6dc; --panel:#f7f4ee; --ink:#231f1a; --muted:#6c6358; --line:#d5cdbf; --blood:#a3241b; --blood-soft:#f3dcd8; --olive:#4f5d2f; --olive-soft:#e3e7d2;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Inter",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#161411; --panel:#211e1a; --ink:#ece6db; --muted:#a59b8c; --line:#3a352e; --blood:#e0574a; --blood-soft:#3d1f1b; --olive:#b4c585; --olive-soft:#2c3320; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#161411; --panel:#211e1a; --ink:#ece6db; --muted:#a59b8c; --line:#3a352e; --blood:#e0574a; --blood-soft:#3d1f1b; --olive:#b4c585; --olive-soft:#2c3320; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font:400 clamp(28px,4vw,40px)/1.05 var(--display);letter-spacing:.02em;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:70ch}
+.rows{display:flex;flex-direction:column;gap:12px}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px 18px;align-items:start}
+@media (max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+.what h2{font:400 22px/1.1 var(--display);letter-spacing:.03em;margin:0 0 4px}
+.what p{margin:0;color:var(--muted);font-size:14px}
+.take{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.take.new .tag{color:var(--blood)}
+audio{width:100%;max-width:100%}
+.note{font-size:13px;color:var(--muted);margin:0}
+.pick{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.pick span{font-size:13px;color:var(--muted);margin-right:4px}
+.pick label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.pick input{accent-color:var(--blood)}
+.pick label:has(input:checked){background:var(--olive-soft);border-color:var(--olive)}
+.pick input:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.foot{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.foot label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+textarea{width:100%;font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px 10px;min-height:70px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 14px/1 var(--body);background:var(--ink);color:var(--panel);border:0;border-radius:6px;padding:11px 14px;cursor:pointer}
+.status{color:var(--muted);font-size:13px}
+#copybox{min-height:120px;font:13px/1.4 var(--mono)}
+</style>
+
+<div class="wrap">
+  <h1>Oath to Ares · Sound Test</h1>
+  <p class="lede">Six sounds made from a written description with PixelLab, each beside the free library sound the film uses now. Both are set to the same loudness so you hear quality, not volume. Headphones help. Pick the better one in each row, then copy your picks into the chat.</p>
+  <div class="rows" id="rows"></div>
+  <div class="foot">
+    <label for="overall">Overall</label>
+    <textarea id="overall" placeholder="Is PixelLab good enough to make the film's sounds? Anything that sounded fake?"></textarea>
+    <div class="bar"><button id="copy" type="button">Copy picks</button><span class="status" id="status">Picks stay in this browser.</span></div>
+    <textarea id="copybox" hidden readonly aria-label="Picks to copy"></textarea>
+  </div>
+</div>
+
+<script>
+const ROWS=[
+ ["war-cry","War cry","The horde's roar and the Spartans' shout. The library has no war cry, so the film uses a tavern crowd.","tavern crowd","A swelling shout of many deep voices.","Pub chatter and laughter."],
+ ["chains","Chains","The Blades' chains wrapping around Kratos's arms. The library has no chains, so the film uses keys.","jingling keys","A heavy rattle with a metal ring.","Small, light keys."],
+ ["fire-blade","Fire blade swing","The Blades of Chaos swung through the air, on fire.","fast whoosh","A whoosh with a fire roar in the middle.","A plain air whoosh."],
+ ["god-fist","Ares's fist of fire","Ares's blows of fire landing on the horde.","big cinematic impact","A boom with crackle and debris, audible on laptop speakers.","Almost all deep bass, so it nearly vanishes on small speakers."],
+ ["mud-fall","Body falls in mud","Fighters and the king hitting the wet ground.","heavy body fall","Mushy, with no clear moment of impact. The weakest take.","Two clean thumps, on dry ground."],
+ ["shield-clash","Sword on shield","Blades striking bronze shields.","metal tap","A sharp clang that rings down. A little dull at the top.","A tiny tap, too small for a clash."]];
+const KEY='oath-sound-test-v1'; let S={overall:"",pick:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rows=document.getElementById('rows');
+ROWS.forEach(([id,name,use,old,nn,on])=>{
+  const d=document.createElement('section');d.className='row';d.setAttribute('aria-label',name);
+  d.innerHTML=`<div class="what"><h2></h2><p></p></div>
+  <div class="take new"><span class="tag">PixelLab (new)</span><audio controls preload="none" src="new_${id}.mp3"></audio><p class="note n1"></p></div>
+  <div class="take"><span class="tag t2"></span><audio controls preload="none" src="old_${id}.mp3"></audio><p class="note n2"></p></div>
+  <div class="pick" role="radiogroup"><span>Better:</span>
+   <label><input type="radio" name="p_${id}" id="p_${id}_new" value="PixelLab"> PixelLab</label>
+   <label><input type="radio" name="p_${id}" id="p_${id}_old" value="Library"> Library</label>
+   <label><input type="radio" name="p_${id}" id="p_${id}_none" value="Neither"> Neither</label></div>`;
+  d.querySelector('h2').textContent=name;d.querySelector('.what p').textContent=use;
+  d.querySelector('.t2').textContent='Library now: '+old;d.querySelector('.n1').textContent=nn;d.querySelector('.n2').textContent=on;
+  d.querySelectorAll('input').forEach(i=>{if(S.pick[id]===i.value)i.checked=true;i.onchange=()=>{S.pick[id]=i.value;save()}});
+  rows.appendChild(d)});
+document.addEventListener('play',e=>{document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()})},true);
+const ov=document.getElementById('overall');ov.value=S.overall;ov.oninput=()=>{S.overall=ov.value;save()};
+document.getElementById('copy').onclick=()=>{
+  const out=["Sound test picks: Oath to Ares",""];ROWS.forEach(([id,name])=>out.push(name+": "+(S.pick[id]||"(no pick)")));
+  if(S.overall.trim())out.push("","Overall: "+S.overall.trim());const txt=out.join("\n");
+  navigator.clipboard.writeText(txt).then(()=>{document.getElementById('status').textContent='Copied. Paste it into the chat.'})
+  .catch(()=>{const b=document.getElementById('copybox');b.hidden=false;b.value=txt;b.focus();b.select();document.getElementById('status').textContent='Select all and copy this text.'})};
+</script>

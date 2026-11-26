@@ -1,0 +1,6 @@
+open
+  script : The earth saw every mortal who walked on it. It watched one more closely than the rest: Kratos, the youngest captain in Sparta's army.
+  whisper: The Earth saw every mortal who walked on it. It watched one more closely than the rest – Kratos, the youngest captain in Sparta's army.
+battle
+  script : The barbarians' king, a giant in furs, knocked Kratos down. For the first time, he could not win.
+  whisper: The barbarian's king, a giant in furs, knocked Kratos down for the first time he could not win.

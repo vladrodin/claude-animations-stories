@@ -1,0 +1,17 @@
+{
+ "voice": "bf_emma",
+ "speed": 0.74,
+ "lang": "en-gb",
+ "lead_in": 0.3,
+ "lines": [
+  {
+   "id": "open",
+   "text": "The earth saw every mortal who walked on it. It watched one more closely than the rest: Kratos, the youngest captain in Sparta's army."
+  },
+  {
+   "id": "battle",
+   "text": "The barbarians' king, a giant in furs, knocked Kratos down. For the first time, he could not win.",
+   "pause_before": 0.6
+  }
+ ]
+}

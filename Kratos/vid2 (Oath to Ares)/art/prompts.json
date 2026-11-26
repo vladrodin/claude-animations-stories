@@ -1,0 +1,11 @@
+{
+ "home_dusk": {
+  "batch": 1,
+  "arch": "gpt_image_2",
+  "model": "gpt-image-2.5-sunburst",
+  "refs": [
+   "ref/home_dusk_sketch.jpg"
+  ],
+  "prompt": "Background plate for a 2D cartoon mythology YouTube video, in EXACTLY the art style of the reference image: flat paper-cutout cartoon diorama, simple flat-colour shapes with a soft darker outline of the same hue, one flat shadow tone per object, light paper grain, a soft vignette, no hatching, no photo-realism, no 3D render, no anime. KEEP THE SAME LAYOUT AND CAMERA as the reference: straight-on, eye-level wide shot; a small whitewashed ancient Greek house with a terracotta tile roof in the centre-right, its open doorway glowing warm orange lamplight at the same place, a small square window; an olive tree on the left; a flat sandy-ochre courtyard ground filling the lower quarter, with the same horizon height; dusky blue mountains behind; a deep blue-violet dusk sky with a thin pink cloud. MAKE IT RICHER AND MORE LIVED-IN, like a real Spartan home at dusk: a low dry-stone courtyard wall with a wooden gate, two big clay amphorae and a water jar by the door, a wooden bench, a small vine trellis over the door, a few hens' straw and a basket, stepping stones on the path to the door, a loom frame leaning on the wall, a few small houses and a temple of distant Sparta on the plain far behind, tiny warm lit windows, first stars, faint far-off storm clouds massing low on the right horizon. Leave the courtyard ground in the centre and left clear and open for characters to stand on, and leave the doorway itself EMPTY. Absolutely NO people, NO characters, NO animals, NO figures in the doorway. NO readable text, NO letters, NO numbers, NO logos."
+ }
+}

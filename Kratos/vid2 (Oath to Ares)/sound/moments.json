@@ -1,0 +1,290 @@
+{
+ "_about": "Designed sound moments for Oath to Ares (sound-design skill, 26 Nov). Each one replaces the scene's loose sfx() calls around its contact frame with one layered stack, dips everything else before it, and is checked after the mix. Format: .claude/skills/sound-design/references/moments-format.md",
+ "moments": [
+  {
+   "id": "lines_meet",
+   "what": "the two armies crash together",
+   "tier": "hero",
+   "scene": "a2_horde",
+   "anchor": "impact-cinematic-big",
+   "replace": [
+    "punches",
+    "knife-fast-hit"
+   ],
+   "window": [
+    -0.1,
+    0.2
+   ],
+   "layers": [
+    {
+     "sound": "px-shield-clash",
+     "role": "transient",
+     "at": 0,
+     "db": 0
+    },
+    {
+     "sound": "metal-tool-drop",
+     "role": "transient",
+     "at": 0.02,
+     "db": -5
+    },
+    {
+     "sound": "px-hammer-slam",
+     "role": "body",
+     "at": 0,
+     "db": -2
+    },
+    {
+     "sound": "px-body-mud",
+     "role": "tail",
+     "at": 0.22,
+     "db": -8
+    },
+    {
+     "sound": "px-shield-drop",
+     "role": "tail",
+     "at": 0.34,
+     "db": -10
+    }
+   ],
+   "crest_db": 4.5
+  },
+  {
+   "id": "king_hit",
+   "what": "the barbarian king's hammer knocks Kratos down",
+   "tier": "hero",
+   "scene": "a2_king",
+   "anchor": "px-hammer-slam",
+   "replace": [
+    "impact-whoosh-deep",
+    "knife-fast-hit",
+    "whoosh-fast",
+    "px-body-mud",
+    "px-ring-jeer"
+   ],
+   "window": [
+    -0.2,
+    0.3
+   ],
+   "layers": [
+    {
+     "sound": "px-hammer-swing",
+     "role": "swell",
+     "at": -0.04,
+     "db": -8
+    },
+    {
+     "sound": "px-shield-clash",
+     "role": "transient",
+     "at": 0,
+     "db": 0
+    },
+    {
+     "sound": "metal-tool-drop",
+     "role": "transient",
+     "at": 0.015,
+     "db": -4,
+     "eq": {
+      "hp": 400
+     }
+    },
+    {
+     "sound": "px-hammer-slam",
+     "role": "body",
+     "at": 0,
+     "db": -1
+    },
+    {
+     "sound": "px-body-mud",
+     "role": "tail",
+     "at": 0.17,
+     "db": -7
+    },
+    {
+     "sound": "px-ring-jeer",
+     "role": "reaction",
+     "at": 0.75,
+     "db": -9
+    }
+   ],
+   "crest_db": 4.5
+  },
+  {
+   "id": "sky_tear",
+   "what": "the sky splits open for Ares",
+   "tier": "feature",
+   "scene": "a3_sky",
+   "anchor": "px-sky-tear",
+   "dip_db": -6,
+   "crest_db": 4.5
+  },
+  {
+   "id": "ares_arrives",
+   "what": "Ares appears",
+   "tier": "feature",
+   "scene": "a3_sky",
+   "anchor": "px-god-arrival",
+   "nth": 0,
+   "dip_db": -6,
+   "check": "swell",
+   "crest_db": 4.5
+  },
+  {
+   "id": "god_fist_2",
+   "what": "the second fist",
+   "tier": "feature",
+   "db": 0.5,
+   "run": "god_fists",
+   "scene": "a3_smash",
+   "anchor": "px-god-fist",
+   "nth": 1,
+   "dip_db": -5,
+   "pre": 0.25,
+   "layers": [
+    {
+     "sound": "wood-hard-hit",
+     "role": "transient",
+     "at": 0,
+     "db": -1
+    },
+    {
+     "sound": "px-god-fist",
+     "role": "body",
+     "at": 0,
+     "db": 0,
+     "len": 0.5
+    },
+    {
+     "sound": "debris-fall",
+     "role": "tail",
+     "at": 0.2,
+     "db": -11,
+     "len": 0.25
+    }
+   ],
+   "crest_db": 4.5
+  },
+  {
+   "id": "god_fist_3",
+   "what": "the third fist, the biggest of the run",
+   "tier": "feature",
+   "db": 3,
+   "run": "god_fists",
+   "scene": "a3_smash",
+   "anchor": "px-god-fist",
+   "nth": 2,
+   "dip_db": -5,
+   "pre": 0.25,
+   "layers": [
+    {
+     "sound": "wood-hard-hit",
+     "role": "transient",
+     "at": 0,
+     "db": -1
+    },
+    {
+     "sound": "px-god-fist",
+     "role": "body",
+     "at": 0,
+     "db": 0
+    },
+    {
+     "sound": "debris-fall",
+     "role": "tail",
+     "at": 0.22,
+     "db": -10
+    }
+   ],
+   "crest_db": 4.5
+  },
+  {
+   "id": "blades_land",
+   "what": "the Blades of Chaos stab into the mud",
+   "tier": "hero",
+   "scene": "a3_blades",
+   "anchor": "px-blades-land",
+   "nth": 0,
+   "replace": [
+    "impact-blow"
+   ],
+   "window": [
+    -0.05,
+    0.1
+   ],
+   "layers": [
+    {
+     "sound": "shovel-stab",
+     "role": "transient",
+     "at": 0,
+     "db": 0
+    },
+    {
+     "sound": "shovel-stab",
+     "role": "transient",
+     "at": 0.05,
+     "db": -3
+    },
+    {
+     "sound": "px-blades-land",
+     "role": "body",
+     "at": 0,
+     "db": -1
+    },
+    {
+     "sound": "px-chains",
+     "role": "tail",
+     "at": 0.12,
+     "db": -9
+    }
+   ],
+   "crest_db": 4.5
+  },
+  {
+   "id": "king_falls",
+   "what": "Kratos's blade takes the king's head",
+   "tier": "hero",
+   "scene": "a3_king",
+   "anchor": "quick-ninja-strike",
+   "offset": 0.13,
+   "replace": [
+    "knife-fast-hit"
+   ],
+   "window": [
+    -0.2,
+    0.05
+   ],
+   "layers": [
+    {
+     "sound": "px-fire-blade",
+     "role": "swell",
+     "at": -0.05,
+     "db": -7
+    },
+    {
+     "sound": "shovel-stab",
+     "role": "transient",
+     "at": 0,
+     "db": 0
+    },
+    {
+     "sound": "px-sword-swing",
+     "role": "transient",
+     "at": -0.01,
+     "db": -6
+    },
+    {
+     "sound": "px-body-mud",
+     "role": "body",
+     "at": 0,
+     "db": -6,
+     "eq": {
+      "low_mid_db": 3
+     }
+    }
+   ],
+   "crest_db": 4.5
+  }
+ ],
+ "crest_db_note": "stacks soft-clip their crack to 4.5 dB over the loudest 10 ms (26 Nov master test)",
+ "_owner_26nov": "Owner picks 26 Nov: king hit, sky tears, Ares appears, second fist, Blades land, king falls = New; first fist = Before (design removed, round-4 sounds); armies clash + third fist = no pick (kept)."
+}

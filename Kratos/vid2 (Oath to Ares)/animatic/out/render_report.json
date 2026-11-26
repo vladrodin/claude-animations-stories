@@ -1,0 +1,17 @@
+{
+ "file": "animatic/out/oath_to_ares_sketch.mp4",
+ "frames": 4835,
+ "seconds": 161.17,
+ "fps": 30,
+ "size": "1920x1080",
+ "page_errors": [],
+ "views_not_drawn": [],
+ "sound_events": 510,
+ "ambience_beds": 39,
+ "missing_sounds": [],
+ "voice_over_background_median_db": 10.1,
+ "background_louder_than_voice_pct": 6.7,
+ "mp4_integrated_lufs": -14.8,
+ "mp4_true_peak_dbfs": -2.0,
+ "silences_over_2s": 0
+}

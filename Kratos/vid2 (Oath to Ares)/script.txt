@@ -5,7 +5,7 @@
 # Camera: @angle = the opening view of a shot, @cut "phrase": [view] = a new view landing on that phrase (a new view every ~3 s).
 # Look: Hero Chibi · No Edge; Sparta in Olive Noon (day), the battle in Night Fire (night, storm, fires, as in the game).
 # Times are estimates until voiced (~180 words/min in check_script.py; Kino runs 155-165).
-# VOICES: NARRATOR=bf_emma@1.0 KRATOS=am_onyx@0.88 WIFE=af_sarah@1.0
+# VOICES: NARRATOR=af_heart@0.83 KRATOS=am_onyx@0.88 WIFE=af_sarah@0.85 (owner picked Heart + Sarah, 25 Nov)
 # PLACES: sparta=sparta_day,sparta_march home=home_dusk field=field_night,field_sky,field_smoke
 # NARRATOR: Gaia = the Titan of the earth, who watched every moment of Kratos's life
 # PERSONA: ancient, patient, dry; fond of Kratos the way the earth is fond of a storm | lens: earth and time | moves: the earth nobody looks at; knows how gods bargain | never: says "I"; jokes near the massacre or the chains; talks to the viewer; claims more than the games show

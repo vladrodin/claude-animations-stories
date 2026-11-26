@@ -1,0 +1,3 @@
+battle
+  script : The barbarians' king, a giant in furs, knocked Kratos down. For the first time, he could not win.
+  whisper: If the barbarian's king, a giant in furs, knocked Kratos down for the first time, he could not win.

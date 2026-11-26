@@ -1,0 +1,12 @@
+{
+ "voice": "af_sarah",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lead_in": 0.3,
+ "lines": [
+  {
+   "id": "wife",
+   "text": "The glory of Sparta? You did this for yourself."
+  }
+ ]
+}
