@@ -1,0 +1,204 @@
+L06
+  script : The oldest full account comes from a Greek poet named Hesiod, who lived about twenty-seven centuries ago. Most of what follows is his version.
+  whisper: The oldest full account comes from a Greek poet named Hesiod, who lived about 27 centuries ago. Most of what follows is his version.
+L08
+  script : Deep inside her lay Tartarus, the darkest pit there was. One day, it would hold a whole generation of gods.
+  whisper: Deep inside her lay Tardaris, the darkest pit there was. One day, it would hold a whole generation of gods.
+L09
+  script : Eros appeared as well, the god of love and the most beautiful of all the gods. He could make anyone weak at the knees, and overrule even the wisest mind.
+  whisper: Iraas appeared as well, the god of love and the most beautiful of all the gods. He could make anyone weak at the knees and overrule even the wisest mind.
+L10
+  script : Chaos had children of its own: Erebus, the darkness, and black Night.
+  whisper: Chaos had children of its own, Erebus, the Darkness, and Black Knight.
+L11
+  script : Out of that darkness came light. Erebus and Night had two children: Aether, the bright air, and Day.
+  whisper: Out of that darkness came light, Erebus and Knight had two children, Aetha, the bright air and day.
+L13
+  script : But nothing lay over the Earth yet. To shelter herself, she gave birth to Ouranos, the Sky.
+  whisper: But nothing lay over the Earth yet. To shelter herself, she gave birth to our Raunos, the sky.
+L16
+  script : Only then did she take a partner: Ouranos, the Sky she had made herself.
+  whisper: Only then did she take a partner, our Rano's, the sky she had made herself.
+L17
+  script : Together they had twelve children, six sons and six daughters: the Titans.
+  whisper: Together they had 12 children, six sons and six daughters, the Titans.
+L18
+  script : One daughter, Rhea, is worth remembering. One day, she would have to outwit a king to save her baby.
+  whisper: One daughter, Ri, is worth remembering. One day, she would have to outwit a king to save her baby.
+L19
+  script : The last was Kronos, the youngest Titan. He was a crooked schemer, and the most terrible of all Gaia's children.
+  whisper: The last was Chronos, the youngest Titan. He was a crooked schemer and the most terrible of all Gaia's children.
+L22
+  script : Their name meant round-eyed, because each had one round eye in the middle of his forehead.
+  whisper: Their name meant round -eyed, because each had one round eye in the middle of his forehead.
+L23
+  script : Their names were Brontes, Steropes and Arges: Thunder, Lightning and Bright.
+  whisper: Their names were Bronts, Steropes and Arges, Thunder, Lightning and Bright.
+L26
+  script : After them came three more sons, stronger than all the rest, each with a hundred arms and fifty heads.
+  whisper: After them came three more suns, stronger than all the rest, each with a hundred arms and fifty heads.
+L27
+  script : They were Cottus, Briareos and Gyes, and nobody dared go near them.
+  whisper: They were Cottas, Briarios, and Jies, and nobody dared go near them.
+L28
+  script : But Ouranos hated his children from their very first day.
+  whisper: But our Raunos hated his children from their very first day.
+L32
+  script : As Hesiod tells it, every child was down there, even Kronos.
+  whisper: As Hesiod tells it, every child was down there, even Chronos.
+L41
+  script : Only the youngest, the wily Kronos, found the courage to speak.
+  whisper: Only the youngest, the Wylie Kronos, found the courage to speak.
+L44
+  script : At nightfall, Kronos waited in his hiding place with the blade ready.
+  whisper: At nightfall, Cronos waited in his hiding place with the blade ready.
+L46
+  script : Ouranos came down, bringing the night, and lay over the whole earth, longing for Gaia.
+  whisper: Our Raunos came down, bringing the night, and lay over the whole Earth, longing for Gaia.
+L47
+  script : This was the moment Kronos had waited for. He reached out with his left hand. In his right hand, he held the long, jagged sickle.
+  whisper: This was the moment Cronos had waited for. He reached out with his left hand. In his right hand, he held the long, jagged sickle.
+L51
+  script : From it rose the Furies, the spirits of revenge. It also made a race of Giants in gleaming armour, and the nymphs of the ash trees.
+  whisper: From it rose the furies, the spirits of revenge. It also made a race of giants in gleaming armor and the nymphs of the ash trees.
+L53
+  script : What Kronos cut away, he threw far out into the sea.
+  whisper: What Cronos cut away, he threw far out into the sea.
+L55
+  script : She drifted near the island of Cythera, then on to Cyprus. When she stepped ashore there, grass sprang up under her feet.
+  whisper: She drifted near the island of Sythera, then on to Cyprus. When she stepped ashore there, grass sprang up under her feet.
+L56
+  script : Because she was born from the foam, called aphros in Greek, she was named Aphrodite.
+  whisper: Because she was born from the foam, called Aphras in Greek, she was named Aphrodite.
+L60
+  script : Not every poet told it this way. In Homer's Iliad, Aphrodite was born the usual way, to a goddess called Dione.
+  whisper: Not every poet told it this way. In Homer's Iliad, Aphrodite was born the usual way to a goddess called Dioni.
+L61
+  script : Ouranos was beaten, but he still had the last word. From high above, he looked down at his sons and gave them a name.
+  whisper: Ourranos was beaten, but he still had the last word. From high above, he looked down at his sons and gave them a name.
+L64
+  script : Kronos had his father's throne now. But in time, he would become the same kind of father.
+  whisper: Cronos had his father's throne now, but in time, he would become the same kind of father.
+L65
+  script : With the Sky beaten, Kronos was king of the gods. But the Cyclopes and the hundred-armed brothers stayed below, still bound where Ouranos had put them.
+  whisper: With the sky beaten, Cronos was king of the gods, but the Cyclopes and the Hundred -Armed Brothers stayed below, still bound where our Raunos had put them.
+L67
+  script : Hesiod wrote that the first humans lived in Kronos's time: a golden race, without work or grief.
+  whisper: Hesiod wrote that the first humans lived in Chronos' time, a golden race, without work or grief.
+L69
+  script : For humans, it was a golden age. Kronos's own children would remember it very differently.
+  whisper: For humans, it was a golden age. Chronos' own children would remember it very differently.
+L70
+  script : Kronos married his sister Rhea.
+  whisper: Cronos married his sister, Rhee.
+L74
+  script : Kronos had a plan to stop it. Their first baby was Hestia.
+  whisper: Cronos had a plan to stop it. Their first baby was Hestia.
+L79
+  script : Five babies vanished down the same throat, one after another.
+  whisper: Five babies vanish down the same throat, one after another.
+L80
+  script : Kronos watched every birth closely. Not one of them got past him.
+  whisper: Cronos watched every birth closely, not one of them got past him.
+L81
+  script : But Rhea's grief never ended. And she was pregnant again.
+  whisper: But Ree's grief never ended, and she was pregnant again.
+L82
+  script : Rhea could not bear to lose another child. When her last baby was almost due, she went to her parents, Earth and Sky.
+  whisper: Rhee could not bear to lose another child. When her last baby was almost due, she went to her parents, Earth and Sky.
+L83
+  script : Help me hide this baby. And make Kronos pay for what he has done.
+  whisper: Help me hide this baby and make Chronos pay for what he has done.
+L85
+  script : They also told her what fate had in store for Kronos, and for the son she was carrying.
+  whisper: They also told her what fate had in store for Chronos and for the sun she was carrying.
+L86
+  script : Earth and Sky sent her to Lyctus, a town on the island of Crete.
+  whisper: Earth and Sky sent her to Lictus, a town on the island of Crete.
+L88
+  script : Gaia took the baby to bring up herself. She carried him through the night and hid him in a cave on Mount Aegaeum.
+  whisper: Gaia took the baby to bring up herself. She carried him through the night and hid him in a cave on Mount Igium.
+L89
+  script : The later writer Apollodorus put the cave on Mount Dicte instead. In his version, two nymphs fed the baby on milk.
+  whisper: The later writer Apollodorus put the cave on Mount Dict instead. In his version, two nymphs fed the baby on milk.
+L91
+  script : Up on his throne, Kronos never heard a thing.
+  whisper: Up on his throne, Chronos never heard a thing.
+L92
+  script : Kronos was still waiting for a newborn. Instead, he was handed a great stone, wrapped in baby clothes.
+  whisper: Cronos was still waiting for a newborn instead. He was handed a great stone wrapped in baby clothes
+L95
+  script : And that son would soon drive him from his throne.
+  whisper: And that sun would soon drive him from his throne.
+L98
+  script : Years later, Gaia tricked Kronos with some clever advice. Hesiod never says what it was.
+  whisper: Years later, Gaia tricked Chronos with some clever advice. Hesiod never says what it was.
+L99
+  script : Fooled by Gaia, and outdone by his son's cunning and strength, Kronos threw up every child he had swallowed.
+  whisper: Fooled by Gaia, and outdone by his son's cunning and strength, Cronos threw up every child he had swallowed.
+L101
+  script : Zeus kept the stone. He set it in the ground at Delphi, below Mount Parnassus.
+  whisper: Zeus kept the stone. He set it in the ground at Delphi, below Mount Parnasius.
+L110
+  script : Fight beside me against the Titans, and you will keep your honours. Anyone Kronos left with nothing, I will reward.
+  whisper: Fight beside me against the titans, and you will keep your honors. Anyone Chronos left with nothing, I will reward.
+L120
+  script : With the sides chosen, the war began on the ground between the two mountains. It lasted ten full years.
+  whisper: With the sides chosen, the war began on the ground between the two mountains. It lasted 10 full years.
+L124
+  script : After ten years, only something new could break the deadlock.
+  whisper: After 10 years, only something new could break the deadlock.
+L135
+  script : Cottus answered for all three.
+  whisper: Coddis answered for all three.
+L136
+  script : We know how wise you are, son of Kronos. You brought us out of the dark. Now we will fight the Titans for you.
+  whisper: We know how wise you are, son of Chronos. You brought us out of the dark. Now we will fight the Titans for you.
+L138
+  script : The fighting began again that same day. The hundred-armed brothers took the front line, a rock in every hand.
+  whisper: The fighting began again that same day. The hundred armed brothers took the front line, a rock in every hand.
+L141
+  script : The tremor reached all the way down to Tartarus, and the war cry rose to the stars.
+  whisper: The tremor reached all the way down to Tardaris, and the war cry rose to the stars.
+L149
+  script : Now the hundred-armed brothers struck. They threw three hundred rocks, one after another.
+  whisper: Now the hundred armed brothers struck. They threw 300 rocks, one after another.
+L151
+  script : When the dust cleared, the Titans had lost. After ten years, the war was finally over.
+  whisper: When the dust cleared, the Titans had lost. After 10 years, the war was finally over.
+L153
+  script : For all their courage, the Titans were beaten, bound in bitter chains, and sent below. Kronos went with them.
+  whisper: For all their courage, the Titans were beaten, bound in bitter chains, and sent below. Chronos went with them.
+L154
+  script : They went down to Tartarus, the pit deep inside Gaia. It lay as far below the earth as the sky stands above it.
+  whisper: They went down to Tardharis, the pit deep inside Gaia. It lay as far below the Earth as the sky stands above it.
+L157
+  script : Dropped from the earth, it would fall nine more days, and reach Tartarus on the tenth.
+  whisper: Dropped from the Earth, it would fall nine more days and reach Tardaris on the 10th.
+L158
+  script : There was no way out. A fence of bronze ran round it, and night wound round it three times, like a collar.
+  whisper: There was no way out. Offensive bronze ran round it, and night wound round it three times, like a collar.
+L163
+  script : To make sure no one ever got out, the hundred-armed brothers stood guard there.
+  whisper: To make sure no one ever got out, the 100 armed brothers stood guard there.
+L165
+  script : Zeus gave a different fate to his cousin Atlas, the son of the Titan Iapetus.
+  whisper: Zeus gave a different fate to his cousin Atlas, the son of the Titan Ia Paris.
+L168
+  script : His brother Menoetius fared worse. For his pride, Zeus struck him with a thunderbolt and sent him down into the dark.
+  whisper: His brother Menodius fared worse. For his pride, Zeus struck him with a thunderbolt and sent him down into the dark.
+L175
+  script : The earth and Olympus stayed shared by all three. In Hesiod's version, Gaia urged the gods to make Zeus their king, and they did.
+  whisper: The Earth and Olympus stayed shared by all three. In Heezy Odd's version, Gaia urged the gods to make Zeus their king, and they did.
+L176
+  script : Zeus kept his promise, and gave honours to every god who had fought for him.
+  whisper: Zeus kept his promise and gave honors to every god who had fought for him.
+L177
+  script : But in this family, power always came with a catch. Earth and Sky soon told Zeus what they had once told Kronos: one of his sons might take his throne.
+  whisper: But in this family, power always came with a catch. Earth and sky soon told Zeus what they had once told Cronos. One of his sons might take his throne.
+L179
+  script : Three kings, three generations. The first two were each overthrown by a son. Would Zeus be the third to fall?
+  whisper: Three kings, three generations. The first two were each overthrown by a sun. Would Zeus be the third to fall?
+L180
+  script : And Atlas's clever brother, Prometheus, was about to put him to the test.
+  whisper: And Atlas' clever brother, Prometheus, was about to put him to the test.

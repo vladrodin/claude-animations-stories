@@ -30,4 +30,9 @@ choices; where it is more specific, it wins. Every line marked (proposed) waits 
 - No music (2D base). The sound palette: which generated sounds this channel owns (`sound/own/` per video, list them here).
 
 ## Rules for scene helpers (pasted into every scene helper's reading list)
-- (proposed) the channel's acting flavour, gags or no gags, what never appears, lore details that are easy to get wrong.
+- (proposed) Acting: grave and mythic, slow weighty gestures for gods and giants; deadpan beats only where the narrator makes a dry
+  aside (a blink, a shrug of the hills), never a gag face near violence or grief.
+- (proposed) Gods are huge and the world is young: show scale (tiny humans, giants filling the frame, faces in the land and sky).
+- Lore: the picture never shows what the sources contradict or leave open (each video's `animatic/CONTINUITY.md` lists its cases:
+  Part 1: Ouranos never afraid, the stone-giver kept open, no one shown chaining the giants, no reason for Atlas's task).
+- No gore: violence lands as a flash, a shadow or a cut to black; swallowing is a shadow on the wall.

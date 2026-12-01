@@ -41,6 +41,32 @@ Work from `Animation/` (the repo root). Your scene id, its time range, the place
      `_shared/sound-pack/sfx/` or the video's `sound/own/` (`ls` them). No music. No sound on a change of place. The engine adds
      the chapter banner sounds. The big beats get designed later from `sound/moments.json` (sound-design skill).
 
+## Round 2 (27 Nov): rebuilding on script v2.1 after the owner's Gate 1 notes
+The owner watched the v1.3 sketch. The narration is new (v2.1) and the script's shot plan was redone for these notes; your old
+`scenes/<id>.js` was timed to the old words and the old plan. **Rebuild the scene to the v2.1 block**: reuse drawing code that still
+fits, but every view, word time and action follows the new block. The owner's notes, which every scene must answer:
+- **"It looks plain, details are missing"**: fill the frame. Background life that moves all the time (wind in grass, stars turning,
+  sparks, dust, birds, waves, clouds, torches), props and setting details. The script's `@life` line says what.
+- **"More life: movement, facial expressions, how each character feels, with a sound if possible; characters interact"**: every
+  character on screen plays its `@feel` (face + body), its `@body` gestures land on their words, and two characters present always
+  interact (a look, a touch, a flinch, a step back, a nod, handing something over). Grave, mythic acting; dry beats only on the dry asides.
+- **"What did he swallow? I don't see anything"**: whenever a child is swallowed, a clearly readable swaddled baby (a bundle with a
+  tiny face or hand) is seen BEFORE the swallow; the swallow itself stays a shadow on the wall.
+- **"Add visual cues for the war; fill the space"**: whatever the narration names is shown (armies, bolts, clashing ranks, mountains
+  facing), never an empty landscape.
+- **Sounds**: the `@sound` line is the plan. New PixelLab sounds the owner paid for are in `_shared/sound-pack/made/<kind>/`; find names
+  with `.venv/bin/python _shared/sound-pack/build_library.py --find <word>` (search before writing any name); every library sound
+  is linked into this video's `sound/own/`, so `sfx(t, '<library name>', gain)` works. Some are quiet (bed-cave-drips, robes-rustle,
+  girls-whisper, newborn-whimper): give them more gain. Reaction sounds (gasps,
+  sobs, groans, cheers) go on the frame of the face that makes them.
+- Bubbles: the table in `CONTINUITY.md` (v2.1 wording).
+- Hundred-Handers (set in c2_hundred, 27 Nov): each brother has his own tint (now in `cast.js` HUNDRED) and his many hands are clear
+  open hands (palm, four spread fingers, thumb out, one dark outline), never paw- or foot-like blobs; copy the hand drawing from
+  `scenes/c2_hundred.js` (typeof-guarded) wherever their hands show.
+
+- Beards (30 Nov): Hades, Poseidon and the Cyclopes use cast `beardLow` (the beard starts below the mouth) so a dark beard never reads as
+  a mask; don't redraw their beards in your scene.
+
 ## Write
 - ONLY `animatic/scenes/<your scene id>.js`: `VIEW('<view>', (t, V) => {...})` for every kept view of your shot, and one
   `SHOT('<id>', { plan(S) {...}, amb: [...] })`. Prefix helper functions and constants with your scene id so files never clash.
@@ -52,6 +78,21 @@ Work from `Animation/` (the repo root). Your scene id, its time range, the place
   camera scale and the light.
 
 ## Check before you hand back (all of them)
+0. **The stranger's read (do it first, on the cuts sheet).** For every still, write one plain line saying what a stranger would
+   say it shows, *without* knowing what you meant: "a grey helmet", "buttons on a robe", "a round plate". If that line is not what
+   the script says, it is a fault. These are the faults the review found in round 2 (27 Nov), most of them twice; look for each:
+   - **Misreads:** light on a face reading as a helmet or cap; folded arms reading as ribs or bones; fists on a chest with no
+     forearm reading as buttons; a robe hem as a flat slab; grass tufts in neat dark rings reading as potted plants; many small
+     hands reading as feet or paws; a lone eye floating at a frame corner because the face around it is as dark as the background.
+   - **Scale:** a character in front drawn smaller than the ones behind; "great" or "giant" beings no bigger than the others
+     (Giants, Hundred-Handers must tower); a "close-up" where the person fills less than half the frame height.
+   - **Named but not shown:** the script's words are on screen when spoken (the sickle's teeth on "jagged", a body "lying over the
+     earth", feet when grass springs "under her feet", a cheek crack on "inside Gaia").
+   - **Frame edge:** a face, crown of arms or key reaction cut by the frame edge (Ouranos's frown, Gaia's wince); people cut at the
+     waist in a shot that isn't framed on them.
+   - **Same colour mass:** three brothers or a crowd in one flat colour that the name tags can't tell apart.
+   - **Jump cut:** two views in a row with nearly the same size and angle (the change must be clearly bigger, or a new angle).
+   - **Still stretch:** a view whose 12/50/92% stills look the same.
 1. `node --check` your file; then `.venv/bin/python _shared/story-kit/tools/render.py "2D/Lore/vid1 (The War Before the Gods)" --check` (0 page errors; your
    views no longer listed as not drawn).
 2. `.venv/bin/python _shared/story-kit/tools/render.py "2D/Lore/vid1 (The War Before the Gods)" --scene <id>` writes `animatic/out/scene_<id>.jpg` (every 0.5 s)

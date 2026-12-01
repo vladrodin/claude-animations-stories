@@ -1,4 +1,37 @@
 {
  "_about": "This video's sound choices, read by _shared/story-kit/tools/mix.py (its header explains each key). Scenes keep library names; swap them here.",
- "all": {}, "scene": {}, "beds": {}, "extra_beds": [], "extra_events": [], "classes": {}, "hero": [], "drop": [], "bed_nudge": {}
+ "all": {},
+ "scene": {},
+ "beds": {},
+ "extra_beds": [],
+ "extra_events": [],
+ "classes": {
+  "lore-title": "hit",
+  "lore-chapter": "hit",
+  "lore-war-sky-clash-b": "hit",
+  "lore-quake-a": "hit",
+  "lore-quake-b": "hit",
+  "lore-quake-c": "hit",
+  "lore-eros-appears-a": "move",
+  "lore-eros-appears-b": "move",
+  "lore-ouranos-appears-b": "move",
+  "lore-night-falls-b": "move",
+  "lore-day-breaks-b": "move",
+  "lore-sea-born-b": "move",
+  "lore-plants-grow-a": "move",
+  "lore-plants-grow-b": "move",
+  "lore-aphrodite-rises-a": "move",
+  "lore-aphrodite-rises-b": "move",
+  "lore-hundred-handers-a": "move",
+  "lore-cyclops-a": "move",
+  "lore-glow": "move",
+  "lore-scroll-a": "move",
+  "stone-whisper": "move"
+ },
+ "hero": [
+  "lore-title",
+  "lore-war-sky-clash-b"
+ ],
+ "drop": [],
+ "bed_nudge": {}
 }

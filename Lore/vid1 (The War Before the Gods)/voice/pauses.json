@@ -1,0 +1,9 @@
+{
+ "_note": "Held beats INSIDE a line, before the word a big hit lands on (owner 1 Dec: 'Yes, add the pause'). Applied by voice/pauses.py after voice.py. Keep them for the final voice.",
+ "pauses": [
+  {"line": "L48",  "word": "struck",  "sec": 0.35, "why": "Kronos's sickle: 'He ... struck'"},
+  {"line": "L140", "word": "crashed", "sec": 0.35, "why": "the ground splits: 'the earth ... crashed'"},
+  {"line": "L144", "word": "hand",    "sec": 0.35, "why": "Zeus at full power: 'from his ... hand'"},
+  {"line": "L156", "word": "earth",   "sec": 0.35, "why": "the anvil lands: 'hit the ... earth'"}
+ ]
+}

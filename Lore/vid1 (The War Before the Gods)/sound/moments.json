@@ -1,4 +1,52 @@
 {
- "_about": "Designed sound moments (sound-design skill): the story's big beats as layered stacks with a hush before. Format: .claude/skills/sound-design/references/moments-format.md",
- "moments": []
+ "_about": "Designed sound moments for The War Before the Gods (sound-design skill, 26 Nov). Each replaces the scene's loose sfx() calls around its contact frame with one layered stack, dips everything else before it, and is checked after the mix. Format: .claude/skills/sound-design/references/moments-format.md",
+ "moments": [
+  {"id": "sickle_strike", "what": "Kronos swings the sickle at his father from the ambush", "tier": "hero", "scene": "c3_ambush", "anchor": "impact-cinematic-big", "replace": ["dagger-woosh", "grass-step", "knife-fast-hit", "sword-swing"], "window": [-0.45, 0.1], "crest_db": 4.5, "layers": [
+    {"sound": "dagger-woosh", "role": "swell", "at": -0.05, "db": -8},
+    {"sound": "lore-sickle-strike-a", "role": "transient", "at": 0.0, "db": -2, "eq": {"hp": 400}},
+    {"sound": "knife-fast-hit", "role": "transient", "at": 0, "db": 0},
+    {"sound": "px-god-fist", "role": "body", "at": 0, "db": -1, "eq": {"low_mid_db": 4, "sat": 0.5}},
+    {"sound": "px-sky-tear", "role": "tail", "at": 0.25, "db": -8}
+  ]},
+  {"id": "chain_snap", "what": "Zeus snaps the Cyclopes' chain with his bare hands", "tier": "feature", "scene": "c6_thunder", "anchor": "impact-blow", "replace": ["metal-plate-drop", "metal-tap-pin", "metal-tool-drop"], "window": [-0.45, 0.12], "crest_db": 4.5, "layers": [
+    {"sound": "metal-tool-drop", "role": "transient", "at": 0, "db": 0},
+    {"sound": "px-hammer-slam", "role": "body", "at": 0, "db": -2},
+    {"sound": "px-chains", "role": "tail", "at": 0.15, "db": -7}
+  ]},
+  {"id": "first_bolt", "what": "Zeus throws his first thunderbolt", "tier": "hero", "scene": "c6_thunder", "anchor": "thunder-rumble", "replace": ["whoosh-fast"], "window": [-0.3, 0.2], "crest_db": 4.5, "layers": [
+    {"sound": "chidori-lightning", "role": "transient", "at": 0, "db": 0},
+    {"sound": "px-thunder-crack", "role": "body", "at": 0, "db": -1},
+    {"sound": "thunder-rumble", "role": "tail", "at": 0.3, "db": -8}
+  ]},
+  {"id": "ground_splits", "what": "the earth crashes and splits under the gods' feet", "tier": "feature", "scene": "c7_battle", "anchor": "impact-big", "replace": ["debris-fall", "whoosh-fast", "rock-crack"], "window": [-0.35, 0.15], "crest_db": 4.5, "nth": 0, "note": "1 Dec: neither PixelLab take is a sharp crack (both keep rising ~0.2 s), so the library rock-crack's first 0.14 s is the contact; take b is the splitting texture under it, take a the rumbling tail", "layers": [
+    {"sound": "rock-crack", "role": "transient", "len": 0.14, "at": 0, "db": 0},
+    {"sound": "lore-ground-splits-b", "role": "tail", "from": 0.08, "len": 0.6, "align": "rise", "keep_head": true, "at": 0.12, "db": -12},
+    {"sound": "px-god-fist", "role": "body", "at": 0, "db": -3, "len": 0.2},
+    {"sound": "lore-ground-splits-a", "role": "tail", "align": "rise", "keep_head": true, "at": 0.4, "db": -12}
+  ]},
+  {"id": "zeus_full_power", "what": "Zeus hurls his lightning with all his strength", "tier": "hero", "scene": "c7_zeus", "anchor": "impact-big", "nth": 4, "replace": ["debris-fall", "karate-hit-whoosh", "sparkle-magic", "thunder-crack", "thunder-rumble", "whoosh-air"], "window": [-0.55, 0.15], "crest_db": 4.5, "layers": [
+    {"sound": "chidori-lightning", "role": "transient", "at": 0, "db": 0},
+    {"sound": "lore-zeus-full-bolt-b", "role": "body", "at": 0, "db": -1, "eq": {"low_mid_db": 4, "sat": 0.4}},
+    {"sound": "boom-epic-afar", "role": "tail", "at": 0.3, "db": -8}
+  ]},
+  {"id": "rocks_quake", "what": "the Hundred-Handers' rocks shake the whole earth", "tier": "feature", "scene": "c7_rocks", "anchor": "rock-crack", "check": "swell", "dip_db": -6, "crest_db": 4.5, "nth": 0},
+  {"id": "chains_slam", "what": "the defeated Titans are slammed down in chains", "tier": "feature", "scene": "c8_chains", "anchor": "gear-metal-lock", "replace": ["boom-epic-afar", "thunder-rumble"], "window": [-0.1, 0.15], "crest_db": 4.5, "nth": 0, "layers": [
+    {"sound": "px-chains", "role": "swell", "at": -0.05, "db": -8},
+    {"sound": "metal-tool-drop", "role": "transient", "at": 0, "db": 0},
+    {"sound": "px-hammer-slam", "role": "body", "at": 0, "db": -1},
+    {"sound": "px-body-mud", "role": "tail", "at": 0.2, "db": -8}
+  ]},
+  {"id": "anvil_lands", "what": "the bronze anvil lands after falling nine days", "tier": "hero", "scene": "c8_anvil", "anchor": "impact-cinematic-big", "replace": ["boom-epic-afar", "debris-fall", "god-fist", "stamp-thud", "whoosh-fast"], "window": [-0.3, 0.1], "crest_db": 4.5, "layers": [
+    {"sound": "whoosh-fast", "role": "swell", "at": -0.05, "db": -8},
+    {"sound": "lore-anvil-lands-a", "role": "transient", "at": 0, "db": 0},
+    {"sound": "church-bell-hit", "role": "transient", "at": 0.015, "db": -6},
+    {"sound": "px-hammer-slam", "role": "body", "at": 0, "db": -1},
+    {"sound": "debris-fall", "role": "tail", "at": 0.25, "db": -8}
+  ]},
+  {"id": "hand_presses", "what": "the starry hand presses the three giants into the ground", "tier": "feature", "scene": "c8_gulf", "anchor": "impact-whoosh-deep", "replace": ["gear-metal-lock", "whoosh-fast"], "window": [-0.25, 0.12], "dip_db": -6, "crest_db": 4.5, "nth": 0, "layers": [
+    {"sound": "metal-tool-drop", "role": "transient", "at": 0, "db": 0},
+    {"sound": "px-hammer-slam", "role": "body", "at": 0, "db": -2, "eq": {"low_mid_db": 4, "sat": 0.5}},
+    {"sound": "px-chains", "role": "tail", "at": 0.1, "db": -8}
+  ]}
+ ]
 }

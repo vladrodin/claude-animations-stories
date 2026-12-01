@@ -1,0 +1,194 @@
+<title>War Before the Gods Sound Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky player with a whole-film strip on top, the big moments, then one fold-out row per scene with its cue list. */
+:root{
+  --bg:#f3f1ec; --panel:#fbfaf7; --fg:#1d2230; --muted:#626a7a; --line:#dcd8cf; --accent:#a8641e;
+  --hit:#c0392b; --move:#2f6fb0; --step:#5d8a52; --voice:#8a4fb0; --ui:#8d8f96; --bed:#2a9d8f;
+  --good:#3d8b4f; --warn:#c77d12;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --panel:#1a1e27; --fg:#e8e5de; --muted:#9aa1ae; --line:#2c3240; --accent:#e0a04e;
+  --hit:#ef6b5b; --move:#6aa6e6; --step:#8cc07e; --voice:#c08ae6; --ui:#9da0a8; --bed:#4fc4b5; --good:#6cc27f; --warn:#f0a63a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --panel:#1a1e27; --fg:#e8e5de; --muted:#9aa1ae; --line:#2c3240; --accent:#e0a04e;
+  --hit:#ef6b5b; --move:#6aa6e6; --step:#8cc07e; --voice:#c08ae6; --ui:#9da0a8; --bed:#4fc4b5; --good:#6cc27f; --warn:#f0a63a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:24px 12px}
+h1{font-family:var(--f-display);font-size:28px;margin:0 0 4px;text-wrap:balance}
+h2{font-family:var(--f-display);font-size:18px;margin:28px 0 10px}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-variant-numeric:tabular-nums}
+.stats b{font-family:var(--f-display);font-size:20px;display:block}
+.stats span{color:var(--muted);font-size:12px}
+.player{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+.player .wrap{padding-block:10px;display:grid;gap:8px}
+.prow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.play{background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:6px 14px;font-weight:600}
+.play:focus-visible,.chip:focus-visible,.t:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.now{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.nowscene{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+canvas#strip{width:100%;height:64px;display:block;cursor:pointer;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:2px 10px;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="false"]{opacity:.4}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+input[type=search]{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);min-width:0;width:220px;max-width:100%}
+label.tog{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:13px}
+.moments{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.mom{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:4px}
+.mom .head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mom .what{font-weight:600}
+.pill{font-size:11px;border-radius:999px;padding:1px 8px;font-weight:600;white-space:nowrap}
+.pill.ok{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.pill.weak{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.small{font-size:12px;color:var(--muted)}
+.t{font-family:var(--f-mono);font-variant-numeric:tabular-nums;background:none;border:0;color:var(--accent);padding:0;text-decoration:underline;text-underline-offset:2px}
+details.scene{border-top:1px solid var(--line)}
+details.scene[open]{background:var(--panel)}
+details.scene.playing>summary{box-shadow:inset 3px 0 0 var(--accent)}
+summary{list-style:none;cursor:pointer;padding:10px 8px;display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .when{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+summary .name{min-width:0}
+summary .name b{font-weight:600}
+summary .chap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.bar{display:flex;height:8px;width:120px;border-radius:4px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.inner{padding:0 8px 14px}
+.beds{margin:2px 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.bedchip{font-size:12px;border-left:3px solid var(--bed);padding:1px 8px;background:color-mix(in srgb,var(--bed) 10%,transparent);border-radius:3px}
+.lane{width:100%;height:58px;display:block;margin-bottom:8px;cursor:pointer}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:4px 8px;border-bottom:1px solid var(--line)}
+td{padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.snd{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+td.word{font-style:italic;color:var(--muted)}
+tr.quiet td.snd::after{content:" quiet";font-family:var(--f-body);font-size:10px;font-weight:600;color:var(--warn);margin-left:4px}
+tr.moment td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.kind{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+footer{color:var(--muted);font-size:12px;padding-block:24px 40px}
+@media (max-width:640px){summary{grid-template-columns:70px 1fr}.bar{display:none}td.what,th.what{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header class="top wrap">
+  <h1>The War Before the Gods: sound map</h1>
+  <p class="sub">Every sound effect you hear in the sketch preview (15:38), scene by scene: what it is and the narration word it lands on. Click any time to hear the real mix from that moment. Each scene folds out.</p>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="player">
+  <div class="wrap">
+    <div class="prow">
+      <button class="play" id="play" aria-label="Play">Play</button>
+      <span class="now" id="now">0:00.0</span>
+      <span class="nowscene" id="nowscene"></span>
+    </div>
+    <canvas id="strip" aria-label="The whole film: scenes, sounds and the big moments; click to jump"></canvas>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+<audio id="aud" src="mix.mp3" preload="metadata"></audio>
+
+<main class="wrap">
+  <h2>The 9 big moments</h2>
+  <p class="small" style="margin:-4px 0 10px">Layered sound stacks for the story's biggest hits. "Weak" means the hit doesn't stand out enough over the voice yet; the sound pass fixes it.</p>
+  <div class="moments" id="moments"></div>
+
+  <h2>Scene by scene</h2>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Find a sound or word, e.g. thunder" aria-label="Find a sound or word">
+    <label class="tog"><input type="checkbox" id="onlyQuiet"> Only sounds buried under the voice</label>
+    <button class="chip" id="openAll" aria-pressed="true">Open all</button>
+  </div>
+  <div id="scenes" style="margin-top:10px"></div>
+</main>
+<footer class="wrap" id="foot"></footer>
+
+<script>
+const KINDS={hit:['Hits and impacts','--hit'],move:['Movement and effects','--move'],step:['Footsteps','--step'],voice:['Gasps, grunts, cries','--voice'],ui:['Text and name tags','--ui']};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=t=>{const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const aud=document.getElementById('aud'),playB=document.getElementById('play');
+let D=null,on=new Set(Object.keys(KINDS)),query='',onlyQuiet=false;
+function seek(t){aud.currentTime=Math.max(0,t-1.5);aud.play().catch(()=>{});}
+playB.onclick=()=>aud.paused?aud.play().catch(()=>{}):aud.pause();
+aud.onplay=()=>{playB.textContent='Pause';playB.setAttribute('aria-label','Pause')};
+aud.onpause=()=>{playB.textContent='Play';playB.setAttribute('aria-label','Play')};
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;init()}).catch(()=>{document.getElementById('scenes').textContent='The sound data did not load. Reload the page.'});
+function sceneAt(t){let s=D.scenes[0];for(const x of D.scenes){if(x.t0<=t)s=x;else break}return s}
+function init(){
+  const st=D.stats;
+  document.getElementById('stats').innerHTML=[[st.heard,'sounds you hear'],[st.beds,'background beds'],[D.moments.length,'big moments'],[st.quiet,'buried under the voice'],[st.dropped_repeat+st.dropped_crowded,'written but dropped by the mixer']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+  document.getElementById('foot').textContent=`Drawn from the preview render's mix (${st.lufs} LUFS, peak ${st.peak} dB). Dropped sounds: ${st.dropped_repeat} too-fast repeats (mostly the typing clicks of on-screen text) and ${st.dropped_crowded} that would have crowded a louder sound. "Buried" means the sound sits 15 dB or more under the narration and is hard to hear.`;
+  const lg=document.getElementById('legend');
+  lg.innerHTML=Object.entries(KINDS).map(([k,[l,v]])=>`<button class="chip" data-k="${k}" aria-pressed="true"><span class="dot" style="background:var(${v})"></span>${l}</button>`).join('')+`<span class="chip" aria-hidden="true" style="cursor:default"><span class="dot" style="background:var(--bed)"></span>Background beds</span><span class="chip" aria-hidden="true" style="cursor:default"><span class="dot" style="background:var(--accent)"></span>Big moment</span>`;
+  lg.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));render()});
+  document.getElementById('moments').innerHTML=D.moments.map(m=>`<div class="mom"><div class="head"><button class="t" data-t="${m.t}">${fmt(m.t)}</button><span class="pill ${m.pass?'ok':'weak'}">${m.pass?'Lands':'Weak'}</span></div><div class="what">${esc(m.what)}</div><div class="small">${m.tier==='hero'?'Hero moment':'Feature moment'} · stack: ${esc(m.layers.join(', ')||'one sound')}</div></div>`).join('');
+  document.getElementById('q').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
+  document.getElementById('onlyQuiet').onchange=e=>{onlyQuiet=e.target.checked;render()};
+  const oa=document.getElementById('openAll');oa.onclick=()=>{const open=oa.textContent==='Open all';document.querySelectorAll('details.scene').forEach(d=>d.open=open);oa.textContent=open?'Close all':'Open all'};
+  document.addEventListener('click',e=>{const b=e.target.closest('.t');if(b){e.preventDefault();seek(+b.dataset.t)}});
+  render();
+  const strip=document.getElementById('strip');
+  strip.onclick=e=>{const r=strip.getBoundingClientRect();seek((e.clientX-r.left)/r.width*D.end+1.5)};
+  new ResizeObserver(()=>drawStrip()).observe(strip);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{drawStrip();drawLanes()});
+  aud.ontimeupdate=tick;
+}
+function visible(c){if(!on.has(c.k))return false;if(onlyQuiet&&!c.q)return false;if(query&&!(c.n.includes(query)||(c.w||'').toLowerCase().includes(query)||(D.what[c.n]||'').toLowerCase().includes(query)||(c.h||'').toLowerCase().includes(query)))return false;return true}
+function render(){
+  const momT=new Set(D.moments.map(m=>m.t.toFixed(2)));
+  const box=document.getElementById('scenes'),open=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.id));
+  box.innerHTML=D.scenes.map(s=>{
+    const cs=D.cues.filter(c=>c.s===s.id&&visible(c)),all=D.cues.filter(c=>c.s===s.id);
+    if(!cs.length&&(query||onlyQuiet))return '';
+    const cnt={};all.forEach(c=>cnt[c.k]=(cnt[c.k]||0)+1);
+    const bar=Object.keys(KINDS).map(k=>cnt[k]?`<i style="background:var(${KINDS[k][1]});width:${cnt[k]/all.length*100}%"></i>`:'').join('');
+    const beds=[...new Set(D.beds.filter(b=>b.s===s.id).map(b=>b.n))];
+    const rows=cs.map(c=>`<tr class="${c.q?'quiet':''} ${momT.has(c.t.toFixed(2))?'moment':''}"><td><button class="t" data-t="${c.t}">${fmt(c.t)}</button></td><td class="snd">${esc(c.n)}</td><td class="what">${esc(c.h||D.what[c.n]||'')}</td><td class="word">${c.w?'“'+esc(c.w)+'”':''}</td><td><span class="kind"><span class="dot" style="background:var(${KINDS[c.k][1]})"></span>${KINDS[c.k][0].split(' ')[0]}</span></td></tr>`).join('');
+    return `<details class="scene" data-id="${s.id}" ${open.has(s.id)||query||onlyQuiet?'open':''}><summary><span class="when">${fmt(s.t0)}–${fmt(s.t1)}</span><span class="name">${s.chapter?`<span class="chap">${esc(s.chapter)}</span>`:''}<b>${esc(s.title)}</b> <span class="small">· ${all.length} sounds</span></span><span class="bar" aria-hidden="true">${bar}</span></summary><div class="inner">${beds.length?`<div class="beds">${beds.map(b=>`<span class="bedchip" title="${esc(D.what[b]||'')}">${esc(b)}</span>`).join('')}</div>`:''}<canvas class="lane" data-id="${s.id}" aria-label="Sounds across this scene; click to jump"></canvas><div class="tbl"><table><thead><tr><th>Time</th><th>Sound</th><th class="what">What it is / what it's for</th><th>On the word</th><th>Kind</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="small">No sounds match.</td></tr>'}</tbody></table></div></div></details>`}).join('');
+  box.querySelectorAll('details.scene').forEach(d=>d.addEventListener('toggle',()=>drawLanes()));
+  box.querySelectorAll('canvas.lane').forEach(cv=>cv.onclick=e=>{const s=D.scenes.find(x=>x.id===cv.dataset.id),r=cv.getBoundingClientRect();seek(s.t0+(e.clientX-r.left)/r.width*(s.t1-s.t0)+1.5)});
+  drawStrip();drawLanes();
+}
+function prep(cv){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return null;cv.width=r.width*dpr;cv.height=r.height*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);return [g,r.width,r.height]}
+function drawStrip(){
+  const p=prep(document.getElementById('strip'));if(!p||!D)return;const [g,w,h]=p,X=t=>t/D.end*w;
+  g.fillStyle=css('--bg');g.fillRect(0,0,w,h);
+  D.scenes.forEach((s,i)=>{g.fillStyle=i%2?css('--line'):'transparent';g.globalAlpha=.45;g.fillRect(X(s.t0),0,X(s.t1)-X(s.t0),h);g.globalAlpha=1;if(s.chapter){g.fillStyle=css('--accent');g.fillRect(X(s.t0),0,1.5,h)}});
+  D.beds.forEach(b=>{g.fillStyle=css('--bed');g.globalAlpha=.35;g.fillRect(X(b.t0),h-6,Math.max(1,X(b.t1)-X(b.t0)),5);g.globalAlpha=1});
+  const ks=Object.keys(KINDS),lh=(h-14)/ks.length;
+  D.cues.forEach(c=>{if(!visible(c))return;g.fillStyle=css(KINDS[c.k][1]);g.fillRect(X(c.t),4+ks.indexOf(c.k)*lh,1.4,lh-1)});
+  D.moments.forEach(m=>{g.fillStyle=css('--accent');g.beginPath();g.moveTo(X(m.t),0);g.lineTo(X(m.t)+5,0);g.lineTo(X(m.t),8);g.lineTo(X(m.t)-5,0);g.fill()});
+  g.fillStyle=css('--fg');g.fillRect(X(aud.currentTime||0),0,2,h);
+}
+function drawLanes(){
+  if(!D)return;document.querySelectorAll('details.scene[open] canvas.lane').forEach(cv=>{
+    const p=prep(cv);if(!p)return;const [g,w,h]=p,s=D.scenes.find(x=>x.id===cv.dataset.id),X=t=>(t-s.t0)/(s.t1-s.t0)*w,ks=Object.keys(KINDS),lh=(h-8)/ks.length;
+    g.fillStyle=css('--bg');g.fillRect(0,0,w,h);
+    D.beds.filter(b=>b.s===s.id).forEach(b=>{g.fillStyle=css('--bed');g.globalAlpha=.3;g.fillRect(X(Math.max(b.t0,s.t0)),h-5,X(Math.min(b.t1,s.t1))-X(Math.max(b.t0,s.t0)),4);g.globalAlpha=1});
+    D.cues.filter(c=>c.s===s.id&&visible(c)).forEach(c=>{g.fillStyle=css(KINDS[c.k][1]);g.fillRect(X(c.t)-1,2+ks.indexOf(c.k)*lh,3,lh-2)});
+    D.moments.filter(m=>m.s===s.id).forEach(m=>{g.strokeStyle=css('--accent');g.lineWidth=2;g.beginPath();g.moveTo(X(m.t),0);g.lineTo(X(m.t),h);g.stroke()});
+    const t=aud.currentTime;if(t>=s.t0&&t<s.t1){g.fillStyle=css('--fg');g.fillRect(X(t),0,2,h)}
+  });
+}
+let lastScene=null;
+function tick(){
+  const t=aud.currentTime;document.getElementById('now').textContent=fmt(t);
+  const s=sceneAt(t);document.getElementById('nowscene').textContent=s.title;
+  if(s.id!==lastScene){document.querySelectorAll('details.scene.playing').forEach(d=>d.classList.remove('playing'));const d=document.querySelector(`details.scene[data-id="${s.id}"]`);if(d)d.classList.add('playing');lastScene=s.id}
+  drawStrip();drawLanes();
+}
+</script>

@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- written by _shared/story-kit/tools/kit.py on every tool run: edit story.json, not this file -->
+<html><head><meta charset="utf-8"><title>The War Before the Gods: animatic</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+html, body { margin: 0; background: #111; }
+canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!-- the look (loaded, never copied) -->
+<script src="../../../../_shared/story-kit/js/core.js"></script>
+<script src="../../../../_shared/story-kit/js/look_plain.js"></script>
+<script src="look_lore.js"></script>
+<!-- this video -->
+<script src="build/story.js"></script>
+<script src="build/timing.js"></script>
+<script src="build/timeline.js"></script>
+<script src="places.js"></script>
+<script src="cast.js"></script>
+
+<script src="../../../../_shared/story-kit/js/engine.js"></script>
+<!-- one file per scene -->
+<script src="scenes/open_void.js"></script>
+<script src="scenes/c1_first.js"></script>
+<script src="scenes/c1_night.js"></script>
+<script src="scenes/c1_sky.js"></script>
+<script src="scenes/c1_titans.js"></script>
+<script src="scenes/c1_kronos.js"></script>
+<script src="scenes/c2_cyclopes.js"></script>
+<script src="scenes/c2_hundred.js"></script>
+<script src="scenes/c2_hidden.js"></script>
+<script src="scenes/c2_deep.js"></script>
+<script src="scenes/c2_metal.js"></script>
+<script src="scenes/c3_ask.js"></script>
+<script src="scenes/c3_kronos.js"></script>
+<script src="scenes/c3_ambush.js"></script>
+<script src="scenes/c3_blood.js"></script>
+<script src="scenes/c3_foam.js"></script>
+<script src="scenes/c3_homer.js"></script>
+<script src="scenes/c3_curse.js"></script>
+<script src="scenes/c4_king.js"></script>
+<script src="scenes/c4_rhea.js"></script>
+<script src="scenes/c4_first.js"></script>
+<script src="scenes/c4_more.js"></script>
+<script src="scenes/c5_plea.js"></script>
+<script src="scenes/c5_crete.js"></script>
+<script src="scenes/c5_versions.js"></script>
+<script src="scenes/c5_stone.js"></script>
+<script src="scenes/c5_grows.js"></script>
+<script src="scenes/c5_delphi.js"></script>
+<script src="scenes/c6_thunder.js"></script>
+<script src="scenes/c6_call.js"></script>
+<script src="scenes/c6_styx.js"></script>
+<script src="scenes/c6_oath.js"></script>
+<script src="scenes/c6_ten.js"></script>
+<script src="scenes/c7_advice.js"></script>
+<script src="scenes/c7_free.js"></script>
+<script src="scenes/c7_speech.js"></script>
+<script src="scenes/c7_battle.js"></script>
+<script src="scenes/c7_zeus.js"></script>
+<script src="scenes/c7_rocks.js"></script>
+<script src="scenes/c8_chains.js"></script>
+<script src="scenes/c8_anvil.js"></script>
+<script src="scenes/c8_gates.js"></script>
+<script src="scenes/c8_gulf.js"></script>
+<script src="scenes/c8_atlas.js"></script>
+<script src="scenes/c8_lots.js"></script>
+<script src="scenes/c8_end.js"></script>
+<script>
+window.READY = false;
+Promise.all([document.fonts.load('40px Anton'), document.fonts.load('46px Hand')]).then(() => {
+  plan(); window.EVENTS = EV; window.AMB = AMB; window.END = END; window.TLV = ALLV.map(v => ({ v: v.v, t: v.t, t1: v.t1, shot: v.shot.id }));
+  draw(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = true; });
+window.draw = draw; window.UNDRAWN = UNDRAWN;
+</script></body></html>
