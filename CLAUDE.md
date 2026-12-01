@@ -1,0 +1,2 @@
+# 2D stories (Kratos, Heists, Lore): git
+This folder is its own git repo, `claude-animations-stories` (split from claude-animations on 1 Dec 2026). From `Animation/`, use `git -C 2D …`. `Billion Counter/` inside it is a separate repo (`git -C "2D/Billion Counter" …`). The story kit (`_shared/story-kit`) and `_shared/rules-2d` stay in the shared repo (plain `git` from `Animation/`). Commit rules and the full table: "Git: four repos" in `Animation/CLAUDE.md`. Status of all repos: `bash _shared/toolkit/repos.sh`.
