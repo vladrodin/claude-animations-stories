@@ -1,0 +1,44 @@
+# This folder is its own git repo (claude-animations-stories), split from claude-animations on 1 Dec 2026.
+# Same media rules as Animation/.gitignore: media is tracked by hash in Animation/MEDIA.json, not in git.
+
+# Billion Counter is its own repo (claude-animations-billion)
+/Billion Counter/
+
+
+# environments and models
+.venv
+.venv-*
+**/.venv/
+voice-models/
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.claude/*
+!.claude/skills/
+
+# generated outputs (rebuilt by the toolkit)
+**/build/
+**/frames/
+
+# media (tracked by hash in MEDIA.json instead)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.onnx
+*.bin
+*.cube
+models/
+
+# local MCP servers (holds API keys)
+.mcp.json
+.applio/
