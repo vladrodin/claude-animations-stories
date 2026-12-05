@@ -1,5 +1,5 @@
 {
- "_about": "Designed sound moments for The War Before the Gods (sound-design skill, 26 Nov). Each replaces the scene's loose sfx() calls around its contact frame with one layered stack, dips everything else before it, and is checked after the mix. Format: .claude/skills/sound-design/references/moments-format.md",
+ "_about": "Designed sound moments for The War Before the Gods (sound-design skill, 26 Nov). Each replaces the scene's loose sfx() calls around its contact frame with one layered stack, dips everything else before it, and is checked after the mix. Format: .claude/skills/sound-design/SKILL.md (format: rows at its end; old file archived: _shared/_archive/icm-2026-12/.claude/skills/sound-design/references/moments-format.md)",
  "moments": [
   {"id": "sickle_strike", "what": "Kronos swings the sickle at his father from the ambush", "tier": "hero", "scene": "c3_ambush", "anchor": "impact-cinematic-big", "replace": ["dagger-woosh", "grass-step", "knife-fast-hit", "sword-swing"], "window": [-0.45, 0.1], "crest_db": 4.5, "layers": [
     {"sound": "dagger-woosh", "role": "swell", "at": -0.05, "db": -8},
