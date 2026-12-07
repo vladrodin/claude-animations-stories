@@ -1,26 +1,159 @@
 {
- "note": "Every narrated claim in script.txt, in script order. script.txt is plain narration (owner's brief, 7 Dec), so the {fact: Fnn} tags go in when the shot plan is written. Source keys are in SOURCES.md; confidence and caveats in RESEARCH.md.",
+ "note": "v2.1 (7 Dec 2026, v2 review fixes applied): the narration states findings without numbers (owner: avoid stats, explain how and why). Each claim below is the spoken claim; the numbers behind it are in RESEARCH.md. Source keys in SOURCES.md.",
  "claims": [
-  {"id": "F01", "claim": "In 1943 Clark Hull described the law of less work: given two paths to the same food, animals take the easier one.", "src": ["H43", "K10"]},
-  {"id": "F02", "claim": "In 2010 researchers gave people two card decks paying the same; one made them switch rules more often; people drifted to the easier deck, often without noticing the difference.", "src": ["K10"]},
-  {"id": "F03", "claim": "Many people take less money for an easy memory task rather than more for a hard one.", "src": ["W13"]},
-  {"id": "F04", "claim": "A 2024 review of 170 studies: the harder people had to think, the worse they tended to feel, across very different people and tasks.", "src": ["D24"]},
-  {"id": "F05", "claim": "One leading theory: the feeling of effort is the brain pricing what it gives up (opportunity cost).", "src": ["K13"]},
-  {"id": "F06", "claim": "Rewards that arrive later weigh less now (shown as a metaphor, a standard finding of delay discounting).", "src": ["W13", "KB14"]},
-  {"id": "F07", "claim": "Dopamine is closer to willingness than pleasure; in a 2020 study, with more dopamine at work, benefits of hard mental work counted more and costs counted less.", "src": ["W20", "T12"]},
-  {"id": "F08", "claim": "Animals with dopamine signaling cut still want the food but won't work as hard for it.", "src": ["S-rev"]},
-  {"id": "F09", "claim": "Ego depletion: 23 labs found the effect almost vanished; 36 labs years later found almost nothing.", "src": ["HAG16", "V21"]},
-  {"id": "F10", "claim": "The effort paradox: we avoid effort yet value it, sometimes because things were hard; how it works is still open.", "src": ["I18"]},
-  {"id": "F11", "claim": "People who assembled a plain black IKEA storage box offered about 60% more for it than for the same box ready-built; the effect disappeared when the creation was taken apart or not finished.", "src": ["N12", "SNB17"]},
-  {"id": "F12", "claim": "In 1992 Robert Eisenberger's learned industriousness: when effort is repeatedly rewarded, the feeling of effort picks up some of that reward.", "src": ["E92"]},
-  {"id": "F13", "claim": "Thirty years later, six experiments, 1,500+ people: those rewarded for effort, not accuracy, later chose harder tasks with no reward, knowing it.", "src": ["C22"]},
-  {"id": "F14", "claim": "The everyday 'reward the effort' habit is a translation of lab studies that used money and short sessions, not a tested recipe.", "src": ["C22", "E92"]},
-  {"id": "F15", "claim": "2014 Wharton study at a university gym: audiobooks kept at the gym; 51% more visits at first, fading, especially after Thanksgiving; most chose to pay to keep the deal.", "src": ["M14"]},
-  {"id": "F16", "claim": "A later test with almost 7,000 gym members: about 10% more likely to work out in a given week, lasting months after the program.", "src": ["K20"]},
-  {"id": "F17", "claim": "2006, Gollwitzer and Sheeran: 94 tests, 8,000+ people; if-then plans had a medium-to-large effect on reaching goals versus the same goal without a plan; strongest for getting started.", "src": ["G06"]},
-  {"id": "F18", "claim": "2016: 138 experiments, nearly 20,000 people; prompted progress tracking raised goal attainment, more when written down or shared.", "src": ["H16"]},
-  {"id": "F19", "claim": "Teresa Amabile: nearly 12,000 diary entries from 238 people at seven companies; making progress, even small wins, was the most important lift to mood and motivation; diary data shows a pattern, not a cause.", "src": ["A11"]},
-  {"id": "F20", "claim": "2008 Lego study: $2 for the first figure, 11 cents less each after; figures kept on the desk vs taken apart and boxed; 10.6 vs 7.2 built on average.", "src": ["AKP08"]},
-  {"id": "F21", "claim": "Studies with 2,000+ students: linking schoolwork to a purpose beyond themselves kept them going longer on a deliberately boring task.", "src": ["Y14"]}
+  {
+   "id": "F01",
+   "claim": "Offered two paths to the same food, animals take the easier one (the law of less work).",
+   "src": [
+    "H43",
+    "K10"
+   ]
+  },
+  {
+   "id": "F02",
+   "claim": "Given two tasks that lead to the same place, people drift toward the one that needs less thought, often without noticing.",
+   "src": [
+    "K10"
+   ]
+  },
+  {
+   "id": "F03",
+   "claim": "Some people will take less money to avoid a harder mental task.",
+   "src": [
+    "W13"
+   ]
+  },
+  {
+   "id": "F04",
+   "claim": "Across many studies, the harder people have to think, the worse they tend to feel.",
+   "src": [
+    "D24"
+   ]
+  },
+  {
+   "id": "F05",
+   "claim": "One leading theory (the opportunity-cost model): the brain's control systems that steer focus can only juggle a few demanding things at once; in this view the felt strain is a price tag, the brain weighing the best thing it could be doing instead.",
+   "src": [
+    "K13"
+   ]
+  },
+  {
+   "id": "F06",
+   "claim": "The brain discounts rewards that arrive later.",
+   "src": [
+    "W13",
+    "KB14"
+   ]
+  },
+  {
+   "id": "F07",
+   "claim": "Dopamine is closer to willingness than mainly pleasure (one leading view); in one study a drug that boosts dopamine made people weigh the payoff of hard thinking more heavily against its cost.",
+   "src": [
+    "W20",
+    "T12"
+   ]
+  },
+  {
+   "id": "F08",
+   "claim": "Animals with less dopamine signalling still want the food but won't work as hard for it.",
+   "src": [
+    "S-rev"
+   ]
+  },
+  {
+   "id": "F09",
+   "claim": "The willpower-as-battery idea (ego depletion) shrank to almost nothing when dozens of labs ran large, careful repeats; the cost-benefit account is one leading explanation.",
+   "src": [
+    "HAG16",
+    "V21",
+    "K13"
+   ]
+  },
+  {
+   "id": "F10",
+   "claim": "The effort paradox: people avoid effort yet value it; sometimes a thing matters more because it was hard.",
+   "src": [
+    "I18"
+   ]
+  },
+  {
+   "id": "F11",
+   "claim": "People value a storage box they built themselves more than the same box sold already built, but only when the work gets finished; the extra value fades when they take apart what they made or never finish.",
+   "src": [
+    "N12",
+    "SNB17"
+   ]
+  },
+  {
+   "id": "F12",
+   "claim": "One explanation (learned industriousness, a proposal): when effort is repeatedly followed by reward, the strain itself starts to feel less like a cost and more like a reward; lasting change is untested.",
+   "src": [
+    "E92"
+   ]
+  },
+  {
+   "id": "F13",
+   "claim": "People paid for trying hard, not for being right, later chose harder tasks than people who were also paid but at random, after the payments stopped and they knew it; they learned to value the effort itself (short follow-up).",
+   "src": [
+    "C22"
+   ]
+  },
+  {
+   "id": "F14",
+   "claim": "The lab version used money; the everyday 'reward the effort' habit is adapted from it and hasn't been tested on its own.",
+   "src": [
+    "C22",
+    "E92"
+   ]
+  },
+  {
+   "id": "F15",
+   "claim": "At a university gym, people who could listen to gripping audiobooks only while working out came to the gym more often; that boost faded over the weeks.",
+   "src": [
+    "M14"
+   ]
+  },
+  {
+   "id": "F16",
+   "claim": "A later, much bigger test simply gave people audiobooks and encouraged them to save them for the gym; the effect was smaller but held for months.",
+   "src": [
+    "K20"
+   ]
+  },
+  {
+   "id": "F17",
+   "claim": "Researchers think if-then plans work by turning a choice into a cue; across many studies, people who made these plans reached goals more often than people with the same goal and no plan, both getting started and staying on track.",
+   "src": [
+    "G06"
+   ]
+  },
+  {
+   "id": "F18",
+   "claim": "When studies asked people to track their progress, those people reached goals more often, best when the record was written down or shared.",
+   "src": [
+    "H16"
+   ]
+  },
+  {
+   "id": "F19",
+   "claim": "In diaries people kept of their workdays, progress (even a small step) was the most common thing on their best days.",
+   "src": [
+    "A11"
+   ]
+  },
+  {
+   "id": "F20",
+   "claim": "In a study, people built small toy figures, each paying a little less than the last; those whose finished figures were taken apart while they built the next gave up sooner (same pay, same task).",
+   "src": [
+    "AKP08"
+   ]
+  },
+  {
+   "id": "F21",
+   "claim": "Students who tied schoolwork to a purpose beyond themselves, like helping others, kept going longer on a deliberately boring task.",
+   "src": [
+    "Y14"
+   ]
+  }
  ]
 }

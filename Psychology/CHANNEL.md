@@ -2,6 +2,15 @@
 
 Base rules: `_shared/rules-2d/` and the story pipeline (`_shared/story-kit/PIPELINE.md`). This file holds only this channel's own choices; where it is more specific, it wins. Every line marked (proposed) waits for the owner's answer. Live work and next steps: `HANDOFF.md`.
 
+## Token rules (owner, 7 Dec 2026: "make them")
+The shared token budget (`Animation/AGENTS.md`, loaded into every `2D/` chat by a hook) holds for Psychology too, the style lab, research, scripts and tests included, not only scene work. The 6 Psychology chats of 7 Dec used ~342M tokens (style lab + motion test ~295M, script 30M, branding 17.5M); 97% was chats re-reading their own history. Every main chat ran to 279-366K, and nearly every fix pass, fact check and search ran on Opus. So:
+- **Main chat hands off at ~150K**: update `HANDOFF.md` and start a fresh chat. No exceptions for style rounds.
+- **Sonnet** (`model: "sonnet"`) for fix passes with a clear list, fact checks, web/YouTube searches, fetching papers and pages, inventories, checks. **Opus** only for drawing, new looks, narration and taste calls.
+- **Searches never run in the main chat**: a Sonnet helper does them and hands back only the results.
+- **Draw, then fix in fresh helpers**: a draw helper lists its faults in `notes.md` and hands back; fresh fixers fix from the notes. No helper does draw-and-fix-loop in one go.
+- **Images through `look.py`** (sheets and crops at the size needed), in helpers too.
+- **Scenes of a video** (from vid1's sketch stage): the lean story-kit path in `2D/CLAUDE.md` (scene pack → `story-scene` helper, ~120K cap → `story-fix` helpers on Sonnet → the main chat's scenecheck and look).
+
 ## Folder layout
 | Path | What |
 |---|---|
@@ -34,6 +43,7 @@ Base rules: `_shared/rules-2d/` and the story pipeline (`_shared/story-kit/PIPEL
 ## Format and narrator
 - (proposed) 10-15 min a video, chapters of 1.5-3 min. Shape: cold open on a relatable moment, then the problem, the promise, the research, the mechanism, the fixes, and a callback ending.
 - (proposed) Second person ("you"), present tense, warm and direct. The brain mascot never speaks; the narrator voices the explanations.
+- **Owner, 7 Dec 2026 (vid1): "Try to avoid as many stats as possible. Only explain how things work and why. Also add less humour since the vibe is dark and monotone."** The voice leads with the mechanism and the reason; evidence gets one plain clause ("researchers found…"), no years, sample sizes or percentages; calm, dark, deadpan, no gags. Sources stay in each video's `facts.json` / `RESEARCH.md`. The story kit's joke-pace check (S5) does not apply here.
 - Voices: Kokoro scratch voices during production (test 1: `am_michael` at 0.92, not chosen yet). The paid voice is the last step, after the picture is approved and the owner OKs its cost.
 
 ## Pace (open: the owner is picking between test 1 v1, v2 and v3)
