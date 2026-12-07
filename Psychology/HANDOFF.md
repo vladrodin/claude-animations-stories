@@ -83,8 +83,49 @@ The owner asked for a mix: 3D for a visual picture of the effect, 2D to explain 
   - cues not too fast;
   - "felt all over the place" when overdone.
 
+- **DONE 7 Dec: style lab round 3, the three modes (stills only, not committed).** Folder `style_lab/three_modes/`:
+  - `BRIEF.md`: the stretch, word for word, and the rules.
+  - `notes.md`: what works, what doesn't, 8 taste calls.
+  - **Sheet for the owner: `style_lab/three_modes/compare.jpg`.**
+  - Eight frames in narration order:
+    - Notebook study card;
+    - Story (lunchtime kitchen, donut halfway to his mouth, phone check-in card);
+    - dive 1-3 (flip-top scalp lid, fold tunnel, arrival in Brain HQ);
+    - Brain HQ wide and close (the tug of war with the DESIRE end slack, one sleeping cookie, OUT TO LUNCH; the brain presents as a flat 2D sprite on legs);
+    - Notebook result chart.
+  - Drawn by three Opus helpers, then two Opus redraws (HQ composition and walls, the dive lid) and one Sonnet fix (the chart's legend). The main chat looked at every frame.
+  - The four small FIX items are fixed too (7 Dec, owner: "Fix the 4 small items").
+  - Labels redone (7 Dec, owner: "Make the labels better and clearer. We need accent on key words"): bigger, sharp, the accent on the key word of each line. Proposed STYLE §2 wording is in notes.md (needs the owner's yes). One FIX left: the WILLPOWER post crosses a bean in dive_3. STYLE.md is unchanged.
+
+- **DONE 7 Dec: branding (owner's picks).**
+  - Name: **Mostly Autopilot**.
+  - Mark: a curl question mark with a red dot.
+  - Logo: mark + one-line wordmark. Banner: as drawn. Avatar: dark.
+  - Redrawn in Kalam chalk for Chalk Noir; the red dot is kept.
+  - Files in `channel/branding/final/`, rules in `channel/branding/BRAND.md`.
+  - Not done: the thumbnail system (out of this round's scope) and claiming `@MostlyAutopilot`. Nothing is committed.
+
 ## Next
-**A. Style lab round 3 (next chat, start here):** one short stretch of the Discipline script drawn as STILLS in all three modes, plus one dive-into-the-head transition.
+**A000 (7 Dec, latest): style lab round 4 is DONE; the owner judges `style_lab/round4/compare.jpg`** (stills only; round 3 is the top row for reference). Four grown-up variations of the whole look, the same four moments each (kitchen check-in, Brain HQ tug of war, the result chart, the punch "never in it"), Editorial type (EB Garamond + Inter):
+- A `ink_night`: a new black stick figure in a 3D night world (IFOLOGY principles), amber accent, no curl/tee, no brain.
+- B `deep_ink`: our look grown up, curl + ochre tee + grown-up brain mascot kept (plus `hq_nobrain`, the same shot without it).
+- C `quiet_figure`: an anonymous adult figure, no ink line, bone/stone + rust, Brain HQ as an empty theatre.
+- D `mono_red`: near-monochrome graphite, red only on the thing the line is about, the curl as the only identity mark.
+- Research: `style_lab/round4/REFERENCES.md` (IFOLOGY confirmed; Rover Clips dropped by the owner: "forget rover lol, wrong channels and names"). What works, what doesn't and 6 taste calls (direction or mix, hero, brain yes/no, HQ place, accent, light level): `style_lab/round4/notes.md`. My recommendation there: D's one-red discipline, perhaps with A's warm practical lights.
+- Process: four Opus helpers (brief: `style_lab/round4/BRIEF.md`), the main chat's look at 600 px, then one Opus fix pass each. 0 errors on every render. Leftover small faults are in each variation's `notes.md`.
+- **Owner, 7 Dec, on round 4:** "I like mono red". In 3D and graphs, play with colours: red = bad/wrong/don't, green or a warmer colour = correct/go/do it, another colour for ambiguous. Read the psychology of colour first. **Done:** `style_lab/round4/COLOUR.md` (research + a proposed meaning system: red = wrong, blue-leaning green = right, amber = ambiguous, a lightness ladder, never colour alone). **Done (owner: "Yes, draw it"):** `style_lab/round4/mono_red_v2/` (sheet `out/sheet.jpg`, colour-blind check `out/cvd_check.jpg`, notes in `style_lab/round4/notes.md` § D2). Owner on v2: the result chart and the type are "too presentational". **Done:** `style_lab/round4/mono_red_v3/` (hand-chalked Kalam type in the world; the result as `result_two` / `result_walk` / `result_hq`; notes § D3; Kalam + Caveat added to `_shared/fonts/`). **Owner picked (7 Dec): "Two people + Kalam"** (`result_two`, every word hand-chalked in Kalam in the world). A fix pass on the boards and the kitchen framing followed. **LOCKED (owner, 7 Dec: "Yes, lock it"): STYLE.md rewritten as "Chalk Noir" (mono_red v3)**; the old look is in `style_lab/STYLE_v4_full_colour_flat_RETIRED.md`. **Next:** redraw the round-3 stretch in Chalk Noir (the study card as a scene, the dive into the head), then a short motion test (chalk lettering arriving, the outline on dark). Was: rewrite STYLE.md as the new locked look, replacing "Full-Colour Flat": mono_red graphite world, the off-white hero with the curl, no brain mascot, the meaning colours from COLOUR.md, Kalam chalk type in the world, and the result staged as a scene, never a chart. Then redraw the round-3 stretch (incl. the study card and the dive), then a short motion test. On a yes: write the look + the meaning colours into STYLE.md, then redraw the round-3 stretch in it (incl. the dive), then a short motion test.
+- Next, on the owner's pick: write the new look into STYLE.md (replacing "Full-Colour Flat"), redraw the round-3 stretch in it (incl. the dive), then a short motion test. Nothing from rounds 3-4 is committed (commit on the owner's yes).
+
+**A00 (7 Dec; DONE as round 4 above; supersedes A0's text-only question). The owner reopened the look:** "It's too colourful and feels like it's been made for kids… I was talking about the general feel." They want the whole visual feel more adult and professional (colour, characters, gags, mood; the cues follow).
+- Owner: "I need multiple variations. Check Rover Clips (i think that's the channel) his style. We can also keep a simple stick figure but in 3D. Check the what if channels (ifology) that do like black stickman."
+- Next chat: research those references (channel names unconfirmed: search YouTube via the Algrow tools; look at thumbnails and frames), then a style lab round 4: several grown-up variations of the same moments (story_A kitchen, Brain HQ tug of war, the notebook result, the punch beat). At least one should be a simple black stick figure in a 3D world (ifology-like), and one Rover-Clips-like. Stills only, one comparison sheet, notes, talk before renders.
+- Candidate levers: fewer, deeper, muted colours, mostly neutrals plus 1-2 accents, moodier light; grown-up character proportions; cleverer, staged metaphors instead of cute gags (cookie gremlins, bean team); Editorial-like type (`style_lab/three_modes/labels_pro/`).
+- Open: what stays as identity (hero curl + yellow tee, brain mascot, ink outline, the 3D world). Ask the owner, or show variations with and without each.
+- The round-3 work (`style_lab/three_modes/`) stays as the reference for the three-mode STRUCTURE (Story / Mechanism / Notebook / dive-in), which the owner has not rejected; only the look is reopened.
+
+**A0. The owner picks the on-screen text direction: `style_lab/three_modes/labels_pro/out/compare_dirs.png` (Editorial vs Quiet hand, 7 Dec; the earlier colourful `labels/` boards were judged "too colourful and kid like"). Then STYLE.md (on a yes) and the 8 stills re-labelled. Earlier: the owner picks label styles per moment (`style_lab/three_modes/labels/out/system.png` + the five option boards; notes in `style_lab/three_modes/notes.md`), then the 8 stills get the picked styles. Also: the owner judges `style_lab/three_modes/compare.jpg` and answers the taste calls in `style_lab/three_modes/notes.md`.** Then: the new HQ colours into STYLE.md (on a yes), and a short motion test of this stretch.
+
+**A. Style lab round 3 (DONE 7 Dec, see above). Original brief:** one short stretch of the Discipline script drawn as STILLS in all three modes, plus one dive-into-the-head transition.
 - Suggested stretch: the 2012 study → the tug of war → "They weren't winning the fight".
 - Two frames per mode: Story, a Mechanism scene with the brain presenting, a Notebook study card, and the dive-in.
 - No renders before the owner has seen the stills (Billion Counter rule).
