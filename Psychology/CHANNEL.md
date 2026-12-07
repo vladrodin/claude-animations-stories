@@ -44,7 +44,7 @@ The shared token budget (`Animation/AGENTS.md`, loaded into every `2D/` chat by 
 - (proposed) 10-15 min a video, chapters of 1.5-3 min. Shape: cold open on a relatable moment, then the problem, the promise, the research, the mechanism, the fixes, and a callback ending.
 - (proposed) Second person ("you"), present tense, warm and direct. The brain mascot never speaks; the narrator voices the explanations.
 - **Owner, 7 Dec 2026 (vid1): "Try to avoid as many stats as possible. Only explain how things work and why. Also add less humour since the vibe is dark and monotone."** The voice leads with the mechanism and the reason; evidence gets one plain clause ("researchers found…"), no years, sample sizes or percentages; calm, dark, deadpan, no gags. Sources stay in each video's `facts.json` / `RESEARCH.md`. The story kit's joke-pace check (S5) does not apply here.
-- Voices: Kokoro scratch voices during production (test 1: `am_michael` at 0.92, not chosen yet). The paid voice is the last step, after the picture is approved and the owner OKs its cost.
+- Voices: **narrator = Fish Audio official voice "Adrian"** (`bf322df2096a46f18c579d0baa36f41d`; owner, 7 Dec 2026, picked from a Fish audition over 7 Kokoro voices). Steady, unhurried, ~148 words a minute. Free model `s2.1-pro-free` costs $0; a paid model needs the owner's OK on its price. The paid voice is the last step, after the picture is approved and the owner OKs its cost.
 
 ## Pace (open: the owner is picking between test 1 v1, v2 and v3)
 - The narration leads: the voice is never paused or re-sped (memory: visuals-follow-narration).

@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Adrian",
+  "id": "bf322df2096a46f18c579d0baa36f41d",
+  "desc": "Fish official: a steady and reliable narrator",
+  "file": "adrian.mp3",
+  "wpm": 148,
+  "film": 767.0270270270271,
+  "miss": [],
+  "dur": 35.134625
+ },
+ {
+  "name": "Calm storyteller",
+  "id": "e686ae649ee44f219a108aacba206c1a",
+  "desc": "deep, authoritative, calm, measured; documentaries",
+  "file": "calm_storyteller.mp3",
+  "wpm": 187,
+  "film": 607.0588235294117,
+  "miss": [],
+  "dur": 27.820333
+ },
+ {
+  "name": "Horror",
+  "id": "ef9c79b62ef34530bf452c0e50e3c260",
+  "desc": "deep, serious, calm, mysterious; suspense and documentaries",
+  "file": "horror.mp3",
+  "wpm": 165,
+  "film": 688.0,
+  "miss": [],
+  "dur": 31.503625
+ },
+ {
+  "name": "Slax (measured)",
+  "id": "c5f56a6cc2ec4fa8920cb4c5889a3fb7",
+  "desc": "clear, precise, measured narration; educational",
+  "file": "slax_measured.mp3",
+  "wpm": 177,
+  "film": 641.3559322033899,
+  "miss": [],
+  "dur": 29.466083
+ },
+ {
+  "name": "Slax (elderly)",
+  "id": "8867e81f31bc48d591749b1af0ac6fe0",
+  "desc": "elderly, deep, clear, measured",
+  "file": "slax_elderly.mp3",
+  "wpm": 169,
+  "film": 671.7159763313609,
+  "miss": [],
+  "dur": 30.876667
+ },
+ {
+  "name": "Dramatic male",
+  "id": "7a18a1851d2649108c48ec9f2c80eb2c",
+  "desc": "deep, commanding; dramatic narration",
+  "file": "dramatic_male.mp3",
+  "wpm": 173,
+  "film": 656.1849710982658,
+  "miss": [],
+  "dur": 30.171375
+ },
+ {
+  "name": "Ethan",
+  "id": "536d3a5e000945adb7038665781a4aca",
+  "desc": "Fish official: a curious explainer",
+  "file": "ethan.mp3",
+  "wpm": 192,
+  "film": 591.25,
+  "miss": [],
+  "dur": 27.062792
+ },
+ {
+  "name": "Sawyer",
+  "id": "fa4c9eb3dccc4806b382b40d61c6b10a",
+  "desc": "Fish official: natural American male narrator",
+  "file": "sawyer.mp3",
+  "wpm": 219,
+  "film": 518.3561643835617,
+  "miss": [],
+  "dur": 23.823625
+ }
+]

@@ -39,10 +39,23 @@ Title: "Psychology of Hard Things: Why Your Brain Fights Effort (And How to Make
 - Choices in the plan (tell the owner): shake only on p04 "anything but this", p14 the scale tips, p18 the twist. No chalked statistics (only "eight o'clock", a time). The scale gets a five-peg rack (p23) whose weights land in each habit and all five at once in p46. Setups paid off: scale, price tag, string, five pegs, fridge plan, tally. A Mechanism moment at most ~70 s apart.
 - Not done yet: `animatic/CONTINUITY.md` rows (stage 6 step 2), `places.js` / `cast.js` (still the plain look), the dive into the head (still to redraw in Chalk Noir).
 
+## Done: voice samples (7 Dec, same chat)
+- Page: https://claude.ai/artifact/9d73fU7ExBcessjXscAdJn (private to the owner). Seven free Kokoro voices (am_michael, am_onyx, am_fenrir, am_adam, bm_george, bm_lewis, af_nicole), each reading p01 (cold open) and p14 (the scale verdict), at 1.0 and 0.92. All 14 takes match the script word for word (Whisper). Estimated film lengths 8:01 (onyx 1.0) to 11:36 (nicole 0.92); michael 0.92 is ~10:16. Files: `voice/samples/` (media, not in git).
+- Shared story kit (Animation repo, uncommitted): `kit.script_file(v)` reads story.json `"script"` (default script.txt); kit / timeline / scenesrc / voice_samples use it. This video's story.json sets `"script": "build/script_check.txt"` (the tagged plan; plain script.txt stays). Checked: Lore still reads its script.txt. `voice_samples.py --lines 1,14` picks which lines are read.
+
+## Done: Fish Audio audition (7 Dec, owner: "I need a good fish audio voice")
+- Page: https://claude.ai/artifact/6eCg7paKfhSMkgtsF3HEHy. Eight original Fish narrator voices (no celebrity / character clones), p01 + p14, free model `s2.1-pro-free` ($0), levelled to -18 LUFS for a fair listen. All 8 every word right (Whisper small.en). wpm / film: Adrian 148 / 12:47, Horror 165 / 11:28, Slax elderly 169 / 11:11, Dramatic male 173 / 10:56, Slax measured 177 / 10:41, Calm storyteller 187 / 10:07, Ethan 192 / 9:51, Sawyer 219 / 8:38. Voice ids in `voice/samples/fish/audition.json`; script `build/fish_audition.py`.
+- The whole film on Fish: the free model costs $0; paid `drama-3` is ~$0.10 at the promo price (10.5 KB of script, $10 per million bytes until 14 Dec), `s2.1-pro` ~$0.16. Quote and get the owner's OK before any paid take (eleven_voice.py `fish` / act takes, PRICES there).
+
+## Decided: the narrator is Fish "Adrian" (owner, 7 Dec: "Adrian")
+- Fish official voice Adrian, id `bf322df2096a46f18c579d0baa36f41d`, heard on the free model `s2.1-pro-free`. ~148 words a minute → film ~12:47 (inside the 15-min target). Which Fish model for the final take (free, or paid drama-3 ~$0.10) is still the owner's call: quote first.
+
 ## Next step (new chat)
-1. Show the owner the shot plan in plain words (chapter by chapter, what we see; no codes) if not already read; apply notes in `build/shots.py`, rerun the generator + four checks.
-2. Stage 5 voices: free Kokoro samples (test 1 used `am_michael@0.92`, not chosen). The paid voice is the last step and needs the owner's OK on its cost.
-3. Then stage 6: CONTINUITY rows from `shots.py` (@state lines), places/cast in Chalk Noir, `timeline.py` on the real voice (views under 1.85 s merge), pilot scene.
+1. Narrator = Fish Adrian. The story kit's voice tools are Kokoro-only; the Fish path is `_shared/toolkit/eleven_voice.py` (`fish`, act takes, voices.json `"provider": "fish"`). Work out how to give the story kit Adrian's take with word times (Fish take → Whisper word times like voice.py), say the plan in one line, then write `NARRATOR=voice@speed` into `build/make_check_script.py` (`# VOICES:` line), rerun it and the four checks.
+2. Scratch voice for the whole film: `voice_job.py` then `voice.py` (PIPELINE §5), read `voice/whisper_diff.txt`. Chapter pause cap 1.3 s.
+3. Stage 6: `timeline.py` (views under 1.85 s merge: MERGES.md), CONTINUITY rows from `shots.py` @state lines, places/cast in Chalk Noir, a pilot scene.
+- Owner notes on the shot plan (`SHOT_PLAN.html`) go into `build/shots.py`; regenerate SHOT_PLAN.html the same way (the script that made it is not saved: rebuild from shots.py).
+- Commit the story-kit change in the Animation repo and this file + story.json in stories only with the owner's yes.
 
 ## Open with the owner
 - The timeline check: no `timeline.json` (an explainer has no story events). The owner must accept it by name.
