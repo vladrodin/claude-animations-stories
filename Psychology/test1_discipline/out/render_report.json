@@ -1,0 +1,12 @@
+{
+ "file": "out/discipline_test1.mp4",
+ "frames": 1058,
+ "seconds": 35.28,
+ "size": "1920x1080",
+ "ss": 2,
+ "subframes": 4,
+ "frames_drawn_now": 1058,
+ "wall_min": 1.59,
+ "wall_ms_per_frame": 90,
+ "page_errors": []
+}

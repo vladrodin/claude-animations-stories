@@ -1,0 +1,12 @@
+{
+ "file": "out/preview.mp4",
+ "frames": 1058,
+ "seconds": 35.28,
+ "size": "960x540",
+ "ss": 1,
+ "subframes": 1,
+ "frames_drawn_now": 1058,
+ "wall_min": 0.27,
+ "wall_ms_per_frame": 15,
+ "page_errors": []
+}

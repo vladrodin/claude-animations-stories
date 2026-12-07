@@ -1,0 +1,64 @@
+{
+ "_note": "PRIVATE TEST ONLY: PsychToons 'Psychology of Discipline' (CkP_8bkjf1E) opening, word for word. Never published. Free Kokoro scratch voice.",
+ "voice": "am_michael",
+ "speed": 0.92,
+ "lang": "en-us",
+ "lead_in": 0.5,
+ "gap": 0.16,
+ "chapter_gap": 0.5,
+ "lines": [
+  {
+   "id": "L01",
+   "text": "There are about 40 seconds every morning that quietly decide your entire day.",
+   "speaker": "NARRATOR"
+  },
+  {
+   "id": "L02",
+   "text": "Your alarm goes off.",
+   "speaker": "NARRATOR",
+   "pause_before": 0.25
+  },
+  {
+   "id": "L03",
+   "text": "Your eyes open in the dark.",
+   "speaker": "NARRATOR"
+  },
+  {
+   "id": "L04",
+   "text": "And before you have a single conscious thought, some part of your brain has already run the numbers.",
+   "speaker": "NARRATOR"
+  },
+  {
+   "id": "L05",
+   "text": "The cold floor, the long day ahead, that thing you swore you'd finally start.",
+   "speaker": "NARRATOR"
+  },
+  {
+   "id": "L06",
+   "text": "And it has already made the decision for you.",
+   "speaker": "NARRATOR"
+  },
+  {
+   "id": "L07",
+   "text": "Your hand reaches out.",
+   "speaker": "NARRATOR",
+   "pause_before": 0.3
+  },
+  {
+   "id": "L08",
+   "text": "The alarm goes quiet.",
+   "speaker": "NARRATOR"
+  },
+  {
+   "id": "L09",
+   "text": "You tell yourself you'll make up for it later.",
+   "speaker": "NARRATOR"
+  },
+  {
+   "id": "L10",
+   "text": "And 40 seconds after that, you're asleep again, having lost a fight you were never even awake for.",
+   "speaker": "NARRATOR",
+   "pause_before": 0.2
+  }
+ ]
+}
