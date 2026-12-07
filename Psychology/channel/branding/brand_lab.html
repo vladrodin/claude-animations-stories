@@ -2,6 +2,8 @@
 <html><head><meta charset="utf-8"><title>Brand lab</title>
 <style>
 @font-face { font-family: 'EBG'; src: url('../../../../_shared/fonts/EBGaramond.ttf'); font-weight: 400 800; }
+@font-face { font-family: 'KalamB'; src: url('../../../../_shared/fonts/Kalam-Bold.ttf'); }
+@font-face { font-family: 'KalamR'; src: url('../../../../_shared/fonts/Kalam-Regular.ttf'); }
 @font-face { font-family: 'InterV'; src: url('../../../../_shared/toolkit/fonts/Inter.ttf'); font-weight: 100 900; }
 html, body { margin: 0; background: #111; }
 </style></head>
@@ -13,7 +15,7 @@ const PAL = { void: '#0A0A0C', graphite: '#1C1D21', graphite2: '#26272C', top: '
   off: '#ECE8DF', red: '#C93B2C', redHot: '#E0442F' };
 const SERIF = 'EBG', SANS = 'InterV';
 window.ITEMS = { avatar: [1000, 1000], avatar_light: [1000, 1000], watermark: [300, 300],
-  logo_a: [1800, 600], logo_b: [1800, 600], logo_c: [1800, 600], logo_a_light: [1800, 600], logo_a_trans: [1800, 600], banner: [2560, 1440] };
+  logo_a: [1800, 600], logo_b: [1800, 600], logo_c: [1800, 600], logo_a_light: [1800, 600], logo_a_trans: [1800, 600], ck_logo_red: [1800, 600], ck_logo_amber: [1800, 600], ck_logo_chalk: [1800, 600], ck_avatar_red: [1000, 1000], ck_avatar_amber: [1000, 1000], ck_banner_red: [2560, 1440], ck_logo_light: [1800, 600], ck_logo_trans: [1800, 600], ck_watermark: [300, 300], ck_avatar_light: [1000, 1000], banner: [2560, 1440] };
 
 function path(q, pts) { q.beginPath(); q.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) q.lineTo(...pts[i]); }
 // the mark's geometry in a 1000 box; box of the ink: x 305..695, y 185..828 -> centre (500, 506), height 643
@@ -101,7 +103,42 @@ function banner(q) {
   capsLine(q, 'THE PSYCHOLOGY OF WHAT YOU DO WITHOUT THINKING', (W - tw) / 2, 900, 30, PAL.stone, 0.30, 600);
 }
 
+
+// ---- Chalk Noir check (look relocked 7 Dec: Kalam chalk hand only; "?" = amber in the meaning code) ----
+const CHALKW = '#E2DED4', AMBER = '#E8BC5C', REDS = '#D23A2F';
+function chalkify(q, x, y, w, h, seed = 3) {   // knock tiny specks out of what was just drawn in the box: a chalk grain
+  let s = seed >>> 0; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  q.save(); q.globalCompositeOperation = 'destination-out'; q.fillStyle = 'rgba(0,0,0,0.55)';
+  const n = Math.floor(w * h / 90); for (let i = 0; i < n; i++) { const rr = 0.6 + r() * 1.6; q.beginPath(); q.arc(x + r() * w, y + r() * h, rr, 0, 7); q.fill(); }
+  q.restore();
+}
+function inkLayer(q, fn, box, seed) { const L = document.createElement('canvas'); L.width = q.canvas.width; L.height = q.canvas.height;
+  const l = L.getContext('2d'); fn(l); chalkify(l, ...box, seed); q.drawImage(L, 0, 0); }
+function wordmarkK(q, x, base, size, fg, dotCol, measureOnly = false) {   // "Mostly Autopilot" in Kalam Bold; the i's dot in the meaning colour
+  q.save(); q.font = `${size}px KalamR`; const pre = 'Mostly Autop', mid = 'ı', post = 'lot';
+  const wPre = q.measureText(pre).width, wMid = q.measureText(mid).width, wAll = q.measureText(pre + mid + post).width;
+  if (!measureOnly) { q.fillStyle = fg; q.fillText(pre + mid + post, x, base);
+    const iTop = q.measureText('i').actualBoundingBoxAscent, xh = q.measureText('x').actualBoundingBoxAscent;
+    q.fillStyle = dotCol; q.beginPath(); q.ellipse(x + wPre + wMid / 2 + size * 0.02, base - (xh + (iTop - xh) * 0.62), size * 0.07, size * 0.06, -0.3, 0, 7); q.fill(); }
+  q.restore(); return wAll;
+}
+function logoK(q, w, h, fg, dot) {
+  const size = 160, mh = 220, mw = 390 * mh / 643, gap = 52; const ww = wordmarkK(q, 0, 0, size, fg, dot, true);
+  const total = mw + gap + ww, x0 = (w - total) / 2;
+  inkLayer(q, l => { drawMark(l, x0 + mw / 2, h / 2 - 4, mh, fg, dot); wordmarkK(l, x0 + mw + gap, h / 2 + size * 0.26, size, fg, dot); }, [x0 - 20, h / 2 - 160, total + 40, 320], 3);
+}
+function bannerK(q, dot) {
+  const W = 2560, H = 1440; ground(q, W, H, 0.09, 0.5, 0.36);
+  const ly = 832; q.save(); q.strokeStyle = 'rgba(200,196,188,0.30)'; q.lineWidth = 7; q.lineCap = 'round';
+  for (let x = -40; x < W + 80; x += 120) { q.beginPath(); q.moveTo(x, ly + Math.sin(x) * 2); q.lineTo(x + 62, ly + Math.cos(x) * 2); q.stroke(); } q.restore();
+  const size = 136, mh = 190, mw = 390 * mh / 643, gap = 44; const ww = wordmarkK(q, 0, 0, size, CHALKW, dot, true);
+  const total = mw + gap + ww, x0 = (W - total) / 2, cy = 690;
+  inkLayer(q, l => { drawMark(l, x0 + mw / 2, cy, mh, CHALKW, dot); wordmarkK(l, x0 + mw + gap, cy + size * 0.26, size, CHALKW, dot);
+    l.font = `44px KalamR`; l.fillStyle = PAL.stone; const t = 'the psychology of what you do without thinking'; l.fillText(t, (W - l.measureText(t).width) / 2, 905); }, [400, 560, 1760, 380], 9);
+}
+
 window.renderItem = async (n) => {
+  await Promise.all(['100px KalamB', '100px KalamR', '500 100px EBG', '600 100px InterV'].map(f => document.fonts.load(f)));
   const c = document.getElementById('c'); const [w, h] = window.ITEMS[n]; c.width = w; c.height = h; const q = c.getContext('2d'); q.clearRect(0, 0, w, h);
   if (n === 'avatar') { ground(q, w, h, 0.10); drawMark(q, 500, 506, 643, PAL.off, PAL.redHot); }
   if (n === 'avatar_light') { q.fillStyle = PAL.off; q.fillRect(0, 0, w, h); drawMark(q, 500, 506, 643, PAL.graphite, PAL.red); }
@@ -112,5 +149,15 @@ window.renderItem = async (n) => {
   if (n === 'logo_a_light') { q.fillStyle = PAL.off; q.fillRect(0, 0, w, h); logoA(q, w, h, PAL.graphite, PAL.red); }
   if (n === 'logo_a_trans') logoA(q, w, h, PAL.off, PAL.redHot);   // transparent, for video overlays
   if (n === 'banner') banner(q);
+  if (n === 'ck_logo_red') { ground(q, w, h, 0.06); logoK(q, w, h, CHALKW, REDS); }
+  if (n === 'ck_logo_amber') { ground(q, w, h, 0.06); logoK(q, w, h, CHALKW, AMBER); }
+  if (n === 'ck_logo_chalk') { ground(q, w, h, 0.06); logoK(q, w, h, CHALKW, CHALKW); }
+  if (n === 'ck_avatar_red') { ground(q, w, h, 0.10); inkLayer(q, l => drawMark(l, 500, 506, 643, CHALKW, REDS), [280, 160, 440, 700], 5); }
+  if (n === 'ck_avatar_amber') { ground(q, w, h, 0.10); inkLayer(q, l => drawMark(l, 500, 506, 643, CHALKW, AMBER), [280, 160, 440, 700], 5); }
+  if (n === 'ck_banner_red') bannerK(q, REDS);
+  if (n === 'ck_logo_light') { q.fillStyle = PAL.off; q.fillRect(0, 0, w, h); logoK(q, w, h, PAL.graphite, PAL.red); }
+  if (n === 'ck_logo_trans') logoK(q, w, h, CHALKW, REDS);
+  if (n === 'ck_watermark') inkLayer(q, l => drawMark(l, 150, 150, 250, CHALKW, REDS), [0, 0, 300, 300], 7);
+  if (n === 'ck_avatar_light') { q.fillStyle = PAL.off; q.fillRect(0, 0, w, h); inkLayer(q, l => drawMark(l, 500, 506, 643, PAL.graphite, PAL.red), [280, 160, 440, 700], 5); }
 };
 </script></body></html>
