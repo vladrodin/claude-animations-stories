@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Brand lab</title>
+<style>
+@font-face { font-family: 'EBG'; src: url('../../../../_shared/fonts/EBGaramond.ttf'); font-weight: 400 800; }
+@font-face { font-family: 'InterV'; src: url('../../../../_shared/toolkit/fonts/Inter.ttf'); font-weight: 100 900; }
+html, body { margin: 0; background: #111; }
+</style></head>
+<body><canvas id="c" width="1000" height="1000"></canvas>
+<script>
+// Brand lab: "Mostly Autopilot" (owner's pick, 7 Dec 2026). Mono_red: graphite + off-white, red only on the one thing (the dot).
+// The mark: a question mark whose hook turns over into the hero's crown curl; the dot is red.
+const PAL = { void: '#0A0A0C', graphite: '#1C1D21', graphite2: '#26272C', top: '#2E2F35', grey: '#6A6B70', stone: '#9A968F', chalk: '#C8C4BC',
+  off: '#ECE8DF', red: '#C93B2C', redHot: '#E0442F' };
+const SERIF = 'EBG', SANS = 'InterV';
+window.ITEMS = { avatar: [1000, 1000], avatar_light: [1000, 1000], watermark: [300, 300],
+  logo_a: [1800, 600], logo_b: [1800, 600], logo_c: [1800, 600], logo_a_light: [1800, 600], logo_a_trans: [1800, 600], banner: [2560, 1440] };
+
+function path(q, pts) { q.beginPath(); q.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) q.lineTo(...pts[i]); }
+// the mark's geometry in a 1000 box; box of the ink: x 305..695, y 185..828 -> centre (500, 506), height 643
+function markPath() {
+  const C = [500, 380], R = 165, deg = Math.PI / 180, a0 = 165 * deg, a1 = 378 * deg;
+  const P0 = [C[0] + Math.cos(a0) * R, C[1] + Math.sin(a0) * R];
+  const D = [P0[0] + (C[0] - P0[0]) / R * 84, P0[1] + (C[1] - P0[1]) / R * 84];
+  const sp = [], b0 = Math.atan2(P0[1] - D[1], P0[0] - D[0]);
+  for (let i = 0; i <= 60; i++) { const t = i / 60, a = b0 - t * 0.95 * 2 * Math.PI, rr = 84 - 40 * t; sp.push([D[0] + Math.cos(a) * rr, D[1] + Math.sin(a) * rr]); }
+  const p = sp.reverse();
+  for (let i = 1; i <= 100; i++) { const a = a0 + (a1 - a0) * i / 100; p.push([C[0] + Math.cos(a) * R, C[1] + Math.sin(a) * R]); }
+  const [lx, ly] = p[p.length - 1], tx = -Math.sin(a1), ty = Math.cos(a1);
+  const c1 = [lx + tx * 70, ly + ty * 70], c2 = [500, ly + 60], e = [500, ly + 150];
+  for (let i = 1; i <= 30; i++) { const t = i / 30, u = 1 - t;
+    p.push([u * u * u * lx + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * e[0], u * u * u * ly + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * e[1]]); }
+  p.push([500, e[1] + 60]);
+  return { p, dot: [500, e[1] + 60 + 135], dotR: 52, w: 60 };
+}
+function drawMark(q, x, y, h, fg, dotCol) {   // x, y = centre of the mark's ink box; h = ink height
+  const m = markPath(), k = h / 643;
+  q.save(); q.translate(x - 500 * k, y - 506 * k); q.scale(k, k);
+  q.lineCap = 'round'; q.lineJoin = 'round'; q.strokeStyle = fg; q.lineWidth = m.w; path(q, m.p); q.stroke();
+  q.fillStyle = dotCol; q.beginPath(); q.arc(m.dot[0], m.dot[1], m.dotR, 0, 7); q.fill(); q.restore();
+  return { w: 390 * k, h };
+}
+function ground(q, w, h, light = 0.10, cx = 0.5, cy = 0.2) {   // graphite + one cold overhead pool + falloff
+  q.fillStyle = PAL.graphite; q.fillRect(0, 0, w, h);
+  const r = Math.max(w, h);
+  const g = q.createRadialGradient(w * cx, h * cy, 10, w * cx, h * (cy + 0.15), r * 0.6);
+  g.addColorStop(0, `rgba(236,232,223,${light})`); g.addColorStop(1, 'rgba(236,232,223,0)'); q.fillStyle = g; q.fillRect(0, 0, w, h);
+  const v = q.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, r * 0.75);
+  v.addColorStop(0, 'rgba(10,10,12,0)'); v.addColorStop(1, 'rgba(10,10,12,0.7)'); q.fillStyle = v; q.fillRect(0, 0, w, h);
+}
+// "Mostly Autopilot" in EB Garamond with a dotless i whose dot is red. Returns the width. (x, base) = left baseline.
+function wordmark(q, x, base, size, fg, dotCol, weight = 500, measureOnly = false) {
+  q.save(); q.font = `${weight} ${size}px ${SERIF}`; q.textBaseline = 'alphabetic';
+  const pre = 'Mostly Autop', mid = 'ı', post = 'lot';
+  const wPre = q.measureText(pre).width, wMid = q.measureText(mid).width, wAll = q.measureText(pre + mid + post).width;
+  if (!measureOnly) {
+    q.fillStyle = fg; q.fillText(pre + mid + post, x, base);
+    const iTop = q.measureText('i').actualBoundingBoxAscent, xh = q.measureText('x').actualBoundingBoxAscent, r = size * 0.062;
+    const dy = base - (xh + (iTop - xh) * 0.62);
+    q.fillStyle = dotCol; q.beginPath(); q.arc(x + wPre + wMid / 2 + size * 0.004, dy, r, 0, 7); q.fill();
+  }
+  q.restore(); return wAll;
+}
+function capsLine(q, text, x, base, size, col, track = 0.32, weight = 600) {   // Inter tracked caps
+  q.save(); q.font = `${weight} ${size}px ${SANS}`; q.fillStyle = col; let cx = x;
+  for (const ch of text) { q.fillText(ch, cx, base); cx += q.measureText(ch).width + size * track; } q.restore(); return cx - x - size * track;
+}
+
+// lockups (each returns nothing; draws centred in its canvas)
+function logoA(q, w, h, fg, dot) {   // horizontal: mark + one-line wordmark
+  const size = 150, mh = 210; const ww = wordmark(q, 0, 0, size, fg, dot, 500, true); const gap = 56, total = 390 * mh / 643 + gap + ww;
+  const x0 = (w - total) / 2, base = h / 2 + size * 0.24;
+  drawMark(q, x0 + 390 * mh / 643 / 2, h / 2 - 4, mh, fg, dot); wordmark(q, x0 + 390 * mh / 643 + gap, base, size, fg, dot);
+}
+function logoB(q, w, h, fg, dot) {   // stacked: MOSTLY (tracked caps) over Autopilot, mark at the left spanning both
+  q.save(); q.font = `500 190px ${SERIF}`; const wA = q.measureText('Autopilot').width; q.restore();
+  const mh = 300, mw = 390 * mh / 643, gap = 60, total = mw + gap + wA, x0 = (w - total) / 2, tx = x0 + mw + gap;
+  drawMark(q, x0 + mw / 2, h / 2, mh, fg, dot);
+  capsLine(q, 'MOSTLY', tx + 6, h / 2 - 70, 46, PAL.stone, 0.42, 600);
+  // "Autopilot" with the red dot
+  q.save(); q.font = `500 190px ${SERIF}`; q.fillStyle = fg; const base = h / 2 + 105; const pre = 'Autop', wPre = q.measureText(pre).width, wMid = q.measureText('ı').width;
+  q.fillText('Autopılot', tx, base); const iTop = q.measureText('i').actualBoundingBoxAscent, xh = q.measureText('x').actualBoundingBoxAscent;
+  q.fillStyle = dot; q.beginPath(); q.arc(tx + wPre + wMid / 2 + 1, base - (xh + (iTop - xh) * 0.62), 190 * 0.062, 0, 7); q.fill(); q.restore();
+}
+function logoC(q, w, h, fg, dot) {   // wordmark only, the red i-dot is the whole brand (end cards, small uses)
+  const size = 170; const ww = wordmark(q, 0, 0, size, fg, dot, 500, true); wordmark(q, (w - ww) / 2, h / 2 + size * 0.24, size, fg, dot);
+}
+
+function banner(q) {
+  const W = 2560, H = 1440; ground(q, W, H, 0.09, 0.5, 0.36);
+  // the road centre line of the mono_red void: a dashed line running the full width under the lockup ("autopilot" = the lane line)
+  const ly = 832; q.save(); q.strokeStyle = 'rgba(200,196,188,0.30)'; q.lineWidth = 7; q.lineCap = 'round';
+  for (let x = -40; x < W + 80; x += 120) { q.beginPath(); q.moveTo(x, ly); q.lineTo(x + 62, ly); q.stroke(); } q.restore();
+  // a soft pool on the line where the mark stands
+  const g = q.createRadialGradient(W / 2, ly, 10, W / 2, ly, 700); g.addColorStop(0, 'rgba(236,232,223,0.07)'); g.addColorStop(1, 'rgba(236,232,223,0)'); q.fillStyle = g; q.fillRect(0, 0, W, H);
+  // lockup A, centred in the all-device safe area (1546 x 423, centre 1280, 720)
+  const size = 128, mh = 190, mw = 390 * mh / 643, gap = 48; const ww = wordmark(q, 0, 0, size, PAL.off, PAL.redHot, 500, true);
+  const total = mw + gap + ww, x0 = (W - total) / 2, cy = 690;
+  drawMark(q, x0 + mw / 2, cy, mh, PAL.off, PAL.redHot); wordmark(q, x0 + mw + gap, cy + size * 0.24, size, PAL.off, PAL.redHot);
+  // tagline, Inter tracked caps, under the line
+  q.save(); q.font = `600 30px ${SANS}`; const tag = 'THE PSYCHOLOGY OF WHAT YOU DO WITHOUT THINKING'; let tw = 0; for (const ch of tag) tw += q.measureText(ch).width + 30 * 0.30; tw -= 30 * 0.30; q.restore();
+  capsLine(q, 'THE PSYCHOLOGY OF WHAT YOU DO WITHOUT THINKING', (W - tw) / 2, 900, 30, PAL.stone, 0.30, 600);
+}
+
+window.renderItem = async (n) => {
+  const c = document.getElementById('c'); const [w, h] = window.ITEMS[n]; c.width = w; c.height = h; const q = c.getContext('2d'); q.clearRect(0, 0, w, h);
+  if (n === 'avatar') { ground(q, w, h, 0.10); drawMark(q, 500, 506, 643, PAL.off, PAL.redHot); }
+  if (n === 'avatar_light') { q.fillStyle = PAL.off; q.fillRect(0, 0, w, h); drawMark(q, 500, 506, 643, PAL.graphite, PAL.red); }
+  if (n === 'watermark') { drawMark(q, 150, 150, 250, PAL.off, PAL.redHot); }   // transparent PNG for YouTube's video watermark
+  if (n === 'logo_a') { ground(q, w, h, 0.06); logoA(q, w, h, PAL.off, PAL.redHot); }
+  if (n === 'logo_b') { ground(q, w, h, 0.06); logoB(q, w, h, PAL.off, PAL.redHot); }
+  if (n === 'logo_c') { ground(q, w, h, 0.06); logoC(q, w, h, PAL.off, PAL.redHot); }
+  if (n === 'logo_a_light') { q.fillStyle = PAL.off; q.fillRect(0, 0, w, h); logoA(q, w, h, PAL.graphite, PAL.red); }
+  if (n === 'logo_a_trans') logoA(q, w, h, PAL.off, PAL.redHot);   // transparent, for video overlays
+  if (n === 'banner') banner(q);
+};
+</script></body></html>

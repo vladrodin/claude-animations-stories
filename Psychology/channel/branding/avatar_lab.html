@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Avatar lab</title>
+<style>
+@font-face { font-family: 'EBG'; src: url('../../../../_shared/fonts/EBGaramond.ttf'); font-weight: 400 800; }
+@font-face { font-family: 'InterV'; src: url('../../../../_shared/toolkit/fonts/Inter.ttf'); font-weight: 100 900; }
+html, body { margin: 0; background: #111; }
+</style></head>
+<body><canvas id="c" width="1000" height="1000"></canvas>
+<script>
+// Avatar lab, psychology channel branding (7 Dec 2026). Mono_red direction: graphite, off-white, red only on the one thing.
+// Every option is drawn at 1000 x 1000; YouTube crops a circle and shows it at 98 px (channel page) and ~40 px (comments).
+const PAL = { void: '#0A0A0C', graphite: '#1C1D21', graphite2: '#26272C', top: '#2E2F35', stone: '#9A968F', chalk: '#C8C4BC',
+  off: '#ECE8DF', face: '#26262A', red: '#C93B2C', redHot: '#E0442F', green: '#45B898', amber: '#E8BC5C' };
+const S = 1000;
+window.ITEMS = { av_head: [S, S], av_head_red: [S, S], av_peek: [S, S], av_peek_red: [S, S], av_curlq: [S, S], av_curlq_inv: [S, S] };
+
+// seeded wobble so lines feel drawn, not vector-perfect (kept very small: it must survive 98 px)
+function rnd(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function wob(pts, amp, seed) { const r = rnd(seed); return pts.map(([x, y]) => [x + (r() - 0.5) * amp, y + (r() - 0.5) * amp]); }
+function path(q, pts, close = true) { q.beginPath(); q.moveTo(...pts[0]); for (let i = 1; i < pts.length; i++) q.lineTo(...pts[i]); if (close) q.closePath(); }
+function ellipsePts(cx, cy, rx, ry, n = 120) { const p = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return p; }
+
+function ground(q, light = 0.10) {   // graphite field + one cold overhead pool (the mono_red light)
+  q.fillStyle = PAL.graphite; q.fillRect(0, 0, S, S);
+  const g = q.createRadialGradient(S * 0.5, S * 0.18, 20, S * 0.5, S * 0.35, S * 0.75);
+  g.addColorStop(0, `rgba(236,232,223,${light})`); g.addColorStop(1, 'rgba(236,232,223,0)'); q.fillStyle = g; q.fillRect(0, 0, S, S);
+  const v = q.createRadialGradient(S / 2, S / 2, S * 0.30, S / 2, S / 2, S * 0.72);   // edge falloff to near-black
+  v.addColorStop(0, 'rgba(10,10,12,0)'); v.addColorStop(1, 'rgba(10,10,12,0.75)'); q.fillStyle = v; q.fillRect(0, 0, S, S);
+}
+
+// the crown curl: a stem, then one spiral turn over the top (as in mono_red's hero), scaled
+function curlPts(x, y, k) {   // x, y = where the stem leaves the head; k = scale (1 = hero size at hr 102)
+  const p = [[x, y + 10 * k], [x - 2 * k, y - 8 * k], [x - 3 * k, y - 22 * k]];
+  for (let i = 0; i <= 60; i++) { const t = i / 60, a = Math.PI + t * 1.72 * Math.PI, rr = (21 - 13 * t) * k; p.push([x + 18 * k + Math.cos(a) * rr, y - 26 * k + Math.sin(a) * rr * 1.05]); }
+  return p;
+}
+function strokeCurl(q, pts, wOuter, wInner, outer, inner) {
+  q.save(); q.lineCap = 'round'; q.lineJoin = 'round';
+  q.strokeStyle = outer; q.lineWidth = wOuter; path(q, pts, false); q.stroke();
+  q.strokeStyle = inner; q.lineWidth = wInner; path(q, pts, false); q.stroke(); q.restore();
+}
+
+function head(q, cx, cy, r, o) {   // off-white round head, shade on the side away from the light, stone outline, deadpan face
+  const hp = wob(ellipsePts(cx, cy, r, r * 1.02), r * 0.012, 61);
+  q.save(); path(q, hp); q.fillStyle = PAL.off; q.fill(); q.clip();
+  q.fillStyle = 'rgba(120,117,110,0.28)'; q.beginPath(); q.ellipse(cx + r * 0.62, cy + r * 0.08, r * 1.04, r * 1.18, 0, 0, 7); q.rect(cx - 3 * r, cy - 3 * r, 6 * r, 6 * r); q.fill('evenodd');
+  q.restore(); q.save(); q.lineJoin = 'round'; q.strokeStyle = PAL.stone; q.lineWidth = r * 0.055; path(q, hp); q.stroke(); q.restore();
+  // face: two dot eyes under half lids, flat brows, one mouth line. Weights are heavy on purpose (98 px).
+  const ex = r * 0.34, ey = cy + r * 0.06 + (o.eyeDy || 0) * r, lid = 0.55;
+  q.save(); q.strokeStyle = PAL.face; q.fillStyle = PAL.face; q.lineCap = 'round';
+  for (const s of [-1, 1]) { const x = cx + s * ex + (o.lookX || 0) * r;
+    q.beginPath(); q.arc(x, ey, r * 0.095, 0, 7); q.fill();
+    q.lineWidth = r * 0.055; q.beginPath(); q.moveTo(x - r * 0.15, ey - r * 0.10 + lid * r * 0.08); q.quadraticCurveTo(x, ey - r * 0.145 + lid * r * 0.08, x + r * 0.15, ey - r * 0.10 + lid * r * 0.08); q.stroke();
+    if (o.brows !== false) { q.lineWidth = r * 0.06; const inner = x - s * r * 0.13, outer = x + s * r * 0.16; q.beginPath(); q.moveTo(outer, ey - r * 0.33); q.lineTo(inner, ey - r * 0.30); q.stroke(); } }
+  if (o.mouth !== false) { const my = cy + r * 0.52, mw = r * 0.30; q.lineWidth = r * 0.055; q.beginPath(); q.moveTo(cx - mw / 2 + (o.lookX || 0) * r, my); q.quadraticCurveTo(cx, my - r * 0.01, cx + mw / 2 + (o.lookX || 0) * r, my - r * 0.02); q.stroke(); }
+  q.restore();
+}
+
+function shoulders(q, cx, top, w) {   // a hint of the graphite top, so the head is a person, not a ball
+  q.save(); q.lineJoin = 'round'; q.beginPath();   // round shoulders: a soft bell, not a polygon
+  q.moveTo(cx - w * 0.62, S + 40); q.bezierCurveTo(cx - w * 0.60, top + w * 0.10, cx - w * 0.42, top, cx - w * 0.18, top);
+  q.lineTo(cx + w * 0.18, top); q.bezierCurveTo(cx + w * 0.42, top, cx + w * 0.60, top + w * 0.10, cx + w * 0.62, S + 40); q.closePath();
+  q.fillStyle = PAL.top; q.fill(); q.strokeStyle = PAL.chalk; q.lineWidth = 12; q.stroke(); q.restore();
+  q.save(); q.fillStyle = '#B6B2AA'; q.strokeStyle = PAL.stone; q.lineWidth = 10; const nk = wob([[cx - 50, top - 70], [cx + 50, top - 70], [cx + 50, top + 6], [cx - 50, top + 6]], 2, 9); path(q, nk); q.fill(); q.stroke(); q.restore();
+}
+
+// A: the hero's head and shoulders, centred; the curl in off-white (or red)
+function avHead(q, red) {
+  ground(q, 0.12);
+  shoulders(q, 500, 800, 640);
+  head(q, 500, 545, 255, {});
+  const k = 255 / 102 * 1.05; const cp = curlPts(500 + 255 * 0.08, 545 - 255 + 8, k);
+  if (red) strokeCurl(q, cp, 15 * k, 8.5 * k, '#7A2A21', PAL.redHot); else strokeCurl(q, cp, 15 * k, 7.5 * k, PAL.stone, PAL.off);
+}
+
+// B: peek: the head rises from the bottom edge, eyes at the centre line, the curl tall above; tighter, bigger features
+function avPeek(q, red) {
+  ground(q, 0.14);
+  const r = 390, cx = 500, cy = 860;
+  head(q, cx, cy, r, { eyeDy: -0.42, mouth: false, lookX: 0.0 });
+  const k = r / 102 * 0.95; const cp = curlPts(cx + r * 0.06, cy - r + 10, k);
+  if (red) strokeCurl(q, cp, 15 * k, 8.5 * k, '#7A2A21', PAL.redHot); else strokeCurl(q, cp, 15 * k, 7.5 * k, PAL.stone, PAL.off);
+}
+
+// C: the curl as a question mark: the hook ends in the hero's spiral; the dot is red. No face; pure mark.
+function curlQ(q, fg, dot, bg) {
+  if (bg) { q.fillStyle = bg; q.fillRect(0, 0, S, S); } else ground(q, 0.10);
+  // a question mark whose free end turns over into the hero's curl (a small inward spiral inside the hook)
+  const C = [500, 380], R = 165, deg = Math.PI / 180, a0 = 165 * deg, a1 = 378 * deg;
+  const P0 = [C[0] + Math.cos(a0) * R, C[1] + Math.sin(a0) * R];
+  const D = [P0[0] + (C[0] - P0[0]) / R * 84, P0[1] + (C[1] - P0[1]) / R * 84];   // the small spiral's centre, inward from P0
+  const sp = []; const b0 = Math.atan2(P0[1] - D[1], P0[0] - D[0]);
+  for (let i = 0; i <= 50; i++) { const t = i / 50, a = b0 - t * 0.95 * 2 * Math.PI, rr = 84 - 40 * t; sp.push([D[0] + Math.cos(a) * rr, D[1] + Math.sin(a) * rr]); }
+  const p = sp.reverse();   // tip -> P0
+  for (let i = 1; i <= 80; i++) { const a = a0 + (a1 - a0) * i / 80; p.push([C[0] + Math.cos(a) * R, C[1] + Math.sin(a) * R]); }
+  const [lx, ly] = p[p.length - 1], tx = -Math.sin(a1), ty = Math.cos(a1);   // tangent at the arc's end
+  const c1 = [lx + tx * 70, ly + ty * 70], c2 = [500, ly + 60], e = [500, ly + 150];
+  for (let i = 1; i <= 24; i++) { const t = i / 24, u = 1 - t;
+    p.push([u * u * u * lx + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * e[0], u * u * u * ly + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * e[1]]); }
+  p.push([500, e[1] + 60]);
+  q.save(); q.lineCap = 'round'; q.lineJoin = 'round'; q.strokeStyle = fg; q.lineWidth = 60; path(q, p, false); q.stroke(); q.restore();
+  q.save(); q.fillStyle = dot; q.beginPath(); q.arc(500, e[1] + 60 + 135, 52, 0, 7); q.fill(); q.restore();
+}
+
+window.renderItem = async (n) => {
+  const c = document.getElementById('c'); const [w, h] = window.ITEMS[n]; c.width = w; c.height = h; const q = c.getContext('2d');
+  q.clearRect(0, 0, w, h);
+  if (n === 'av_head') avHead(q, false);
+  if (n === 'av_head_red') avHead(q, true);
+  if (n === 'av_peek') avPeek(q, false);
+  if (n === 'av_peek_red') avPeek(q, true);
+  if (n === 'av_curlq') curlQ(q, PAL.off, PAL.redHot);
+  if (n === 'av_curlq_inv') curlQ(q, PAL.graphite, PAL.red, PAL.off);
+};
+</script></body></html>
