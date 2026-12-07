@@ -1,0 +1,48 @@
+L12 at 142.54 s (replace)
+  script : you'll fail. And one weight people forget: everything else
+  differs: [weight] heard as [wait]
+L13 at 159.84 s (replace)
+  script : the stronger body, the passed exam. But look where
+  differs: [passed] heard as [past]
+L13 at 161.78 s (replace)
+  script : But look where those weights are. They hang at
+  differs: [weights] heard as [waits]
+L16 at 227.42 s (replace)
+  script : and every act of self-control drained it. Then dozens
+  differs: [self-control] heard as [self -control]
+L19 at 264.22 s (replace)
+  script : something as ordinary as flat-pack furniture. People value a
+  differs: [flat-pack] heard as [flat -pack]
+L21 at 307.00 s (replace)
+  script : at random. Later, the payments stopped, and everyone knew
+  differs: [payments] heard as [payment]
+L24 at 331.54 s (replace)
+  script : ways to do it. One. Reward the effort, not
+  differs: [One.] heard as [1.]
+L28 at 380.94 s (replace)
+  script : the kitchen doesn't count. Two. Bundle it with something
+  differs: [Two.] heard as [2.]
+L31 at 424.20 s (replace)
+  script : and nudges add up. Three. Decide the "when" in
+  differs: [Three.] heard as [3.]
+L33 at 441.72 s (replace)
+  script : it arrives. Make an if-then plan. If it's eight
+  differs: [if-then] heard as [if -then]
+L33 at 443.56 s (replace)
+  script : if-then plan. If it's eight o'clock and dinner is over,
+  differs: [eight o'clock] heard as [8 o 'clock]
+L34 at 459.60 s (replace)
+  script : People with these plans reached their goals more often
+  differs: [reached] heard as [reach]
+L35 at 469.14 s (replace)
+  script : with staying on track. Four. Make progress visible. Remember
+  differs: [Four.] heard as [4.]
+L40 at 520.70 s (replace)
+  script : into after every session. Five. Let the work pile
+  differs: [Five.] heard as [5.]
+L45 at 574.50 s (replace)
+  script : this time, there's an if-then plan on the fridge.
+  differs: [if-then] heard as [if -then]
+L45 at 576.74 s (replace)
+  script : the fridge. If it's eight o'clock and dinner is over,
+  differs: [eight o'clock] heard as [8 o 'clock]

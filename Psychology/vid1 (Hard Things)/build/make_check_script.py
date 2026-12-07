@@ -59,7 +59,7 @@ def as_list(v): return v if isinstance(v, list) else [v]
 
 out = ["# Hard Things: TAGGED SHOT PLAN, generated from script.txt + build/shots.py by build/make_check_script.py. Do not edit;",
        "# edit build/shots.py (views) or script.txt (words, locked at v2.1).",
-       "# VOICES: NARRATOR=am_michael@0.92",
+       "# VOICES: NARRATOR=fish_adrian_s3pro@1.12",   # Fish "Adrian" (bf322df2096a46f18c579d0baa36f41d), S3 Pro web take, sped up 1.12x afterwards with atempo (owner, 7 Dec); voice/vo.wav via story-kit voice_take.py
        "# NARRATOR: an unseen guide who talks to you about your own brain",
        "# PERSONA: calm, dark, deadpan, plain-spoken | lens: your brain is doing math, not failing | moves: the mechanism before the evidence, an honest caveat, a callback to the scale and the kitchen | never: greets, lectures, claims more than the study shows, says \"dopamine hit\"",
        "# CAST: none=no named people (v2)",

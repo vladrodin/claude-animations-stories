@@ -1,0 +1,37 @@
+{
+ "take": "2D/Psychology/vid1 (Hard Things)/voice/take_raw/take1.mp3",
+ "tempo": 1.12,
+ "seconds": 614.14,
+ "minutes": "10:14.1",
+ "script_words": 1892,
+ "heard_words": 1898,
+ "wpm": 185.0,
+ "silence_share": 0.3,
+ "diff_spans": 16,
+ "pauses_over_0.8s": 3,
+ "pauses_over_1.3s": 0,
+ "longest_pause": 1.0,
+ "pauses": [
+  {
+   "at": 84.02,
+   "s": 1.0,
+   "after": "instead.",
+   "before": "Animals",
+   "over_cap": false
+  },
+  {
+   "at": 105.76,
+   "s": 1.0,
+   "after": "bad.",
+   "before": "Across",
+   "over_cap": false
+  },
+  {
+   "at": 488.08,
+   "s": 0.86,
+   "after": "never.",
+   "before": "Tracking",
+   "over_cap": false
+  }
+ ]
+}
