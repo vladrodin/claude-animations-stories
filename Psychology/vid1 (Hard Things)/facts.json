@@ -1,0 +1,26 @@
+{
+ "note": "Every narrated claim in script.txt, in script order. script.txt is plain narration (owner's brief, 7 Dec), so the {fact: Fnn} tags go in when the shot plan is written. Source keys are in SOURCES.md; confidence and caveats in RESEARCH.md.",
+ "claims": [
+  {"id": "F01", "claim": "In 1943 Clark Hull described the law of less work: given two paths to the same food, animals take the easier one.", "src": ["H43", "K10"]},
+  {"id": "F02", "claim": "In 2010 researchers gave people two card decks paying the same; one made them switch rules more often; people drifted to the easier deck, often without noticing the difference.", "src": ["K10"]},
+  {"id": "F03", "claim": "Many people take less money for an easy memory task rather than more for a hard one.", "src": ["W13"]},
+  {"id": "F04", "claim": "A 2024 review of 170 studies: the harder people had to think, the worse they tended to feel, across very different people and tasks.", "src": ["D24"]},
+  {"id": "F05", "claim": "One leading theory: the feeling of effort is the brain pricing what it gives up (opportunity cost).", "src": ["K13"]},
+  {"id": "F06", "claim": "Rewards that arrive later weigh less now (shown as a metaphor, a standard finding of delay discounting).", "src": ["W13", "KB14"]},
+  {"id": "F07", "claim": "Dopamine is closer to willingness than pleasure; in a 2020 study, with more dopamine at work, benefits of hard mental work counted more and costs counted less.", "src": ["W20", "T12"]},
+  {"id": "F08", "claim": "Animals with dopamine signaling cut still want the food but won't work as hard for it.", "src": ["S-rev"]},
+  {"id": "F09", "claim": "Ego depletion: 23 labs found the effect almost vanished; 36 labs years later found almost nothing.", "src": ["HAG16", "V21"]},
+  {"id": "F10", "claim": "The effort paradox: we avoid effort yet value it, sometimes because things were hard; how it works is still open.", "src": ["I18"]},
+  {"id": "F11", "claim": "People who assembled a plain black IKEA storage box offered about 60% more for it than for the same box ready-built; the effect disappeared when the creation was taken apart or not finished.", "src": ["N12", "SNB17"]},
+  {"id": "F12", "claim": "In 1992 Robert Eisenberger's learned industriousness: when effort is repeatedly rewarded, the feeling of effort picks up some of that reward.", "src": ["E92"]},
+  {"id": "F13", "claim": "Thirty years later, six experiments, 1,500+ people: those rewarded for effort, not accuracy, later chose harder tasks with no reward, knowing it.", "src": ["C22"]},
+  {"id": "F14", "claim": "The everyday 'reward the effort' habit is a translation of lab studies that used money and short sessions, not a tested recipe.", "src": ["C22", "E92"]},
+  {"id": "F15", "claim": "2014 Wharton study at a university gym: audiobooks kept at the gym; 51% more visits at first, fading, especially after Thanksgiving; most chose to pay to keep the deal.", "src": ["M14"]},
+  {"id": "F16", "claim": "A later test with almost 7,000 gym members: about 10% more likely to work out in a given week, lasting months after the program.", "src": ["K20"]},
+  {"id": "F17", "claim": "2006, Gollwitzer and Sheeran: 94 tests, 8,000+ people; if-then plans had a medium-to-large effect on reaching goals versus the same goal without a plan; strongest for getting started.", "src": ["G06"]},
+  {"id": "F18", "claim": "2016: 138 experiments, nearly 20,000 people; prompted progress tracking raised goal attainment, more when written down or shared.", "src": ["H16"]},
+  {"id": "F19", "claim": "Teresa Amabile: nearly 12,000 diary entries from 238 people at seven companies; making progress, even small wins, was the most important lift to mood and motivation; diary data shows a pattern, not a cause.", "src": ["A11"]},
+  {"id": "F20", "claim": "2008 Lego study: $2 for the first figure, 11 cents less each after; figures kept on the desk vs taken apart and boxed; 10.6 vs 7.2 built on average.", "src": ["AKP08"]},
+  {"id": "F21", "claim": "Studies with 2,000+ students: linking schoolwork to a purpose beyond themselves kept them going longer on a deliberately boring task.", "src": ["Y14"]}
+ ]
+}

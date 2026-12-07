@@ -10,6 +10,7 @@ Started 7 Dec 2026. Nothing committed yet (2D repo, folder `Psychology/`). Chann
 - A competitor's script is only for private tests, never published.
 
 ## Now
+- **NEW 7 Dec: first own video, `vid1 (Hard Things)/`** ("Psychology of Hard Things: Why Your Brain Fights Effort (And How to Make It Crave It)"). Story-kit layout via `new_story.py`. Done: `RESEARCH.md` (every claim checked, replication problems flagged), `OUTLINE.md` (**approved by the owner 7 Dec**: five habits, ~14 min, keep the ego-depletion debunk), `script.txt` (plain narration, 2,200 words; v1.1 cold open rewritten on the owner's note). Its own `HANDOFF.md` has the details and the next step (stage 3 checks and the shot plan). Committed 7 Dec.
 - Style lab: `style_lab/STYLE_LAB.md` (brief), `style_lab/shoot.py` (renders a page's frames). Five styles drawn by helpers in parallel, each in its own folder with `notes.md`: `stick`, `paper`, `bubble`, `clay`, `real`. Each draws two frames (A wide, B push-in with the "brain runs the numbers" tally) from the PsychToons Discipline opening.
 
 - DONE 7 Dec: all five drawn, then fixed in fresh fix passes; the main chat checked every result. Comparison sheet: `style_lab/compare.jpg`. Open notes per style are in each `notes.md` (fonts: bubble and clay use macOS system fonts; small faces in A for real and clay). Helper additions for the owner to judge: a `−16` total (real), a wall calendar (paper).
@@ -106,6 +107,8 @@ The owner asked for a mix: 3D for a visual picture of the effect, 2D to explain 
   - Not done: the thumbnail system (out of this round's scope) and claiming `@MostlyAutopilot`. Nothing is committed.
 
 ## Next
+**vid1 (latest, 7 Dec): the owner reads `vid1 (Hard Things)/script.txt`.** Then that video's stage 3 checks. See `vid1 (Hard Things)/HANDOFF.md`.
+
 **A000 (7 Dec, latest): style lab round 4 is DONE; the owner judges `style_lab/round4/compare.jpg`** (stills only; round 3 is the top row for reference). Four grown-up variations of the whole look, the same four moments each (kitchen check-in, Brain HQ tug of war, the result chart, the punch "never in it"), Editorial type (EB Garamond + Inter):
 - A `ink_night`: a new black stick figure in a 3D night world (IFOLOGY principles), amber accent, no curl/tee, no brain.
 - B `deep_ink`: our look grown up, curl + ochre tee + grown-up brain mascot kept (plus `hq_nobrain`, the same shot without it).
