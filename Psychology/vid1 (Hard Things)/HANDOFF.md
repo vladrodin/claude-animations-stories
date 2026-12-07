@@ -6,7 +6,7 @@ replace finished items with one line each).
 Title: "Psychology of Hard Things: Why Your Brain Fights Effort (And How to Make It Crave It)". The channel's first own video.
 
 ## Where things stand
-- Written at: the stories commit "Psychology vid1 \"Hard Things\": script v2.1 approved" (7 Dec 2026; find it with `git -C ../.. log --oneline -1 -- .` from this folder). Script, facts, research, status, this file and `Psychology/CHANNEL.md` are committed there; `build/` is git-ignored (local only). The next chat diffs from that commit.
+- Written at: stories `b951fe2` (7 Dec 2026, "script v2.1 approved", pushed to origin/main). Since then (uncommitted): the shot plan (`build/shots.py`, `build/make_check_script.py`, `build/script_check.txt` + check JSONs, STATUS, this file). Next chat: `git -C ../.. diff --stat b951fe2 -- .` from this folder.
 - Stage: **script gate passed: owner approved v2.1 on 7 Dec** (`script.txt`, hash `0bd10f62`; the spoken words are now locked). v2 is kept at `build/script_v2.txt`.
 - Channel: `2D/Psychology/CHANNEL.md`, look: `2D/Psychology/STYLE.md` (Chalk Noir). Pipeline: `_shared/story-kit/PIPELINE.md`.
 
@@ -15,7 +15,7 @@ Title: "Psychology of Hard Things: Why Your Brain Fights Effort (And How to Make
 - `SOURCES.md`: 24 source keys. `facts.json` v2: 21 claims F01-F21, worded without numbers, in script order.
 - `OUTLINE.md`: approved by the owner, 7 Dec.
 - `script.txt` v2: plain spoken narration only, 1,760 words, 47 paragraphs (~11:45 at 150 wpm), no digits, no jokes.
-- `build/make_check_script.py` → `build/script_check.txt`: the tagged check copy. Its `FACT` / `PAST` / `EXTRA` maps are keyed by paragraph number, so **re-key them if paragraphs are added or removed**. Rerun after every script edit: `python3 -I build/make_check_script.py` (here), then from `Animation/`: `.venv/bin/python _shared/toolkit/<check>.py "2D/Psychology/vid1 (Hard Things)" --script build/script_check.txt` for check_script, check_voice, check_repeats, check_thread.
+- `build/shots.py` (the shot plan) + `build/make_check_script.py` → `build/script_check.txt`: the tagged plan. `SHOTS` and the `FACT` / `PAST` / `EXTRA` maps are keyed by paragraph number, so **re-key them if paragraphs are added or removed**. Rerun after every script edit: `python3 -I build/make_check_script.py` (here), then from `Animation/`: `.venv/bin/python _shared/toolkit/<check>.py "2D/Psychology/vid1 (Hard Things)" --script build/script_check.txt` for check_script, check_voice, check_repeats, check_thread.
 - `build/review/v2_*.json`: the four v2 blind reviews (line_editor, meaning_reader, thread_reader, lore_checker). Older v1 reviews sit beside them.
 
 ## Decisions agreed in chat (7 Dec 2026)
@@ -32,17 +32,23 @@ Title: "Psychology of Hard Things: Why Your Brain Fights Effort (And How to Make
 - Fresh Sonnet fact check of the 31 changed paragraphs: `build/review/v2_1_fact_check.json` (changed lines packet `v2_1_changed.md`). One overstatement (the close: strain "may stop" meaning only cost) + six notes, all applied.
 - Checks: voice / repeats / thread 0 failed. Story check 5 failed, none about wording: S5 x2 (no jokes, owner's rule), S6 (p15 is 27 s on one angle: needs an `@cut`), S10, S11: all shot-plan rows.
 
-## Next step
-Shot plan tags (`@angle` / `@cut` / `# CHAPTER:`) on the approved v2.1 without changing a spoken word; p15 needs an `@cut` (27 s > 25 s), then S10/S11 to 0 failed. Then voices (stage 5, cost shown first). Commit of v2.1 waits for the owner's yes.
+## Done: the shot plan (7 Dec, second chat)
+- Owner's picks: **"Separate plan"** (script.txt stays plain; the plan is `build/shots.py`, one entry per paragraph: place, views, mood/state, setup/payoff) and **"Proposed pace"** (a new view every 2-4 s, a cue every 1.5-3 s). Test 1 v1/v2/v3 still unpicked; retime at sketch if the owner picks one.
+- `build/make_check_script.py` now builds the tagged plan `build/script_check.txt` from both, with a GUARD: refuses to write if script.txt's hash isn't `0bd10f62`, if a cut phrase is missing / repeated / out of order / holds a quote, or a view runs outside 6-13 words. 222 views, mean 8.5 words.
+- Checks: voice / repeats / thread 0 failed; check_script 2 failed = S5 jokes x2 only (owner's rule, needs the owner's accept by name). S6 longest 4 s, S10 and S11 pass. T6 (unsaid place jumps) fixed on the picture side: p09 opens in the lab, p20 in the lab, p37 and p43 in the room.
+- Choices in the plan (tell the owner): shake only on p04 "anything but this", p14 the scale tips, p18 the twist. No chalked statistics (only "eight o'clock", a time). The scale gets a five-peg rack (p23) whose weights land in each habit and all five at once in p46. Setups paid off: scale, price tag, string, five pegs, fridge plan, tally. A Mechanism moment at most ~70 s apart.
+- Not done yet: `animatic/CONTINUITY.md` rows (stage 6 step 2), `places.js` / `cast.js` (still the plain look), the dive into the head (still to redraw in Chalk Noir).
+
+## Next step (new chat)
+1. Show the owner the shot plan in plain words (chapter by chapter, what we see; no codes) if not already read; apply notes in `build/shots.py`, rerun the generator + four checks.
+2. Stage 5 voices: free Kokoro samples (test 1 used `am_michael@0.92`, not chosen). The paid voice is the last step and needs the owner's OK on its cost.
+3. Then stage 6: CONTINUITY rows from `shots.py` (@state lines), places/cast in Chalk Noir, `timeline.py` on the real voice (views under 1.85 s merge), pilot scene.
 
 ## Open with the owner
 - The timeline check: no `timeline.json` (an explainer has no story events). The owner must accept it by name.
 - Commit nothing without the owner's yes (`_shared/GIT.md`: list this video's paths + `Psychology/CHANNEL.md` by name; media stays out).
 - The v2 fact checker downloaded the public Duke "Legos.pdf" (~540 KB) into its scratchpad without asking first; reported to the owner.
 - Not checked first-hand: Hull's book (H43), KB14, the IKEA paper's full text (N12, abstract only), the 76% diary figure (A11, secondary). None is spoken as a number.
-
-## After the script gate
-Shot plan tags (`@angle` / `@cut` / `# CHAPTER:`) without changing a spoken word (the narration leads; the voice is never re-paced), then voices (stage 5).
 
 ## Owner rules (must keep)
 - Free only unless the owner OKs an exact cost. Never run `afplay`.
