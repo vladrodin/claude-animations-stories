@@ -9,6 +9,7 @@ This folder is its own git repo, `claude-animations-stories` (split from claude-
 These lines held for 2D chats only; the heading each sat under is in brackets. Shared token rules: `Animation/AGENTS.md`.
 
 (One act or scene per chat, with a handoff file)
+- **Superseded 9 Dec 2026 (owner, 2D company setup):** 2D and Billion Counter chats now auto-compact at ~100K like every animation chat (`.claude/settings.local.json` env in `2D/` and `2D/Billion Counter/`), with the 185K hard stop; keep HANDOFF.md current as you go (under ~150 lines, history in HANDOFF_LOG.md). The ~150K hand-off line below is history.
 - **Billion Counter main chats hand off at ~150K** (1 Dec, token review 2: Part 6's main chats sat near 200K for ~120 steps each, ~50M tokens). Same HANDOFF.md, same looks, just a fresh chat sooner. **Story-kit main chats (Lore, Kratos-style, Heists) hand off at ~150K too** (2 Dec).
 
 (Helpers: one scene each, brief only)
