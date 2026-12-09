@@ -25,3 +25,9 @@ Written at: stories `d4c8422` (baseline commit of all current 2D work, owner OK)
 - Company build (helper): roles/, agents story-planner/story-place/story-cast/story-sound, scene_pack.py --part.
 - Folder tidy DONE (staged renames, uncommitted): Loomis Fargo finn_test + pb_test -> _old_tests/ (moved together, relative refs hold); Kratos/Lore sound_test -> _old_tests/ (moved before the Greek drop, harmless). Checks identical before/after. Stayed: Hard Things labels/, animatic/_2d, voice/samples (all 7-8 Dec, in use or recent; old Kokoro samples could move with owner OK), Lore pod_jobs (kit's fixed location). Loomis STATUS.md + review/GAPS_2026-11-24.md mention old paths.
 - Verify, commit (stories repo + shared repo).
+
+## Done 10 Dec (setup complete)
+- Company built: `_shared/story-kit/roles/` (ROLE_RULES + 6 manuals), agents story-planner/place/cast/sound (+ links in 2D/.claude/agents), scene_pack.py `--part`/`--index` (default pack byte-identical: Lore c8/c1/c5 by helper, Hard Things p01 by main chat).
+- Commits: 2D b6d5936, Billion Counter 1482ef4, shared 68eb393 (only this setup's lines; earlier uncommitted edits in AGENTS.md, story-scene/fix descriptions, Billion Counter kit_b etc. left as they were). Nothing pushed.
+- Not built yet (marked in the manuals): canon timeline.json for 2D, scene brief tool, place/cast checks, per-scene sound check; sound helpers one at a time.
+- Open owner questions: old Hard Things trial voices to _old_tests? Loomis Fargo canon timeline? Next: try the roles on the next Hard Things scene, compare tokens.
