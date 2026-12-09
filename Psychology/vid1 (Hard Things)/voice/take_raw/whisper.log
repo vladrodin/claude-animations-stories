@@ -1,0 +1,4 @@
+[2026-12-07 22:06:11.504] [ctranslate2] [thread 22894765] [warning] Tip: experimental MPS backend is available and often 2x+ faster than CPU on Apple Silicon (varies by workload and hardware). Try device="mps".
+take1.mp3 1898 words
+take2.mp3 1887 words
+exit 0

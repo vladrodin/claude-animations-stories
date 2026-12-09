@@ -1,0 +1,33 @@
+# label batch d: plan rows still to add (from labels/plan.json). time (approx, plan) | scene | style | colour | label | where | narration
+471.1|p36|TAG|amber|far away|beside the far weight|Remember the reward hanging far away in the dark?
+474.0|p36|TAG|green|pull closer|arrow along the reel|This habit pulls part of it closer.
+475.9|p36|TAG|red|no signal|beside the silent desk|This habit pulls part of it closer.
+479.1|p37|SUM|white|finished / not|two boxes|Most hard work gives no signal while you're doing it.
+481.7|p37|SUM|red|silence = expensive|upper third|A report is either finished or it isn't.
+484.0|p37|TAG|red|cost: every minute · reward: almost never|one tag per pan|the cost shows up every minute, and the reward almost never.
+491.9|p37|TAG|green|small payoff, today|beside the glowing mark|Tracking breaks the silence. Here's one way to see it:
+494.9|p37|TAG|green|proof ✓||every mark is a small payoff you can see today.
+497.0|p37|TAG|white|kept track|on the trackers|It's proof that the effort bought something.
+500.1|p38|TAG|green|goals ↑|on the line|In studies where people kept track of how far they'd come,
+502.2|p38|TAG|green|written ✓ shared ✓||It worked best when the record was written down, or shared.
+505.5|p38|TAG|white|diaries|on the diaries|When workers kept diaries, the most common thing on their best
+511.3|p38|TAG|green|tally|on the calendar|days was progress, even a small step.
+515.4|p39|TAG|green|page count · pebble jar|tags on each|Make your progress something you can see. Tally marks on a calendar.
+523.8|p41|TAG|red|pointless|beside the wipe|Effort that disappears starts to feel pointless.
+529.2|p41|SUM|white|each pays less ↓|beside the coins|and each one paid a little less than the last.
+532.1|p41|TAG|green|stays ✓|on the row that stays|For some, every finished figure stayed on the desk.
+535.0|p41|TAG|red|taken apart ✗|on the row taken apart|For some, every finished figure stayed on the desk.
+542.4|p42|TAG|green|purpose|arrow to the reward pan|up sooner. Purpose works on the same side of the scale.
+551.5|p42|TAG|green|kept going longer|beside the students|Those students kept going longer on a deliberately boring task.
+557.9|p42|TAG|green|right now|on the reason weight|And unlike the finished result, it's there right now, not months away.
+564.2|p43|TAG|green|drafts · workout log|tags on the stack|Keep your finished work where you can see it:
+569.1|p43|STAMP|amber|Sunday night, again|top left|And before you start, name who
+574.2|p45|RING|green|if-then ✓|ring round the plan on the fridge|there's an if-then plan on the fridge.
+578.3|p45|TAG|green|1 paragraph|beside the screen|then you open the document and write one paragraph.
+581.0|p45|TAG|green|saved podcast|on the earbuds|There's a podcast saved for the dull
+583.1|p45|RING|green|next mark|ring round the tally|parts, and a tally waiting for its next mark.
+588.5|p45|TAG|amber|dishes: later|on the sink|And there's a reward set aside for the effort, not the result. The dishes stay in the sink.
+590.8|p45|TAG|red|easy thing|arrow on the beam|And there's a reward set aside for the effort, not the result. The dishes stay in the sink.
+598.7|p46|SUM|green|reward ✓ bundle ✓ plan ✓ track ✓ pile up ✓|checklist ticks in time with each word; then PILE|side. Reward the effort, bundle it, plan it, track it, let it pile up.
+607.3|p46|TAG|green|being built|beside the stack|It can start to mean that something is being built.
+611.8|p47|BIG|green|YOU CHOOSE|full frame, last line|You just get to choose what goes on the scale.

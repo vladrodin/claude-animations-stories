@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Kratos look test 3: four treatments (?style=0|1|2|3&t=43.2)</title>
+<style>
+@font-face { font-family: 'Anton'; src: url('../../../_shared/toolkit/fonts/Anton-Regular.ttf'); }
+@font-face { font-family: 'Hand'; src: url('../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf'); }
+@font-face { font-family: 'Garamond'; src: url('../../../_shared/toolkit/fonts/EBGaramond.ttf'); font-weight: 400 900; }
+html, body { margin: 0; background: #111; }
+canvas { display: block; width: 100vw; height: auto; }
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!-- EXACTLY the animatic's scripts (relative paths, loaded, never copied or edited) -->
+<script src="../kit/kr.js"></script>
+<script src="../styles/chibi.js"></script>
+<script src="../styles/chibi2.js"></script>
+<script src="../look-test-2/cues.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/build/timing.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/build/timeline.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/places.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/cast.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/engine.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a0_open.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a1_fifty.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a1_loyal.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a1_wife.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a2_horde.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a2_massacre.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a2_king.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a2_oath.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a3_sky.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a3_smash.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a3_blades.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/a3_king.js"></script>
+<script src="../vid2%20(Oath%20to%20Ares)/animatic/scenes/end_count.js"></script>
+<!-- the treatments: runtime patches only (this folder) -->
+<script src="treat_common.js"></script>
+<script src="treat1_vase.js"></script>
+<script src="treat2_fresco.js"></script>
+<script src="treat3_ink.js"></script>
+<script>
+window.READY = false;
+const Q = new URLSearchParams(location.search), STYLE = +(Q.get('style') || 0);
+if (STYLE && TREAT[STYLE]) TREAT[STYLE]();
+Promise.all([document.fonts.load('40px Anton'), document.fonts.load('46px Hand'), document.fonts.load('800 50px Garamond')]).then(() => {
+  plan(); window.EVENTS = EV; window.END = END;
+  draw(+(Q.get('t') || 0)); window.READY = true; });
+</script></body></html>

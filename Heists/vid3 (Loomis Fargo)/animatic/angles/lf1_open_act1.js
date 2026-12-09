@@ -39,6 +39,99 @@ function a1_kitchenTable(x = 330, y = 455, w = 620, h = 28) {
   rr(x, y, w, h, 6); fs('#d4c9b2', 3);
 }
 
+// ---------- 25 Nov continuity: depot (freight_feeling / ghantt_pay) ----------
+// One shrink-wrapped pallet on one spot of the depot floor, one parked cart, Ghantt on his marks; every angle of these
+// moments draws a1_freightWorld (zoomed angles inside lf_cam).
+const A1_PALLET = { x: 735, y: 598, w: 200, h: 196 };
+function a1_pallet(label = 1) {
+  const P = A1_PALLET, top = P.y - 20 - P.h;
+  shadowAt(P.x + P.w / 2, P.y + 2, P.w * 1.25, 0.4);
+  rr(P.x - 8, P.y - 20, P.w + 16, 20, 3); fs('#7a5838', 3);
+  for (let k = 1; k < 4; k++) line(P.x - 8 + k * (P.w + 16) / 4, P.y - 20, P.x - 8 + k * (P.w + 16) / 4, P.y, 3, '#4a3420');
+  lf_cashCube(P.x, top, P.w, P.h, 0.24);
+  line(P.x + 18, top + 12, P.x + 62, top + P.h - 14, 7, 'rgba(255,255,255,.16)');   // shrink-wrap sheen
+  line(P.x + P.w - 66, top + 10, P.x + P.w - 22, top + P.h - 16, 5, 'rgba(255,255,255,.13)');
+  if (label > 0.02) {   // the VAULT FREIGHT label (slapped on in freight_feeling_cut1, stays on after)
+    const k = lerp(1.5, 1, label);
+    X.save(); X.translate(P.x + P.w / 2, top + P.h / 2 + 6); X.rotate(-0.06); X.scale(0.46 * k, 0.46 * k);
+    rr(-105, -52, 210, 104, 4); fs('#f5efe0', 3);
+    bigText(0, -24, 'VAULT FREIGHT', 20, INK, 'center', 'Anton');
+    for (let bx = -76; bx <= 76; bx += 9) line(bx, 4, bx, 36, (bx % 3 === 0) ? 4 : 2, INK);
+    X.restore();
+  }
+}
+// Depot set for an angle drawn inside lf_cam(cx, cy, z): the set itself zooms, but the depot staff (lf_vaultLife) are
+// drawn smaller around the back-aisle line so they always read as further back than the cast, never cast-sized.
+function a1_vaultZ(t, cx, z) {
+  lf_vault(t, { life: false });
+  if (!lf_lifeOn(LF_DEPOT_EMPTY)) return;
+  a1_vaultLifeZ(t, 1 / Math.pow(z, 0.75));
+}
+// same staff and timing as lf_vaultLife (lf0_sets.js), each figure on its own spot but scaled by k about its own feet
+function a1_vaultLifeZ(t, k) {
+  const bl = (Math.sin(t * 5) + 1) / 2;
+  circ(1066, 120, 12); fs('#f2a33a', 2); glow(1066, 120, 70 + 30 * bl, 'rgba(255,170,60,A)', 0.25 + 0.25 * bl);
+  lf_extra(5, Object.assign({ x: 1080, y: 486, s: 0.56 * k, face: -1, pose: 'write', t: t + 2.1 }, LF_DEPOT_UNIFORM));
+  const u = lf_loop(t, 12, 3);
+  if (u < 0.72) {
+    const x = lerp(1340, -140, u / 0.72);
+    lf_extra(0, { ...LF_DEPOT_UNIFORM, hair: 'short', hairCol: '#2e2620', x, y: 488, s: 0.56 * k, face: -1, walk: t * 6, pose: 'carry', t,
+      hold: (hx, hy) => { rr(hx - 70, hy - 6, 64, 40, 4); fs('#3a4456', 2.5); lf_billStack(hx - 38, hy - 10, 0.5, '#e8c448', 0); circ(hx - 62, hy + 40, 7); fs('#111', 0); circ(hx - 14, hy + 40, 7); fs('#111', 0); } });
+  }
+}
+function a1_freightWorld(c, o = {}) {
+  if (o.z) a1_vaultZ(c.t, o.cx, o.z); else lf_vault(c.t);
+  if (o.shade) shade(o.shade);
+  a1_cart(200, 540, 0.78, 2);   // parked cart, left aisle
+  if (o.ghantt) { const g = o.ghantt; shadowAt(g.x, 565, 86, 0.38); lf_ghantt(Object.assign({ y: 565, s: 0.84, face: 1, t: c.t }, g)); }
+  a1_pallet(o.label ?? 1);
+}
+
+// ---------- 25 Nov continuity: trailer kitchen (michelle_glimpse / napkin_plan / pitch_beach) ----------
+// One table (a1_kitchenTable), one seating plan: Steve left, Kelly centre, Ghantt right; Michelle (plum) stands on her
+// own mark at the right end of the table with the coffee pot. Mugs: Steve's, Kelly's, Ghantt's (the one she pours).
+const A1_K = { steve: 420, kelly: 610, ghantt: 800, michelle: 1075, s: 0.92, mugs: [495, 712, 920], keys: [560, 458] };   // mugs sit in the gaps between heads
+function a1_coffeePot(x, y, tilt = 0, fill = 0.55) {   // glass carafe; handle at (x, y), body to its left
+  X.save(); X.translate(x, y); X.rotate(-tilt);
+  X.save(); circ(-30, 6, 21); X.clip(); X.fillStyle = '#3a2416'; X.fillRect(-60, 27 - 42 * fill, 60, 60); X.restore();
+  circ(-30, 6, 21); X.lineWidth = 3; X.strokeStyle = INK; X.stroke();
+  rr(-42, -22, 24, 12, 3); fs('#2b2b30', 2.5);
+  poly([[-44, -14], [-58, -22], [-50, -8]]); fs('#d9e2ea', 2);
+  X.beginPath(); X.moveTo(-10, -12); X.quadraticCurveTo(6, -4, -10, 16); X.lineWidth = 6; X.strokeStyle = '#2b2b30'; X.stroke();
+  X.restore();
+}
+function a1_kitchenMichelle(c, o = {}) {   // Michelle on her mark; o.pour 0..1 tips the pot into Ghantt's mug
+  const K = A1_K, pour = o.pour || 0;
+  shadowAt(K.michelle, 542, 80, 0.3);
+  if (pour > 0) {
+    lf_michelle({ x: K.michelle, y: 540, s: K.s, face: -1, pose: 'point', mouth: 'smile', t: c.t });
+    const hx = K.michelle - 92 * K.s, hy = 540 - 146 * K.s - 20;   // pot held up by its handle, above the mug rim
+    a1_coffeePot(hx, hy, 0.75 * pour, 0.55 - 0.2 * pour);
+    if (pour > 0.6) { const a = 0.75 * pour, sx = hx + (-58 * Math.cos(a) - 22 * Math.sin(a)), sy = hy + (58 * Math.sin(a) - 22 * Math.cos(a));
+      X.beginPath(); X.moveTo(sx, sy); X.quadraticCurveTo(sx - 4, sy + 10, K.mugs[2] - 2, 418); X.lineWidth = 4; X.strokeStyle = '#4a2c18'; X.stroke(); }
+  } else {
+    lf_michelle({ x: K.michelle, y: 540, s: K.s, face: -1, pose: 'carry', mouth: 'smile', eyes: o.eyes, t: c.t,
+      hold: (x, y) => { X.save(); X.translate(x, y); X.scale(1 / K.s, 1 / K.s); a1_coffeePot(0, 0, 0); X.restore(); } });
+  }
+}
+function a1_keysFlat(u = 1) {   // Ghantt's key ring lying on the kitchen table (low angle); u pops it in
+  const k = a1_pop(u), drop = (1 - ease(clamp(u))) * 40;
+  X.save(); X.translate(A1_K.keys[0], A1_K.keys[1] - drop); X.scale(0.5 * k, 0.5 * k * 0.5); a1_keys(0, 0, 1, 0.25, 0); X.restore();
+}
+function a1_kitchenMugs(t, full = 1) {
+  const M = A1_K.mugs;
+  mug(M[0], 458, 0.7); a1_steam(M[0], 412, t, 0.5);
+  mug(M[1], 458, 0.7); a1_steam(M[1], 412, t + 0.9, 0.5);
+  mug(M[2], 458, 0.7); if (full > 0.7) a1_steam(M[2], 412, t + 1.7, 0.5);
+}
+// the three at the table, seated (michelle_glimpse) — o.pull 0..1 slides Steve's and Ghantt's chairs in
+function a1_kitchenSeated(c, o = {}) {
+  const K = A1_K, pull = o.pull ?? 1;
+  lf_steve({ x: lerp(K.steve - 80, K.steve, pull), y: 515, s: K.s, face: 1, pose: 'sit', mouth: 'smile', t: c.t });
+  lf_kelly({ x: K.kelly, y: 515, s: K.s, face: 1, pose: 'sit', mouth: o.kellySmile ? 'smile' : undefined, t: c.t });
+  lf_ghantt({ x: lerp(K.ghantt + 50, K.ghantt, pull), y: 515, s: K.s, face: -1, pose: 'sit', t: c.t });
+}
+
 function a1_keys(x, y, s = 1, rot = 0, t = 0) {
   X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s);
   // Shadow
@@ -177,10 +270,10 @@ function a1_paystub(x, y, s = 1, rot = -0.02, lineU = 0) {
   // Rate + Hours highlight boxes
   rr(-264, -6, 256, 134, 4); fs('#e3edd9', 2.4);
   bigText(-136, 20, 'HOURLY RATE', 16, '#3c5240', 'center', 'Hand');
-  bigText(-136, 76, '$8.00 / HR', 44, '#18301e', 'center', 'Anton');
+  bigText(-136, 76, '$8.15 / HR', 44, '#18301e', 'center', 'Anton');
   rr(8, -6, 256, 134, 4); fs('#f5efe0', 2.4);
   bigText(136, 20, 'WEEKLY SHIFT', 16, '#5a4e3e', 'center', 'Hand');
-  bigText(136, 76, '75–80 HRS', 40, '#8a2622', 'center', 'Anton');
+  bigText(136, 76, '75 HRS', 40, '#8a2622', 'center', 'Anton');
   // Animated red marker underline under $8.00 / HR
   if (lineU > 0) {
     const k = ease(clamp(lineU));
@@ -196,7 +289,7 @@ function a1_addingMachine(x, y, t, val, u, s = 1) {
   X.save();
   rr(-86, -245 - roll * 34, 172, 130 + roll * 34, 4); fs('#f6f1e4', 2.8);
   bigText(0, -214 - roll * 18, '$17,300,000', 18, '#2a3442', 'center', 'Hand');
-  bigText(0, -186 - roll * 18, '÷ $8.00 / HR', 18, '#2a3442', 'center', 'Hand');
+  bigText(0, -186 - roll * 18, '÷ $8.15 / HR', 18, '#2a3442', 'center', 'Hand');
   line(-64, -166 - roll * 18, 64, -166 - roll * 18, 2, '#5a6270');
   bigText(0, -142 - roll * 18, '≈ 1,000 YRS', 20, '#c8342c', 'center', 'Anton');
   X.restore();
@@ -354,15 +447,17 @@ function a1_atm(x, y, s = 1, t = 0, spitU = 0) {
 def('van_found:road_wide', c => {
   lf_road(c.t, { dawn: true, police: true, policeX: 1120 });
   lf_vanOpen(470, 562, 1.0, { open: false });
-  const x1 = lerp(890, 710, ease(c.u)), x2 = lerp(990, 810, ease(c.u));
+  // 25 Nov continuity (life/road.js ROAD_LIFE): officer A walks up from the patrol car on the right, officer B is already
+  // at the van's left side; every later angle keeps A right of the van and B left of it.
+  const x1 = lerp(930, lf_roadOfficerX(470, 'A'), ease(c.u)), x2 = lf_roadOfficerX(470, 'B');
   const walkOn = c.u < 0.94 ? c.u * 7 : 0;
   // Sweeping police flashlight beams across the dawn mist
   lf_flashlight(x1 - 24, 515, Math.PI + 0.08 + Math.sin(c.t * 2.2) * 0.14, 420, 0.32);
-  lf_flashlight(x2 - 22, 520, Math.PI - 0.12 + Math.cos(c.t * 1.9) * 0.12, 390, 0.26);
+  lf_flashlight(x2 + 22, 520, 0.1 + Math.cos(c.t * 1.9) * 0.1, 300, 0.26);
   shadowAt(x1, 582, 84, 0.36);
   lf_officer({ x: x1, y: 582, s: 0.72, face: -1, walk: walkOn, t: c.t });
-  shadowAt(x2, 590, 84, 0.36);
-  lf_officer({ x: x2, y: 590, s: 0.72, face: -1, walk: walkOn ? walkOn + 1.4 : 0, t: c.t + 0.5 });
+  shadowAt(x2, 586, 84, 0.36);
+  lf_officer({ x: x2, y: 586, s: 0.72, face: 1, t: c.t + 0.5 });
   lf_tag(640, 82, 'CHARLOTTE, NORTH CAROLINA', a1_u(c, 'charlotte', 0.35, 0.2), 26);
 }, {
   push: [1.0, 1.08], focus: [520, 440], hand: 1.6,
@@ -373,6 +468,11 @@ def('van_found:van_rear', c => {
   lf_road(c.t, { dawn: true, police: true, policeX: 1090 });
   X.save(); lf_cam(540, 445, 1.52);
   lf_vanOpen(540, 595, 1.08, { open: false });
+  // 25 Nov continuity: officer B keeps his spot at the van's left, torch on the doors
+  const bx = lf_roadOfficerX(540, 'B');
+  lf_flashlight(bx + 24, 518, 0.06 + Math.cos(c.t * 1.9) * 0.06, 260, 0.24);
+  shadowAt(bx, 598, 92, 0.4);
+  lf_officer({ x: bx, y: 598, s: 0.8, face: 1, t: c.t + 0.5 });
   // Officer steps up and reaches for the rear steel latch on "pull"
   const reach = ease(clamp(a1_u(c, 'pull', 0.4, 0.75)));
   const ox = lerp(755, 705, ease(c.u));
@@ -442,6 +542,10 @@ def('van_clues:cab_mid', c => {
   lf_flashlight(815, 470, Math.PI + 0.16 + sw, 420, 0.36);
   shadowAt(845, 600, 92, 0.4);
   lf_officer({ x: 845, y: 600, s: 0.82, face: -1, pose: 'point', t: c.t });
+  // 25 Nov continuity: officer B still at the van's left
+  const bx = lf_roadOfficerX(580, 'B');
+  shadowAt(bx, 600, 92, 0.4);
+  lf_officer({ x: bx, y: 600, s: 0.82, face: 1, eyes: 'wide', t: c.t + 0.5 });
   X.restore();
   lf_ots(120, 625, 1.25, '#0d1320');
 }, {
@@ -497,6 +601,10 @@ def('van_clues:van_open', c => {
   lf_vanOpen(640, 588, 1.12, { open: true, cash: 1.0 });
   shadowAt(920, 608, 86, 0.38);
   lf_officer({ x: 920, y: 608, s: 0.78, face: -1, pose: 'handsUp', up: 0.55, eyes: 'worry', t: c.t });
+  // 25 Nov continuity: officer B still at the van's left
+  const bx = lf_roadOfficerX(640, 'B');
+  shadowAt(bx, 608, 86, 0.38);
+  lf_officer({ x: bx, y: 608, s: 0.78, face: 1, eyes: 'worry', t: c.t + 0.5 });
 }, {
   push: [1.08, 0.98], focus: [640, 440], hand: 1.5
 });
@@ -555,6 +663,10 @@ def('van_math:van_open', c => {
   }
   lf_road(c.t, { dawn: true, police: true, policeX: 1110 });
   lf_vanOpen(620, 588, 1.12, { open: true, cash: 1.0 });
+  // 25 Nov continuity: officer A still at the van's right
+  const ax = lf_roadOfficerX(620, 'A');
+  shadowAt(ax, 608, 86, 0.36);
+  lf_officer({ x: ax, y: 608, s: 0.8, face: -1, eyes: 'worry', t: c.t });
   shadowAt(320, 608, 86, 0.36);
   lf_officer({ x: 320, y: 608, s: 0.8, face: 1, pose: 'handsUp', up: 0.45, eyes: 'worry', t: c.t });
   lf_bub(285, 330, '?', a1_u(c, 'stranger', 0.3, 0.55), 325, 445, 'think');
@@ -586,7 +698,7 @@ def('van_math:cash_pile', c => {
 def('cold_hook:desk_top', c => {
   lf_desk(c.t);
   const w17 = c.w('seventeen');
-  if (c.start < w17 - 0.15) {
+  if (c.start < c.sh.start + 0.05) {   // first cut of the shot (the second desk_top cut starts 0.5 s before "seventeen")
     // Visit 1: "The answer sits right on the ledger. One lone supervisor clears out..."
     X.save(); lf_glide(c, [540, 390, 1.06], [700, 375, 1.02]);
     // Open green accountant's ledger book
@@ -720,8 +832,8 @@ def('bank_pipeline:sign_cu', c => {
 });
 
 def('bank_pipeline:cage_cu', c => {
-  lf_vault(c.t);
-  X.save(); lf_cam(365, 355, 1.52); lf_vault(c.t); X.restore();
+  // 25 Nov: zoomed set, depot staff kept small at the back (a1_vaultZ)
+  X.save(); lf_cam(365, 355, 1.52); a1_vaultZ(c.t, 365, 1.52); X.restore();
   // Foreground wire-mesh bars framing the cash
   X.strokeStyle = 'rgba(20,26,38,.55)'; X.lineWidth = 6;
   for (let gx = 120; gx < W; gx += 180) line(gx, 0, gx, H, 5, 'rgba(20,26,38,.45)');
@@ -808,15 +920,10 @@ def('weekend_float:cage_tall', c => {
 // 7. freight_feeling (5 keys)
 // =========================================================================
 def('freight_feeling:vault_wide', c => {
-  lf_vault(c.t);
-  // Background cart rolling slowly
-  const cx = lerp(180, 420, ease(c.u));
-  a1_cart(cx, 540, 0.78, 2);
-  // Ghantt ticking boxes on a clipboard beside the towering cages
-  shadowAt(650, 588, 92, 0.38);
-  lf_ghantt({ x: 650, y: 588, s: 0.86, face: -1, pose: 'write', eyes: 'down', t: c.t });
+  // 25 Nov: the freight moment's one layout: cart parked left, Ghantt on his mark checking the pallet (no label yet)
+  a1_freightWorld(c, { label: 0, ghantt: { x: 560, pose: 'write', eyes: 'down', face: -1 } });
   // Clipboard prop in his hand
-  X.save(); X.translate(596, 488); X.rotate(-0.18);
+  X.save(); X.translate(510, 470); X.rotate(-0.18);
   rr(-16, -24, 32, 46, 3); fs('#8c6844', 2); rr(-12, -18, 24, 34, 2); fs('#f4efe0', 1.2);
   X.restore();
 }, {
@@ -825,35 +932,19 @@ def('freight_feeling:vault_wide', c => {
 });
 
 def('freight_feeling:freight_feeling_cut1', c => {
-  lf_vault(c.t);
-  // Sculptural close-up on shrink-wrapped pallet of twenties with shipping barcode
-  lf_cashCube(390, 265, 500, 295, 0.24);
-  // Plastic shrink-wrap sheen streaks
-  X.save(); X.strokeStyle = 'rgba(255,255,255,.22)'; X.lineWidth = 10;
-  line(425, 290, 530, 540, 10, 'rgba(255,255,255,.16)');
-  line(710, 280, 825, 535, 8, 'rgba(255,255,255,.14)');
+  // Sculptural close-up on THE pallet (same spot as the wide), freight label slapped on on "starts"
+  X.save(); lf_cam(880, 470, 2.2);
+  a1_freightWorld(c, { z: 2.2, cx: 880, label: ease(clamp(a1_u(c, 'starts', 0.28, 0.6))) });
   X.restore();
-  // Shipping freight label slapped onto the wrap on "starts"
-  const slap = ease(clamp(a1_u(c, 'starts', 0.28, 0.6)));
-  if (slap > 0.02) {
-    X.save(); X.translate(640, 415); X.rotate(-0.06); X.scale(lerp(1.5, 1, slap), lerp(1.5, 1, slap));
-    rr(-105, -52, 210, 104, 4); fs('#f5efe0', 3);
-    bigText(0, -24, 'VAULT FREIGHT', 20, INK, 'center', 'Anton');
-    for (let bx = -76; bx <= 76; bx += 9) line(bx, 4, bx, 36, (bx % 3 === 0) ? 4 : 2, INK);
-    X.restore();
-  }
 }, {
   push: [1.0, 1.09], focus: [640, 390]
 });
 
 def('freight_feeling:cage_cu', c => {
-  lf_vault(c.t);
+  // Ghantt walks from his mark to the pallet and stops on "stands" (same world, zoomed)
+  const gx = lerp(560, 620, ease(clamp(c.tc / 2.2)));
   X.save(); lf_cam(540, 390, 1.38);
-  lf_vault(c.t);
-  // Ghantt walks into center aisle and stops on "stands"
-  const gx = lerp(430, 610, ease(clamp(c.tc / 2.2)));
-  shadowAt(gx, 565, 86, 0.38);
-  lf_ghantt({ x: gx, y: 565, s: 0.84, face: 1, walk: c.tc < 2.2 ? c.tc * 5.5 : 0, eyes: 'down', t: c.t });
+  a1_freightWorld(c, { z: 1.38, cx: 540, ghantt: { x: gx, walk: c.tc < 2.2 ? 1 : 0, eyes: 'down' } });
   X.restore();
   lf_ots(130, 610, 1.2, '#141a26');
 }, {
@@ -861,9 +952,9 @@ def('freight_feeling:cage_cu', c => {
 });
 
 def('freight_feeling:ghantt_mid', c => {
-  // Paper Billions shallow depth-of-field background blur behind tight bust CU!
+  // Paper Billions shallow depth-of-field background blur behind tight bust CU (same depot: cart left, pallet right)
   lf_dof(3, () => {
-    lf_vault(c.t);
+    X.save(); lf_cam(620, 400, 1.3); a1_freightWorld(c, { z: 1.3, cx: 620 }); X.restore();
     shade(0.22);
   });
   // Tight expressive bust close-up of tired 28-year-old David Ghantt
@@ -890,13 +981,10 @@ def('freight_feeling:key_cu', c => {
 // 8. ghantt_pay (5 keys)
 // =========================================================================
 def('ghantt_pay:ghantt_mid', c => {
-  lf_vault(c.t);
-  shadowAt(490, 610, 108, 0.38);
-  lf_ghantt({ x: 490, y: 610, s: 1.02, face: 1, eyes: 'worry', mouth: 'frown', sweat: true, t: c.t });
-  // Towering wall of cash right beside him
-  lf_cashCube(735, 360, 210, 185, 0.26);
-  lf_cashCube(755, 185, 185, 170, 0.24);
-  lf_cashCube(955, 320, 200, 225, 0.24);
+  // Ghantt still on his mark beside the pallet ("guards all that cash"): same world, medium framing
+  X.save(); lf_cam(690, 430, 1.25);
+  a1_freightWorld(c, { z: 1.25, cx: 690, ghantt: { x: 620, eyes: 'worry', mouth: 'frown', sweat: true } });
+  X.restore();
 }, {
   push: [1.0, 1.07], focus: [610, 410],
   cam: c => ({ x: lerp(25, -35, ease(c.u)), y: 0 })
@@ -916,7 +1004,7 @@ def('ghantt_pay:stub_insert', c => {
 });
 
 def('ghantt_pay:clock_spin', c => {
-  lf_vault(c.t);
+  a1_freightWorld(c);   // 25 Nov: same depot floor (cart, pallet) behind the time-lapse clock
   // Fast day/night strobe behind spinning vault wall clock
   shade(0.28 + 0.16 * Math.sin(c.t * 6));
   clock(640, 370, 165, (c.t * 6.5) % 12, (c.t * 78) % 60);
@@ -1006,7 +1094,7 @@ def('late_lockup:car_old', c => {
   shadowAt(425, 585, 96, 0.4);
   lf_ghantt({ x: 425, y: 585, s: 0.92, face: 1, eyes: 'down', mouth: 'frown', t: c.t });
   // Headlight reflection on cracked asphalt
-  glow(640, 180, 320, 'rgba(255,190,90,A)', 0.22);
+  glow(640, 180, 320, 'rgba(255,190,90,A)', 0.22 * lf_lotFlicker(c.t));   // 25 Nov: dims with the lamp's flicker
 }, {
   push: [1.0, 1.09], focus: [560, 470], hand: 1.5
 });
@@ -1048,7 +1136,7 @@ def('late_lockup:late_lockup_cut1', c => {
   lf_flashlight(720, 496, Math.PI - 0.05, 300, 0.24);
   van(865, 578, 0.96, -1, { lights: 1, tail: 1, sag: 0.12, col: '#dce2ea' });
   // Curved red dashed "wrong way" trajectory arrow drawing out on "drive"
-  const arrU = ease(clamp(a1_u(c, 'drive', 0.65, 0.55)));
+  const arrU = ease(clamp(a1_u(c, 'truck', 0.65, 0.55)));
   if (arrU > 0.02) {
     X.save(); X.strokeStyle = '#ef4a3c'; X.lineWidth = 6; X.setLineDash([14, 10]); X.lineDashOffset = -c.t * 32;
     X.beginPath(); X.moveTo(860, 415); X.quadraticCurveTo(640, 290, lerp(860, 260, arrU), lerp(415, 360, arrU)); X.stroke();
@@ -1104,14 +1192,15 @@ def('inside_access:door_cu', c => {
   // Ghantt's uniformed hand casually spinning the heavy vault wheel
   const a = spin + Math.PI / 3;
   lf_hand(640 + Math.cos(a) * 118, 370 + Math.sin(a) * 118, a + Math.PI / 2, 0.92, '#243a62', '#e9edf2', '#efc098');
-  // Guard rotation clipboard crossed out on "none"
-  const xU = a1_u(c, 'none', 0.45, 0.55);
-  if (xU > -0.2) {
-    X.save(); X.translate(1030, 390); X.rotate(0.06);
+  // 24 Nov: the burglars' guard-rotation clipboard springs in on "rotations" (the old "none" cue fell after this cut)
+  const rU = a1_u(c, 'rotations', 0.35, 1.6);
+  if (rU > 0) {
+    const k = a1_pop(rU);
+    X.save(); X.translate(1030, 390); X.rotate(0.06); X.scale(k, k);
     rr(-96, -125, 192, 250, 8); fs('#f4efe2', 3);
-    bigText(0, -90, 'HOMEWORK', 20, '#333', 'center', 'Hand');
-    for (let i = 0; i < 4; i++) line(-68, -46 + i * 38, 68, -46 + i * 38, 3, 'rgba(0,0,0,.25)');
-    lf_cross(0, 12, xU, 3.2, '#c83b32');
+    rr(-30, -138, 60, 22, 6); fs('#9aa3ae', 2.5);
+    bigText(0, -94, 'GUARD', 22, '#333', 'center', 'Anton'); bigText(0, -66, 'ROTATIONS', 22, '#333', 'center', 'Anton');
+    for (let i = 0; i < 4; i++) { line(-34, -26 + i * 38, 68, -26 + i * 38, 3, 'rgba(0,0,0,.25)'); clock(-58, -26 + i * 38, 11, 3 + i * 3, 0); }
     X.restore();
   }
 }, {
@@ -1127,42 +1216,55 @@ def('inside_access:timer_cu', c => {
   const gripAng = lerp(0.18, 0.78, turnU);
   const hx = 490 + Math.cos(gripAng) * 144, hy = 385 + Math.sin(gripAng) * 144;
   lf_hand(hx, hy, -0.52 + turnU * 0.14, 0.88, '#243a62', '#e9edf2', '#efc098');
-  // Small depot camera layout blueprint lighting up red cones on "camera"
-  const camU = ease(clamp(a1_u(c, 'camera', 0.45, 0.45)));
-  if (camU > 0.02) {
-    X.save(); X.translate(935, 390); X.scale(camU, camU);
-    rr(-165, -135, 330, 270, 8); fs('#1a3352', 3.5);
-    rr(-145, -115, 290, 230, 4); fs(null, 2);
-    bigText(0, -92, 'CAMERA LAYOUT', 20, '#a8d4f4', 'center', 'Hand');
-    // Camera cones
-    lf_flashlight(-120, -50, 0.45, 180, 0.35);
-    lf_flashlight(120, 65, Math.PI + 0.35, 180, 0.35);
-    circ(-120, -50, 7); fs('#ff3b30', 1.5);
-    circ(120, 65, 7); fs('#ff3b30', 1.5);
-    X.restore();
-  }
+  // 24 Nov (script: "sets the vault timer every shift"): his time card slides in, a punch lands for every shift on "every"
+  const inU = ease(clamp(c.tc / 0.35)), eT = a1_at(c, 'every', 0.6);
+  X.save(); X.translate(lerp(1420, 950, inU), 385); X.rotate(0.05);
+  X.fillStyle = 'rgba(0,0,0,.32)'; rr(-142, -192, 300, 400, 6); X.fill();
+  rr(-150, -200, 300, 400, 6); fs('#efe7cf', 3);
+  rr(-150, -200, 300, 52, 6); fs('#264c78', 3);
+  bigText(0, -174, 'TIME CARD', 24, '#fff', 'center', 'Anton');
+  bigText(0, -122, 'D. GHANTT', 22, INK, 'center', 'Hand');
+  ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].forEach((dn, i) => {
+    const ry = -78 + i * 44; line(-130, ry + 20, 130, ry + 20, 1.5, 'rgba(0,0,0,.18)');
+    bigText(-96, ry, dn, 20, '#465264', 'center', 'Hand');
+    const pu = (c.t - (eT + i * 0.12)) / 0.18;
+    if (pu > 0) { X.save(); X.translate(40, ry); const k = lerp(1.6, 1, ease(clamp(pu))); X.scale(k, k); bigText(0, 0, ['06:58', '07:01', '06:55', '07:00', '06:57', '05:40'][i], 24, '#6a2a8a', 'center', 'Anton'); X.restore(); }
+  });
+  X.restore();
+  lf_shake(c, eT + 0.62, 6, 0.2);
 }, {
   push: [1.0, 1.07], focus: [620, 385]
 });
 
 def('inside_access:cal_cu', c => {
+  // 24 Nov (script: "on a Saturday he runs the depot alone"): the weekly roster; every weekday slot is crewed, Saturday evening holds only his name
   lf_desk(c.t);
-  lf_cal(435, 388, 'SHIFT ROSTER', 'SAT', 1.52);
-  // Right side: three coworkers walking out the depot exit door on "leaves"
-  const leaveU = ease(clamp(a1_u(c, 'leaves', 0.85, 0.55)));
-  rr(760, 195, 340, 365, 10); fs('#202a3c', 3.5);
-  rr(960, 255, 105, 230, 4); fs('#141a26', 3);
-  bigText(1012, 235, 'EXIT', 18, '#ef5444', 'center', 'Anton');
-  for (let i = 0; i < 3; i++) {
-    const cx = lerp(810 + i * 48, 1025 + i * 25, leaveU);
-    if (cx > 1065) continue;
-    lf_helper({ x: cx, y: 490, s: 0.58, face: 1, walk: leaveU > 0 ? c.t * 9 + i : 0, t: c.t + i });
-  }
-  // Ghantt stays behind alone
-  lf_ghantt({ x: 800, y: 505, s: 0.62, face: 1, eyes: 'sly', t: c.t });
-  lf_tag(640, 100, 'ALONE ON SATURDAY SHIFT', lf_cu(c, 0.15, 0), 34, '#c83b32');
+  X.save(); lf_glide(c, [600, 380, 1.06], [680, 400, 1.02]);
+  X.save(); X.translate(600, 390); X.rotate(-0.02);
+  X.fillStyle = 'rgba(0,0,0,.35)'; rr(-372, -262, 760, 540, 14); X.fill();
+  rr(-380, -270, 760, 540, 14); fs('#8c6844', 4);
+  rr(-352, -236, 704, 486, 6); fs('#f6f1e2', 2.5);
+  rr(-70, -292, 140, 44, 8); fs('#9aa3ae', 3);
+  bigText(0, -204, 'SHIFT ROSTER', 28, '#223850', 'center', 'Anton');
+  const days = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'], slots = ['AM', 'PM', 'EVE'];
+  days.forEach((d, i) => bigText(-192 + i * 95, -154, d, 20, i === 5 ? '#8a2b26' : '#465264', 'center', 'Anton'));
+  slots.forEach((sl, r) => bigText(-292, -86 + r * 104, sl, 20, '#465264', 'center', 'Anton'));
+  for (let i = 0; i <= 6; i++) line(-240 + i * 95, -176, -240 + i * 95, 226, 1.6, 'rgba(0,0,0,.25)');
+  for (let r = 0; r <= 3; r++) line(-336, -136 + r * 104, 330, -136 + r * 104, 1.6, 'rgba(0,0,0,.25)');
+  const crew = (x, y, n) => { for (let k = 0; k < n; k++) { const px = x - (n - 1) * 13 + k * 26; circ(px, y - 10, 8); fs('#7d8b9e', 1.5); rr(px - 10, y, 20, 16, 7); fs('#7d8b9e', 1.5); } };
+  for (let i = 0; i < 5; i++) for (let r = 0; r < 3; r++) crew(-192 + i * 95, -86 + r * 104, 2 + ((i + r) % 2));
+  bigText(283, -86, '—', 26, '#8a8f98', 'center', 'Hand'); bigText(283, 18, '—', 26, '#8a8f98', 'center', 'Hand');
+  const hU = ease(clamp(a1_u(c, 'saturday', 0.45, 0.15)));
+  if (hU > 0) { X.fillStyle = 'rgba(255,226,60,.55)'; X.fillRect(240, 76, 86 * hU, 96); }
+  circ(283, 108, 9); fs('#243a62', 1.5); rr(273, 118, 20, 16, 7); fs('#243a62', 1.5);
+  bigText(283, 150, 'GHANTT', 20, INK, 'center', 'Anton');
+  const cu = ease(clamp(a1_u(c, 'saturday', 0.55, 0.15) - 0.6));
+  if (cu > 0) { X.save(); X.strokeStyle = '#d4342c'; X.lineWidth = 6; X.lineCap = 'round'; X.beginPath(); X.ellipse(283, 124, 62, 56, -0.1, -Math.PI * 0.6, -Math.PI * 0.6 + Math.PI * 2.05 * cu); X.stroke(); X.restore(); }
+  X.restore();
+  X.restore();
+  lf_tag(1110, 300, 'RUNS IT ALONE', a1_u(c, 'alone', 0.3, 1.8), 30, '#c83b32');
 }, {
-  push: [1.0, 1.08], focus: [600, 385]
+  push: [1.0, 1.06], focus: [700, 420]
 });
 
 // =========================================================================
@@ -1321,23 +1423,29 @@ def('chambers_intro:ghantt_mid', c => {
 // 13. michelle_glimpse (5 keys)
 // =========================================================================
 def('michelle_glimpse:kitchen_mid', c => {
-  a1_kitchenBack(c.t);
-  const mx = lerp(470, 635, ease(c.u));
-  shadowAt(mx, 550, 86, 0.3);
+  // 25 Nov: Michelle carries the coffee pot to her mark at the right end of the table (where she pours later).
+  // Continuity: Steve, Kelly and Ghantt already sit at the table (chairs pushed back; they pull in at mug_cu on "pull"),
+  // and Michelle comes in from the right so she never crosses them.
+  a1_kitchenBack(c.t); lf_kitchenLife(c.t);
+  a1_kitchenSeated(c, { pull: 0 });
+  a1_kitchenMugs(c.t, 0);
+  const mx = lerp(1240, A1_K.michelle, ease(clamp(c.u * 1.15)));
+  shadowAt(mx, 542, 80, 0.3);
   lf_michelle({
-    x: mx, y: 550, s: 0.92, face: 1, walk: c.u * 6, pose: 'carry', mouth: 'smile',
-    hold: (x, y) => { mug(x, y, 0.8); a1_steam(x, y - 52, c.t, 0.65); }, t: c.t
+    x: mx, y: 540, s: A1_K.s, face: -1, walk: c.u < 0.86 ? 1 : 0, pose: 'carry', mouth: 'smile',
+    hold: (x, y) => { X.save(); X.translate(x, y); X.scale(1 / A1_K.s, 1 / A1_K.s); a1_coffeePot(0, 0, 0); X.restore(); }, t: c.t
   });
   a1_kitchenTable();
 }, {
-  push: [1.0, 1.06], focus: [580, 430],
-  cam: c => ({ x: lerp(25, -20, ease(c.u)), y: 0 })
+  push: [1.0, 1.06], focus: [700, 430],
+  cam: c => ({ x: lerp(25, -60, ease(c.u)), y: 0 })
 });
 
 def('michelle_glimpse:michelle_cu', c => {
   // Paper Billions shallow depth-of-field background blur behind Michelle's tight bust CU!
   lf_dof(3, () => {
     lf_kitchen(c.t);
+    a1_kitchenSeated(c, { pull: 0 }); a1_kitchenTable(); a1_kitchenMugs(c.t, 0);   // 25 Nov: the guests stay at the table behind her
     shade(0.18);
   });
   lf_bust(640, 378, 2.06, LF_CAST.michelle, { face: 1, mouth: 'smile', t: c.t });
@@ -1348,6 +1456,7 @@ def('michelle_glimpse:michelle_cu', c => {
 
 def('michelle_glimpse:michelle_glimpse_cut4', c => {
   lf_kitchen(c.t);
+  a1_kitchenSeated(c, { pull: 0 }); a1_kitchenTable(); a1_kitchenMugs(c.t, 0);   // 25 Nov: the guests stay at the table behind her
   const spotU = ease(clamp(a1_u(c, 'face', 0.45, 0.08)));
   shade(0.18 + 0.28 * spotU);
   glow(640, 345, 340, 'rgba(255,220,165,A)', 0.24 * spotU);
@@ -1358,37 +1467,28 @@ def('michelle_glimpse:michelle_glimpse_cut4', c => {
 });
 
 def('michelle_glimpse:mug_cu', c => {
-  a1_kitchenBack(c.t);
-  // Characters behind the foreground kitchen table pulling up chairs on "pull"
+  // 25 Nov: the same kitchen, closer: Steve and Ghantt pull their chairs in on "pull", Kelly sits centre,
+  // Michelle (her own plum top) pours Ghantt's coffee from her mark on "coffee". Same thin table on legs.
   const pullU = ease(clamp(a1_u(c, 'pull', 0.65, 0.45)));
-  lf_steve({ x: lerp(310, 395, pullU), y: 515, s: 0.8, face: 1, pose: 'sit', mouth: 'smile', t: c.t });
-  lf_ghantt({ x: lerp(970, 885, pullU), y: 515, s: 0.8, face: -1, pose: 'sit', t: c.t });
-  lf_kelly({ x: 640, y: 520, s: 0.78, face: 1, t: c.t });
-  // Solid foreground tabletop & apron occluding lower bodies cleanly
-  rr(185, 502, 910, 230, 4); fs('#8c8270', 3);
-  rr(160, 468, 960, 36, 8); fs('#d4c9b2', 3.5);
-  // Properly scaled coffee mugs (~0.61x) placed BETWEEN characters, never blocking any face
-  mug(535, 472, 1.0); a1_steam(535, 410, c.t, 0.65);
-  const setU = ease(clamp(a1_u(c, 'coffee', 0.45, 0.1)));
-  mug(745, lerp(380, 472, setU), 1.0);
-  if (setU > 0.7) a1_steam(745, 410, c.t + 0.8, 0.65);
-  // Michelle's hand setting the second steaming mug down
-  const exit = ease(clamp((c.tc - 0.95) / 0.45));
-  lf_hand(lerp(805, 1340, exit), lerp(lerp(355, 440, setU), 500, exit), -1.35, 0.82, '#8c4a64', '#f4e8ee', '#f2c8a4');
+  const pourU = clamp(a1_u(c, 'coffee', 0.4, 0.1)), pour = pourU > 0 ? Math.sin(Math.min(1, pourU / 2.2) * Math.PI) : 0;
+  X.save(); lf_cam(690, 420, 1.28);
+  a1_kitchenBack(c.t); lf_kitchenLife(c.t);
+  a1_kitchenSeated(c, { pull: pullU });
+  a1_kitchenTable();
+  a1_kitchenMugs(c.t, pourU > 0.5 ? 1 : 0);
+  a1_kitchenMichelle(c, { pour });
+  X.restore();
 }, {
   push: [1.0, 1.07], focus: [640, 440]
 });
 
 def('michelle_glimpse:kitchen_wide', c => {
-  a1_kitchenBack(c.t);
-  lf_steve({ x: 415, y: 555, s: 0.86, face: 1, pose: 'point', mouth: 'smile', t: c.t });
-  lf_ghantt({ x: 855, y: 515, s: 0.86, face: -1, pose: 'sit', t: c.t });
-  lf_kelly({ x: 640, y: 540, s: 0.82, face: 1, mouth: 'smile', t: c.t });
-  // Kitchen table in front of seated/standing characters, then steaming mugs on top
+  // 25 Nov: the whole kitchen on the same marks: three seated at the table, Michelle standing at its end with the pot
+  a1_kitchenBack(c.t); lf_kitchenLife(c.t);
+  a1_kitchenSeated(c, { kellySmile: true });
   a1_kitchenTable();
-  mug(550, 456, 0.76); a1_steam(550, 408, c.t, 0.55);
-  mug(725, 456, 0.76); a1_steam(725, 408, c.t + 1.1, 0.55);
-  lf_ots(1120, 620, 1.15, '#1b1716');
+  a1_kitchenMugs(c.t);
+  a1_kitchenMichelle(c);
 }, {
   push: [1.0, 1.08], focus: [640, 430], hand: 1.5
 });
@@ -1505,14 +1605,21 @@ def('napkin_plan:map_nc_mx', c => {
 // 15. pitch_beach (6 keys)
 // =========================================================================
 def('pitch_beach:kitchen_two', c => {
-  a1_kitchenBack(c.t);
-  // OTS behind Ghantt looking across steaming mugs at Steve selling the "effortless" route
-  shadowAt(470, 565, 96, 0.34);
-  lf_steve({ x: 470, y: 565, s: 1.02, face: 1, pose: 'point', mouth: 'smile', eyes: 'sly', t: c.t });
+  // 25 Nov: closer on Steve selling the "effortless" route, everyone on their kitchen marks (A1_K):
+  // Kelly beside him, Ghantt on the right listening; Michelle is just out of frame at the table's end
+  const K = A1_K;
+  X.save(); lf_cam(540, 410, 1.42);
+  a1_kitchenBack(c.t); lf_kitchenLife(c.t);
+  for (const x of [K.steve, K.kelly, K.ghantt]) shadowAt(x, 542, 80, 0.3);
+  lf_steve({ x: K.steve, y: 540, s: K.s, face: 1, pose: 'handsUp', up: 1, mouth: 'smile', eyes: 'sly', t: c.t });   // "effortless": both palms up, clear of the mugs
+  lf_kelly({ x: K.kelly, y: 540, s: K.s, face: -1, mouth: 'smile', t: c.t });
+  lf_ghantt({ x: K.ghantt, y: 540, s: K.s, face: -1, eyes: 'down', t: c.t });
   a1_kitchenTable();
-  mug(595, 456, 0.85); a1_steam(595, 402, c.t, 0.65);
-  mug(725, 456, 0.85); a1_steam(725, 402, c.t + 0.9, 0.65);
-  lf_ots(995, 560, 1.45, '#171c28');
+  a1_napkinFlat(K.kelly, 466, 1.0);
+  a1_keysFlat(1);   // the keys still lie where Ghantt dropped them
+  a1_kitchenMugs(c.t);
+  a1_kitchenMichelle(c);   // her mark is right of this frame; drawn so she never pops between angles
+  X.restore();
 }, {
   push: [1.0, 1.08], focus: [490, 390]
 });
@@ -1529,17 +1636,27 @@ def('pitch_beach:lot_sketch', c => {
 });
 
 def('pitch_beach:pitch_beach_cut5', c => {
-  a1_kitchenBack(c.t);
-  // Reverse OTS behind Steve onto Ghantt leaning forward eagerly behind the table
-  shadowAt(790, 575, 108, 0.34);
-  lf_ghantt({ x: 790, y: 575, s: 1.06, face: -1, eyes: 'wide', mouth: 'smile', t: c.t });
+  // 25 Nov continuity: the same kitchen world as kitchen_two / chambers_cu under this angle's camera (Ghantt lands where the
+  // old OTS staging had him): everyone standing on their A1_K marks, napkin + keys + all three mugs on the table,
+  // Michelle at the table's end with the pot. Steve is the blurred shoulder in front (lf_ots, screen space).
+  const K = A1_K;
+  X.save(); lf_cam(670, 353, 1.152);
+  a1_kitchenBack(c.t); lf_kitchenLife(c.t);
+  for (const x of [K.kelly, K.ghantt]) shadowAt(x, 542, 80, 0.3);
+  lf_kelly({ x: K.kelly, y: 540, s: K.s, face: -1, mouth: 'smile', t: c.t });
+  lf_ghantt({ x: K.ghantt, y: 540, s: K.s, face: -1, eyes: 'wide', mouth: 'smile', t: c.t });   // leaning in eagerly at "warm"
   a1_kitchenTable();
-  // Steve's hand slides a turquoise beach postcard across the laminate table on "warm"
-  const cardU = ease(clamp(a1_u(c, 'warm', 0.45, 0.6)));
-  X.save(); X.translate(lerp(420, 625, cardU), 446); X.rotate(-0.08);
+  a1_napkinFlat(K.kelly, 466, 1.0);
+  a1_keysFlat(1);
+  // Steve slides a turquoise beach postcard flat across the table to Ghantt on "warm" (into the gap between the mugs)
+  const cardU = ease(clamp(a1_u(c, 'warm', 0.45, 0.6))), cx = lerp(470, 800, cardU);
+  X.save(); X.translate(cx, 468); X.scale(1, 0.5); X.rotate(-0.05);
   rr(-62, -40, 124, 80, 5); fs('#44b8cc', 2.5);
   X.fillStyle = '#e8d498'; X.fillRect(-60, 12, 120, 26);
-  bigText(0, -10, 'MEXICO', 18, '#fff', 'center', 'Anton');
+  X.restore();
+  bigText(cx, 462, 'MEXICO', 15, '#fff', 'center', 'Anton');
+  a1_kitchenMugs(c.t);
+  a1_kitchenMichelle(c);
   X.restore();
   lf_ots(275, 565, 1.48, '#1a202c');
 }, {
@@ -1569,6 +1686,14 @@ def('pitch_beach:pitch_beach_cut1', c => {
 
 def('pitch_beach:chambers_cu', c => {
   lf_kitchen(c.t);
+  // 25 Nov continuity: everyone stays on their A1_K marks behind Steve's close-up, as in kitchen_two (standing, napkin + keys
+  // on the table) and Michelle at the table's end with the pot (as in napkin_plan:kitchen_wide). Steve's own mark is covered by his bust.
+  { const K = A1_K;
+    for (const x of [K.kelly, K.ghantt]) shadowAt(x, 542, 80, 0.3);
+    lf_kelly({ x: K.kelly, y: 540, s: K.s, face: -1, mouth: 'smile', t: c.t });
+    lf_ghantt({ x: K.ghantt, y: 540, s: K.s, face: -1, eyes: 'down', t: c.t });
+    a1_kitchenTable(); a1_napkinFlat(K.kelly, 466, 1.0); a1_keysFlat(1); a1_kitchenMugs(c.t);
+    a1_kitchenMichelle(c); }
   shade(0.18);
   glow(640, 320, 380, 'rgba(255,215,120,A)', 0.26);
   lf_bust(640, 380, 2.15, LF_CAST.steve, { face: 1, eyes: 'sly', mouth: 'smile', t: c.t });
@@ -1644,7 +1769,7 @@ def('why_twenties:stack_20', c => {
     if (du <= 0.01) continue;
     lf_cashCube(158 + i * 156, lerp(-260, 215, du), 138, 315, 0.26);
   }
-  lf_tag(640, 96, '5× AS MUCH PAPER FOR THE SAME SUM', lf_cu(c, 0.15, 0), 32, '#c83b32');
+  lf_tag(640, 96, '5× THE PAPER', lf_cu(c, 0.15, 0), 36, '#c83b32');
 }, {
   push: [1.0, 1.06], focus: [520, 375]
 });
@@ -1736,3 +1861,676 @@ def('two_blind_spots:trailer_ext', c => {
 }, {
   push: [1.0, 1.11], focus: [580, 340], hand: 1.8
 });
+
+// =========================================================================
+// 24 Nov 2026: NEW ANGLES from today's script (23 keys) + local helpers
+// =========================================================================
+function a1_at(c, word, fb) { const w = a1_w(c, word); return w < 1e8 ? w : c.start + fb; }   // absolute time of a word (fallback: cut start + fb)
+function a1_pop(u) { return easeOutBack(clamp(u)); }
+function a1_bill(x, y, s = 1, rot = 0, sy = 1) {   // one $20 note, flat
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s * sy);
+  rr(-80, -34, 160, 68, 5); fs('#9ccc8e', 2.6);
+  rr(-70, -25, 140, 50, 3); fs('#b9dcaa', 1.4);
+  ell(0, 0, 16, 20); fs('#7fb070', 1.6);
+  bigText(-56, -14, '20', 15, '#2d5a27', 'center', 'Anton'); bigText(56, 14, '20', 15, '#2d5a27', 'center', 'Anton');
+  X.restore();
+}
+function a1_mist(t, y, a = 0.16, n = 6) {
+  for (let i = 0; i < n; i++) {
+    const x = ((i * 330 + t * (18 + i * 6)) % 1800) - 260;
+    ell(x, y + Math.sin(t * 0.6 + i) * 10 + (i % 2) * 22, 240 + (i % 3) * 60, 24 + (i % 2) * 10);
+    X.fillStyle = `rgba(220,228,240,${a})`; X.fill();
+  }
+}
+function a1_moths(x, y, t, n = 4, r = 40) {
+  for (let i = 0; i < n; i++) {
+    const a = t * (3 + i * 0.7) + i * 1.9;
+    const mx = x + Math.cos(a) * r * (0.6 + 0.4 * Math.sin(t * 1.3 + i)), my = y + Math.sin(a * 1.3) * r * 0.6;
+    ell(mx, my, 3.4, 2 + Math.abs(Math.sin(t * 30 + i)) * 1.8); fs('rgba(240,232,210,.9)', 0);
+  }
+}
+function a1_beacon(x, y, t, a = 0.5, r = 260) { glow(x, y, r, Math.sin(t * 9) > 0 ? 'rgba(255,48,48,A)' : 'rgba(48,130,255,A)', a); }
+function a1_pineTop(x, y, r, rot = 0) {   // a pine seen from above
+  X.save(); X.translate(x, y); X.rotate(rot);
+  X.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, k = i % 2 ? 0.62 : 1; X.lineTo(Math.cos(a) * r * k, Math.sin(a) * r * k); } X.closePath(); fs('#1d3a2a', 2);
+  circ(0, 0, r * 0.45); fs('#28503a', 0);
+  X.restore();
+}
+function a1_swingLamp(x, t, amp = 0.07) {   // kitchen bulb on its cord, swinging
+  const a = Math.sin(t * 2.4) * amp;
+  X.save(); X.translate(x, -20); X.rotate(a); X.translate(-x, 20); ceilingLamp(x, t, 0.4); X.restore();
+  return a;
+}
+function a1_kitchenRoom(t, o = {}) {   // the trailer kitchen (same walls/TV as a1_kitchenBack); 25 Nov: no back window (plain wall in every kitchen angle)
+  const night = !!o.night;
+  room(490, night ? '#2b2624' : '#3a3430', night ? '#45403a' : '#5a5248');
+  rr(90, 290, 140, 110, 10); fs('#3e434e', 3);
+  rr(104, 304, 96, 78, 6); fs(night ? '#4a78a8' : '#78a0b8', 2);
+  if (night) glow(152, 343, 110, 'rgba(110,170,255,A)', 0.16 + 0.1 * Math.abs(Math.sin(t * 7.3)));
+  if (night) shade(0.24);
+}
+function a1_napkinFlat(x, y, s = 1) {   // the napkin lying on the kitchen table (seen at a low angle)
+  X.save(); X.translate(x, y); X.scale(s, s * 0.32);
+  rr(-80, -60, 160, 120, 6); fs('#f7f3e8', 2.5);
+  for (let i = 0; i < 3; i++) line(-56, -30 + i * 30, 30 + (i % 2) * 20, -30 + i * 30, 6, '#244070');
+  X.restore();
+}
+function a1_tillTray(x, y, w, h, o = {}) {   // a shop till's cash tray, from above: bill slots with spring clips, coin cups below
+  const labels = o.labels || ['$1', '$5', '$10', '$20', '$20'], fill = o.fill || [0.4, 0.5, 0.5, 1, 1];
+  X.save(); X.translate(x, y);
+  rr(0, 0, w, h, 10); fs('#22262e', 3);
+  const sw = w / labels.length, sh = h * 0.68;
+  labels.forEach((lb, i) => {
+    const sx = i * sw + 8, swi = sw - 16;
+    rr(sx, 10, swi, sh, 6); fs('#353b47', 2);
+    const n = Math.round(fill[i] * 6);
+    const bs = Math.min(swi / 74, sh / 168);
+    for (let k = 0; k < n; k++) a1_bill(sx + swi / 2 + (k % 2 ? 3 : -3), 10 + sh / 2 + 6 - k * 3 - (k > 5 ? (k - 5) * 9 : 0), bs, Math.PI / 2 + (k > 5 ? (k % 2 ? 0.12 : -0.1) : 0));
+    if (o.extra && i === (o.extraSlot ?? 3) && o.extra > 0) { const e = o.extra; for (let k = 0; k < 3; k++) a1_bill(sx + swi / 2 + (k - 1) * 5, lerp(-160, 10 + sh / 2 - 30, e) - k * 4, bs, Math.PI / 2 + (k - 1) * 0.08); }
+    if (o.web && i === labels.length - 1) {   // an empty slot with a cobweb and a spider on its thread
+      X.strokeStyle = 'rgba(230,230,240,.55)'; X.lineWidth = 1.5;
+      for (let k = 0; k < 5; k++) { X.beginPath(); X.moveTo(sx + 4, 14); X.lineTo(sx + 4 + Math.cos(k * 0.35) * 70, 14 + Math.sin(k * 0.35) * 70); X.stroke(); }
+      for (let r = 20; r < 70; r += 16) { X.beginPath(); X.arc(sx + 4, 14, r, 0, Math.PI / 2 * 0.9); X.stroke(); }
+      const sy = 70 + Math.sin((o.t || 0) * 2.2) * 26; line(sx + swi * 0.65, 12, sx + swi * 0.65, sy, 1.5, 'rgba(230,230,240,.6)');
+      circ(sx + swi * 0.65, sy, 7); fs('#14161c', 1.5); for (const k of [-1, 1]) for (let j = 0; j < 3; j++) line(sx + swi * 0.65, sy, sx + swi * 0.65 + k * 13, sy - 6 + j * 6, 1.8);
+    }
+    rr(sx + 6, 10 + sh * 0.18, swi - 12, 10, 5); fs('#b8c0cc', 2);   // spring clip bar
+    bigText(sx + swi / 2, 10 + sh + 14, lb, Math.min(26, sw * 0.24), '#f2e8cc', 'center', 'Anton');
+  });
+  for (let i = 0; i < 5; i++) { const cx = (i + 0.5) * (w / 5); rr(cx - w / 12, h * 0.82, w / 6, h * 0.14, 8); fs('#2e333d', 2);
+    for (let k = 0; k < 3; k++) { circ(cx - 14 + k * 14, h * 0.89, 9); fs(i % 2 ? '#c8ccd2' : '#c99a4a', 1.5); } }
+  X.restore();
+}
+function a1_ticket(x, y, s = 1, rot = 0) {   // a 1990s paper plane ticket
+  X.save(); X.translate(x, y); X.rotate(rot); X.scale(s, s);
+  X.fillStyle = 'rgba(0,0,0,.28)'; rr(-150, -66, 316, 152, 8); X.fill();
+  rr(-158, -76, 316, 152, 8); fs('#f6f1e4', 3);
+  rr(-158, -76, 316, 38, 8); fs('#c83b32', 3);
+  bigText(-40, -57, 'ONE WAY', 22, '#fff', 'center', 'Anton');
+  bigText(-40, 8, 'MEXICO', 46, '#1b2a44', 'center', 'Anton');
+  bigText(-40, 50, 'PASSENGER TICKET', 14, '#465264', 'center', 'Hand');
+  X.save(); X.setLineDash([6, 6]); line(84, -36, 84, 74, 2, '#8a8f98'); X.restore();
+  plane(122, 18, 0.17, 1, 0);
+  X.restore();
+}
+function a1_hwySign(x, top, sub) {
+  line(x - 100, 482, x - 100, 340, 6, '#8a8f98'); line(x + 100, 482, x + 100, 340, 6, '#8a8f98');
+  rr(x - 150, 236, 300, 112, 9); fs('#1f6e46', 3.5);
+  rr(x - 140, 246, 280, 92, 6); X.lineWidth = 3; X.strokeStyle = '#f2f4ee'; X.stroke();
+  bigText(x, 280, top, 36, '#f4f6f0', 'center', 'Anton');
+  bigText(x, 320, sub, 26, '#f4f6f0', 'center', 'Anton');
+}
+
+// ---------- van_found ----------
+def('van_found:road_sign', c => {
+  lf_dof(5, () => { lf_road(c.t, { dawn: true }); });
+  a1_mist(c.t, 470, 0.14);
+  const k = ease(clamp(a1_u(c, 'police', 0.4, 1.4)));
+  rr(624, 400, 32, 520, 4); fs('#7e8794', 3);
+  line(633, 406, 633, 900, 3, 'rgba(255,255,255,.25)');
+  X.save(); X.translate(640, 300); X.scale(1.15, 1.15); X.rotate(Math.sin(c.t * 0.9) * 0.008);
+  X.fillStyle = 'rgba(0,0,0,.3)'; rr(-322, -92, 660, 196, 18); X.fill();
+  rr(-330, -100, 660, 196, 18); fs('#1f6e46', 4);
+  rr(-314, -84, 628, 164, 12); X.lineWidth = 5; X.strokeStyle = '#f2f4ee'; X.stroke();
+  bigText(0, -2, 'MOORS CHAPEL RD', 72, '#f4f6f0', 'center', 'Anton');
+  for (const [bx, by] of [[-292, -64], [292, -64], [-292, 60], [292, 60]]) { circ(bx, by, 6); fs('#c8ced6', 2); }
+  X.save(); rr(-330, -100, 660, 196, 18); X.clip();
+  for (let i = 0; i < 28; i++) { circ(-310 + rnd(i) * 620, -90 + rnd(i + 9) * 176, 2 + rnd(i + 3) * 2.5); fs('rgba(230,245,255,.55)', 0); }
+  for (let i = 0; i < 5; i++) { const dx = -260 + i * 130 + rnd(i) * 40, dy = -100 + ((c.t * (26 + i * 7) + i * 60) % 210); line(dx, dy - 26, dx, dy, 2.5, 'rgba(220,240,255,.35)'); circ(dx, dy, 4); fs('rgba(235,248,255,.85)', 1); }
+  if (k > 0) { const red = Math.sin(c.t * 9) > 0, sx = -420 + ((c.t * 520) % 1100); X.globalCompositeOperation = 'lighter';
+    X.fillStyle = red ? `rgba(255,60,60,${(0.34 * k).toFixed(2)})` : `rgba(60,130,255,${(0.34 * k).toFixed(2)})`; X.fillRect(sx, -110, 260, 220); }
+  X.restore();
+  X.restore();
+  if (k > 0) a1_beacon(1080, 300, c.t, 0.5 * k, 520);
+  glow(250, 380, 300, 'rgba(255,190,140,A)', 0.14);
+}, { push: [1.0, 1.04], focus: [640, 300], hand: 1.4, cam: c => ({ x: lerp(22, -22, ease(c.u)), y: 0 }) });
+
+def('van_found:van_inside_low', c => {
+  // EVERYMAN line plays here: officers kept left of x 980, bottom-right left clear
+  const ox0 = 330, ox1 = 950, oy0 = 60, oy1 = 545;
+  const shock = a1_u(c, 'robbers', 0.3, 0.2) > 0, mo = a1_u(c, 'millions', 0.3, 0.9) > 0 ? 'o' : '';
+  X.save(); X.beginPath(); X.rect(ox0, oy0, ox1 - ox0, oy1 - oy0); X.clip();
+  X.save(); X.translate(640, 300); X.scale(0.85, 0.85); X.translate(-640, -360); lf_road(c.t, { dawn: true, police: true, policeX: 1000 }); X.restore();
+  a1_mist(c.t, 430, 0.16);
+  lf_officer({ x: 505, y: 610, s: 1.55, face: 1, eyes: shock ? 'wide' : 'dot', mouth: mo, t: c.t });
+  lf_officer({ x: 790, y: 618, s: 1.6, face: -1, eyes: shock ? 'wide' : 'dot', mouth: mo, t: c.t + 0.7 });
+  X.restore();
+  // van interior converging on the doorway
+  poly([[-200, -200], [ox0, oy0], [ox0, oy1], [-200, 920]]); fs('#1a2130', 3);
+  poly([[1480, -200], [ox1, oy0], [ox1, oy1], [1480, 920]]); fs('#161c2a', 3);
+  poly([[-200, -200], [1480, -200], [ox1, oy0], [ox0, oy0]]); fs('#10151f', 3);
+  poly([[-200, 920], [ox0, oy1], [ox1, oy1], [1480, 920]]); fs('#262d3a', 3);
+  for (let i = 1; i < 5; i++) { const k = i / 5;
+    line(lerp(-200, ox0, k), lerp(-200, oy0, k), lerp(-200, ox0, k), lerp(920, oy1, k), 3, 'rgba(0,0,0,.35)');
+    line(lerp(1480, ox1, k), lerp(-200, oy0, k), lerp(1480, ox1, k), lerp(920, oy1, k), 3, 'rgba(0,0,0,.35)'); }
+  for (let i = -6; i <= 6; i++) line(640 + i * 52, oy1, 640 + i * 230, 920, 2, 'rgba(255,255,255,.05)');
+  rr(ox0 - 8, oy1 - 6, ox1 - ox0 + 16, 14, 3); fs('#3a4252', 3);
+  X.lineWidth = 8; X.strokeStyle = '#2c3444'; X.strokeRect(ox0, oy0, ox1 - ox0, oy1 - oy0);
+  // their torch beams pour in, trembling
+  const tr = Math.sin(c.t * 31) * 0.03;
+  lf_flashlight(560, 492, Math.PI / 2 + 0.45 + tr, 520, 0.24);
+  lf_flashlight(735, 498, Math.PI / 2 - 0.2 - tr, 480, 0.2);
+  lf_dust(c.t, 18);
+  a1_beacon(640, 260, c.t, 0.16, 520);
+  // foreground green bricks, close to the lens (blurred)
+  lf_dof(3, () => { lf_cashCube(-50, 330, 300, 190, 0.2); lf_cashCube(-70, 520, 370, 230, 0.2); lf_cashCube(250, 610, 250, 170, 0.18); });
+  lf_bub(430, 150, '!', a1_u(c, 'robbers', 0.3, 0.2), 480, 230, 'shout');
+}, { push: [1.0, 1.04], focus: [640, 300], hand: 1.6, cam: c => ({ rot: -0.025 }) });
+
+def('van_found:tag_33', c => {
+  X.fillStyle = '#0f141e'; X.fillRect(-200, -200, W + 400, H + 400);
+  for (let r = 0; r < 5; r++) for (let i = 0; i < 8; i++) lf_cashCube(-120 + i * 200 + (r % 2) * 60, -40 + r * 160, 190, 150, 0);
+  shade(0.45);
+  const px = 640 + Math.sin(c.t * 0.9) * 60, py = 360 + Math.cos(c.t * 0.7) * 30;
+  glow(px, py, 460, 'rgba(255,244,205,A)', 0.3);
+  const tT = a1_at(c, 'three', 0.25);
+  lf_shake(c, tT + 0.1, 12, 0.3);
+  lf_cashCube(300, 200, 680, 330, 0.22);
+  tag(640, 365, '$3.3 MILLION', (c.t - tT) / 0.3, 64);
+  const ul = ease(clamp(a1_u(c, 'actually', 0.4, 1.2)));
+  if (ul > 0) line(440, 432, lerp(440, 840, ul), 434, 8, '#d0342c');
+  const inU = ease(clamp((c.t - (tT - 0.35)) / 0.35)), outU = ease(clamp((c.t - tT - 0.45) / 0.45));
+  lf_hand(lerp(1420, 905, inU) + outU * 540, lerp(520, 382, inU) + outU * 120, -1.25, 1.0, '#1f2f52', '#c9d7e8', '#d8e6f0');
+  lf_dust(c.t, 12);
+}, { push: [1.0, 1.06], focus: [640, 370], hand: 1.2 });
+
+// ---------- van_clues ----------
+def('van_clues:flash_sweep', c => {
+  X.fillStyle = '#2a3242'; X.fillRect(-200, -200, W + 400, 540);
+  for (let x = -40; x < W + 80; x += 90) { rr(x, -40, 26, 380, 6); fs('#323b4d', 2); }
+  X.fillStyle = '#3c4453'; X.fillRect(-200, 330, W + 400, 600);
+  line(-200, 330, W + 200, 330, 4, INK);
+  for (let r = 0; r < 12; r++) for (let i = 0; i < 26; i++) { const x = i * 56 + (r % 2) * 28 - 20, y = 350 + r * 34; poly([[x, y - 5], [x + 12, y], [x, y + 5], [x - 12, y]]); X.fillStyle = 'rgba(255,255,255,.08)'; X.fill(); }
+  lf_cashCube(40, 250, 170, 120, 0.1); lf_cashCube(220, 250, 170, 120, 0.1); lf_cashCube(120, 140, 170, 110, 0.1); lf_cashCube(300, 140, 150, 110, 0.1);
+  a1_keys(560, 450, 0.7, 0.2, c.t);
+  lf_vhs(770, 452, 0.72, 'SEC 1'); lf_vhs(850, 478, 0.72, 'SEC 2');
+  a1_pistol(1040, 452, 0.72, -0.1);
+  const bx = lerp(250, 1010, ease(clamp(c.tc / (c.dur * 0.95)))), by = 400 + Math.sin(c.t * 1.7) * 14;
+  X.save(); X.beginPath(); X.rect(-200, -200, W + 400, H + 400); X.ellipse(bx, by, 230, 150, 0, 0, Math.PI * 2); X.fillStyle = 'rgba(4,6,12,.84)'; X.fill('evenodd'); X.restore();
+  glow(bx, by, 270, 'rgba(255,244,205,A)', 0.26);
+  const fx = 1160, fy = 70, ang = Math.atan2(by - fy, bx - fx);
+  lf_flashlight(fx, fy, ang, Math.hypot(bx - fx, by - fy) + 80, 0.2);
+  for (const [ix, iy] of [[600, 440], [790, 440], [1030, 440], [260, 200]]) if (Math.abs(ix - bx) < 140) glint(ix, iy - 20, 0.8, c.t);
+  X.save(); X.translate(fx, fy); X.rotate(ang); rr(-14, -16, 74, 32, 8); fs('#2a2f38', 3); rr(56, -21, 18, 42, 5); fs('#9aa3ae', 2.5); X.restore();
+  lf_hand(fx + 6, fy + 4, -2.36, 0.85, '#1f2f52', '#c9d7e8', '#d8e6f0');
+}, { push: [1.0, 1.035], focus: [640, 400], hand: 2.0, cam: c => ({ x: lerp(30, -30, ease(c.u)), y: 0 }) });
+
+def('van_clues:empty_road', c => {
+  X.fillStyle = '#16261f'; X.fillRect(-200, -200, W + 400, H + 400);
+  const g = X.createLinearGradient(0, -100, 0, 320); g.addColorStop(0, 'rgba(178,128,110,.4)'); g.addColorStop(1, 'rgba(178,128,110,0)'); X.fillStyle = g; X.fillRect(-200, -200, W + 400, 520);
+  poly([[360, 800], [612, -40], [668, -40], [920, 800]]); fs('#2a303c', 3);
+  line(360, 800, 612, -40, 5, '#7c8494'); line(920, 800, 668, -40, 5, '#7c8494');
+  for (let i = 0; i < 16; i++) { const d0 = i / 16, d1 = d0 + 0.03; line(640, lerp(780, -40, d0), 640, lerp(780, -40, d1), lerp(8, 2, d0), '#d4b44a'); }
+  // wet sheen strip
+  poly([[600, 800], [636, -40], [646, -40], [690, 800]]); X.fillStyle = 'rgba(200,210,230,.06)'; X.fill();
+  // footprints leave the van and walk off up the road, fading into the mist
+  const wU = clamp(a1_u(c, 'walked', 1.6, 0.25));
+  for (let i = 0; i < 20; i++) { const p = i / 20; if (p > wU) break; const d = 0.36 + p * 0.56;
+    const x = lerp(lerp(360, 612, d), lerp(920, 668, d), 0.8) + (i % 2 ? 10 : -10) * (1 - d), y = lerp(800, -40, d), sc = lerp(1.3, 0.3, d);
+    ell(x, y, 7 * sc, 12 * sc); fs(`rgba(200,215,235,${(0.55 * (1 - p * 0.8)).toFixed(2)})`, 0); }
+  const pines = [];
+  for (let i = 0; i < 150; i++) { const side = i % 2 ? 1 : -1, d = rnd(i * 3.1); const edge = lerp(side < 0 ? 360 : 920, side < 0 ? 612 : 668, d);
+    pines.push([edge + side * (45 + rnd(i) * 600 * (1 - d * 0.4)), lerp(800, -40, d) + rnd(i + 7) * 20, lerp(64, 22, d) * (0.7 + rnd(i + 2) * 0.5), i]); }
+  pines.sort((a, b) => a[1] - b[1]).forEach(([x, y, r, i]) => a1_pineTop(x, y, r, Math.sin(c.t * 0.8 + i) * 0.05));
+  // the abandoned van, rear doors open, seen from above
+  X.save(); X.translate(640, 520);
+  X.fillStyle = 'rgba(0,0,0,.35)'; rr(-78, -112, 176, 240, 16); X.fill();
+  rr(-86, -124, 172, 236, 16); fs('#dde3ec', 3.5); rr(-70, -114, 140, 58, 10); fs('#9fb6c9', 2.5);
+  for (let i = 0; i < 4; i++) line(-70, -30 + i * 26, 70, -30 + i * 26, 2, 'rgba(0,0,0,.14)');
+  poly([[-86, 112], [-140, 150], [-136, 162], [-80, 122]]); fs('#cfd7e3', 3); poly([[86, 112], [140, 150], [136, 162], [80, 122]]); fs('#cfd7e3', 3);
+  X.restore();
+  lf_roadAerialPolice(c.t);   // 25 Nov continuity: the same two patrol cars + two officers as the side angles (life/road.js)
+  glow(640, 650, 150, 'rgba(90,240,130,A)', 0.3 + 0.05 * Math.sin(c.t * 4));
+  a1_mist(c.t, 230, 0.2); a1_mist(c.t * 0.8 + 4, 420, 0.14);
+}, { push: [1.0, 1.05], focus: [640, 320], hand: 1.4, cam: c => ({ x: 0, y: lerp(30, -30, ease(c.u)) }) });
+
+// ---------- van_math ----------
+def('van_math:desk_q', c => {
+  lf_desk(c.t);
+  X.save(); X.translate(470, 380); X.rotate(-0.03);
+  X.fillStyle = 'rgba(0,0,0,.35)'; rr(-322, -212, 660, 440, 10); X.fill();
+  rr(-330, -220, 660, 440, 10); fs('#244737', 4);
+  rr(-314, -204, 306, 408, 5); fs('#f6f1e2', 2.5); rr(8, -204, 306, 408, 5); fs('#f6f1e2', 2.5);
+  line(0, -206, 0, 206, 5, '#192a22');
+  for (let r = 0; r < 10; r++) { line(-296, -160 + r * 36, -26, -160 + r * 36, 1.6, 'rgba(40,90,70,.25)'); line(26, -160 + r * 36, 296, -160 + r * 36, 1.6, 'rgba(40,90,70,.25)'); }
+  bigText(-160, -130, 'LEFT IN VAN', 24, '#223850', 'center', 'Hand');
+  bigText(-160, -64, '$3,300,000', 36, '#1a3622', 'center', 'Anton');
+  bigText(-160, 4, '= 22 HOMES', 28, '#8a2b26', 'center', 'Hand');
+  X.restore();
+  X.save(); X.translate(1030, 330); X.scale(0.6, 0.6);
+  lf_scale(0, 0, 0.04 * Math.sin(c.t * 1.6), (x, y) => lf_cashPile(x, y - 6, 8, 0.6, 0.2), (x, y) => { for (let i = 0; i < 6; i++) lf_house(x + ((i % 3) - 1) * 30, y - 10 - Math.floor(i / 3) * 22, 0.55); });
+  X.restore();
+  const hitT = a1_at(c, 'why', 0.38), d = c.t - hitT;
+  lf_shake(c, hitT, 12, 0.3);
+  if (d > 0) { X.save(); X.translate(630, 370); X.rotate(-0.12); const s = d < 0.12 ? lerp(1.25, 1, d / 0.12) : 1; X.scale(s, s);
+    circ(0, 0, 92); X.lineWidth = 9; X.strokeStyle = 'rgba(240,138,36,.92)'; X.stroke();
+    bigText(0, 8, '?', 140, 'rgba(240,138,36,.95)', 'center', 'Anton'); X.restore(); }
+  const h = d < 0 ? 1 - ease(clamp((c.t - (hitT - 0.4)) / 0.4)) : ease(clamp((d - 0.25) / 0.45));
+  const off = d < 0 ? [800, -120] : [1080, -140];
+  const sx = lerp(630, off[0], h), sy = lerp(370, off[1], h), sc = 1 + 0.45 * h;
+  if (sy > -260) {
+    ell(sx + 30 + h * 60, sy + 34 + h * 60, 90 * sc, 90 * sc); fs(`rgba(0,0,0,${(0.3 * (1 - h)).toFixed(2)})`, 0);
+    X.save(); X.translate(sx, sy); X.scale(sc, sc);
+    rr(-82, -82, 164, 164, 14); fs('#7a4e2e', 3.5); rr(-82, -82, 164, 164, 14); X.lineWidth = 6; X.strokeStyle = 'rgba(240,138,36,.8)'; X.stroke();
+    circ(0, 0, 52); fs('#3a2618', 3); circ(-14, -14, 14); fs('rgba(255,255,255,.18)', 0);
+    X.restore();
+    lf_hand(sx + 10 * sc, sy - 30 * sc, Math.PI - 0.3, 0.9 * sc, '#243a62', '#e9edf2', '#efc098');
+  }
+}, { push: [1.0, 1.05], focus: [700, 370], cam: c => ({ x: lerp(20, -20, ease(c.u)), y: 0 }) });
+
+def('van_math:van_low', c => {
+  const g = X.createLinearGradient(0, -100, 0, 560); g.addColorStop(0, '#1e2c48'); g.addColorStop(0.6, '#495a7a'); g.addColorStop(1, '#b88472');
+  X.fillStyle = g; X.fillRect(-200, -200, W + 400, 780);
+  for (let i = 0; i < 17; i++) { const x = -80 + i * 90 + rnd(i) * 30, h = 300 + rnd(i + 4) * 230; X.fillStyle = i % 2 ? '#152030' : '#1b2738'; poly([[x - 54, 562], [x + Math.sin(c.t * 0.7 + i) * 3, 562 - h], [x + 54, 562]]); X.fill(); }
+  a1_mist(c.t * 0.7 + 3, 400, 0.12); a1_mist(c.t, 500, 0.2);
+  X.fillStyle = '#1d222c'; X.fillRect(-200, 556, W + 400, 400); line(-200, 556, W + 200, 556, 4, INK);
+  // 25 Nov continuity (life/road.js): the patrol cars parked back on the right (car 2 nearer, car 1 ahead, its tail in frame)
+  lf_roadCruiser(1370, 566, 0.5, c.t, { ph: ROAD_LIFE.car1.ph });
+  lf_roadCruiser(1180, 566, 0.5, c.t, { ph: ROAD_LIFE.car2.ph });
+  X.save(); ell(640, 652, 470, 54); X.clip(); X.fillStyle = '#2a3550'; X.fillRect(150, 590, 980, 130);
+  X.globalAlpha = 0.35; X.translate(640, 575); X.scale(1, -0.4); X.translate(-640, -575); lf_vanOpen(640, 575, 1.55, { open: true, cash: 1 });
+  X.restore();
+  lf_vanOpen(640, 575, 1.55, { open: true, cash: 1 });
+  // 25 Nov continuity: the two officers keep their sides of the van (B left, A right)
+  shadowAt(235, 600, 110, 0.4); lf_officer({ x: 235, y: 598, s: 1.0, face: 1, pose: 'handsUp', up: 0.45, eyes: 'worry', t: c.t + 0.5 });
+  shadowAt(1040, 600, 110, 0.4); lf_officer({ x: 1040, y: 598, s: 1.0, face: -1, eyes: 'worry', t: c.t });
+  a1_beacon(1260, 480, c.t, 0.42, 320);
+  // one loose twenty slips off the floor and lands in the puddle
+  const sT = a1_at(c, 'stranger', 0.1), p = clamp((c.t - sT) / 1.15);
+  if (c.t > sT - 0.02) {
+    const x = lerp(700, 790, p) + Math.sin(p * 9) * 34 * (1 - p), y = lerp(500, 652, ease(p));
+    a1_bill(x, y, 0.5, p < 1 ? Math.sin(p * 8) * 0.5 : 0.05, p < 1 ? Math.cos(p * 11) : 0.35);
+    if (p >= 1) { const d = c.t - sT - 1.15; for (let k = 0; k < 3; k++) { const r = ((d * 60 + k * 30) % 90); ell(790, 655, r * 2, r * 0.4); X.lineWidth = 2; X.strokeStyle = `rgba(220,230,250,${(0.5 * (1 - r / 90)).toFixed(2)})`; X.stroke(); } }
+  }
+  a1_mist(c.t * 1.2 + 9, 560, 0.1, 4);
+}, { push: [1.0, 1.04], focus: [640, 330], hand: 1.6, cam: c => ({ rot: 0.012 }) });
+
+// ---------- cold_hook ----------
+def('cold_hook:bet_push', c => {
+  lf_desk(c.t);
+  const pT = a1_at(c, 'bets', 1.0), pu = ease(clamp((c.t - pT) / 0.55));
+  lf_shake(c, pT + 0.5, 8, 0.25);
+  const by = lerp(480, 250, pu), bx = 640;
+  [[560, 330, '#c83b32'], [712, 300, '#2b588c'], [640, 372, '#f2f2ea'], [780, 360, '#2f8f4e'], [500, 262, '#e8c448']].forEach(([cx, cy, col], i) => {
+    const k = ease(clamp((cy + 40 - (by - 105)) / 140)), dir = cx < 640 ? -1 : 1;
+    X.save(); X.translate(cx + dir * k * (150 + i * 20), cy - k * 70); X.rotate(k * 3 * dir);
+    for (let s = 0; s < 3; s++) { circ(0, -s * 6, 30); fs(col, 2.5); }
+    X.setLineDash([8, 6]); circ(0, -12, 20); X.lineWidth = 4; X.strokeStyle = col === '#f2f2ea' ? '#c83b32' : '#fff'; X.stroke(); X.setLineDash([]);
+    X.restore();
+  });
+  ell(bx + 14, by + 118, 200, 26); fs('rgba(0,0,0,.3)', 0);
+  X.save(); X.translate(bx, by);
+  lf_cashCube(-190, -105, 380, 210, 0.3);
+  rr(-112, -36, 224, 72, 6); fs('#f4efe2', 3);
+  bigText(0, 1, '$17,300,000', 32, '#1a3622', 'center', 'Anton');
+  X.restore();
+  const tap = c.t < pT ? Math.abs(Math.sin(c.t * 9)) * 8 : 0, inU = ease(clamp(c.tc / 0.4));
+  lf_hand(bx - 80, by + 150 + tap + (1 - inU) * 260, 0.08, 1.0, '#243a62', '#e9edf2', '#efc098');
+  lf_hand(bx + 90, by + 150 + (1 - inU) * 260, -0.08, 1.0, '#243a62', '#e9edf2', '#efc098');
+  lf_tag(1000, 150, 'ALL IN', a1_u(c, 'everything', 0.3, 1.25), 44, '#c83b32');
+}, { push: [1.0, 1.05], focus: [640, 360], cam: c => ({ x: 0, y: lerp(25, -15, ease(c.u)) }) });
+
+// ---------- bank_pipeline (new places: branch_ext, highway_trucks) ----------
+def('bank_pipeline:branch_ext', c => {
+  const g = X.createLinearGradient(0, -100, 0, 450); g.addColorStop(0, '#2a2d5a'); g.addColorStop(0.6, '#8a5a8a'); g.addColorStop(1, '#f0a070');
+  X.fillStyle = g; X.fillRect(-200, -200, W + 400, 660);
+  for (const [x0, y, s] of [[80, 90, 1], [700, 60, 0.8], [1080, 130, 0.7]]) { const x = x0 + (c.t * 14 * s) % 240; ell(x, y, 90 * s, 16 * s); fs('rgba(250,195,190,.35)', 0); }
+  X.fillStyle = '#2a2436'; for (let x = -40; x < W + 60; x += 46) { circ(x, 436 - rnd(x) * 40, 40 + rnd(x + 1) * 14); X.fill(); }
+  X.fillStyle = '#3a3a44'; X.fillRect(-200, 452, W + 400, 400); line(-200, 452, W + 200, 452, 4, INK);
+  for (const lx of [120, 260, 400, 900, 1040, 1180]) line(lx, 560, lx - 40, 760, 4, 'rgba(240,230,200,.4)');
+  const tB = a1_at(c, 'banks', 0.45);
+  // stucco branch with brick base and teal fascia
+  rr(230, 262, 820, 194, 4); fs('#e8dcc4', 3.5);
+  rr(230, 412, 820, 44, 2); fs('#9a4e3c', 3);
+  for (let x = 236; x < 1046; x += 30) line(x, 414, x, 454, 1.5, 'rgba(60,20,14,.3)');
+  rr(214, 222, 852, 46, 4); fs('#2f7d7a', 3.5);
+  bigText(640, 246, 'PIEDMONT SAVINGS', 30, '#f6ecd0', 'center', 'Anton');
+  [290, 420, 760, 890].forEach((wx, i) => {
+    const off = c.t > tB + i * 0.3, flick = c.t > tB + i * 0.3 - 0.06 && !off;
+    rr(wx, 288, 112, 108, 3); fs(off ? '#2b3448' : flick ? '#fff4d0' : '#ffd98a', 3);
+    line(wx + 56, 288, wx + 56, 396, 2.5); line(wx, 342, wx + 112, 342, 2.5);
+    if (!off) { glow(wx + 56, 342, 120, 'rgba(255,210,120,A)', 0.3); poly([[wx, 456], [wx + 112, 456], [wx + 150, 560], [wx - 40, 560]]); X.fillStyle = 'rgba(255,210,120,.12)'; X.fill(); }
+  });
+  const dOff = c.t > tB + 1.2;
+  rr(588, 300, 104, 156, 3); fs(dOff ? '#26304a' : '#ffe3a0', 3); line(640, 300, 640, 456, 2.5);
+  if (!dOff) glow(640, 380, 110, 'rgba(255,215,130,A)', 0.3);
+  // drive-up ATM canopy
+  rr(1086, 300, 160, 18, 3); fs('#2f7d7a', 3); line(1100, 318, 1100, 452, 5, '#8a8f98'); line(1232, 318, 1232, 452, 5, '#8a8f98');
+  rr(1140, 360, 50, 92, 4); fs('#5c6878', 2.5); rr(1148, 370, 34, 22, 3); fs('#7ec8f0', 1.5);
+  // flag on its pole
+  line(150, 454, 150, 168, 5, '#cfd3da'); circ(150, 164, 6); fs('#e8c448', 2);
+  for (let k = 0; k < 6; k++) { const x = 153 + k * 15, w0 = Math.sin(c.t * 5 - k * 0.8) * 5, w1 = Math.sin(c.t * 5 - (k + 1) * 0.8) * 5;
+    poly([[x, 174 + w0], [x + 15, 174 + w1], [x + 15, 230 + w1], [x, 230 + w0]]); fs(k < 2 ? '#2b4c8c' : '#f4f2ee', 0);
+    for (let s = 0; s < 4; s++) if (k >= 2 || s > 1) { X.fillStyle = '#c83b32'; X.fillRect(x, 174 + w0 + s * 14 + 4, 15, 6); } }
+  line(1046, 454, 1046, 210, 5); rr(992, 200, 44, 14, 5); fs('#f0d080', 2); glow(1014, 214, 160, 'rgba(255,220,140,A)', 0.3);
+  a1_moths(1014, 222, c.t, 4, 30);
+  // a teller walks out to her car while the timer switches the lights off
+  car(1000, 640, 1.05, -1, '#6f8aa8'); shadowAt(1000, 642, 200, 0.3);
+  const tx = lerp(600, 870, ease(c.u));
+  shadowAt(tx, 560, 60, 0.32);
+  lf_teller({ x: tx, y: 560, s: 0.62, face: 1, walk: 1, t: c.t });
+}, { push: [1.0, 1.04], focus: [640, 350], whipIn: 1, cam: c => ({ x: lerp(-20, 20, ease(c.u)), y: 0 }) });
+
+def('bank_pipeline:highway_trucks', c => {
+  const tc = c.tc, wrap = (o, sp) => ((o - tc * sp) % 1700 + 1700) % 1700 - 200;
+  const g = X.createLinearGradient(0, -100, 0, 470); g.addColorStop(0, '#1d2850'); g.addColorStop(0.55, '#6a4f80'); g.addColorStop(1, '#f29a5c');
+  X.fillStyle = g; X.fillRect(-200, -200, W + 400, 680);
+  circ(1000, 410, 44); fs('#ffd27a', 0); glow(1000, 410, 260, 'rgba(255,200,120,A)', 0.4);
+  for (let i = 0; i < 7; i++) { ell(wrap(i * 260, 10), 480, 220, 92); fs('#3a2f52', 0); }
+  for (let i = 0; i < 42; i++) { circ(wrap(i * 41, 60), 462 - rnd(i) * 22, 24 + rnd(i + 1) * 12); fs('#251f38', 0); }
+  const tR = a1_at(c, 'regional', 1.6) - c.start, s2 = 640 + 260 * (tR - tc);
+  a1_hwySign(s2 - 760, 'CHARLOTTE', '25 MI'); a1_hwySign(s2, 'CHARLOTTE', '12 MI');
+  X.fillStyle = '#2a2c36'; X.fillRect(-200, 482, W + 400, 400);
+  line(-200, 486, W + 200, 486, 7, '#9aa0aa'); line(-200, 486, W + 200, 486, 2, INK);
+  for (let i = 0; i < 22; i++) { const x = wrap(i * 80, 300); line(x, 486, x, 504, 5, '#7a808a'); }
+  for (let i = 0; i < 5; i++) { const x = wrap(i * 360 + 100, 300); line(x, 486, x, 220, 5, '#6a707a'); line(x, 220, x + 46, 214, 5, '#6a707a'); rr(x + 36, 208, 30, 10, 4); fs('#f0c070', 2); glow(x + 51, 220, 120, 'rgba(255,190,100,A)', 0.3); }
+  for (let i = 0; i < 16; i++) { const x = wrap(i * 120, 420); line(x, 590, x + 60, 590, 5, '#e8d9a0'); }
+  line(-200, 700, W + 200, 700, 4, '#d8d8d0');
+  const cx = W + 200 - ((tc * 700) % 2400); car(cx, 560, 0.7, -1, '#a8463c'); glow(cx - 60, 530, 70, 'rgba(255,245,210,A)', 0.5);
+  for (const [x0, s, ph] of [[330, 0.9, 0], [830, 0.96, 1.3]]) {
+    const x = x0 + Math.sin(c.t * 0.7 + ph) * 12, bob = Math.sin(c.t * 9 + ph) * 1.2;
+    shadowAt(x, 662, 300 * s, 0.35);
+    van(x, 660 + bob, s, 1, { spin: c.t * 14, lights: 1, tail: 1, sag: 0.15, col: '#dce2ea' });
+    lf_flashlight(x + 140 * s, 660 - 78 * s, 0.03, 260, 0.22);
+  }
+}, { push: [1.0, 1.035], focus: [600, 470], hand: 1.3 });
+
+def('bank_pipeline:bay_doors', c => {
+  room(560, '#222b3d', '#343c4c');
+  for (let i = -4; i < 16; i++) line(i * 110, 560, i * 165 - 320, 720, 2, 'rgba(0,0,0,.16)');
+  const ox0 = 300, ox1 = 980, oy0 = 130, oy1 = 560, roll = ease(clamp((c.tc - 0.05) / 1.0));
+  lf_shake(c, c.start + 0.05, 3, 1.0);
+  X.save(); X.beginPath(); X.rect(ox0, oy0, ox1 - ox0, oy1 - oy0); X.clip();
+  const g = X.createLinearGradient(0, oy0, 0, 470); g.addColorStop(0, '#101a30'); g.addColorStop(1, '#5d5364'); X.fillStyle = g; X.fillRect(ox0, oy0, ox1 - ox0, 360);
+  X.fillStyle = '#121b2b'; for (let x = 280; x < 1000; x += 50) { poly([[x, 472], [x + 25, 380 + rnd(x) * 50], [x + 50, 472]]); X.fill(); }
+  X.fillStyle = '#252b38'; X.fillRect(ox0, 470, ox1 - ox0, 100);
+  streetLamp(900, 470, c.t, undefined, 220);
+  const back = ease(clamp((c.tc - 0.5) / (c.dur - 0.5))), ts = lerp(0.5, 0.84, back), ty = lerp(482, 556, back);
+  lf_vanOpen(640, ty, ts, { open: false });
+  for (const k of [-1, 1]) glow(640 + k * 139 * ts, ty - 60 * ts, 70, 'rgba(255,255,240,A)', 0.55);
+  rr(624, ty - 262 * ts, 32, 16, 6); fs('#e89a2c', 2); if (Math.sin(c.t * 10) > 0) glow(640, ty - 256 * ts, 90, 'rgba(255,170,40,A)', 0.7);
+  X.restore();
+  const bottom = lerp(oy1, oy0 + 24, roll);
+  X.save(); X.beginPath(); X.rect(ox0, oy0, ox1 - ox0, bottom - oy0); X.clip();
+  X.fillStyle = '#4a5468'; X.fillRect(ox0, oy0, ox1 - ox0, oy1 - oy0);
+  for (let y = bottom; y > oy0 - 30; y -= 22) line(ox0, y, ox1, y, 2.5, '#2d3546');
+  X.restore();
+  rr(ox0, bottom - 14, ox1 - ox0, 14, 3); fs('#2d3546', 2.5);
+  rr(ox0 - 24, oy0 - 44, ox1 - ox0 + 48, 50, 8); fs('#2d3546', 3.5);
+  for (const px of [ox0 - 36, ox1]) { rr(px, oy0, 36, oy1 - oy0, 3); fs('#3a4354', 3);
+    X.save(); rr(px, oy1 - 120, 36, 120, 3); X.clip(); for (let k = -2; k < 8; k++) { X.fillStyle = k % 2 ? '#e2b83e' : '#1b1c26'; poly([[px, oy1 - 120 + k * 24], [px + 36, oy1 - 144 + k * 24], [px + 36, oy1 - 120 + k * 24], [px, oy1 - 96 + k * 24]]); X.fill(); } X.restore(); }
+  stripLight(640, 22, 420, c.t, 0.6);
+  lf_camRed(1150, 110, c.t, 1);
+  shadowAt(190, 640, 84, 0.36);
+  lf_helper({ x: 190, y: 640, s: 0.88, face: 1, pose: 'wave', t: c.t });
+  lf_dust(c.t, 12);
+}, { push: [1.0, 1.04], focus: [640, 380], hand: 1.3 });
+
+// ---------- weekend_float (new places: store_till, atm_wall) ----------
+def('weekend_float:store_till', c => {
+  const flick = Math.sin(c.t * 23) > 0.85 ? 0.4 : 1;
+  lf_dof(4, () => {
+    room(470, '#e6d38a', '#9c8a6a');
+    const cols = ['#d64545', '#3b82c4', '#f2c14e', '#2f8f4e', '#e07c3a', '#8c4a9c'];
+    for (let r = 0; r < 4; r++) { line(-40, 160 + r * 92, 900, 160 + r * 92, 6, '#7a6a52'); for (let i = 0; i < 12; i++) { rr(-30 + i * 76, 100 + r * 92, 60, 60, 4); fs(cols[(i * 7 + r * 3) % 6], 2); } }
+    rr(940, 80, 300, 230, 6); fs('#1a2a4a', 3);
+    stripLight(640, 20, 520, c.t, 1);
+  });
+  lf_dof(1.5, () => { bigText(1090, 190, 'OPEN', 64, flick < 1 ? '#a04070' : '#ff5a8a', 'center', 'Anton'); });
+  glow(1090, 190, 200, 'rgba(255,80,140,A)', 0.35 * flick);
+  X.fillStyle = '#8a5a3a'; X.fillRect(-200, 470, W + 400, 400);
+  rr(-200, 462, W + 400, 22, 3); fs('#c98c5a', 3);
+  const tS = a1_at(c, 'stores', 0.44), cl = ease(clamp((c.t - tS) / 0.25)), o = 1 - cl;
+  lf_shake(c, tS + 0.25, 9, 0.3);
+  const frontY = 400 + o * 190;
+  X.save(); X.beginPath(); X.rect(320, 400, 640, frontY - 400); X.clip();
+  a1_tillTray(330, frontY - 200, 620, 200, { labels: ['$1', '$5', '$10', '$20', '$20'], fill: [0.4, 0.5, 0.6, 1.3, 1.2] });
+  X.restore();
+  rr(316, frontY, 648, 48, 8); fs('#c9c1ad', 3.5); rr(580, frontY + 18, 120, 10, 4); fs('#6a6458', 2);
+  rr(330, 170, 620, 232, 18); fs('#d9d2c0', 3.5);
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 6; i++) { const pr = (Math.floor(c.t * 6) % 24 === r * 6 + i) ? 2 : 0; rr(370 + i * 46, 250 + r * 34 + pr, 36, 26, 5); fs(i === 5 ? '#c83b32' : '#f4efe2', 2); }
+  rr(700, 110, 220, 72, 8); fs('#2a2e38', 3);
+  bigText(810, 147, cl >= 1 ? 'SALE' : '$20.00', 34, '#7cf2a0', 'center', 'Anton'); glow(810, 147, 120, 'rgba(90,235,135,A)', 0.15);
+  const rp = ease(clamp((c.t - tS - 0.2) / 0.5));
+  rr(380, 140 - rp * 60, 110, 70 + rp * 60, 3); fs('#f6f1e4', 2.5); rr(360, 168, 150, 22, 6); fs('#b8b0a0', 2.5);
+  if (cl >= 1 && c.t - tS < 0.75) { const d = c.t - tS - 0.25; for (let k = 0; k < 3; k++) { X.beginPath(); X.arc(810, 110, 40 + d * 120 + k * 16, -2.6, -0.5); X.lineWidth = 4; X.strokeStyle = `rgba(255,230,140,${(0.8 - d).toFixed(2)})`; X.stroke(); } }
+  const out = ease(clamp((c.t - tS - 0.4) / 0.4));
+  lf_hand(lerp(1360, 830, ease(clamp(c.tc / 0.3))) + out * 400, frontY + 60 + out * 200, -1.05, 1.0, '#8c2f3a', '#f4e8ee', '#e8b992');
+}, { push: [1.0, 1.04], focus: [640, 400], whipIn: -1 });
+
+def('weekend_float:atm_wall', c => {
+  X.fillStyle = '#3e2824'; X.fillRect(-200, -200, W + 400, H + 400);
+  for (let r = 0; r < 22; r++) for (let i = 0; i < 17; i++) { rr(i * 92 - (r % 2) * 46 - 80, r * 34 - 60, 86, 28, 2); X.fillStyle = (i * 7 + r * 3) % 5 ? '#5c3a32' : '#6a443a'; X.fill(); }
+  X.fillStyle = '#2c3038'; X.fillRect(-200, 612, W + 400, 300); line(-200, 612, W + 200, 612, 4, INK);
+  ell(640, 660, 260, 24); fs('rgba(110,190,255,.18)', 0);
+  rr(600, 86, 80, 22, 6); fs('#e8d89c', 2); glow(640, 120, 280, 'rgba(255,230,160,A)', 0.3);
+  a1_moths(640, 112, c.t, 5, 46);
+  rr(420, 120, 440, 476, 10); fs('#1b2029', 4);
+  rr(446, 146, 388, 436, 8); fs('#46505f', 3);
+  rr(446, 146, 388, 52, 6); fs('#1d2e4c', 2.5); bigText(640, 173, '24 HOUR CASH', 26, '#f0cc54', 'center', 'Anton');
+  const tS = a1_at(c, 'atms', 0.34), p = ease(clamp((c.t - tS) / 0.6)), tT = a1_at(c, 'beside', 2.1);
+  rr(500, 216, 280, 150, 8); fs('#5eaad2', 3); glow(640, 290, 200, 'rgba(110,205,255,A)', 0.24 + 0.03 * Math.sin(c.t * 30));
+  if (c.t < tS) bigText(640, 291, 'ONE MOMENT...', 28, '#102438', 'center', 'Hand');
+  else if (c.t < tT + 0.3) { bigText(640, 270, 'PLEASE TAKE', 30, '#102438', 'center', 'Anton'); bigText(640, 312, 'YOUR CASH', 30, '#102438', 'center', 'Anton'); }
+  else bigText(640, 291, 'THANK YOU', 34, '#102438', 'center', 'Anton');
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 3; i++) { rr(500 + i * 44, 392 + r * 26, 36, 20, 4); fs('#cfd6e2', 1.8); }
+  rr(700, 400, 90, 14, 4); fs('#171c26', 2); circ(800, 430, 6); fs(Math.sin(c.t * 7) > 0 ? '#5cf088' : '#265c36', 1.5);
+  rr(530, 500, 220, 24, 5); fs('#0d1016', 3);
+  const taken = ease(clamp((c.t - tT) / 0.45));
+  if (p > 0 && taken < 1) {
+    X.save(); X.beginPath(); X.rect(400, 512, 480, 300); X.clip();
+    a1_bill(640 - taken * 300, 512 + lerp(-40, 40, p) + taken * 160, 1.05, Math.sin(c.t * 8) * 0.04 * p - taken * 0.6);
+    X.restore();
+  }
+  const hIn = ease(clamp((c.t - (tT - 0.35)) / 0.35));
+  if (hIn > 0) lf_hand(lerp(200, 600, hIn) - taken * 420, lerp(820, 600, hIn) + taken * 200, 0.9, 0.95, '#4a5f3a', '#e4e0d2', '#e3b38c');
+  const sw = ((c.t * 520) % 2600) - 600; glow(sw, 380, 300, 'rgba(255,245,215,A)', 0.16);
+  rain(c.t, 50, 0.16);
+}, { push: [1.0, 1.045], focus: [640, 380], hand: 1.2, cam: c => ({ x: lerp(15, -15, ease(c.u)), y: 0 }) });
+
+// ---------- ghantt_pay ----------
+function a1_tapePath() {   // the adding-machine tape: up out of the machine, along the desk, off the edge, loops on the floor
+  if (a1_tapePath.P) return a1_tapePath.P;
+  const P = [];
+  for (let i = 0; i <= 20; i++) { const u = i / 20; P.push([lerp(300, 440, u), 150 - Math.sin(u * Math.PI) * 60 + u * 146]); }
+  for (let x = 450; x <= 780; x += 15) P.push([x, 296]);
+  for (let i = 1; i <= 8; i++) { const a = -Math.PI / 2 + i / 8 * Math.PI / 2; P.push([780 + Math.cos(a) * 22, 318 + Math.sin(a) * 22]); }
+  for (let y = 330; y <= 660; y += 15) P.push([802 + Math.sin(y * 0.03) * 4, y]);
+  for (let k = 0; k < 5; k++) for (let i = 0; i <= 24; i++) { const a = Math.PI + i / 24 * Math.PI * 2; P.push([830 + k * 24 + Math.cos(a) * 32, 668 + Math.sin(a) * 22]); }
+  const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  return (a1_tapePath.P = { P, L });
+}
+def('ghantt_pay:calc_tape', c => {
+  X.fillStyle = '#d8cfbd'; X.fillRect(-200, -200, W + 400, 640);
+  for (let x = -200; x < W + 200; x += 40) line(x, -200, x, 440, 2, 'rgba(120,100,80,.08)');
+  X.fillStyle = '#3d4250'; X.fillRect(-200, 430, W + 400, 500); line(-200, 430, W + 200, 430, 4, INK);
+  clock(1080, 140, 54, 11, (40 + c.t * 4) % 60);
+  rr(-80, 300, 860, 26, 4); fs('#d8a876', 3);
+  rr(-80, 326, 860, 104, 4); fs('#a8784c', 3);
+  for (const hx of [160, 520]) { rr(hx, 360, 70, 12, 5); fs('#6a4a2c', 2); }
+  const { P, L } = a1_tapePath(), len = lerp(420, L[L.length - 1], ease(clamp(c.tc / (c.dur * 0.92))));
+  X.save(); X.lineCap = 'round'; X.lineJoin = 'round';
+  X.beginPath(); X.moveTo(P[0][0], P[0][1]);
+  for (let i = 1; i < P.length && L[i] <= len; i++) X.lineTo(P[i][0], P[i][1]);
+  X.strokeStyle = INK; X.lineWidth = 24; X.stroke(); X.strokeStyle = '#f6f1e4'; X.lineWidth = 19; X.stroke();
+  X.setLineDash([10, 16]); X.lineDashOffset = -len; X.strokeStyle = 'rgba(50,55,65,.45)'; X.lineWidth = 4; X.stroke();
+  X.restore();
+  const jx = Math.sin(c.t * 60) * 1.2;
+  X.save(); X.translate(jx, 0);
+  rr(120, 176, 300, 126, 18); fs('#363d4c', 3.5);
+  circ(250, 158, 40); fs('#f6f1e4', 3); circ(250, 158, 12); fs('#9aa3ae', 2);
+  for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) { const pr = (Math.floor(c.t * 9) % 10 === r * 5 + i) ? 3 : 0; rr(140 + i * 50, 238 + r * 28 + pr, 40, 20, 4); fs(i === 4 ? '#c83b32' : '#566074', 2); }
+  rr(290, 192, 110, 34, 6); fs('#162b1f', 2); bigText(345, 210, '1,000+', 20, '#7cf2a0', 'center', 'Anton');
+  X.restore();
+  lf_tag(560, 190, '1,000+ YEARS', a1_u(c, 'years', 0.3, 0.1), 40, '#c83b32');
+}, { push: [1.0, 1.05], focus: [640, 400], cam: c => ({ x: lerp(30, -30, ease(c.u)), y: lerp(20, -40, ease(c.u)) }) });
+
+def('ghantt_pay:ghantt_bust', c => {
+  // EVERYMAN line plays here: bust kept left, bottom-right clear
+  lf_dof(3, () => { a1_freightWorld(c); shade(0.2); });   // 25 Nov: same depot floor (cart, pallet)
+  const slT = a1_at(c, 'that', 1.3), sl = ease(clamp((c.t - slT) / 0.6));
+  const bx = 500, by = 380 + sl * 24, wu = clamp((c.t - c.start - 0.15) / 1.1);
+  X.save(); X.translate(bx, by + 200); X.rotate(-sl * 0.04); X.scale(1 + sl * 0.03, 1 - sl * 0.03); X.translate(-bx, -by - 200);
+  lf_bust(bx, by, 2.0, LF_CAST.ghantt, { face: 1, eyes: sl > 0.5 ? 'down' : 'worry', mouth: 'frown', sweat: wu >= 1, t: c.t });
+  X.restore();
+  if (wu > 0 && wu < 1) {
+    const rise = ease(clamp(wu / 0.25)), wipe = ease(clamp((wu - 0.25) / 0.5)), drop = ease(clamp((wu - 0.75) / 0.25));
+    // the arm comes in from the right at brow height, so it never crosses his eyes
+    const hx = lerp(lerp(bx + 300, bx + 80, rise), bx - 50, wipe) + drop * 260, hy = lerp(by + 240, by - 74, rise) + drop * 300;
+    lf_hand(hx, hy, lerp(-0.6, -1.3, rise) + drop * 0.6, 1.0, '#243a62', '#e9edf2', '#efc098');
+  }
+  if (wu > 0.72 && wu < 1) { const d = (wu - 0.72) / 0.28; for (let k = 0; k < 3; k++) { const x = bx - 120 - d * (80 + k * 30), y = by - 80 - Math.sin(d * Math.PI) * 50 + k * 18;
+    poly([[x, y - 9], [x + 6, y + 2], [x, y + 7], [x - 6, y + 2]]); fs('#8cd4ff', 1.5); } }
+}, { push: [1.0, 1.04], focus: [520, 360], hand: 1.5 });
+
+// ---------- late_lockup ----------
+def('late_lockup:padlock_cu', c => {
+  lf_dof(4, () => { X.fillStyle = '#1a2130'; X.fillRect(-200, -200, W + 400, H + 400);
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 7; i++) lf_cashCube(-60 + i * 200, 80 + r * 150, 180, 140, 0.1); });
+  shade(0.3);
+  const fl = Math.sin(c.t * 43) > 0.93 ? 0.5 : 1;
+  glow(640, -40, 560, 'rgba(180,220,255,A)', 0.22 * fl);
+  circ(1130, 140, 5); fs(Math.sin(c.t * 5) > -0.2 ? '#ff332b' : '#5a1616', 0);
+  X.save();
+  for (let i = -16; i < 34; i++) { line(i * 64, -120, i * 64 + 880, 840, 7, INK); line(i * 64, -120, i * 64 + 880, 840, 4, '#8f9bb0'); }
+  for (let i = -16; i < 34; i++) { line(i * 64, -120, i * 64 - 880, 840, 7, INK); line(i * 64, -120, i * 64 - 880, 840, 4, '#a2aec2'); }
+  X.restore();
+  rr(520, -120, 56, 960, 4); fs('#5c6678', 3.5); rr(700, -120, 56, 960, 4); fs('#5c6678', 3.5);
+  rr(596, 330, 160, 40, 6); fs('#7a8496', 3); circ(612, 350, 6); fs('#3a4252', 1.5);
+  X.beginPath(); X.arc(600, 350, 26, Math.PI * 0.5, Math.PI * 1.5, true); X.lineWidth = 12; X.strokeStyle = INK; X.stroke(); X.lineWidth = 7; X.strokeStyle = '#b8c0cc'; X.stroke();
+  const sT = a1_at(c, 'behind', 0.32), cu = ease(clamp((c.t - (sT - 0.15)) / 0.15)), lift = lerp(46, 0, cu), d = c.t - sT;
+  lf_shake(c, sT, 10, 0.25);
+  const swing = d > 0 ? 0.14 * Math.exp(-3 * d) * Math.sin(12 * d) : 0;
+  X.save(); X.translate(600, 350); X.rotate(swing);
+  X.lineCap = 'round';
+  X.beginPath(); X.moveTo(-34, 80); X.lineTo(-34, 40 - lift * 0.3); X.arc(0, 40 - lift * 0.3, 34, Math.PI, 0); X.lineTo(34, 80 - lift);
+  X.lineWidth = 20; X.strokeStyle = INK; X.stroke(); X.lineWidth = 14; X.strokeStyle = '#cfd6e0'; X.stroke();
+  rr(-78, 76, 156, 130, 20); fs('#d8b44c', 3.5); rr(-66, 88, 40, 106, 12); fs('rgba(255,255,255,.18)', 0);
+  circ(0, 130, 14); fs('#3a2a10', 2); rr(-4, 136, 8, 26, 2); fs('#3a2a10', 0);
+  X.restore();
+  if (d > 0 && d < 0.35) for (let k = 0; k < 6; k++) { const a = -Math.PI / 2 + (k - 2.5) * 0.4, r0 = 60 + d * 160; line(634 + Math.cos(a) * r0, 400 + Math.sin(a) * r0, 634 + Math.cos(a) * (r0 + 24), 400 + Math.sin(a) * (r0 + 24), 4, `rgba(255,230,140,${(1 - d / 0.35).toFixed(2)})`); }
+  const away = ease(clamp((d - 0.3) / 0.45));
+  lf_hand(640 + away * 140, 600 + away * 260, 0.25, 1.05, '#243a62', '#e9edf2', '#efc098');
+}, { push: [1.0, 1.05], focus: [640, 440], hand: 1.8, cam: c => ({ rot: -0.015 }) });
+
+// ---------- inside_access ----------
+def('inside_access:ghantt_keys', c => {
+  lf_dof(3, () => { lf_vault(c.t); shade(0.24); });
+  glow(840, 220, 300, 'rgba(255,220,150,A)', 0.18);
+  lf_bust(500, 400, 1.95, LF_CAST.ghantt, { face: 1, eyes: 'sly', mouth: 'smile', t: c.t });
+  const lift = ease(clamp((c.tc - 0.1) / 0.6)), hx = 850, hy = lerp(780, 250, lift);
+  const sw = Math.sin(c.t * 7) * 0.24 * (0.3 + 0.7 * Math.exp(-1.5 * Math.max(0, c.tc - 0.7)));
+  a1_keys(hx - 4, hy + 40, 1.15, 1.35 + sw, c.t);
+  lf_hand(hx, hy, -0.45, 0.95, '#243a62', '#e9edf2', '#efc098');
+  if (lift > 0.9) for (let i = 0; i < 3; i++) { const r = 70 + ((c.t * 3 + i / 3) % 1) * 34, a0 = -0.2 + i * 0.5;
+    X.beginPath(); X.arc(hx + 30, hy + 130, r, a0, a0 + 0.35); X.lineWidth = 4; X.strokeStyle = `rgba(255,226,140,${(0.8 - (r - 70) / 50).toFixed(2)})`; X.stroke(); }
+  lf_tag(260, 110, 'NO HOMEWORK', a1_u(c, 'homework', 0.3, 1.8), 34, '#c83b32');
+}, { push: [1.0, 1.05], focus: [640, 340], cam: c => ({ rot: 0.015 }) });
+
+// ---------- napkin_plan ----------
+def('napkin_plan:kitchen_wide', c => {
+  a1_kitchenRoom(c.t); lf_kitchenLife(c.t);
+  a1_swingLamp(640, c.t, 0.07);
+  a1_moths(640, 108, c.t, 3, 30);
+  // 25 Nov: same marks as michelle_glimpse (A1_K): the three lean over the napkin, Michelle stands at the table's end
+  const K = A1_K;
+  const sT = a1_at(c, 'supervisor', 1.05), up = ease(clamp((c.t - sT) / 0.4)), look = up > 0.5;
+  const lean = (x, ang, fn) => { X.save(); X.translate(x, 540); X.rotate(ang); X.translate(-x, -540); fn(); X.restore(); };
+  for (const x of [K.steve, K.kelly, K.ghantt]) shadowAt(x, 542, 80, 0.3);
+  lean(K.steve, 0.08, () => lf_steve({ x: K.steve, y: 540, s: K.s, face: 1, eyes: look ? 'wide' : 'down', mouth: 'smile', t: c.t }));
+  lean(K.kelly, 0.02, () => lf_kelly({ x: K.kelly, y: 540, s: K.s, face: 1, eyes: look ? 'wide' : 'down', mouth: look ? 'smile' : '', t: c.t }));
+  lean(K.ghantt, -0.08 * (1 - up), () => {
+    lf_ghantt({ x: K.ghantt, y: 540, s: K.s, face: -1, eyes: look ? 'sly' : 'down', mouth: look ? 'smile' : '', t: c.t });
+  });
+  a1_kitchenTable();
+  a1_napkinFlat(K.kelly, 466, 1.0);
+  if (up > 0.02) a1_keysFlat(up);   // the key ring drops onto the napkin's corner (as in key_cu / ticket_keys)
+  a1_kitchenMugs(c.t);
+  a1_kitchenMichelle(c, { eyes: look ? 'wide' : undefined });
+}, { push: [1.0, 1.04], focus: [640, 380], hand: 1.4 });
+
+def('napkin_plan:ticket_keys', c => {
+  X.fillStyle = '#d4c9b2'; X.fillRect(-200, -200, W + 400, H + 400);
+  for (let i = 0; i < 300; i++) { circ(rnd(i) * 1400 - 60, rnd(i + 3) * 800 - 40, 1.6); fs('rgba(120,100,80,.2)', 0); }
+  rr(-200, 650, W + 400, 140, 3); fs('#a69b86', 3);
+  glow(640 + Math.sin(c.t * 2.4) * 70, 330, 540, 'rgba(255,214,140,A)', 0.28);
+  circ(160, 130, 56); fs('#e8e2d3', 3); circ(160, 130, 43); fs('#4a2d1c', 2); rr(212, 120, 30, 22, 8); fs('#e8e2d3', 2.5);
+  a1_steam(160, 120, c.t, 0.8);
+  X.save(); X.translate(190, 560); X.rotate(0.1); rr(-130, -90, 260, 180, 6); fs('#f7f3e8', 2.5); for (let i = 0; i < 3; i++) line(-100, -50 + i * 36, 60, -50 + i * 36, 4, '#244070'); X.restore();
+  const kT = a1_at(c, 'key', 0.32), kd = ease(clamp((c.t - (kT - 0.3)) / 0.3));
+  lf_shake(c, kT, 10, 0.25);
+  const kx = lerp(360, 460, kd), ky = lerp(250, 400, kd);
+  ell(kx + 40 + (1 - kd) * 50, ky + 10 + (1 - kd) * 50, 110, 60); fs(`rgba(0,0,0,${(0.08 + 0.12 * kd).toFixed(2)})`, 0);
+  a1_keys(kx, ky, lerp(1.7, 1.15, kd), 0.3, c.t);
+  const kOut = ease(clamp((c.t - kT - 0.1) / 0.4));
+  lf_hand(kx - 20 - kOut * 300, ky - 40 - kOut * 300, 2.4, 1.0, '#243a62', '#e9edf2', '#efc098');
+  const fT = a1_at(c, 'flight', 1.4), fd = ease(clamp((c.t - (fT - 0.3)) / 0.3));
+  lf_shake(c, fT, 10, 0.25);
+  if (c.t > fT - 0.32) {
+    const tx = lerp(1040, 830, fd), ty = lerp(160, 390, fd);
+    ell(tx + 30 + (1 - fd) * 40, ty + 30 + (1 - fd) * 40, 170, 80); fs(`rgba(0,0,0,${(0.06 + 0.1 * fd).toFixed(2)})`, 0);
+    a1_ticket(tx, ty, lerp(1.5, 1.0, fd), lerp(0.4, -0.08, fd));
+    const tOut = ease(clamp((c.t - fT - 0.1) / 0.4));
+    lf_hand(tx + 120 + tOut * 300, ty - 60 - tOut * 300, -2.4, 1.0, '#5a5f6b', '#d8d4c8', '#e8b992');
+  }
+}, { push: [1.0, 1.05], focus: [640, 380], cam: c => ({ rot: -0.01 }) });
+
+// ---------- why_twenties ----------
+def('why_twenties:till_tray', c => {
+  X.fillStyle = '#7a5a3a'; X.fillRect(-200, -200, W + 400, H + 400);
+  for (let y = -200; y < H + 200; y += 46) line(-200, y, W + 200, y + 6, 2, 'rgba(0,0,0,.12)');
+  glow(640, 300, 600, 'rgba(255,230,180,A)', 0.2);
+  const mT = a1_at(c, 'mostly', 0.22), ex = ease(clamp((c.t - mT) / 0.35));
+  lf_shake(c, mT + 0.35, 7, 0.22);
+  a1_tillTray(140, 110, 1000, 470, { labels: ['$1', '$5', '$10', '$20', '$100'], fill: [0.4, 0.6, 0.6, 1.7, 0], web: true, t: c.t, extra: ex, extraSlot: 3 });
+  const hOut = ease(clamp((c.t - mT - 0.35) / 0.4));
+  lf_hand(740 + hOut * 120, lerp(-60, 210, ex) - hOut * 420, Math.PI - 0.15, 1.0, '#8c2f3a', '#f4e8ee', '#e8b992');
+  const tw = a1_u(c, 'twenties', 0.35, 1.3);
+  if (tw > 0) glow(740, 260, 200, 'rgba(120,240,140,A)', 0.25 * clamp(tw));
+}, { push: [1.0, 1.05], focus: [700, 350], cam: c => ({ x: lerp(40, -60, ease(c.u)), y: 0 }) });
+
+def('why_twenties:feather_bill', c => {
+  // EVERYMAN line plays here: the bill stays left of x 900
+  lf_desk(c.t);
+  const landT = a1_at(c, 'money', 1.1), p = clamp((c.t - c.start + 0.15) / (landT - c.start + 0.15));
+  const ph = p * Math.PI * 3, x = 520 + Math.sin(ph) * 170 * (1 - p * 0.85), y = lerp(-60, 390, p);
+  ell(x + 40 * (1 - p), 410, 100 * (0.6 + 0.4 * p), 28 * (0.6 + 0.4 * p)); fs(`rgba(0,0,0,${(0.1 + 0.25 * p).toFixed(2)})`, 0);
+  a1_bill(x, y, 1.35, p < 1 ? Math.cos(ph) * 0.45 * (1 - p) : -0.05, p < 1 ? 0.35 + 0.65 * Math.abs(Math.cos(ph * 0.5 + 0.3)) : 1);
+  if (c.t > landT) { const d = c.t - landT; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, r = 110 + d * 140; circ(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.4, 6 * (1 - clamp(d / 0.6))); fs('rgba(255,240,210,.5)', 0); } }
+}, { push: [1.0, 1.04], focus: [560, 330], cam: c => ({ x: 0, y: lerp(30, -20, ease(c.u)) }) });
+
+def('why_twenties:car_seesaw', c => {
+  lf_dayDesk(c.t);
+  const cT = c.start + 0.05, land = cT + 0.32, d = c.t - land;
+  const ang = d < 0 ? 0.2 : 0.2 * Math.exp(-2.4 * d) * Math.cos(7.5 * d);
+  lf_shake(c, land, 8, 0.25);
+  ell(640, 566, 150, 18); fs('rgba(0,0,0,.25)', 0);
+  poly([[560, 562], [640, 442], [720, 562]]); fs('#8a5a34', 3.5);
+  X.save(); X.translate(640, 436); X.rotate(ang);
+  rr(-400, -14, 800, 28, 8); fs('#d8b06a', 3.5);
+  lf_cashCube(170, -164, 220, 150, 0.25);
+  tag(280, -95, '$17.3M IN TWENTIES', 1, 20);
+  const fall = clamp((c.t - cT) / 0.32), carY = d < 0 ? lerp(-480, -14, fall * fall) : -14, sq = d > 0 && d < 0.2 ? 1 - 0.15 * Math.sin(d / 0.2 * Math.PI) : 1;
+  X.save(); X.translate(-280, carY); X.scale(1.15, 1.15 * sq); car(0, 8, 1, 1, '#d04a3a'); X.restore();
+  X.restore();
+  lf_tag(640, 120, 'ABOUT THE SAME', a1_u(c, 'car', 0.3, 1.3), 36, '#2c7a44');
+}, { push: [1.0, 1.04], focus: [640, 400], hand: 1.2 });
+
+// ---------- two_blind_spots ----------
+def('two_blind_spots:kitchen_night', c => {
+  a1_kitchenRoom(c.t, { night: true }); lf_kitchenLife(c.t, { dim: 0.24 });   // same counter / TV / kettle / sleeping cat as the planning night
+  a1_swingLamp(640, c.t, 0.06);
+  a1_moths(640, 108, c.t, 4, 34);
+  const nT = a1_at(c, 'nobody', 0.14), st = ease(clamp((c.t - nT) / 0.5));
+  const back = (x, y, ang, fn) => { X.save(); X.translate(x, y); X.rotate(ang); X.translate(-x, -y); fn(); X.restore(); };
+  rr(330, 360, 16, 160, 4); fs('#6a4a2c', 2.5); rr(864, 360, 16, 160, 4); fs('#6a4a2c', 2.5);   // chair backs
+  back(420, 512, -0.12 * st - 0.04, () => lf_steve({ x: 420, y: 512, s: 0.86, face: 1, pose: 'sit', eyes: 'shut', mouth: 'smile', t: c.t }));
+  shadowAt(A1_K.kelly, 542, 80, 0.3);
+  lf_kelly({ x: A1_K.kelly, y: 540, s: 0.9, face: 1, pose: 'handsUp', up: st, eyes: 'shut', mouth: 'smile', t: c.t });
+  back(A1_K.ghantt, 512, 0.1 + 0.04 * st, () => lf_ghantt({ x: A1_K.ghantt, y: 512, s: 0.86, face: -1, pose: 'sit', eyes: 'sly', mouth: 'smile', t: c.t }));
+  a1_kitchenTable();
+  a1_napkinFlat(545, 466, 0.9);
+  mug(A1_K.mugs[1], 458, 0.7); a1_steam(A1_K.mugs[1], 410, c.t, 0.5);   // 25 Nov: same seats / mug spot as the planning night (A1_K)
+  const qU = a1_u(c, 'checks', 0.35, 1.3);
+  if (qU > 0) { const s = a1_pop(qU); X.save(); X.translate(545, 410 + Math.sin(c.t * 4) * 4); X.scale(s, s); bigText(0, 0, '?', 70, '#e0483e', 'center', 'Anton'); X.restore(); }
+}, { push: [1.0, 1.04], focus: [640, 390], hand: 1.3 });

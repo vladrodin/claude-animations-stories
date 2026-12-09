@@ -1,0 +1,21 @@
+# label batch a: plan rows still to add (from labels/plan.json). time (approx, plan) | scene | style | colour | label | where | narration
+10.4|p01|RING|amber|1 min|ring round the dishes|and think: just a glass of water first.
+14.4|p02|TAG|white|sticky · sort|two small tags: counter, fridge|Then you notice the counter's sticky, and the fridge needs sorting.
+17.8|p02|STAMP|amber|1 hour later|top left|Then you notice the counter's sticky, and the fridge needs sorting.
+26.5|p03|TAG|white|gym bag · exam|tags on each object|Maybe for you it isn't a report.
+30.1|p03|TAG|red|dreaded|tag on the email|The email you've been dreading all week.
+35.1|p03|TAG|amber|everything else ↑|arrows to the glowing edges|the moment it gets close, everything else suddenly looks better.
+43.3|p04|TAG|red|the hard kind|arrow to the dark desk|What you avoided was the hard kind of work,
+45.5|p04|TAG|amber|payoff: days… months|along the line to the far point|What you avoided was the hard kind of work,
+53.0|p04|RING|amber|calculation|chalk ring round his head|one wipe, one clean plate, done.
+60.9|p05|SUM|white|how · why · tip|three words appear as he says them, upper third|Here's how it works, why it fights you,
+67.2|p06|TAG|amber|focus|arrow to the shelf|In one leading theory, the systems that steer your
+81.1|p06|TAG|amber|the best thing instead →|arrow off to the side|It's your brain weighing the best thing it could be doing instead.
+88.6|p07|TAG|white|easier|on the path the rat takes|Animals avoid effort too. Offer two paths to the same food,
+92.5|p07|TAG|white|same place|at the end of both handles|and they take the easier one. People do the same when they have to think.
+95.1|p07|TAG|white|less thought|arrow showing the drift|they drift toward the one that needs less thought.
+97.8|p07|TAG|white|unaware|small, beside the person|Many don't notice they're doing it.
+102.1|p07|BIG|red|IT FEELS BAD|full frame|Some will even take less money to avoid the harder
+106.7|p08|TAG|white|many studies|on the drawers|Across many studies, the pattern is the same:
+119.1|p09|CROSS|white|why you avoid|struck out|But the real question isn't why you avoid hard things.
+122.5|p09|WALL|amber|what does the math?|on the window glass|Everyone does. The question is what's doing the math, and how to change the numbers.

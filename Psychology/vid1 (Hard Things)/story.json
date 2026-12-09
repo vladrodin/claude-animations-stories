@@ -3,21 +3,29 @@
  "channel": "Psychology",
  "_script": "the tools read the tagged shot plan, built from the plain script.txt by build/make_check_script.py (owner, 7 Dec: separate plan)",
  "script": "build/script_check.txt",
- "_look": "the look files, loaded in order (@kit/ = _shared/story-kit/, @toolkit/ = _shared/toolkit/, else relative to this folder). The plain look until the channel's look is approved; then the channel's files (a look that brings its own primitives drops core.js).",
+ "_look": "the look files, loaded in order (@kit/ = _shared/story-kit/, @toolkit/ = _shared/toolkit/, @repo/ = Animation/, else relative to this folder). Chalk Noir (7 Dec 2026): core.js + the channel's look_chalk_noir.js.",
  "look": [
   "@kit/js/core.js",
-  "@kit/js/look_plain.js"
+  "../channel/look_chalk_noir.js",
+  "@kit/js/stage3d.js"
  ],
+ "_three": "3D sets (8 Dec 2026): three.js r187 for the kit's stage3d.js (the sets and camera are 3D, people are flat standees, words are 2D chalk)",
+ "three": "@kit/vendor/three/three.module.js",
  "fonts": [
   [
-   "Anton",
-   "@toolkit/fonts/Anton-Regular.ttf",
-   "40px Anton"
+   "Kalam",
+   "@repo/_shared/fonts/Kalam-Regular.ttf",
+   "40px Kalam"
   ],
   [
-   "Hand",
-   "@toolkit/fonts/ComicNeue-Bold.ttf",
-   "46px Hand"
+   "KalamL",
+   "@repo/_shared/fonts/Kalam-Light.ttf",
+   "40px KalamL"
+  ],
+  [
+   "KalamB",
+   "@repo/_shared/fonts/Kalam-Bold.ttf",
+   "40px KalamB"
   ]
  ],
  "timing": {
@@ -25,15 +33,79 @@
   "chapter_gap": 1.3
  },
  "sound": {
-  "lufs": -14.0
+  "lufs": -14.0,
+  "clarity": {
+   "cut_db": 9,
+   "lo": 800,
+   "hi": 5000,
+   "voice_eq": true
+  }
  },
  "review": {
   "gate": "Gate 1",
   "round": 1,
-  "sub": "",
-  "scenes": {},
+  "sub": "The whole film as a sketch animatic, in 3D, with the final narration. Every scene is drawn and checked; the colour and finishing pass comes after your notes. Pause anywhere and press N to leave a note on that moment.",
+  "scenes": {
+   "p01": "Sunday night",
+   "p02": "In the kitchen, there are dishes…",
+   "p03": "Maybe for you it isn't a…",
+   "p04": "Here's the strange part",
+   "p05": "That calculation is real, and it…",
+   "p06": "Start with what effort costs you",
+   "p07": "Animals avoid effort too",
+   "p08": "And effort doesn't just cost you…",
+   "p09": "But the real question isn't why…",
+   "p10": "Time to go inside your head",
+   "p11": "Picture a quiet, dark room lit…",
+   "p12": "The left side holds the cost:…",
+   "p13": "The right side holds the reward:…",
+   "p14": "Now compare the two sides",
+   "p15": "Something in this room helps set…",
+   "p16": "And here's what's missing from this…",
+   "p17": "That matters, because a tank can…",
+   "p18": "Here's the twist",
+   "p19": "You can see it in something…",
+   "p20": "How can a cost become a…",
+   "p21": "Researchers have tested it directly",
+   "p22": "Back in the room, something changes",
+   "p23": "Here are five ways to do…",
+   "p24": "One",
+   "p25": "Most people celebrate only at the…",
+   "p26": "Move the reward to the effort…",
+   "p27": "One rule keeps it honest",
+   "p28": "Two",
+   "p29": "Take one guilty pleasure, like a…",
+   "p30": "Researchers tried this at a university…",
+   "p31": "Three",
+   "p32": "Many hard things fail at the…",
+   "p33": "Take the decision away before it…",
+   "p34": "Researchers think it works by turning…",
+   "p35": "Four",
+   "p36": "Remember the reward hanging far away…",
+   "p37": "Most hard work gives no signal…",
+   "p38": "In studies where people kept track…",
+   "p39": "Make your progress something you can…",
+   "p40": "Five",
+   "p41": "Effort that disappears starts to feel…",
+   "p42": "Purpose works on the same side…",
+   "p43": "Keep your finished work where you…",
+   "p44": "Back to that kitchen",
+   "p45": "Same Sunday night",
+   "p46": "In your head, the scale still…",
+   "p47": "Your brain will always do the…"
+  },
   "speakers": {
    "NARRATOR": "Narrator"
   }
- }
+ },
+ "_extra_js": "3D places split by set so helpers never share a file (8 Dec): places.js = shared helpers + room",
+ "extra_js": [
+  "animatic/places_home.js",
+  "animatic/places_lab.js",
+  "animatic/labels.js",
+  "animatic/labels_a.js",
+  "animatic/labels_b.js",
+  "animatic/labels_c.js",
+  "animatic/labels_d.js"
+ ]
 }

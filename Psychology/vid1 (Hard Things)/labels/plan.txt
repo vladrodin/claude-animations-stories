@@ -1,0 +1,184 @@
+# Label plan, Gate 1 round 1 (8 Dec 2026). One line per label: time (view start, s) | label | style | colour | where
+# Styles: HAS = already in the film (kept), TAG = chalk tag + arrow beside the thing, WALL = chalked on a wall or board,
+# BIG = one big word for a beat, RING = chalk circle + short word, THINK = thought bubble (his inner voice),
+# CROSS = struck out (myth or wrong idea), SUM = little chalk sum or arrow chain, STAMP = time stamp, PILE = stays on the head-room wall
+# Colours: red = cost / avoid, green = reward / payoff, amber = time and named ideas, white = neutral
+0.0|Sun · 9:14 pm|STAMP|amber|top left, over the dark street
+3.0|report + ring round Friday|HAS|white|calendar
+5.2|the brief|TAG|white|arrow to the first line on the screen
+8.0|just a glass of water first…|THINK|white|bubble above his head, toward the kitchen
+10.4|1 min|RING|amber|ring round the dishes
+14.4|sticky · sort|TAG|white|two small tags: counter, fridge
+17.8|1 hour later|STAMP|amber|top left
+22.2|0 words|RING|red|ring round the blinking cursor
+24.6|report (smudged)|HAS|white|wall
+26.5|gym bag · exam|TAG|white|tags on each object
+30.1|dreaded|TAG|red|tag on the email
+32.2|thing ≠  pattern =|SUM|amber|upper third, beside the three objects
+35.1|everything else ↑|TAG|amber|arrows to the glowing edges
+38.7|scrubbed|HAS|white|kitchen
+43.3|the hard kind|TAG|red|arrow to the dark desk
+45.5|payoff: days… months|TAG|amber|along the line to the far point
+48.3|paid off now ✓|TAG|green|on the plate rack
+50.2|done|HAS|white|
+53.0|calculation|RING|amber|chalk ring round his head
+55.0|anything but this|HAS|red|
+57.7|changed|HAS|white|
+60.9|how · why · tip|SUM|white|three words appear as he says them, upper third
+63.0|the hard thing / tip|HAS|white|
+65.0|EFFORT = COST|BIG|red|full frame, chapter open
+67.2|focus|TAG|amber|arrow to the shelf
+70.3|a few|HAS|white|
+73.8|hard task|HAS|red|
+77.2|price tag|HAS|red|
+81.1|the best thing instead →|TAG|amber|arrow off to the side
+84.8|same food|HAS|white|
+88.6|easier|TAG|white|on the path the rat takes
+92.5|same place|TAG|white|at the end of both handles
+95.1|less thought|TAG|white|arrow showing the drift
+97.8|unaware|TAG|white|small, beside the person
+99.6|less money|HAS|red|
+102.1|IT FEELS BAD|BIG|red|full frame
+106.7|many studies|TAG|white|on the drawers
+109.3|harder → worse|SUM|red|upper third, over the row
+112.8|something's wrong with you|CROSS|white|struck out, ✗
+115.7|feeling|HAS|red|
+119.1|why you avoid|CROSS|white|struck out
+122.5|what does the math?|WALL|amber|on the window glass
+127.6|INSIDE YOUR HEAD|BIG|amber|full frame, chapter open
+133.2|scale|HAS|white|
+136.5|cost|HAS|red|
+138.7|strain · boredom|HAS|red|on the weights
+140.8|fail|HAS|red|
+143.9|everything else|HAS|red|
+146.2|the window|TAG|white|arrow to the window
+148.8|phone · couch · fridge|TAG|white|small tags in the window view
+151.7|better view → heavier|SUM|red|beside the left pan
+154.6|reward|HAS|green|
+157.4|report · body · exam|TAG|green|tags on the reward weights
+161.0|long string|TAG|white|along the string
+164.8|tonight · Friday · 3 months|TAG|amber|distance marks along the string into the dark
+169.0|later|HAS|amber|
+171.7|months away = lighter|SUM|amber|beside the far weights
+174.4|the day it arrives|RING|green|ring round the weight
+176.3|here + now|TAG|red|on the cost pan
+179.9|certain / uncertain|HAS|amber|
+186.4|tips →|TAG|red|arrow on the beam
+188.4|weak|HAS|white|
+191.5|right now|HAS|red|
+193.5|the dial|TAG|amber|arrow to the dial
+196.9|dopamine|HAS|amber|
+201.2|pleasure → willingness|HAS|amber|
+204.6|dopamine ↑|TAG|amber|beside the pill
+207.1|value of hard thinking ↑|SUM|green|upper third
+210.8|still want it|TAG|white|beside the rat
+213.0|won't work for it|TAG|red|beside the sitting rat
+216.9|your side|HAS|white|
+219.1|fuel tank|HAS|white|
+222.5|battery|CROSS|white|drawn battery, struck out
+229.1|dozens of labs|TAG|white|on the benches
+232.2|effect → almost 0|SUM|white|upper third
+234.6|running dry|CROSS|white|struck out
+239.1|why you give up|RING|amber|ring round the scale
+241.1|tank: only down / scale: ⇄|SUM|green|two lines, side by side
+246.1|twist|HAS|amber|
+249.6|marathon · mountain|TAG|white|tags on the runners
+252.3|effort paradox|HAS|amber|
+255.0|avoid it ✗  value it ✓|SUM|amber|split in two halves of the frame
+257.9|because it was hard|TAG|green|beside the medal
+261.9|flat-pack|TAG|white|on the box
+265.8|built it myself|TAG|green|beside the built box
+268.1|more|HAS|green|
+271.0|finished ✓|RING|green|ring round the finished box
+273.2|taken apart|TAG|red|beside the pieces
+275.1|value fades|TAG|red|beside the fading box
+278.0|LEAVE A TRACE|BIG|green|full frame
+279.9|cost → reward?|HAS|amber|
+285.6|again and again|HAS|white|
+292.5|learned industriousness|HAS|amber|
+301.0|paid for trying|TAG|green|on that table
+303.9|paid at random|TAG|white|on the other table
+306.3|payments stopped|HAS|white|
+309.2|harder|HAS|green|
+313.2|the effort itself|HAS|green|
+317.3|the effort itself|PILE|green|stays on the head-room wall from here
+319.7|+ small weight|TAG|green|on the reward pan
+323.0|change the math|HAS|amber|
+329.2|5 WAYS|BIG|amber|full frame, the five pegs numbered 1-5
+331.3|habit 1 title|HAS|amber|
+339.0|weeks away|TAG|amber|beside the calendar
+343.7|tonight|TAG|red|on the strain
+346.0|PURE COST|BIG|red|full frame
+349.4|reward → effort|SUM|green|arrow moves the reward
+354.0|coffee · walk · episode|TAG|green|tags on the three things
+357.2|whatever the result|HAS|green|
+361.0|lab: money|TAG|white|beside the coins
+364.8|not tested on its own|HAS|amber|
+368.5|strain + good = different|SUM|green|upper third
+373.0|effort ✓  avoidance ✗|SUM|amber|the honesty rule
+377.3|doesn't count|HAS|red|
+380.7|habit 2 title|HAS|amber|
+383.1|show · podcast · audiobook|TAG|green|tags on each
+387.5|hard thing only|HAS|amber|
+389.6|both sides|TAG|amber|two arrows, one to each pan
+392.2|right here|TAG|green|beside the earbuds
+394.8|not far off|CROSS|white|struck out
+397.2|strain + story|SUM|green|beside the treadmill
+400.2|university gym|TAG|white|on the gym sign
+407.3|showed up more ↑ … faded|SUM|amber|on the door
+411.2|bigger test|TAG|white|beside the windows
+417.4|held for months|TAG|green|beside the steady line
+420.3|NUDGES ADD UP|BIG|green|full frame
+423.9|habit 3 title|HAS|amber|
+427.0|the start|TAG|red|arrow to the hovering hand
+430.6|start now… or in a minute?|THINK|white|bubble on his line
+432.8|now?|HAS|amber|
+435.9|couch|TAG|red|arrow to the couch
+438.8|decision|CROSS|white|struck out
+441.3|if-then plan|HAS|amber|
+447.0|implementation intention|HAS|amber|
+450.0|choice → cue|SUM|amber|upper third
+456.1|already attached|TAG|green|on the lid
+458.7|plan ✓ goal ↑|SUM|green|
+466.3|start ✓  stay on track ✓|TAG|green|along the path
+468.9|habit 4 title|HAS|amber|
+471.1|far away|TAG|amber|beside the far weight
+474.0|pull closer|TAG|green|arrow along the reel
+475.9|no signal|TAG|red|beside the silent desk
+479.1|finished / not|SUM|white|two boxes
+481.7|silence = expensive|SUM|red|upper third
+484.0|cost: every minute · reward: almost never|TAG|red|one tag per pan
+491.9|small payoff, today|TAG|green|beside the glowing mark
+494.9|proof ✓|TAG|green|
+497.0|kept track|TAG|white|on the trackers
+500.1|goals ↑|TAG|green|on the line
+502.2|written ✓ shared ✓|TAG|green|
+505.5|diaries|TAG|white|on the diaries
+508.9|progress / a small step|HAS|green|
+511.3|tally|TAG|green|on the calendar
+515.4|page count · pebble jar|TAG|green|tags on each
+520.5|habit 5 title|HAS|amber|
+523.8|pointless|TAG|red|beside the wipe
+529.2|each pays less ↓|SUM|white|beside the coins
+532.1|stays ✓|TAG|green|on the row that stays
+535.0|taken apart ✗|TAG|red|on the row taken apart
+538.4|gave up sooner|HAS|red|
+542.4|purpose|TAG|green|arrow to the reward pan
+548.0|helping others|HAS|green|
+551.5|kept going longer|TAG|green|beside the students
+555.3|a reason|HAS|green|
+557.9|right now|TAG|green|on the reason weight
+564.2|drafts · workout log|TAG|green|tags on the stack
+567.2|who it's for|HAS|green|
+569.1|Sunday night, again|STAMP|amber|top left
+574.2|if-then ✓|RING|green|ring round the plan on the fridge
+578.3|1 paragraph|TAG|green|beside the screen
+581.0|saved podcast|TAG|green|on the earbuds
+583.1|next mark|RING|green|ring round the tally
+585.8|for the effort|HAS|green|
+588.5|dishes: later|TAG|amber|on the sink
+590.8|easy thing|TAG|red|arrow on the beam
+598.7|reward ✓ bundle ✓ plan ✓ track ✓ pile up ✓|SUM|green|checklist ticks in time with each word; then PILE
+603.6|strain|HAS|white|
+607.3|being built|TAG|green|beside the stack
+611.8|YOU CHOOSE|BIG|green|full frame, last line

@@ -77,6 +77,10 @@ History: the paper-cutout look (#10) and round-1 styles were rejected; round-2 c
   ≥ 4.5:1; every box ≥ 3:1 on dark and on light scenes; main text ≥ 52 px and labels ≥ 30 px at 1080p; solid boxes; every
   box inside the 5% safe margin; no box over a face. In the video: at most two cues at once, each one at least 1.5 s
   (or 0.4 s a word + 0.6 s), pop in over 0.3 s, type at 28 letters a second, always in the same place for its type.
+- **Speech bubbles when a character speaks** (owner, Gate 1 notes 25 Nov): every spoken or narrated-speech moment gets a Carved Stone
+  bubble with a short, lyrical, grammatically correct line that sums up what they say (not the full line); the owner approves the
+  wording first. Up-right of the speaker's head, following it; tail stops at the head's edge; never over a face; fully readable
+  ≥ 1 s after typing (split a long line across two sentences/views); two short lines when space is tight.
 - Fonts: Anton for cues and carved words; a title font is chosen with the first episode.
 - Titles: dark ink on a torn parchment strip with a red rule (about 13:1 contrast); never light text on a busy fire background
   (the v4 "GHOST OF SPARTA" fix). Kit: `titleBanner()`.

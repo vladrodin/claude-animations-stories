@@ -4,14 +4,8 @@ import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 H = pathlib.Path(__file__).resolve().parent
-ROOT = H.parents[3]
-# Fall back to main checkout fonts if worktree doesn't track _shared/toolkit/fonts
-FONT_CANDIDATES = [
-    ROOT / "_shared/toolkit/fonts/Anton-Regular.ttf",
-    pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/toolkit/fonts/Anton-Regular.ttf"),
-    pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/toolkit/fonts/Anton-Regular.ttf"),
-]
-FONT = str(next((p for p in FONT_CANDIDATES if p.exists()), FONT_CANDIDATES[-1]))
+ROOT = next(p for p in H.parents if (p / "_shared" / "toolkit").is_dir())  # repo root, found from this file
+FONT = str(ROOT / "_shared/toolkit/fonts/Anton-Regular.ttf")
 WORDS = [("TOO MUCH", (240, 48, 38)), (" CASH", (255, 255, 255))]
 
 

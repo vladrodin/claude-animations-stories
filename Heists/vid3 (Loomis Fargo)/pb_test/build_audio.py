@@ -5,7 +5,7 @@ import numpy as np
 from kokoro_onnx import Kokoro
 
 DIR = pathlib.Path(__file__).resolve().parent
-MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+MAIN = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "_shared" / "toolkit").is_dir())  # repo root, found from this file
 SFX = MAIN / "_shared/sound-pack/sfx"
 SR = 24000
 

@@ -13,9 +13,12 @@ import re, shutil
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-SRC_V3 = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v3/parts")
-SRC_PILOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-pilot/parts")
-OUT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v4/parts")
+HERE = Path(__file__).resolve().parent                       # no absolute paths (2D base BUILD.md)
+REPO = next(p for p in HERE.parents if (p / "_shared" / "toolkit").is_dir())
+import sys; sys.path.insert(0, str(REPO / "_shared" / "toolkit")); import tk   # pinned browser: tk.CHROME
+SRC_V3 = HERE.parent / "kratos-v3" / "parts"
+SRC_PILOT = HERE.parent / "kratos-pilot" / "parts"
+OUT = HERE / "parts"
 OUT.mkdir(parents=True, exist_ok=True)
 
 for p in SRC_V3.glob("*.png"):
@@ -326,7 +329,7 @@ SVGS["hammer_smear"] = f"""
 </svg>"""
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel="chrome")
+    browser = p.chromium.launch(executable_path=tk.CHROME)
     page = browser.new_page()
     for name, svg in SVGS.items():
         w = int(re.search(r'width="(\d+)"', svg).group(1))

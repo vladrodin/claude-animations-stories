@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8">
 <style>
-@font-face{font-family:Hand;src:url(/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/toolkit/fonts/ComicNeue-Bold.ttf)}
-@font-face{font-family:Anton;src:url(/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/toolkit/fonts/Anton-Regular.ttf)}
+@font-face{font-family:Hand;src:url(../../../../_shared/toolkit/fonts/ComicNeue-Bold.ttf)}
+@font-face{font-family:Anton;src:url(../../../../_shared/toolkit/fonts/Anton-Regular.ttf)}
 html,body{margin:0;background:#000;overflow:hidden}
 </style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
@@ -37,7 +37,10 @@ function ctxFor(t) {
   const w = (word, from = sh.start) => {
     const k = norm(word);
     const hit = CUTS.words.find(x => x[1] >= from - 0.01 && x[1] <= sh.end && norm(x[0]).startsWith(k));
-    return hit ? hit[1] : 1e9;
+    if (hit) return hit[1];
+    // the word was already spoken earlier in this shot (just before the cut): the action has happened, so it shows at once
+    const before = CUTS.words.filter(x => x[1] >= sh.start - 0.01 && x[1] < from - 0.01 && norm(x[0]).startsWith(k));
+    return before.length ? before[before.length - 1][1] : 1e9;
   };
   const sp = speakerAt(t);
   return {
@@ -51,6 +54,7 @@ function draw(t) {
   uiReset();
   window._pbNoVig = false;
   const c = ctxFor(t), a = A[c.shot + ':' + c.angle] || A[c.angle];
+  window.CUR = c;   // sets read the current shot to decide their background life (24 Nov)
   X.setTransform(R, 0, 0, R, 0, 0);
   X.fillStyle = '#070a12';
   X.fillRect(0, 0, W, H);
@@ -68,6 +72,7 @@ function draw(t) {
   X.translate(-fx + (cam.x || 0), -fy + (cam.y || 0));
   a.draw(c);
   X.restore();
+  if (typeof window._lfAfterScene === 'function') window._lfAfterScene(c);   // 25 Nov: after-scene life (desk lamp flicker)
   // Paper Billions multi-voice Everyman skit overlay (automatic live lip-sync whenever EVERYMAN speaks!)
   if (typeof window.lf_banterOverlay === 'function') window.lf_banterOverlay(c);
   if (a.whipIn && c.tc < 0.2) whip(1 - c.tc / 0.2, a.whipIn);
@@ -91,4 +96,13 @@ window.draw = draw;
 <script src="angles/lf2_heist.js"></script>
 <script src="angles/lf3_mexico_bank.js"></script>
 <script src="angles/lf4_fbi_end.js"></script>
+<script src="angles/life/fbi_office.js"></script>
+<script src="angles/life/fbi_listen.js"></script>
+<script src="angles/life/road.js"></script>
+<script src="angles/life/lot.js"></script>
+<script src="angles/life/trailer_out.js"></script>
+<script src="angles/life/kitchen.js"></script>
+<script src="angles/life/mansion.js"></script>
+<script src="angles/life/court.js"></script>
+<script src="angles/life/desk.js"></script>
 </body></html>

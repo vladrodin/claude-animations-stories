@@ -1,0 +1,1613 @@
+[
+ {
+  "t": 0.0,
+  "label": "Sun · 9:14 pm",
+  "style": "STAMP",
+  "colour": "amber",
+  "where": "top left, over the dark street",
+  "scene": "p01",
+  "said": "Sunday night. You have one job:"
+ },
+ {
+  "t": 3.0,
+  "label": "report + ring round Friday",
+  "style": "HAS",
+  "colour": "white",
+  "where": "calendar",
+  "scene": "p01",
+  "said": "start the report that's due on Friday."
+ },
+ {
+  "t": 5.2,
+  "label": "the brief",
+  "style": "TAG",
+  "colour": "white",
+  "where": "arrow to the first line on the screen",
+  "scene": "p01",
+  "said": "You open the laptop, read the first line of the brief,"
+ },
+ {
+  "t": 8.0,
+  "label": "just a glass of water first…",
+  "style": "THINK",
+  "colour": "white",
+  "where": "bubble above his head, toward the kitchen",
+  "scene": "p01",
+  "said": "and think: just a glass of water first."
+ },
+ {
+  "t": 10.4,
+  "label": "1 min",
+  "style": "RING",
+  "colour": "amber",
+  "where": "ring round the dishes",
+  "scene": "p01",
+  "said": "and think: just a glass of water first."
+ },
+ {
+  "t": 14.4,
+  "label": "sticky · sort",
+  "style": "TAG",
+  "colour": "white",
+  "where": "two small tags: counter, fridge",
+  "scene": "p02",
+  "said": "Then you notice the counter's sticky, and the fridge needs sorting."
+ },
+ {
+  "t": 17.8,
+  "label": "1 hour later",
+  "style": "STAMP",
+  "colour": "amber",
+  "where": "top left",
+  "scene": "p02",
+  "said": "Then you notice the counter's sticky, and the fridge needs sorting."
+ },
+ {
+  "t": 22.2,
+  "label": "0 words",
+  "style": "RING",
+  "colour": "red",
+  "where": "ring round the blinking cursor",
+  "scene": "p02",
+  "said": "a blank page and a blinking cursor."
+ },
+ {
+  "t": 24.6,
+  "label": "report (smudged)",
+  "style": "HAS",
+  "colour": "white",
+  "where": "wall",
+  "scene": "p03",
+  "said": "Maybe for you it isn't a report."
+ },
+ {
+  "t": 26.5,
+  "label": "gym bag · exam",
+  "style": "TAG",
+  "colour": "white",
+  "where": "tags on each object",
+  "scene": "p03",
+  "said": "Maybe for you it isn't a report."
+ },
+ {
+  "t": 30.1,
+  "label": "dreaded",
+  "style": "TAG",
+  "colour": "red",
+  "where": "tag on the email",
+  "scene": "p03",
+  "said": "The email you've been dreading all week."
+ },
+ {
+  "t": 32.2,
+  "label": "thing ≠  pattern =",
+  "style": "SUM",
+  "colour": "amber",
+  "where": "upper third, beside the three objects",
+  "scene": "p03",
+  "said": "The email you've been dreading all week."
+ },
+ {
+  "t": 35.1,
+  "label": "everything else ↑",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "arrows to the glowing edges",
+  "scene": "p03",
+  "said": "the moment it gets close, everything else suddenly looks better."
+ },
+ {
+  "t": 38.7,
+  "label": "scrubbed",
+  "style": "HAS",
+  "colour": "white",
+  "where": "kitchen",
+  "scene": "p04",
+  "said": "Here's the strange part. You didn't avoid work. You scrubbed a whole kitchen."
+ },
+ {
+  "t": 43.3,
+  "label": "the hard kind",
+  "style": "TAG",
+  "colour": "red",
+  "where": "arrow to the dark desk",
+  "scene": "p04",
+  "said": "What you avoided was the hard kind of work,"
+ },
+ {
+  "t": 45.5,
+  "label": "payoff: days… months",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "along the line to the far point",
+  "scene": "p04",
+  "said": "What you avoided was the hard kind of work,"
+ },
+ {
+  "t": 48.3,
+  "label": "paid off now ✓",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the plate rack",
+  "scene": "p04",
+  "said": "The dishes paid off straight away:"
+ },
+ {
+  "t": 50.2,
+  "label": "done",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p04",
+  "said": "one wipe, one clean plate, done."
+ },
+ {
+  "t": 53.0,
+  "label": "calculation",
+  "style": "RING",
+  "colour": "amber",
+  "where": "chalk ring round his head",
+  "scene": "p04",
+  "said": "one wipe, one clean plate, done."
+ },
+ {
+  "t": 55.0,
+  "label": "anything but this",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p04",
+  "said": "Something in your head ran a calculation,"
+ },
+ {
+  "t": 57.7,
+  "label": "changed",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p04",
+  "said": "and the answer came back: anything but this."
+ },
+ {
+  "t": 60.9,
+  "label": "how · why · tip",
+  "style": "SUM",
+  "colour": "white",
+  "where": "three words appear as he says them, upper third",
+  "scene": "p05",
+  "said": "Here's how it works, why it fights you,"
+ },
+ {
+  "t": 63.0,
+  "label": "the hard thing / tip",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p05",
+  "said": "and how to tip it toward the hard thing."
+ },
+ {
+  "t": 65.0,
+  "label": "EFFORT = COST",
+  "style": "BIG",
+  "colour": "red",
+  "where": "full frame, chapter open",
+  "scene": "p05",
+  "said": "and how to tip it toward the hard thing."
+ },
+ {
+  "t": 67.2,
+  "label": "focus",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "arrow to the shelf",
+  "scene": "p06",
+  "said": "In one leading theory, the systems that steer your"
+ },
+ {
+  "t": 70.3,
+  "label": "a few",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p06",
+  "said": "focus can only juggle a few demanding things at once."
+ },
+ {
+  "t": 73.8,
+  "label": "hard task",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p06",
+  "said": "Every hard task takes up room that something else could"
+ },
+ {
+  "t": 77.2,
+  "label": "price tag",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p06",
+  "said": "use. In this view, the strain you feel is a price tag."
+ },
+ {
+  "t": 81.1,
+  "label": "the best thing instead →",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "arrow off to the side",
+  "scene": "p06",
+  "said": "It's your brain weighing the best thing it could be doing instead."
+ },
+ {
+  "t": 84.8,
+  "label": "same food",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p07",
+  "said": "Animals avoid effort too. Offer two paths to the same food,"
+ },
+ {
+  "t": 88.6,
+  "label": "easier",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the path the rat takes",
+  "scene": "p07",
+  "said": "Animals avoid effort too. Offer two paths to the same food,"
+ },
+ {
+  "t": 92.5,
+  "label": "same place",
+  "style": "TAG",
+  "colour": "white",
+  "where": "at the end of both handles",
+  "scene": "p07",
+  "said": "and they take the easier one. People do the same when they have to think."
+ },
+ {
+  "t": 95.1,
+  "label": "less thought",
+  "style": "TAG",
+  "colour": "white",
+  "where": "arrow showing the drift",
+  "scene": "p07",
+  "said": "they drift toward the one that needs less thought."
+ },
+ {
+  "t": 97.8,
+  "label": "unaware",
+  "style": "TAG",
+  "colour": "white",
+  "where": "small, beside the person",
+  "scene": "p07",
+  "said": "Many don't notice they're doing it."
+ },
+ {
+  "t": 99.6,
+  "label": "less money",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p07",
+  "said": "Many don't notice they're doing it."
+ },
+ {
+  "t": 102.1,
+  "label": "IT FEELS BAD",
+  "style": "BIG",
+  "colour": "red",
+  "where": "full frame",
+  "scene": "p07",
+  "said": "Some will even take less money to avoid the harder"
+ },
+ {
+  "t": 106.7,
+  "label": "many studies",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the drawers",
+  "scene": "p08",
+  "said": "Across many studies, the pattern is the same:"
+ },
+ {
+  "t": 109.3,
+  "label": "harder → worse",
+  "style": "SUM",
+  "colour": "red",
+  "where": "upper third, over the row",
+  "scene": "p08",
+  "said": "Across many studies, the pattern is the same:"
+ },
+ {
+  "t": 112.8,
+  "label": "something's wrong with you",
+  "style": "CROSS",
+  "colour": "white",
+  "where": "struck out, ✗",
+  "scene": "p08",
+  "said": "That feeling isn't a sign that something's wrong with you."
+ },
+ {
+  "t": 115.7,
+  "label": "feeling",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p08",
+  "said": "In that theory, it's the price tag, turned into a feeling."
+ },
+ {
+  "t": 119.1,
+  "label": "why you avoid",
+  "style": "CROSS",
+  "colour": "white",
+  "where": "struck out",
+  "scene": "p09",
+  "said": "But the real question isn't why you avoid hard things."
+ },
+ {
+  "t": 122.5,
+  "label": "what does the math?",
+  "style": "WALL",
+  "colour": "amber",
+  "where": "on the window glass",
+  "scene": "p09",
+  "said": "Everyone does. The question is what's doing the math, and how to change the numbers."
+ },
+ {
+  "t": 127.6,
+  "label": "INSIDE YOUR HEAD",
+  "style": "BIG",
+  "colour": "amber",
+  "where": "full frame, chapter open",
+  "scene": "p09",
+  "said": "Everyone does. The question is what's doing the math, and how to change the numbers."
+ },
+ {
+  "t": 133.2,
+  "label": "scale",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p11",
+  "said": "It's empty except for one thing in the middle: a scale."
+ },
+ {
+  "t": 136.5,
+  "label": "cost",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p11",
+  "said": "It's empty except for one thing in the middle: a scale."
+ },
+ {
+  "t": 138.7,
+  "label": "strain · boredom",
+  "style": "HAS",
+  "colour": "red",
+  "where": "on the weights",
+  "scene": "p12",
+  "said": "the strain of the task, the boredom,"
+ },
+ {
+  "t": 140.8,
+  "label": "fail",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p12",
+  "said": "the strain of the task, the boredom,"
+ },
+ {
+  "t": 143.9,
+  "label": "everything else",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p12",
+  "said": "the chance you'll fail. And one weight people forget:"
+ },
+ {
+  "t": 146.2,
+  "label": "the window",
+  "style": "TAG",
+  "colour": "white",
+  "where": "arrow to the window",
+  "scene": "p12",
+  "said": "everything else you could be doing right now."
+ },
+ {
+  "t": 148.8,
+  "label": "phone · couch · fridge",
+  "style": "TAG",
+  "colour": "white",
+  "where": "small tags in the window view",
+  "scene": "p12",
+  "said": "can see the glow of your phone, the couch, the fridge."
+ },
+ {
+  "t": 151.7,
+  "label": "better view → heavier",
+  "style": "SUM",
+  "colour": "red",
+  "where": "beside the left pan",
+  "scene": "p12",
+  "said": "The better the view through that window, the heavier this"
+ },
+ {
+  "t": 154.6,
+  "label": "reward",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p12",
+  "said": "The better the view through that window, the heavier this"
+ },
+ {
+  "t": 157.4,
+  "label": "report · body · exam",
+  "style": "TAG",
+  "colour": "green",
+  "where": "tags on the reward weights",
+  "scene": "p13",
+  "said": "side gets. The right side holds the reward:"
+ },
+ {
+  "t": 161.0,
+  "label": "long string",
+  "style": "TAG",
+  "colour": "white",
+  "where": "along the string",
+  "scene": "p13",
+  "said": "the finished report, the stronger body, the passed exam."
+ },
+ {
+  "t": 164.8,
+  "label": "tonight · Friday · 3 months",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "distance marks along the string into the dark",
+  "scene": "p13",
+  "said": "far off in the dark. Out there,"
+ },
+ {
+  "t": 169.0,
+  "label": "later",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p13",
+  "said": "Your brain discounts anything that arrives later."
+ },
+ {
+  "t": 171.7,
+  "label": "months away = lighter",
+  "style": "SUM",
+  "colour": "amber",
+  "where": "beside the far weights",
+  "scene": "p13",
+  "said": "A reward months away weighs far less tonight"
+ },
+ {
+  "t": 174.4,
+  "label": "the day it arrives",
+  "style": "RING",
+  "colour": "green",
+  "where": "ring round the weight",
+  "scene": "p13",
+  "said": "than it will on the day it arrives."
+ },
+ {
+  "t": 176.3,
+  "label": "here + now",
+  "style": "TAG",
+  "colour": "red",
+  "where": "on the cost pan",
+  "scene": "p14",
+  "said": "Now compare the two sides. The cost is here and now,"
+ },
+ {
+  "t": 179.9,
+  "label": "certain / uncertain",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p14",
+  "said": "and it's certain. The payoff is distant and uncertain."
+ },
+ {
+  "t": 186.4,
+  "label": "tips →",
+  "style": "TAG",
+  "colour": "red",
+  "where": "arrow on the beam",
+  "scene": "p14",
+  "said": "the scale tips toward the cost."
+ },
+ {
+  "t": 188.4,
+  "label": "weak",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p14",
+  "said": "Not because you're weak. Because the scale gives the most"
+ },
+ {
+  "t": 191.5,
+  "label": "right now",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p14",
+  "said": "Not because you're weak. Because the scale gives the most"
+ },
+ {
+  "t": 193.5,
+  "label": "the dial",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "arrow to the dial",
+  "scene": "p14",
+  "said": "weight to what it can feel right now."
+ },
+ {
+  "t": 196.9,
+  "label": "dopamine",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p15",
+  "said": "Something in this room helps set how much each side weighs."
+ },
+ {
+  "t": 201.2,
+  "label": "pleasure → willingness",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p15",
+  "said": "It isn't mainly about pleasure. It's closer to willingness."
+ },
+ {
+  "t": 204.6,
+  "label": "dopamine ↑",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "beside the pill",
+  "scene": "p15",
+  "said": "It isn't mainly about pleasure. It's closer to willingness."
+ },
+ {
+  "t": 207.1,
+  "label": "value of hard thinking ↑",
+  "style": "SUM",
+  "colour": "green",
+  "where": "upper third",
+  "scene": "p15",
+  "said": "made people value the payoff of hard thinking more."
+ },
+ {
+  "t": 210.8,
+  "label": "still want it",
+  "style": "TAG",
+  "colour": "white",
+  "where": "beside the rat",
+  "scene": "p15",
+  "said": "Animals with less of it still want the food."
+ },
+ {
+  "t": 213.0,
+  "label": "won't work for it",
+  "style": "TAG",
+  "colour": "red",
+  "where": "beside the sitting rat",
+  "scene": "p15",
+  "said": "They just won't work as hard for it. That's the brain's side of the math."
+ },
+ {
+  "t": 216.9,
+  "label": "your side",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p15",
+  "said": "Your side is what goes on the scale."
+ },
+ {
+  "t": 219.1,
+  "label": "fuel tank",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p15",
+  "said": "Your side is what goes on the scale."
+ },
+ {
+  "t": 222.5,
+  "label": "battery",
+  "style": "CROSS",
+  "colour": "white",
+  "where": "drawn battery, struck out",
+  "scene": "p16",
+  "said": "And here's what's missing from this room: a fuel tank."
+ },
+ {
+  "t": 229.1,
+  "label": "dozens of labs",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the benches",
+  "scene": "p16",
+  "said": "Then dozens of labs ran large, careful repeats,"
+ },
+ {
+  "t": 232.2,
+  "label": "effect → almost 0",
+  "style": "SUM",
+  "colour": "white",
+  "where": "upper third",
+  "scene": "p16",
+  "said": "and the effect shrank to almost nothing."
+ },
+ {
+  "t": 234.6,
+  "label": "running dry",
+  "style": "CROSS",
+  "colour": "white",
+  "where": "struck out",
+  "scene": "p16",
+  "said": "Your willpower probably isn't running"
+ },
+ {
+  "t": 239.1,
+  "label": "why you give up",
+  "style": "RING",
+  "colour": "amber",
+  "where": "ring round the scale",
+  "scene": "p16",
+  "said": "give up is the scale in front of you."
+ },
+ {
+  "t": 241.1,
+  "label": "tank: only down / scale: ⇄",
+  "style": "SUM",
+  "colour": "green",
+  "where": "two lines, side by side",
+  "scene": "p17",
+  "said": "That matters, because a tank can"
+ },
+ {
+  "t": 246.1,
+  "label": "twist",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p17",
+  "said": "only run down. A scale can be rebalanced."
+ },
+ {
+  "t": 249.6,
+  "label": "marathon · mountain",
+  "style": "TAG",
+  "colour": "white",
+  "where": "tags on the runners",
+  "scene": "p18",
+  "said": "nobody would run marathons or climb mountains."
+ },
+ {
+  "t": 252.3,
+  "label": "effort paradox",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p18",
+  "said": "Psychologists call it the effort paradox:"
+ },
+ {
+  "t": 255.0,
+  "label": "avoid it ✗  value it ✓",
+  "style": "SUM",
+  "colour": "amber",
+  "where": "split in two halves of the frame",
+  "scene": "p18",
+  "said": "you avoid effort, and yet you value it."
+ },
+ {
+  "t": 257.9,
+  "label": "because it was hard",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the medal",
+  "scene": "p18",
+  "said": "Sometimes a thing matters more to you precisely because it was hard to get."
+ },
+ {
+  "t": 261.9,
+  "label": "flat-pack",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the box",
+  "scene": "p19",
+  "said": "You can see it in something as ordinary as flat-pack furniture."
+ },
+ {
+  "t": 265.8,
+  "label": "built it myself",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the built box",
+  "scene": "p19",
+  "said": "People value a storage box they built themselves"
+ },
+ {
+  "t": 268.1,
+  "label": "more",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p19",
+  "said": "more than the same box sold already built."
+ },
+ {
+  "t": 271.0,
+  "label": "finished ✓",
+  "style": "RING",
+  "colour": "green",
+  "where": "ring round the finished box",
+  "scene": "p19",
+  "said": "more than the same box sold already built."
+ },
+ {
+  "t": 273.2,
+  "label": "taken apart",
+  "style": "TAG",
+  "colour": "red",
+  "where": "beside the pieces",
+  "scene": "p19",
+  "said": "But only when the work gets finished."
+ },
+ {
+  "t": 275.1,
+  "label": "value fades",
+  "style": "TAG",
+  "colour": "red",
+  "where": "beside the fading box",
+  "scene": "p19",
+  "said": "or never finish it, the extra value fades."
+ },
+ {
+  "t": 278.0,
+  "label": "LEAVE A TRACE",
+  "style": "BIG",
+  "colour": "green",
+  "where": "full frame",
+  "scene": "p19",
+  "said": "The effort has to leave a trace."
+ },
+ {
+  "t": 279.9,
+  "label": "cost → reward?",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p19",
+  "said": "The effort has to leave a trace."
+ },
+ {
+  "t": 285.6,
+  "label": "again and again",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p20",
+  "said": "One explanation: your brain learns from what follows."
+ },
+ {
+  "t": 292.5,
+  "label": "learned industriousness",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p20",
+  "said": "the strain itself starts to change. It feels less like a"
+ },
+ {
+  "t": 301.0,
+  "label": "paid for trying",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on that table",
+  "scene": "p21",
+  "said": "people for trying hard, not for getting things right."
+ },
+ {
+  "t": 303.9,
+  "label": "paid at random",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the other table",
+  "scene": "p21",
+  "said": "Others got money too, but at random."
+ },
+ {
+  "t": 306.3,
+  "label": "payments stopped",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p21",
+  "said": "Others got money too, but at random."
+ },
+ {
+  "t": 309.2,
+  "label": "harder",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p21",
+  "said": "Later, the payments stopped, and everyone knew it."
+ },
+ {
+  "t": 313.2,
+  "label": "the effort itself",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p21",
+  "said": "Their willpower hadn't grown. They had learned to value the effort itself."
+ },
+ {
+  "t": 317.3,
+  "label": "the effort itself",
+  "style": "PILE",
+  "colour": "green",
+  "where": "stays on the head-room wall from here",
+  "scene": "p22",
+  "said": "Back in the room, something changes."
+ },
+ {
+  "t": 319.7,
+  "label": "+ small weight",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the reward pan",
+  "scene": "p22",
+  "said": "The strain starts adding a small weight to the reward side."
+ },
+ {
+  "t": 323.0,
+  "label": "change the math",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p22",
+  "said": "The strain starts adding a small weight to the reward side."
+ },
+ {
+  "t": 329.2,
+  "label": "5 WAYS",
+  "style": "BIG",
+  "colour": "amber",
+  "where": "full frame, the five pegs numbered 1-5",
+  "scene": "p23",
+  "said": "Here are five ways to do it."
+ },
+ {
+  "t": 331.3,
+  "label": "habit 1 title",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p24",
+  "said": "One. Reward the effort, not just the result."
+ },
+ {
+  "t": 339.0,
+  "label": "weeks away",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "beside the calendar",
+  "scene": "p25",
+  "said": "But the end might be weeks away."
+ },
+ {
+  "t": 343.7,
+  "label": "tonight",
+  "style": "TAG",
+  "colour": "red",
+  "where": "on the strain",
+  "scene": "p25",
+  "said": "For your brain, that celebration may come too"
+ },
+ {
+  "t": 346.0,
+  "label": "PURE COST",
+  "style": "BIG",
+  "colour": "red",
+  "where": "full frame",
+  "scene": "p25",
+  "said": "late to change how tonight's strain feels."
+ },
+ {
+  "t": 349.4,
+  "label": "reward → effort",
+  "style": "SUM",
+  "colour": "green",
+  "where": "arrow moves the reward",
+  "scene": "p26",
+  "said": "Move the reward to the effort itself."
+ },
+ {
+  "t": 354.0,
+  "label": "coffee · walk · episode",
+  "style": "TAG",
+  "colour": "green",
+  "where": "tags on the three things",
+  "scene": "p26",
+  "said": "a good coffee, a walk outside, an episode."
+ },
+ {
+  "t": 357.2,
+  "label": "whatever the result",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p26",
+  "said": "a good coffee, a walk outside, an episode."
+ },
+ {
+  "t": 361.0,
+  "label": "lab: money",
+  "style": "TAG",
+  "colour": "white",
+  "where": "beside the coins",
+  "scene": "p26",
+  "said": "The lab version used money. This everyday version is adapted from"
+ },
+ {
+  "t": 364.8,
+  "label": "not tested on its own",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p26",
+  "said": "it, and hasn't been tested on its own. But the idea is the same."
+ },
+ {
+  "t": 368.5,
+  "label": "strain + good = different",
+  "style": "SUM",
+  "colour": "green",
+  "where": "upper third",
+  "scene": "p26",
+  "said": "it, and hasn't been tested on its own. But the idea is the same."
+ },
+ {
+  "t": 373.0,
+  "label": "effort ✓  avoidance ✗",
+  "style": "SUM",
+  "colour": "amber",
+  "where": "the honesty rule",
+  "scene": "p26",
+  "said": "and over time, the strain feels"
+ },
+ {
+  "t": 377.3,
+  "label": "doesn't count",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p27",
+  "said": "never to the avoidance. Cleaning the kitchen doesn't count."
+ },
+ {
+  "t": 380.7,
+  "label": "habit 2 title",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p28",
+  "said": "Two. Bundle it with something you love."
+ },
+ {
+  "t": 383.1,
+  "label": "show · podcast · audiobook",
+  "style": "TAG",
+  "colour": "green",
+  "where": "tags on each",
+  "scene": "p28",
+  "said": "Two. Bundle it with something you love."
+ },
+ {
+  "t": 387.5,
+  "label": "hard thing only",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p29",
+  "said": "and save it for the hard thing only."
+ },
+ {
+  "t": 389.6,
+  "label": "both sides",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "two arrows, one to each pan",
+  "scene": "p29",
+  "said": "and save it for the hard thing only."
+ },
+ {
+  "t": 392.2,
+  "label": "right here",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the earbuds",
+  "scene": "p29",
+  "said": "The reward side gets a weight that's right here,"
+ },
+ {
+  "t": 394.8,
+  "label": "not far off",
+  "style": "CROSS",
+  "colour": "white",
+  "where": "struck out",
+  "scene": "p29",
+  "said": "in your ears, not far off in the dark."
+ },
+ {
+  "t": 397.2,
+  "label": "strain + story",
+  "style": "SUM",
+  "colour": "green",
+  "where": "beside the treadmill",
+  "scene": "p29",
+  "said": "And every session pairs the strain with something you look forward"
+ },
+ {
+  "t": 400.2,
+  "label": "university gym",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the gym sign",
+  "scene": "p29",
+  "said": "And every session pairs the strain with something you look forward"
+ },
+ {
+  "t": 407.3,
+  "label": "showed up more ↑ … faded",
+  "style": "SUM",
+  "colour": "amber",
+  "where": "on the door",
+  "scene": "p30",
+  "said": "People could listen to gripping audiobooks only while they worked out,"
+ },
+ {
+  "t": 411.2,
+  "label": "bigger test",
+  "style": "TAG",
+  "colour": "white",
+  "where": "beside the windows",
+  "scene": "p30",
+  "said": "A later, much bigger test simply gave people audiobooks"
+ },
+ {
+  "t": 417.4,
+  "label": "held for months",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the steady line",
+  "scene": "p30",
+  "said": "The effect was smaller, but it held for months."
+ },
+ {
+  "t": 420.3,
+  "label": "NUDGES ADD UP",
+  "style": "BIG",
+  "colour": "green",
+  "where": "full frame",
+  "scene": "p30",
+  "said": "It isn't magic. It's a nudge, and nudges add up."
+ },
+ {
+  "t": 423.9,
+  "label": "habit 3 title",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p30",
+  "said": "It isn't magic. It's a nudge, and nudges add up."
+ },
+ {
+  "t": 427.0,
+  "label": "the start",
+  "style": "TAG",
+  "colour": "red",
+  "where": "arrow to the hovering hand",
+  "scene": "p32",
+  "said": "Many hard things fail at the start. It's the moment you think:"
+ },
+ {
+  "t": 430.6,
+  "label": "start now… or in a minute?",
+  "style": "THINK",
+  "colour": "white",
+  "where": "bubble on his line",
+  "scene": "p32",
+  "said": "Many hard things fail at the start. It's the moment you think:"
+ },
+ {
+  "t": 432.8,
+  "label": "now?",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p32",
+  "said": "That moment is a decision, and decisions get weighed."
+ },
+ {
+  "t": 435.9,
+  "label": "couch",
+  "style": "TAG",
+  "colour": "red",
+  "where": "arrow to the couch",
+  "scene": "p32",
+  "said": "The scale, as you've seen, leans toward the couch."
+ },
+ {
+  "t": 438.8,
+  "label": "decision",
+  "style": "CROSS",
+  "colour": "white",
+  "where": "struck out",
+  "scene": "p33",
+  "said": "Take the decision away before it arrives."
+ },
+ {
+  "t": 441.3,
+  "label": "if-then plan",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p33",
+  "said": "Take the decision away before it arrives."
+ },
+ {
+  "t": 447.0,
+  "label": "implementation intention",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p33",
+  "said": "o'clock and dinner is over, then you open the document."
+ },
+ {
+  "t": 450.0,
+  "label": "choice → cue",
+  "style": "SUM",
+  "colour": "amber",
+  "where": "upper third",
+  "scene": "p33",
+  "said": "Psychologists call this an implementation intention."
+ },
+ {
+  "t": 456.1,
+  "label": "already attached",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the lid",
+  "scene": "p34",
+  "said": "to weigh. The action is already attached to it."
+ },
+ {
+  "t": 458.7,
+  "label": "plan ✓ goal ↑",
+  "style": "SUM",
+  "colour": "green",
+  "where": "",
+  "scene": "p34",
+  "said": "People with these plans reached their goals more"
+ },
+ {
+  "t": 466.3,
+  "label": "start ✓  stay on track ✓",
+  "style": "TAG",
+  "colour": "green",
+  "where": "along the path",
+  "scene": "p34",
+  "said": "helped with getting started, and with staying on track."
+ },
+ {
+  "t": 468.9,
+  "label": "habit 4 title",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p35",
+  "said": "Four. Make progress visible."
+ },
+ {
+  "t": 471.1,
+  "label": "far away",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "beside the far weight",
+  "scene": "p36",
+  "said": "Remember the reward hanging far away in the dark?"
+ },
+ {
+  "t": 474.0,
+  "label": "pull closer",
+  "style": "TAG",
+  "colour": "green",
+  "where": "arrow along the reel",
+  "scene": "p36",
+  "said": "This habit pulls part of it closer."
+ },
+ {
+  "t": 475.9,
+  "label": "no signal",
+  "style": "TAG",
+  "colour": "red",
+  "where": "beside the silent desk",
+  "scene": "p36",
+  "said": "This habit pulls part of it closer."
+ },
+ {
+  "t": 479.1,
+  "label": "finished / not",
+  "style": "SUM",
+  "colour": "white",
+  "where": "two boxes",
+  "scene": "p37",
+  "said": "Most hard work gives no signal while you're doing it."
+ },
+ {
+  "t": 481.7,
+  "label": "silence = expensive",
+  "style": "SUM",
+  "colour": "red",
+  "where": "upper third",
+  "scene": "p37",
+  "said": "A report is either finished or it isn't."
+ },
+ {
+  "t": 484.0,
+  "label": "cost: every minute · reward: almost never",
+  "style": "TAG",
+  "colour": "red",
+  "where": "one tag per pan",
+  "scene": "p37",
+  "said": "the cost shows up every minute, and the reward almost never."
+ },
+ {
+  "t": 491.9,
+  "label": "small payoff, today",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the glowing mark",
+  "scene": "p37",
+  "said": "Tracking breaks the silence. Here's one way to see it:"
+ },
+ {
+  "t": 494.9,
+  "label": "proof ✓",
+  "style": "TAG",
+  "colour": "green",
+  "where": "",
+  "scene": "p37",
+  "said": "every mark is a small payoff you can see today."
+ },
+ {
+  "t": 497.0,
+  "label": "kept track",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the trackers",
+  "scene": "p37",
+  "said": "It's proof that the effort bought something."
+ },
+ {
+  "t": 500.1,
+  "label": "goals ↑",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the line",
+  "scene": "p38",
+  "said": "In studies where people kept track of how far they'd come,"
+ },
+ {
+  "t": 502.2,
+  "label": "written ✓ shared ✓",
+  "style": "TAG",
+  "colour": "green",
+  "where": "",
+  "scene": "p38",
+  "said": "It worked best when the record was written down, or shared."
+ },
+ {
+  "t": 505.5,
+  "label": "diaries",
+  "style": "TAG",
+  "colour": "white",
+  "where": "on the diaries",
+  "scene": "p38",
+  "said": "When workers kept diaries, the most common thing on their best"
+ },
+ {
+  "t": 508.9,
+  "label": "progress / a small step",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p38",
+  "said": "days was progress, even a small step."
+ },
+ {
+  "t": 511.3,
+  "label": "tally",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the calendar",
+  "scene": "p38",
+  "said": "days was progress, even a small step."
+ },
+ {
+  "t": 515.4,
+  "label": "page count · pebble jar",
+  "style": "TAG",
+  "colour": "green",
+  "where": "tags on each",
+  "scene": "p39",
+  "said": "Make your progress something you can see. Tally marks on a calendar."
+ },
+ {
+  "t": 520.5,
+  "label": "habit 5 title",
+  "style": "HAS",
+  "colour": "amber",
+  "where": "",
+  "scene": "p40",
+  "said": "Five. Let the work pile up, and give it a purpose."
+ },
+ {
+  "t": 523.8,
+  "label": "pointless",
+  "style": "TAG",
+  "colour": "red",
+  "where": "beside the wipe",
+  "scene": "p41",
+  "said": "Effort that disappears starts to feel pointless."
+ },
+ {
+  "t": 529.2,
+  "label": "each pays less ↓",
+  "style": "SUM",
+  "colour": "white",
+  "where": "beside the coins",
+  "scene": "p41",
+  "said": "and each one paid a little less than the last."
+ },
+ {
+  "t": 532.1,
+  "label": "stays ✓",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the row that stays",
+  "scene": "p41",
+  "said": "For some, every finished figure stayed on the desk."
+ },
+ {
+  "t": 535.0,
+  "label": "taken apart ✗",
+  "style": "TAG",
+  "colour": "red",
+  "where": "on the row taken apart",
+  "scene": "p41",
+  "said": "For some, every finished figure stayed on the desk."
+ },
+ {
+  "t": 538.4,
+  "label": "gave up sooner",
+  "style": "HAS",
+  "colour": "red",
+  "where": "",
+  "scene": "p41",
+  "said": "For others, each one was taken apart while they built the next."
+ },
+ {
+  "t": 542.4,
+  "label": "purpose",
+  "style": "TAG",
+  "colour": "green",
+  "where": "arrow to the reward pan",
+  "scene": "p42",
+  "said": "up sooner. Purpose works on the same side of the scale."
+ },
+ {
+  "t": 548.0,
+  "label": "helping others",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p42",
+  "said": "In studies with students, some tied their schoolwork"
+ },
+ {
+  "t": 551.5,
+  "label": "kept going longer",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the students",
+  "scene": "p42",
+  "said": "Those students kept going longer on a deliberately boring task."
+ },
+ {
+  "t": 555.3,
+  "label": "a reason",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p42",
+  "said": "A reason adds weight to the reward side."
+ },
+ {
+  "t": 557.9,
+  "label": "right now",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the reason weight",
+  "scene": "p42",
+  "said": "And unlike the finished result, it's there right now, not months away."
+ },
+ {
+  "t": 564.2,
+  "label": "drafts · workout log",
+  "style": "TAG",
+  "colour": "green",
+  "where": "tags on the stack",
+  "scene": "p43",
+  "said": "Keep your finished work where you can see it:"
+ },
+ {
+  "t": 567.2,
+  "label": "who it's for",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p43",
+  "said": "the stack of drafts, the log of every workout."
+ },
+ {
+  "t": 569.1,
+  "label": "Sunday night, again",
+  "style": "STAMP",
+  "colour": "amber",
+  "where": "top left",
+  "scene": "p43",
+  "said": "And before you start, name who"
+ },
+ {
+  "t": 574.2,
+  "label": "if-then ✓",
+  "style": "RING",
+  "colour": "green",
+  "where": "ring round the plan on the fridge",
+  "scene": "p45",
+  "said": "there's an if-then plan on the fridge."
+ },
+ {
+  "t": 578.3,
+  "label": "1 paragraph",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the screen",
+  "scene": "p45",
+  "said": "then you open the document and write one paragraph."
+ },
+ {
+  "t": 581.0,
+  "label": "saved podcast",
+  "style": "TAG",
+  "colour": "green",
+  "where": "on the earbuds",
+  "scene": "p45",
+  "said": "There's a podcast saved for the dull"
+ },
+ {
+  "t": 583.1,
+  "label": "next mark",
+  "style": "RING",
+  "colour": "green",
+  "where": "ring round the tally",
+  "scene": "p45",
+  "said": "parts, and a tally waiting for its next mark."
+ },
+ {
+  "t": 585.8,
+  "label": "for the effort",
+  "style": "HAS",
+  "colour": "green",
+  "where": "",
+  "scene": "p45",
+  "said": "And there's a reward set aside for the effort, not the result. The dishes stay in the sink."
+ },
+ {
+  "t": 588.5,
+  "label": "dishes: later",
+  "style": "TAG",
+  "colour": "amber",
+  "where": "on the sink",
+  "scene": "p45",
+  "said": "And there's a reward set aside for the effort, not the result. The dishes stay in the sink."
+ },
+ {
+  "t": 590.8,
+  "label": "easy thing",
+  "style": "TAG",
+  "colour": "red",
+  "where": "arrow on the beam",
+  "scene": "p45",
+  "said": "And there's a reward set aside for the effort, not the result. The dishes stay in the sink."
+ },
+ {
+  "t": 598.7,
+  "label": "reward ✓ bundle ✓ plan ✓ track ✓ pile up ✓",
+  "style": "SUM",
+  "colour": "green",
+  "where": "checklist ticks in time with each word; then PILE",
+  "scene": "p46",
+  "said": "side. Reward the effort, bundle it, plan it, track it, let it pile up."
+ },
+ {
+  "t": 603.6,
+  "label": "strain",
+  "style": "HAS",
+  "colour": "white",
+  "where": "",
+  "scene": "p46",
+  "said": "side. Reward the effort, bundle it, plan it, track it, let it pile up."
+ },
+ {
+  "t": 607.3,
+  "label": "being built",
+  "style": "TAG",
+  "colour": "green",
+  "where": "beside the stack",
+  "scene": "p46",
+  "said": "It can start to mean that something is being built."
+ },
+ {
+  "t": 611.8,
+  "label": "YOU CHOOSE",
+  "style": "BIG",
+  "colour": "green",
+  "where": "full frame, last line",
+  "scene": "p47",
+  "said": "You just get to choose what goes on the scale."
+ }
+]

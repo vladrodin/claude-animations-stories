@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hard Things: voices</title>
+<meta name="claude:search" content="A voice picking page for a narrated psychology video. Seven free narrator voices each read the same two script lines, at normal speed and a slightly slower pace, with words a minute and the film length each would give. Plain cards with audio players.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#efebe4;--card:#faf8f4;--edge:#cfc7ba;--ink:#26221e;--muted:#6a6158;--acc:#a8281f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--card:#26231f;--edge:#433d35;--ink:#ece6db;--muted:#aba090;--acc:#e0574a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1916;--card:#26231f;--edge:#433d35;--ink:#ece6db;--muted:#aba090;--acc:#e0574a;color-scheme:dark}
+*{box-sizing:border-box} body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,sans-serif;margin:0;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:14px} h1{margin:0;font-size:clamp(24px,3.2vw,34px)}
+.lead{color:var(--muted);margin:0 0 6px} .lead q{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--edge);border-left:6px solid var(--acc);border-radius:8px;padding:14px 16px} .card h2{margin:0 0 8px;font-size:20px}
+.takes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px} .take{display:flex;flex-direction:column;gap:6px}
+audio{width:100%} small{color:var(--muted)}
+</style>
+<main><h1>Hard Things: pick the narrator's voice</h1>
+<p class="lead">Free voices. Each card says the same two lines: <q>Sunday night. You have one job: start the report that&#x27;s due on Friday. You open the laptop, read the first line of the brief, and think: just a glass of water first.</q> and <q>Now compare the two sides. The cost is here and now, and it&#x27;s certain. The payoff is distant and uncertain. That&#x27;s why, when you sit down to the hard thing, the scale tips toward the cost. Not because you&#x27;re weak. Because the scale gives the most weight to what it can feel right now.</q>
+Tell me the voice and the take (normal or storytelling pace).</p>
+  <article class="card"><h2>am_michael</h2><div class="takes"><div class="take"><b>Normal speed</b><audio controls preload="none" src="narrator_am_michael.mp3"></audio><small>196 words a minute · film about 9:39</small></div><div class="take"><b>Storytelling pace (0.92)</b><audio controls preload="none" src="narrator_am_michael_slow.mp3"></audio><small>184 words a minute · film about 10:16</small></div></div></article>
+  <article class="card"><h2>am_onyx</h2><div class="takes"><div class="take"><b>Normal speed</b><audio controls preload="none" src="narrator_am_onyx.mp3"></audio><small>236 words a minute · film about 8:01</small></div><div class="take"><b>Storytelling pace (0.92)</b><audio controls preload="none" src="narrator_am_onyx_slow.mp3"></audio><small>226 words a minute · film about 8:22</small></div></div></article>
+  <article class="card"><h2>am_fenrir</h2><div class="takes"><div class="take"><b>Normal speed</b><audio controls preload="none" src="narrator_am_fenrir.mp3"></audio><small>205 words a minute · film about 9:13</small></div><div class="take"><b>Storytelling pace (0.92)</b><audio controls preload="none" src="narrator_am_fenrir_slow.mp3"></audio><small>196 words a minute · film about 9:39</small></div></div></article>
+  <article class="card"><h2>am_adam</h2><div class="takes"><div class="take"><b>Normal speed</b><audio controls preload="none" src="narrator_am_adam.mp3"></audio><small>223 words a minute · film about 8:29</small></div><div class="take"><b>Storytelling pace (0.92)</b><audio controls preload="none" src="narrator_am_adam_slow.mp3"></audio><small>214 words a minute · film about 8:50</small></div></div></article>
+  <article class="card"><h2>bm_george</h2><div class="takes"><div class="take"><b>Normal speed</b><audio controls preload="none" src="narrator_bm_george.mp3"></audio><small>198 words a minute · film about 9:33</small></div><div class="take"><b>Storytelling pace (0.92)</b><audio controls preload="none" src="narrator_bm_george_slow.mp3"></audio><small>188 words a minute · film about 10:03</small></div></div></article>
+  <article class="card"><h2>bm_lewis</h2><div class="takes"><div class="take"><b>Normal speed</b><audio controls preload="none" src="narrator_bm_lewis.mp3"></audio><small>207 words a minute · film about 9:08</small></div><div class="take"><b>Storytelling pace (0.92)</b><audio controls preload="none" src="narrator_bm_lewis_slow.mp3"></audio><small>196 words a minute · film about 9:39</small></div></div></article>
+  <article class="card"><h2>af_nicole</h2><div class="takes"><div class="take"><b>Normal speed</b><audio controls preload="none" src="narrator_af_nicole.mp3"></audio><small>170 words a minute · film about 11:07</small></div><div class="take"><b>Storytelling pace (0.92)</b><audio controls preload="none" src="narrator_af_nicole_slow.mp3"></audio><small>163 words a minute · film about 11:36</small></div></div></article>
+</main>

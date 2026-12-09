@@ -1,0 +1,33 @@
+FIX / DRAW pass brief (12th chat, 8 Dec 2026). Video: "2D/Psychology/vid1 (Hard Things)". Work from /Users/ameliasletgauer/Desktop/ClaudeFiles/Animation.
+The scene is ALREADY DRAWN. Do not redraw it from nothing: change only what your items need.
+
+Your scene: SID. Files you own: animatic/scenes/SID.js and animatic/packs/SID.notes.md. NEVER edit places.js, places_home.js, places_lab.js, cast.js, stage3d.js, CONTINUITY.md or any other scene (other helpers work at the same time). A place change you truly need: write it as "PLACE: ..." in your notes.
+
+Read, in this order, only what you need:
+1. animatic/packs/SID.notes.md: your items are under "## Main chat (12th chat)". Your pass type (DRAW = Opus story-scene, FIX = Sonnet story-fix) is said in your task. Do every item of your type listed there. A DRAW pass may also do small FIX items in the same spot if they come for free; say so.
+2. animatic/packs/SCENE_BRIEF.txt: the rules under "Decisions from the main chat", "Lessons", and the 9th-chat lines all still apply.
+3. Your pack animatic/packs/SID.md only by section (python3 _shared/toolkit/section.py FILE --list, then the sections you need), and code by name with python3 _shared/story-kit/tools/kitdoc.py. Never read big files whole.
+4. The "Ended" section of the previous scene's notes, so your first frame matches it (and the next scene's first frame, for your last).
+
+Main-chat lines (10th chat) that still hold: treadmills use cast pose 'runFront', never 'run'; the hall bulb is inked (places_home.js); p31's fridge chalk block is the master for p32-p33; read earlier scenes' Ended before touching a seam.
+
+Shared cast.js changes made by the 12th chat (use them):
+- 'reachUp': the tiptoe now shows (shoes in profile, heels up, toes on the floor); its default hand is now 'grip' (an open palm by the head reads as a wave). o.hand still wins over the pose default, and o.hand may now be a plain string for both hands.
+- 'sitReach': an elbow (bent down), standard arm lengths, a thinner forearm: it reads as an arm, not one big sleeve.
+- HAND shape 'point': a full-width index finger with a nail and knuckle crease (it no longer reads as a held stick).
+- New prop kind 'chalk' (prop: { R: 'chalk' } or HAND({ prop: 'chalk' })): a short white squared chalk stick held in a pinch, slanted like a pen. Use it for every hand that writes on a wall or board; never a stub pointing straight up out of a fist (reads as a raised finger).
+- New pose 'chalkBack': the figure seen from BEHIND (back: true is in the pose), right hand up beside the head writing on a wall at face height, pinch; give it prop { R: 'chalk' }.
+- Pose key 'fore' (forearm width, design px, default 48) exists if a local pose needs a thinner forearm.
+
+Check: `python3 _shared/story-kit/tools/scenecheck.py "2D/Psychology/vid1 (Hard Things)" SID` in the foreground with timeout 600000. It takes the shared render lock itself: NEVER wrap it in turn.sh (deadlock). If it times out waiting for the lock, run the same command again. Run it once at the start only if you need to see the current state, and once at the end; batch your edits in between.
+Look at images only with `.venv/bin/python _shared/toolkit/look.py` (sheet / small for layout; crop for hands, contacts, chalk edges). Look at every sheet the final scenecheck lists and crop each item you fixed at its exact time.
+A FIX that you tried twice and still fails: stop, label it DRAW: in the notes (it goes to an Opus pass).
+
+Before you hand back, in SID.notes.md:
+- add "## Done 8 Dec (12th chat, <DRAW|FIX> pass)" with what you changed and what you saw in the crops;
+- rewrite "## To fix" so it lists ONLY what is still open (labelled FIX: / DRAW: / TASTE / PLACE:), nothing stale;
+- rewrite "## Ended" if your scene's end changed (positions, held items, chalk on surfaces, camera). Never write into CONTINUITY.md.
+
+Hand back in a few lines: the scenecheck rows (PASS/FAIL), what is still open (FIX/DRAW counts), PLACE needs. Never commit, never run afplay, nothing paid. Context cap: hand back with a short note if your context grows ~120K (Opus) / ~150K (Sonnet) past where you started.
+
+ADDED (12th chat, round 3): new cast pose 'sitSetDown': FRONT-ON seated (lap), the right hand comes down in front of the body to the desk edge (setting a thing down); default hand 'grip'. Blend it with 'lookHands' / 'sitFront'. Use it wherever a seated person seen from the front sets something down; 'sitReach' stays for side-on reaches.

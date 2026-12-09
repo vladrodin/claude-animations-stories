@@ -64,3 +64,10 @@ once, whole; code by name with `tools/kitdoc.py` (one call for every name); neve
    that don't match the words, anything named but not visible, jump cuts, cues overlapping. Fix and re-check until clean.
 4. Report back in under 15 lines: what each view shows (one line each), anything you could not do and why, any change you'd want
    in a shared file, and the scene's end state. Do not touch git. Never run `afplay`. Nothing paid.
+
+## 3D (8 Dec 2026, owner: the film is 3D in every shot) — this overrides any 2D camera/drawing rule above
+- Sets are Three.js via `S3D` (`_shared/story-kit/js/stage3d.js`, API in its top comment). Places: `places.js` (shared helpers + ROOM), `places_home.js` (HOME/STREET/WALL), `places_lab.js` (LAB/GYM/DESKS); read each file's HEADER only for the places your scene uses. Anchors are `{p, cam}`; cameras are S3D camera objects; chalk goes through the place's write/text/mark helpers after the render (occluded, fit-checked).
+- Real camera every view: push-ins, glides, real orbits (the view must truly change around the subject), cranes, follows, crash zooms, zoom pulses, dutch, whip pans, rack focus, iris-outs (S3D camera helpers). Never look down more than 35°. Shakes only on the three beats named in CONTINUITY. Pace: energetic.
+- People and the rat are flat standees: `S3D.person(key, HERO|OTHER|RAT, [x,y,z], o)` with the cast.js options.
+- Light: modest. Never glaring cones, blown bulbs or bright glows; the LIGHT check must pass. Don't raise set lights to fix a frame; move the camera or the person into the pool.
+- The approved 2D pilot `_2d/p14.js` is the structure to follow (word times from the engine, one world function per place shared by its views, chalk arriving on its words); the 3D pilot `scenes/p14.js` replaces it once drawn.

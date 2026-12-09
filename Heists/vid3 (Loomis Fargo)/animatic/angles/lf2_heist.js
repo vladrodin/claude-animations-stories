@@ -186,7 +186,7 @@ function a2_vcrDeck(x, y, s = 1, o = {}) {
 }
 
 // 1997 boxy CRT security monitor with green scanline CCTV feed
-function a2_crtMonitor(x, y, w, h, t, drawFeed, timecode = '00:42:18') {
+function a2_crtMonitor(x, y, w, h, t, drawFeed, timecode = '00:42:18', osd = '▶ PLAY  CAM 02') {
   X.save(); X.translate(x, y);
   // Bezel body
   rr(-w / 2 - 26, -h / 2 - 26, w + 52, h + 74, 18); fs('#2b313e', 4);
@@ -204,7 +204,7 @@ function a2_crtMonitor(x, y, w, h, t, drawFeed, timecode = '00:42:18') {
   const barY = -h / 2 + ((t * 95) % (h + 40)) - 20;
   X.fillStyle = 'rgba(150,255,190,.09)'; X.fillRect(-w / 2, barY, w, 18);
   // OSD overlay
-  bigText(-w / 2 + 18, -h / 2 + 24, '▶ PLAY  CAM 02', 20, '#8cf8aa', 'left', 'Anton');
+  bigText(-w / 2 + 18, -h / 2 + 24, osd, 20, osd.startsWith('●') ? '#ff6a5a' : '#8cf8aa', 'left', 'Anton');
   bigText(w / 2 - 18, h / 2 - 22, timecode, 20, '#8cf8aa', 'right', 'Anton');
   X.restore();
   // Power LED & knobs below screen
@@ -437,31 +437,8 @@ def('hauling_cubes:hauling_cubes_cut1', c => {
 def('hauling_cubes:van_full', c => {
   lf_vault(c.t);
   lf_vanOpen(700, 610, 1.24, { open: true, cash: 1.0, sag: 12 });
-  // Comic "movie robber" bubble gag on 'movie'/'robbers'/'feathers', then crossed out on 'real'!
-  // Positioned high-left (x = 79..345, y = 108..328) so it stays 100% clear of the left open van door
-  const movU = ease(a2_u(c, 'movie', 0.35, 1.5));
-  if (movU > 0) {
-    X.save(); X.translate(212, 218); X.scale(movU, movU);
-    rr(-133, -110, 266, 220, 16); fs('#f4efe0', 4);
-    bigText(0, -84, 'MOVIE ROBBERS:', 20, '#333', 'center', 'Anton');
-    robber({ x: -42, y: 92, s: 0.62, face: 1, arms: 'carry', t: c.t, hold: (hx, hy) => {
-      // Feather-light duffel bag floating effortlessly
-      rr(hx - 12, hy - 24 + Math.sin(c.t * 8) * 5, 64, 36, 14); fs('#3e4656', 2.5);
-      bigText(hx + 20, hy - 5 + Math.sin(c.t * 8) * 5, '$', 20, '#6cf296', 'center', 'Anton');
-    } });
-    // Floating white feathers on 'feathers'
-    const fu = clamp(a2_u(c, 'feathers', 0.4, 4.1));
-    if (fu > 0) {
-      for (let i = 0; i < 3; i++) {
-        const fx = 52 + i * 22 + Math.sin(c.t * 4 + i) * 7;
-        const fy = -16 + i * 22 + Math.cos(c.t * 3 + i) * 6;
-        ell(fx, fy, 15, 5, -0.4 + Math.sin(c.t * 4 + i) * 0.2); fs('#fff', 1.8);
-      }
-    }
-    // Red X slams across the movie fantasy on 'real'
-    lf_cross(0, 8, a2_u(c, 'real', 0.25, 4.9), 3.8, '#c83b32');
-    X.restore();
-  }
+  // Most of it is in twenties: a green tape tag lands on the packed bay on 'twenty'
+  lf_tag(640, 96, 'MOSTLY $20 BILLS', a2_u(c, 'twenty', 0.3, 0.3), 36, '#2c7a44');
 }, { cam: c => ({ x: lerp(20, -28, ease(c.u)), y: 0, z: lerp(1.0, 1.1, ease(c.u)), rot: 0 }), hand: 2.0 });
 
 def('hauling_cubes:springs_cu', c => {
@@ -643,28 +620,31 @@ def('gram_math:gram_math_cut1', c => {
 }, { push: [1.0, 1.07], focus: [640, 370] });
 
 def('gram_math:car_compare', c => {
-  lf_desk(c.t);
-  // Impact slam on 'two'/'thousand': cash cube drops & launches the sedan upward!
-  const slam = ease(a2_u(c, 'two', 0.45, 0.08));
-  lf_shake(c, a2_at(c, 'thousand', 0.2), 20, 0.4);
-  const tilt = lerp(0.06, -0.32, slam);
-  lf_scale(640, 445, tilt,
-    (x, y) => {
-      const cy = lerp(-240, 0, clamp(slam * 1.4));
-      lf_cashCube(x - 86, y - 146 + cy, 172, 142, 0.34);
-      rr(x - 74, y - 96 + cy, 148, 42, 10); fs('#141c28', 2.8);
-      bigText(x, y - 74 + cy, '2,000+ LBS', 24, '#fff', 'center', 'Anton');
-    },
-    (x, y) => {
-      // Sedan physically pops upward off the pan with tilt!
-      const hop = Math.sin(clamp(slam) * Math.PI) * 34;
-      X.save(); X.translate(x, y - 8 - hop); X.rotate(0.14 * slam);
-      lf_sedanTrunk(0, 0, 0.52, { lid: 0, col: '#5c6b80' });
+  // FACT CHECK 24 Nov: the haul (~1 ton) is ABOUT AS HEAVY AS a small car, never heavier. Seesaw wobbles, then settles LEVEL on 'pounds'.
+  a2_weighRoom(c.t);
+  const tLand = c.start + 0.32, d = c.t - tLand;
+  const fall = ease(clamp((c.tc - 0.02) / 0.3));
+  lf_shake(c, tLand, 14, 0.32);
+  const levelK = ease(a2_u(c, 'pounds', 0.35, 1.2));
+  // before the block lands the lone car tips its end down; after landing a damped wobble, forced level on 'pounds'
+  let tilt = d < 0 ? 0.16 : 0.16 * Math.exp(-2.4 * d) * Math.cos(8.5 * d);
+  tilt *= (1 - levelK);
+  a2_seesaw(640, 560, tilt, c.t,
+    (x, y) => {   // left end: the green one-ton block dropping in
+      const dy = lerp(-430, 0, fall);
+      const sq = d > 0 && d < 0.25 ? 1 - 0.12 * Math.sin(d / 0.25 * Math.PI) : 1;
+      X.save(); X.translate(x, y + dy); X.scale(1 / sq, sq);
+      lf_cashCube(-110, -150, 220, 150, 0.3);
+      rr(-84, -100, 168, 40, 10); fs('#141c28', 2.8);
+      bigText(0, -80, '2,000+ LBS', 24, '#fff', 'center', 'Anton');
       X.restore();
-    }
-  );
-  lf_tag(640, 94, 'OVER 2,000 POUNDS — HEAVIER THAN A CAR', clamp(c.tc / 0.15), 32, '#c83b32');
-}, { whipIn: 1, push: [1.0, 1.09], focus: [640, 390], hand: 1.8 });
+    },
+    (x, y) => {   // right end: a small parked car
+      car(x, y, 1.25, -1, '#c0503a');
+    });
+  // equals tag pops once it is level
+  lf_tag(640, 96, '= ONE SMALL CAR', a2_u(c, 'pounds', 0.3, 1.2), 36, '#2c7a44');
+}, { whipIn: 1, push: [1.0, 1.035], focus: [640, 430], hand: 1.6 });
 
 // =========================================================================
 // --- 22. everyday_wealth (5 cuts — physical miniatures, ZERO bullet cards!) ---
@@ -810,6 +790,12 @@ def('vault_timer_vcr:timer_cu', c => {
   bigText(640, 290, '36 HRS', 22, '#c83b32', 'center', 'Anton');
   line(640, 375, 640 + Math.cos(ang) * 92, 375 + Math.sin(ang) * 92, 9, '#c83b32');
   circ(640, 375, 22); fs('#cfa34c', 3);
+  // once set, the time lock runs: a thin second hand ticks round and the bezel glints as it passes (never a still dial)
+  if (turn > 0.98) {
+    const sec = Math.floor(c.t * 2) / 2 + ease(clamp((c.t * 2 % 1) / 0.25)) * 0.5, sa = sec * Math.PI / 15 - Math.PI / 2;
+    line(640, 375, 640 + Math.cos(sa) * 110, 375 + Math.sin(sa) * 110, 3, INK); circ(640 + Math.cos(sa) * 110, 375 + Math.sin(sa) * 110, 6); fs('#c83b32', 2);
+    glow(640 + Math.cos(sa) * 160, 375 + Math.sin(sa) * 160, 60, 'rgba(255,240,190,A)', 0.35);
+  }
   // Reaching mitten hand twisting the brass knob clockwise!
   lf_hand(640 + Math.cos(ang) * 76 + 18, 375 + Math.sin(ang) * 76 + 24, ang * 0.4 + 0.35, 1.15, '#243a62', '#d5e0ee', '#efc098');
 }, { push: [1.0, 1.1], focus: [640, 375], hand: 1.4 });
@@ -909,6 +895,74 @@ def('missed_camera:rec_cu', c => {
   lf_tag(640, 88, 'ROLLING FOR THE ENTIRE HOUR', a2_u(c, 'entire', 0.3, 0.05), 34, '#c83b32');
 }, { push: [1.0, 1.09], focus: [640, 355], hand: 2.0 });
 
+// ---------- 25 Nov continuity: one road, one lot, one transfer blocking ----------
+// The drive out is the forest road (lf_road) everywhere. Its street dressing (two lamps + a traffic light on a wire) is
+// drawn by this one helper; `off` scrolls it for the tracking shot so it slides away instead of vanishing.
+function a2_streetDressing(t, off = 0) {
+  X.save(); X.translate(-off, 0);
+  streetLamp(340, 442, t); streetLamp(960, 442, t);
+  a2_moth(295, 118, t, 44, 3); a2_moth(915, 118, t, 44, 3);
+  a2_trafficLight(640, 175, 0.95, 'green', t);
+  X.restore();
+}
+// The lot (side view, same camera spot for every angle): van parks left, Chambers + two helpers in the middle,
+// Chambers' grey sedan right, the helpers' purple car parked at the back right, idling.
+const A2_LOT = { van: 260, vanY: 575, steve: 520, helpA: 670, helpB: 820, sedan: 965, purple: [1165, 520, 0.62] };
+function a2_lotBack(t) {
+  // sky + asphalt carried past the frame edges so zoomed / panned angles never show a black band
+  X.fillStyle = '#0d1322'; X.fillRect(-600, -400, W + 1200, 830); X.fillStyle = '#222733'; X.fillRect(-600, 430, W + 1200, 700);
+  lf_lot(t, { sign: true }); a2_moth(600, 110, t, 60, 4);
+}
+function a2_purpleCar(t, o = {}) {
+  const [x, y, s] = A2_LOT.purple;
+  for (let i = 0; i < 3; i++) { const eu = (t * 0.9 + i * 0.33) % 1; circ(x - 100 * s - eu * 40, y - 8 - eu * 26, 4 + eu * 10); fs(`rgba(190,200,215,${(0.2 * (1 - eu)).toFixed(2)})`, 0); }
+  lf_sedanTrunk(x, y, s, { lid: o.lid ?? 0.92, col: '#5a4f62', cash: o.cash || 0 });
+}
+function a2_parkedVan(t, vx = A2_LOT.van, spin = 0) {
+  lf_flashlight(vx + 140, 495, 0.05, 520, 0.28);
+  van(vx, A2_LOT.vanY, 0.96, 1, { sag: 0.48, lights: 1, tail: 1, spin });
+}
+function a2_lotCrew(c, o = {}) {
+  const L = A2_LOT, look = !!o.look, f = look ? -1 : 1;
+  shadowAt(L.steve, 602, 92);
+  lf_steve({ x: L.steve, y: 600, s: 0.92, face: f, pose: o.stevePose || (look ? 'wave' : 'stand'), eyes: look ? 'wide' : 'down', mouth: o.smile ? 'smile' : undefined, t: c.t });
+  shadowAt(L.helpA, 602, 84);
+  a2_helper({ x: L.helpA, y: 600, s: 0.86, face: f, col: '#3e4a5e', t: c.t });
+  shadowAt(L.helpB, 602, 84);
+  a2_helper({ x: L.helpB, y: 600, s: 0.86, face: o.helpBPoint ? 1 : f, pose: o.helpBPoint ? 'point' : 'stand', t: c.t + 0.7 });
+}
+// The transfer (transfer_chaos): the same lot, van open on the left, Ghantt by its doors, the masked helper running
+// bundles to the car and back, Chambers at the sedan's trunk tossing them in. Every angle draws this one world.
+function a2_transferWorld(c, o = {}) {
+  const t = c.t;
+  a2_lotBack(t);
+  a2_purpleCar(t, { cash: 6 });
+  lf_vanOpen(295, 595, 0.88, { open: true, cash: 0.92, sag: 10 });
+  // the sedan: rear swells & bounces while it is stuffed (o.slam: Chambers forcing the lid down, it springs back)
+  const pump = Math.sin(t * 9) * 0.5 + 0.5, bounceY = Math.abs(Math.sin(t * 7.5)) * 7;
+  const slamU = (t * 1.35) % 1, slamLid = 0.25 + 0.62 * Math.abs(Math.cos(slamU * Math.PI));
+  X.save(); X.translate(980, 600 + (o.slam ? (slamLid < 0.4 ? 8 : 0) : bounceY));
+  const su = o.su ?? 0.5;
+  X.scale(0.88 * (1 + 0.05 * su + pump * 0.03), 0.88 * (1 + 0.08 * su + pump * 0.045));
+  lf_sedanTrunk(0, 0, 1, { lid: o.slam ? slamLid : 0.92 + pump * 0.14, cash: o.slam ? 16 : 10 + Math.floor(su * 8) });
+  X.restore();
+  lf_hose([[330, 455], [475, 175], [640, 145], [800, 175], [895, 495]], t, true);
+  if (!o.noGhantt) {
+    shadowAt(515, 602, 86);
+    lf_ghantt({ x: 515 + Math.sin(t * 8) * 6, y: 602, s: 0.85, face: 1, pose: 'carry', sweat: 1, eyes: o.ghanttEyes, hold: (hx, hy) => lf_billStack(hx, hy, 0.9), t });
+  }
+  // masked helper: runs to the car with a brick, jogs back empty-handed (ping-pong, never jumps back)
+  const hc = (t * 0.7) % 1, out = hc < 0.5, hu = out ? hc / 0.5 : (hc - 0.5) / 0.5, hxw = lerp(600, 700, out ? ease(hu) : 1 - ease(hu));
+  shadowAt(hxw, 602, 84);
+  a2_helper({ x: hxw, y: 602, s: 0.84, face: out ? 1 : -1, walk: 1, pose: out ? 'carry' : 'stand', sweat: 1, hold: out ? (hx, hy) => lf_cashCube(hx - 20, hy - 22, 48, 36, 0.2) : undefined, t });
+  // Chambers at the trunk: catch, then heave (one toss every 0.72 s)
+  const tossU = (t / 0.72) % 1;
+  shadowAt(800, 602, 86);
+  lf_steve({ x: 800, y: 602, s: 0.85, face: 1, pose: o.slam ? 'point' : (tossU < 0.5 ? 'carry' : 'point'), sweat: 1, eyes: 'wide', hold: (hx, hy) => { if (tossU < 0.5 && !o.slam) lf_billStack(hx, hy, 0.95); }, t });
+  if (!o.slam) lf_billStack(lerp(850, 935, tossU), 470 - Math.sin(tossU * Math.PI) * 105, 0.95, '#e8c448', 0.16);
+  for (let i = 0; i < 4; i++) { const bu = (t * 1.5 + i * 0.25) % 1; a2_bill(960 + Math.sin(bu * 6 + i) * 70, 440 - bu * 95 + bu * bu * 120, 0.7, bu * 4 + i); }
+}
+
 // =========================================================================
 // --- 25. quiet_exit (4 cuts — CRITICAL: van() sag strictly 0..0.55!) ---
 // =========================================================================
@@ -929,11 +983,7 @@ def('quiet_exit:gate_wide', c => {
 
 def('quiet_exit:street_empty', c => {
   lf_road(c.t, { dawn: false });
-  streetLamp(340, 442, c.t);
-  streetLamp(960, 442, c.t);
-  a2_moth(295, 118, c.t, 44, 3);
-  a2_moth(915, 118, c.t, 44, 3);
-  a2_trafficLight(640, 175, 0.95, 'green', c.t);
+  a2_streetDressing(c.t, 0);
   // Heavy Econoline gliding calmly across the empty intersection (sag = 0.46!)
   const vx = lerp(-180, 1460, ease(clamp(c.u * 1.05)));
   lf_flashlight(vx + 148, 492, 0.05, 520, 0.28);
@@ -949,6 +999,8 @@ def('quiet_exit:quiet_exit_cut1', c => {
     const px = ((i * 140 - c.t * 190) % (W + 280) + (W + 280)) % (W + 280) - 140;
     poly([[px, 445], [px + 38, 285 - (i % 3) * 28], [px + 76, 445]]); X.fill();
   }
+  // 25 Nov: the same lamps + traffic light the van just crossed, sliding away left as the camera tracks it
+  a2_streetDressing(c.t, 520 + c.tc * 190);
   const vx = lerp(360, 840, ease(c.u));
   // Exhaust wisps trailing behind overloaded van
   for (let i = 0; i < 4; i++) {
@@ -1002,52 +1054,45 @@ def('quiet_exit:cab_ghantt', c => {
 // --- 26. lot_arrival (4 cuts) ---
 // =========================================================================
 def('lot_arrival:lot_wide', c => {
-  lf_lot(c.t, { sign: true });
-  a2_moth(600, 110, c.t, 64, 5);
-  // Heavy Ford Econoline rolling smoothly into the sodium-lit lot (sag = 0.48!)
+  a2_lotBack(c.t);
+  // 25 Nov: the one lot layout (A2_LOT): purple car idling at the back, crew waiting, grey sedan right, van parks left
+  a2_purpleCar(c.t);
+  // Heavy Ford Econoline rolling smoothly into its spot on the left (sag = 0.48!)
   const pull = ease(clamp(c.u * 1.15));
-  const vx = lerp(120, 445, pull);
-  lf_flashlight(vx + 140, 495, 0.05, 520, 0.28);
-  van(vx, 575, 0.96, 1, { sag: 0.48, lights: 1, tail: 1, spin: pull < 0.96 ? c.t * 7 : 0 });
-  // Waiting private sedan with open trunk right
-  lf_sedanTrunk(965, 585, 0.92, { lid: 1, cash: 0 });
+  a2_parkedVan(c.t, lerp(-260, A2_LOT.van, pull), pull < 0.96 ? c.t * 7 : 0);
+  lf_sedanTrunk(A2_LOT.sedan, 598, 0.92, { lid: 0.92 + 0.08 * Math.sin(c.t * 2 + 1), cash: 0 });
+  a2_lotCrew(c);
   lf_tag(640, 92, 'NORTHWEST CHARLOTTE · NIGHT', a2_u(c, 'northwest', 0.3, 1.9), 32);
 }, { cam: c => ({ x: lerp(30, -25, ease(c.u)), y: 0, z: lerp(1.0, 1.07, ease(c.u)), rot: 0 }), hand: 1.5 });
 
 def('lot_arrival:lot_sign', c => {
-  lf_lot(c.t, { sign: true });
-  a2_moth(600, 110, c.t, 56, 4);
-  // Crew waiting below in the lot: Chambers, Campbell, and unnamed helpers beside open trunks
-  shadowAt(420, 585, 88);
-  lf_steve({ x: 420, y: 585, s: 0.88, face: 1, pose: 'wave', t: c.t });
-  shadowAt(575, 585, 86);
-  lf_kelly({ x: 575, y: 585, s: 0.88, face: -1, t: c.t });
-  shadowAt(720, 585, 84);
-  lf_helper({ x: 720, y: 585, s: 0.84, face: -1, t: c.t });
-  lf_sedanTrunk(960, 585, 0.9, { lid: 1, cash: 0 });
+  a2_lotBack(c.t);
+  // Crew waiting below in the lot: Chambers and two faceless unnamed helpers beside open trunks (Campbell is NOT sourced at the lot)
+  // 25 Nov: same marks as lot_wide / crew_wait / crew_mid (A2_LOT); the van sits where it parked
+  a2_purpleCar(c.t);
+  a2_parkedVan(c.t);
+  lf_sedanTrunk(A2_LOT.sedan, 598, 0.92, { lid: 0.92 + 0.08 * Math.sin(c.t * 2 + 1), cash: 0 });
+  a2_lotCrew(c);
 }, {
   // Crane pan starting high on the REYNOLDS & REYNOLDS sign and drifting down to the waiting crew
   cam: c => {
-    const down = ease(a2_u(c, 'chambers', 1.4, 3.0));
-    return { x: lerp(220, 0, down), y: lerp(130, -18, down), z: lerp(1.42, 1.04, down), rot: 0 };
+    // 25 Nov: the crane lands on the crew before the cut (no heads cropped at the bottom of the last frame)
+    const cT = a2_at(c, 'chambers', 3.0), down = ease(clamp((c.t - cT) / Math.max(0.4, Math.min(1.4, c.start + c.dur - cT - 0.1))));
+    return { x: lerp(220, 0, down), y: lerp(250, -18, down), z: lerp(1.32, 1.04, down), rot: 0 };
   },
   hand: 1.4
 });
 
 def('lot_arrival:crew_mid', c => {
-  lf_lot(c.t);
-  a2_moth(600, 110, c.t, 52, 4);
+  // 25 Nov: the whole lot again on the same marks (wider than crew_wait, so a clear size change): van parked left,
+  // Chambers waving it in, the far helper pointing the driver to the open trunk, purple car still idling at the back
+  a2_lotBack(c.t);
+  a2_purpleCar(c.t);
+  a2_parkedVan(c.t);
   const pop = ease(a2_u(c, 'open', 0.45, 1.0));
-  shadowAt(420, 595, 96);
-  lf_steve({ x: 420, y: 595, s: 0.94, face: 1, pose: 'wave', mouth: 'smile', t: c.t });
-  shadowAt(590, 595, 92);
-  lf_kelly({ x: 590, y: 595, s: 0.92, face: 1, eyes: 'wide', t: c.t });
-  shadowAt(740, 595, 88);
-  lf_helper({ x: 740, y: 595, s: 0.88, face: 1, pose: 'point', t: c.t });
-  lf_sedanTrunk(965, 595, 0.96, { lid: lerp(0.1, 1.0, pop), cash: 0 });
-  // Sweeping headlights from the Econoline pulling up off-frame left
-  lf_flashlight(40, 460, 0.08, 620, 0.16);
-}, { push: [1.0, 1.08], focus: [680, 480], hand: 1.8 });
+  lf_sedanTrunk(A2_LOT.sedan, 598, 0.92, { lid: 0.92 + 0.08 * Math.sin(c.t * 2 + 1) + 0.08 * Math.sin(pop * Math.PI), cash: 0 });
+  a2_lotCrew(c, { look: true, smile: true, helpBPoint: pop > 0.05 });
+}, { push: [1.0, 1.06], focus: [640, 450], hand: 1.8 });
 
 def('lot_arrival:van_rear', c => {
   lf_lot(c.t);
@@ -1169,72 +1214,35 @@ def('trunk_physics:trunk_physics_cut1', c => {
 // --- 28. transfer_chaos (6 cuts — THE COMEDY CLIMAX!) ---
 // =========================================================================
 def('transfer_chaos:lot_mid', c => {
-  lf_lot(c.t);
-  a2_moth(600, 110, c.t, 60, 4);
-  lf_vanOpen(295, 595, 0.88, { open: true, cash: 0.92, sag: 10 });
-  // Sedan rear visibly swells & bounces as the surreal vacuum hose pumps glowing $20 bricks in!
-  const pump = Math.sin(c.t * 9) * 0.5 + 0.5;
-  const bounceY = Math.abs(Math.sin(c.t * 7.5)) * 7;
-  X.save();
-  X.translate(980, 600 + bounceY);
-  X.scale(0.88 * (1 + 0.05 * ease(c.u) + pump * 0.03), 0.88 * (1 + 0.08 * ease(c.u) + pump * 0.045));
-  lf_sedanTrunk(0, 0, 1, { lid: 0.92 + pump * 0.14, cash: 10 + Math.floor(ease(c.u) * 8) });
-  X.restore();
-  // Surreal black vacuum hose arcing HIGH over the characters' heads (midpoints y = 145..175) into the sedan trunk!
-  lf_hose([[330, 455], [475, 175], [640, 145], [800, 175], [895, 495]], c.t, true);
-  // Fire-brigade cash handoff below: Ghantt, unnamed helper, and Steve tossing bricks!
-  const cyc = (c.t * 1.4) % 1;
-  shadowAt(485, 602, 86);
-  lf_ghantt({ x: 485 + Math.sin(c.t * 8) * 14, y: 602, s: 0.85, face: 1, walk: 1, pose: 'carry', sweat: 1, hold: (hx, hy) => lf_billStack(hx, hy, 0.9), t: c.t });
-  shadowAt(650, 602, 84);
-  lf_helper({ x: lerp(560, 745, cyc), y: 602, s: 0.84, face: 1, walk: 1, pose: 'carry', sweat: 1, hold: (hx, hy) => lf_cashCube(hx - 20, hy - 22, 48, 36, 0.2), t: c.t });
-  shadowAt(795, 602, 86);
-  lf_steve({ x: 795, y: 602, s: 0.85, face: 1, pose: 'carry', sweat: 1, eyes: 'wide', hold: (hx, hy) => lf_billStack(hx, hy, 0.95), t: c.t });
-  // Flying brick arc into the trunk
-  const arcU = (c.t * 2.1) % 1;
-  lf_billStack(lerp(560, 890, arcU), 475 - Math.sin(arcU * Math.PI) * 135, 0.95, '#e8c448', 0.16);
+  // 25 Nov: every transfer_chaos angle draws the same world (a2_transferWorld): van open left, Ghantt at its doors,
+  // the masked helper running bricks to the car, Chambers at the trunk, the grey sedan swelling on the right
+  a2_transferWorld(c, { su: ease(c.u) });
 }, { whipIn: 1, push: [1.0, 1.07], focus: [640, 480], hand: 3.2 });
 
 def('transfer_chaos:transfer_chaos_cut1', c => {
-  lf_lot(c.t);
-  // Impact shake every time a bundle slams into the trunk
-  const beat = Math.floor(c.tc / 0.72);
-  lf_shake(c, c.start + beat * 0.72 + 0.22, 12, 0.22);
-  const tossU = (c.tc / 0.72) % 1;
-  // Unnamed helper & Steve frantically heaving bundles into the overflowing trunk
-  shadowAt(395, 605, 92);
-  lf_helper({ x: 395, y: 605, s: 0.9, face: 1, pose: 'carry', sweat: 1, eyes: 'wide', hold: (hx, hy) => lf_billStack(hx, hy, 0.95), t: c.t });
-  shadowAt(565, 605, 96);
-  lf_steve({ x: 565, y: 605, s: 0.94, face: 1, pose: tossU < 0.5 ? 'carry' : 'point', sweat: 1, eyes: 'wide', t: c.t });
-  // Flying bricks + fluttering loose twenties
-  lf_billStack(lerp(615, 815, tossU), 445 - Math.sin(tossU * Math.PI) * 115, 1.05, '#e8c448', 0.18);
-  for (let i = 0; i < 4; i++) {
-    const bu = (c.t * 1.5 + i * 0.25) % 1;
-    a2_bill(820 + Math.sin(bu * 6 + i) * 75, 455 - bu * 95 + bu * bu * 120, 0.8, bu * 4 + i);
-  }
-  lf_sedanTrunk(910, 605 + (tossU > 0.7 ? 6 : 0), 1.02, { lid: 0.85, cash: 14 });
+  // Same world, closer on the trunk end; impact shake every time Chambers' bundle slams into the trunk
+  const beat = Math.floor(c.t / 0.72);
+  lf_shake(c, beat * 0.72 + 0.6, 12, 0.22);
+  X.save(); lf_cam(632, 470, 1.3);   // keeps the whole REYNOLDS sign in frame
+  a2_transferWorld(c, { su: 1 });
+  X.restore();
 }, { push: [1.0, 1.08], focus: [720, 480], hand: 3.5 });
 
 def('transfer_chaos:trunk_cu', c => {
-  lf_lot(c.t);
-  // Three hard bouncing trunk slams with camera shake on EVERY bounce!
-  const cycle = (c.tc * 1.35) % 1;
-  const bounceNum = Math.floor(c.tc * 1.35);
-  lf_shake(c, c.start + (bounceNum + 0.32) / 1.35, 18, 0.26);
-  const lid = 0.25 + 0.62 * Math.abs(Math.cos(cycle * Math.PI));
-  lf_sedanTrunk(740, 600 + (lid < 0.4 ? 10 : 0), 1.36, { lid, cash: 16 });
-  // Loose $20 bills bursting upward and right from the trunk (clear of the helper's face/chest on the left!)
+  // Same world, tight on the trunk: Chambers forces the lid down, it springs back up (shake on every slam);
+  // the masked helper keeps running bricks in on the left
+  const bounceNum = Math.floor(c.t * 1.35);
+  lf_shake(c, (bounceNum + 0.32) / 1.35, 18, 0.26);
+  X.save(); lf_cam(960, 470, 1.55);
+  a2_transferWorld(c, { su: 1, slam: true });
+  // Loose $20 bills bursting up and right out of the trunk (clear of Chambers on the left)
+  const cycle = (c.t * 1.35) % 1;
   for (let i = 0; i < 6; i++) {
     const bu = (cycle + i * 0.16) % 1;
-    const spreadX = 125 + (i % 3) * 72;
-    const arcH = 135 + (i % 2) * 48;
-    a2_bill(665 + bu * spreadX, 435 - Math.sin(bu * Math.PI) * arcH - bu * 40, 0.9, bu * 4.5 + i * 0.7);
+    a2_bill(930 + bu * (80 + (i % 3) * 46), 470 - Math.sin(bu * Math.PI) * (90 + (i % 2) * 30) - bu * 26, 0.6, bu * 4.5 + i * 0.7);
   }
-  // UNNAMED helper (NEVER named Steve/Ghantt!) leaning in & lip-syncing live to banter audio!
-  if (c.speaker === 'COP') window._pbHideBanter = true;
-  shadowAt(425, 605, 108);
-  lf_helper({ x: 425 + (lid < 0.4 ? 16 : 0), y: 605, s: 1.04, face: 1, pose: 'point', sweat: 1, eyes: 'wide', mouth: lf_talk(c, 'COP', 'o'), t: c.t });
-  lf_bub(310, 270, 'Push harder!', a2_u(c, 'fill', 0.25, 0.3), 430, 425, 'shout');
+  X.restore();
+  lf_bub(290, 150, '!', a2_u(c, 'fill', 0.25, 0.3), 370, 262, 'shout');   // Chambers (named) reacts; no invented words
 }, { push: [1.0, 1.1], focus: [660, 470], hand: 3.6 });
 
 def('transfer_chaos:seat_cu', c => {
@@ -1264,11 +1272,11 @@ def('transfer_chaos:seat_cu', c => {
 }, { push: [1.0, 1.09], focus: [640, 365], hand: 2.8 });
 
 def('transfer_chaos:transfer_chaos_cut2', c => {
-  lf_lot(c.t);
-  // Background open van still glowing bright emerald
-  lf_vanOpen(930, 595, 0.95, { open: true, cash: 0.72 });
+  // Same world, soft behind Ghantt (who stands at the van's doors, facing the car): the open van behind him on the left,
+  // the helper and Chambers still loading on the right
+  lf_dof(3.5, () => { X.save(); lf_cam(472, 430, 1.6); a2_transferWorld(c, { su: 1, noGhantt: true }); X.restore(); shade(0.12); });
   // Tight lf_bust reaction close-up of stunned Ghantt holding a brick with nowhere to put it!
-  lf_bust(415, 410, 1.85, LF_CAST.ghantt, {
+  lf_bust(700, 410, 1.85, LF_CAST.ghantt, {
     face: 1, eyes: 'wide', mouth: 'o', sweat: 1, t: c.t,
     arms: sh => {
       line(-34, sh + 16, 44, sh + 46, 11, '#243a62');
@@ -1276,7 +1284,7 @@ def('transfer_chaos:transfer_chaos_cut2', c => {
       lf_cashCube(24, sh + 8, 92, 68, 0.22);
     }
   });
-}, { whipIn: -1, push: [1.0, 1.08], focus: [520, 410], hand: 3.0 });
+}, { whipIn: -1, push: [1.0, 1.08], focus: [640, 410], hand: 3.0 });
 
 def('transfer_chaos:van_full', c => {
   lf_lot(c.t);
@@ -1439,13 +1447,18 @@ def('morning_alarm:lock_cu', c => {
 
 def('morning_alarm:road_wide', c => {
   lf_road(c.t, { dawn: true, police: true, policeX: 1020 });
+  // 25 Nov continuity: officer B gets out of patrol car 1's far door and walks BEHIND the van (drawn before it, a step further
+  // back) to his spot left of it, arriving at tc 3.0 of this 3.44 s cut (no later cut shows him there)
+  const bw = clamp((c.tc - 0.4) / 2.6), bxw = lerp(1125, 320, bw);
+  const byw = bxw > 860 ? lerp(590, 565, (1125 - bxw) / 265) : bxw > 420 ? 565 : lerp(595, 565, (bxw - 320) / 100);
+  shadowAt(bxw, byw, 86);
+  lf_officer({ x: bxw, y: byw, s: 0.86, face: bw < 1 ? -1 : 1, walk: bw > 0 && bw < 1 ? c.tc * 7 : 0, t: c.t });
   // Open abandoned white Econoline with $3.3M untouched
   lf_vanOpen(640, 585, 1.1, { open: true, cash: 0.68 });
-  // Two unnamed police officers standing guard beside the taped-off van
-  shadowAt(320, 595, 86);
-  lf_officer({ x: 320, y: 595, s: 0.86, face: 1, t: c.t });
-  shadowAt(980, 595, 86);
-  lf_officer({ x: 980, y: 595, s: 0.86, face: -1, t: c.t });
+  // 25 Nov continuity: officer A has just stepped out of patrol car 1 (it rolled in on the cut before) and walks to his spot
+  const aw = clamp(c.tc / 0.9), ax = lerp(1085, 980, ease(aw));
+  shadowAt(ax, 595, 86);
+  lf_officer({ x: ax, y: 595, s: 0.86, face: -1, walk: aw < 1 ? c.tc * 7 : 0, t: c.t });
   // Yellow fluttering POLICE LINE tape across foreground stakes
   const wave = Math.sin(c.t * 4) * 8;
   X.save(); X.strokeStyle = '#f2cc3a'; X.lineWidth = 14;
@@ -1507,9 +1520,11 @@ def('fbi_watches_tape:vcr_hand', c => {
     playOn: playing
   });
   // Dark-suited FBI hand reaching smoothly up to press the green PLAY button!
-  const hx = lerp(740, 588, pressU);
-  const hy = lerp(655, 438, pressU);
+  const back = ease(clamp((c.t - a2_at(c, 'play', 0.35) - 0.45) / 0.7));   // the finger lets go and the hand withdraws
+  const hx = lerp(lerp(740, 588, pressU), 760, back);
+  const hy = lerp(lerp(655, 438, pressU), 760, back);
   lf_hand(hx, hy, -0.15, 1.05, '#222836', '#eef0f4', '#efc098');
+  if (playing) glow(640, 300, 260 + 30 * Math.sin(c.t * 11), 'rgba(110,255,160,A)', 0.10 + 0.05 * Math.sin(c.t * 23));   // tape picture flicker
 }, { push: [1.0, 1.09], focus: [640, 375], hand: 1.5 });
 
 def('fbi_watches_tape:monitor_cu', c => {
@@ -1535,7 +1550,7 @@ def('fbi_watches_tape:monitor_cu', c => {
   if (c.speaker === 'COP') window._pbHideBanter = true;
   shadowAt(1105, 625, 96);
   lf_fbiAgent({ x: 1105, y: 625, s: 0.96, face: -1, eyes: 'sly', mouth: lf_talk(c, 'COP', 'o'), t: c.t });
-  lf_bub(1095, 185, 'Mystery solved.', a2_u(c, 'video', 0.25, 0.9), 1102, 428);
+  lf_bub(1095, 185, '!', a2_u(c, 'video', 0.25, 0.9), 1102, 428);
   lf_tag(640, 38, 'AN INSTRUCTIONAL VIDEO', a2_u(c, 'instructional', 0.28, 0.05), 34, '#2c7a44');
 }, { push: [1.0, 1.11], focus: [670, 355], hand: 1.6 });
 
@@ -1545,6 +1560,7 @@ def('fbi_watches_tape:board_blank', c => {
   rr(180, 14, 920, 376, 8); fs('#946e48', 4);
   rr(194, 28, 892, 348, 4); fs('#a67e56', 0);
   glow(640, 125, 320, 'rgba(255,225,160,A)', 0.16);
+  if (typeof lf_fbiOfficeLife === 'function') lf_fbiOfficeLife(c.t);   // 25 Nov: same bullpen doorway as lf_fbi (angles/life/fbi_office.js)
   // Center pinned Polaroid of Suspect #1: David Ghantt
   photo(640, 195, 206, 222, (px, py) => {
     X.fillStyle = '#243a62'; X.fillRect(-100, -130, 200, 260);
@@ -1569,3 +1585,741 @@ def('fbi_watches_tape:board_blank', c => {
   lf_tag(325, 374, 'WHERE IS HE?', whereU, 28, '#c83b32');
   lf_tag(955, 374, 'WHO HELPED?', whoU, 28, '#c83b32');
 }, { push: [0.98, 1.06], focus: [640, 215] });
+
+// =========================================================================
+// --- 24 Nov 2026: NEW ANGLES (17) + shared local helpers (prefix a2_) ---
+// =========================================================================
+// nth spoken occurrence of a word inside this cut (fallback: cut start + fb)
+function a2_atN(c, word, n = 1, fb = 0.12) {
+  let from = c.start, wt = 1e9;
+  for (let i = 0; i < n; i++) {
+    wt = c.w(word, from);
+    if (wt >= 1e8 || wt > c.start + c.dur + 0.08) return c.start + fb;
+    from = wt + 0.03;
+  }
+  return wt;
+}
+// Faceless, unnamed helper: the shared helper rig drawn as a dark silhouette (still breathes, blinks, walks)
+function a2_helper(o) {
+  // pure shadow figure with a warm sodium rim on the lamp side: no face, no uniform, never a cop cap
+  X.save(); X.filter = 'brightness(0.08) drop-shadow(3px -3px 0 rgba(255,180,90,.45))';
+  lf_helper(Object.assign({ hair: 'short', hairCol: '#222' }, o));
+  X.restore();
+}
+// Neutral weigh-room stage for the car comparison (side view, spot-lit)
+function a2_weighRoom(t) {
+  room(600, '#1c2940', '#27344a', false);
+  for (let gx = -40; gx < W + 40; gx += 64) line(gx, -100, gx, 600, 1.5, 'rgba(140,190,240,.07)');
+  for (let gy = 40; gy < 600; gy += 64) line(-100, gy, W + 100, gy, 1.5, 'rgba(140,190,240,.07)');
+  line(-100, 600, W + 100, 600, 4, INK);
+  const fl = 0.9 + 0.1 * Math.sin(t * 7) * Math.sin(t * 2.3);
+  glow(640, 330, 520, 'rgba(255,236,190,A)', 0.22 * fl);
+  lf_dust(t, 14);
+}
+// Seesaw: fulcrum at (x, y), plank rotated by tilt; leftFn/rightFn draw on the plank ends (local coords, y = plank top)
+function a2_seesaw(x, y, tilt, t, leftFn, rightFn) {
+  shadowAt(x, y + 40, 520, 0.28);
+  poly([[x - 70, y + 40], [x + 70, y + 40], [x, y - 52]]); fs('#b68c3a', 3.5);
+  circ(x, y - 52, 13); fs('#e8c266', 3);
+  X.save(); X.translate(x, y - 64); X.rotate(tilt);
+  rr(-430, -6, 860, 24, 8); fs('#8a5a34', 3.5);
+  line(-420, 0, 420, 0, 2, 'rgba(255,255,255,.18)');
+  // spirit level in the middle: the bubble centres when the plank is level
+  rr(-70, -26, 140, 22, 8); fs('#e9e4d4', 2.5);
+  rr(-24, -22, 48, 14, 6); fs('#bfe86a', 1.5);
+  const bx = clamp(-tilt * 260, -40, 40);
+  ell(bx, -15, 8, 5); fs('#f7ffe0', 1.5);
+  line(-10, -24, -10, -6, 1.5); line(10, -24, 10, -6, 1.5);
+  if (leftFn) leftFn(-300, -6);
+  if (rightFn) rightFn(300, -6);
+  X.restore();
+}
+
+// ---------- sat_shift:staff_exit — two unnamed workers wave goodbye, the side door swings shut ----------
+def('sat_shift:staff_exit', c => {
+  room(476, '#222b3d', '#343c4c');
+  for (let i = -4; i < 16; i++) line(i * 110, 476, i * 165 - 320, 720, 2, 'rgba(0,0,0,.16)');
+  X.fillStyle = '#182030'; X.fillRect(-200, 458, W + 400, 20);
+  const fl = Math.sin(c.t * 43) > 0.93 ? 0.55 : 1;
+  for (const lx of [300, 760]) { rr(lx - 80, 36, 160, 16, 4); fs(lx === 760 && fl < 1 ? '#8fa0b5' : '#e6f2ff', 2.5); glow(lx, 85, 230, 'rgba(180,220,255,A)', 0.17 * (lx === 760 ? fl : 1)); }
+  // punch clock + time-card rack on the left wall
+  rr(60, 240, 116, 150, 8); fs('#c9c2ae', 3);
+  clock(118, 296, 36, 6, 2 + c.tc * 3);
+  rr(80, 346, 76, 26, 4); fs('#2d3546', 2);
+  rr(196, 224, 96, 190, 6); fs('#5d6678', 3);
+  for (let r = 0; r < 6; r++) { rr(204, 234 + r * 30, 80, 22, 2); fs('#3a4254', 1.5); if (r !== 2) { rr(218, 226 + r * 30, 22, 26, 1); fs('#f1e6c8', 1.5); } }
+  // door opening onto the dusk car park
+  const dx0 = 880, dx1 = 1040, dy0 = 244, dy1 = 476;
+  X.save(); rr(dx0, dy0, dx1 - dx0, dy1 - dy0, 2); X.clip();
+  const g = X.createLinearGradient(0, dy0, 0, dy1); g.addColorStop(0, '#3a3466'); g.addColorStop(0.7, '#d9825a'); g.addColorStop(1, '#7a5a52');
+  X.fillStyle = g; X.fillRect(dx0, dy0, dx1 - dx0, dy1 - dy0);
+  X.fillStyle = '#2a2236'; X.fillRect(dx0, 420, dx1 - dx0, 60);
+  car(1000 + Math.sin(c.t * 0.3) * 2, 450, 0.5, -1, '#4a5a70');
+  glow(930, 400, 60, 'rgba(255,190,90,A)', 0.4 + 0.08 * Math.sin(c.t * 9));
+  X.restore();
+  rr(dx0 - 10, dy0 - 10, dx1 - dx0 + 20, dy1 - dy0 + 10, 3); fs(null, 6); X.strokeStyle = '#5d6678'; X.lineWidth = 8; X.stroke();
+  // red EXIT lamp
+  rr(916, 196, 88, 32, 5); fs('#3a1416', 2.5);
+  bigText(960, 213, 'EXIT', 22, '#ff5a48', 'center', 'Anton');
+  glow(960, 212, 80, 'rgba(255,70,55,A)', 0.4 + 0.1 * Math.sin(c.t * 3));
+  // the two workers: wave back at Ghantt, then turn and walk out through the door
+  const tSlam = a2_at(c, 'ghantt', 1.3), tGo = c.start + 0.5;
+  X.save(); X.beginPath(); X.rect(-200, -200, dx1 + 200, 1100); X.clip();
+  const ws = [
+    { x0: 820, col: '#5a6b4e', col2: '#e8e4d6', hair: 'curly', hairCol: '#3a2a1e', skin: '#c99a74', legCol: '#2a3240', seed: 3 },
+    { x0: 930, col: '#7a5a3c', col2: '#f0ead8', hair: 'bald', glasses: 1, skin: '#f0c8a0', legCol: '#2a2f3a', seed: 9 }];
+  for (const w of ws) {
+    const go = c.t > tGo, x = go ? w.x0 + (c.t - tGo) * 230 : w.x0;
+    if (x < dx1 + 90) { shadowAt(x, 478, 64, 0.3); person(Object.assign({}, w, { x, y: 478, s: 0.74, face: go ? 1 : -1, walk: go ? 1 : 0, pose: go && c.t > tGo + 0.25 ? 'stand' : 'wave', mouth: 'smile', t: c.t })); }
+  }
+  X.restore();
+  // the door panel swings shut from its left hinge and slams on 'ghantt'
+  const k = ease(clamp((c.t - (tSlam - 0.32)) / 0.32));
+  const bounce = c.t > tSlam ? Math.exp(-9 * (c.t - tSlam)) * Math.sin((c.t - tSlam) * 30) * 0.04 : 0;
+  const kk = clamp(k - Math.abs(bounce)), pw = (dx1 - dx0) * kk;
+  poly([[dx0, dy0], [dx0 + pw, dy0 - 18 * (1 - kk)], [dx0 + pw, dy1 + 18 * (1 - kk)], [dx0, dy1]]); fs('#4a5568', 3);
+  if (kk > 0.5) { rr(dx0 + pw - 30, 350, 12, 26, 4); fs('#c9a24a', 2); rr(dx0 + 20, 300, pw - 50, 14, 4); fs('#38404e', 2); }
+  lf_shake(c, tSlam, 10, 0.3);
+  if (c.t > tSlam && c.t < tSlam + 0.6) { const pu = (c.t - tSlam) / 0.6; for (let i = 0; i < 5; i++) { circ(dx0 + 20 + i * 30, 470 - pu * 30, 6 + pu * 16); fs(`rgba(190,200,215,${(0.35 * (1 - pu)).toFixed(2)})`, 0); } }
+  // Ghantt in the foreground: waves them off, then the sly look once he is alone
+  shadowAt(480, 616, 104);
+  lf_ghantt({ x: 480, y: 616, s: 0.96, face: 1, pose: c.t < tSlam - 0.2 ? 'wave' : 'stand', eyes: c.t > tSlam ? 'sly' : 'dot', mouth: c.t > tSlam ? 'smile' : '', t: c.t });
+  lf_dust(c.t, 10);
+}, { push: [1.0, 1.035], focus: [760, 400], hand: 1.2 });
+
+// ---------- sat_shift:window_cu — an intact depot window; red X slashes a dotted crack outline ----------
+def('sat_shift:window_cu', c => {
+  room(720, '#232c3e', '#1d2432', false);
+  for (let r = 0; r < 14; r++) { line(-100, 40 + r * 56, W + 100, 40 + r * 56, 2, 'rgba(0,0,0,.2)'); for (let x = (r % 2) * 70 - 70; x < W + 100; x += 140) line(x, 40 + r * 56, x, 96 + r * 56, 2, 'rgba(0,0,0,.15)'); }
+  const wx = 340, wy = 110, ww = 600, wh = 420, cx = 640, cy = 320;
+  rr(wx - 34, wy - 34, ww + 68, wh + 68, 10); fs('#5d6678', 4);
+  rr(wx - 50, wy + wh + 30, ww + 100, 30, 6); fs('#6c7586', 3);
+  X.save(); rr(wx, wy, ww, wh, 4); X.clip();
+  const g = X.createLinearGradient(0, wy, 0, wy + wh); g.addColorStop(0, '#24264e'); g.addColorStop(0.75, '#b8665a'); g.addColorStop(1, '#4a3a48');
+  X.fillStyle = g; X.fillRect(wx, wy, ww, wh);
+  skyline(wy + wh - 40, '#1a1c30', 4, 0.2);
+  streetLamp(820, wy + wh, c.t, 'rgba(255,150,40,A)', 260);
+  // a passing car's headlights sweep across the glass
+  const hs = ((c.t * 0.55) % 1.6) / 1.6;
+  glow(lerp(wx - 200, wx + ww + 200, hs), wy + wh - 70, 160, 'rgba(255,240,200,A)', 0.35);
+  // wired security glass
+  X.strokeStyle = 'rgba(200,215,235,.16)'; X.lineWidth = 1.5;
+  for (let k = -12; k < 20; k++) { X.beginPath(); X.moveTo(wx + k * 50, wy); X.lineTo(wx + k * 50 + wh, wy + wh); X.moveTo(wx + k * 50, wy); X.lineTo(wx + k * 50 - wh, wy + wh); X.stroke(); }
+  // reflection streaks drift slowly
+  const rs = Math.sin(c.t * 0.8) * 30;
+  line(wx + 60 + rs, wy + 30, wx + 200 + rs, wy + 260, 16, 'rgba(255,255,255,.09)');
+  line(wx + 120 + rs, wy + 20, wx + 230 + rs, wy + 190, 7, 'rgba(255,255,255,.08)');
+  X.restore();
+  line(wx + ww / 2, wy, wx + ww / 2, wy + wh, 10, '#5d6678'); line(wx, wy + wh / 2, wx + ww, wy + wh / 2, 10, '#5d6678');
+  // the imagined crack: dashed starburst drawing itself, then a red X on 'shatters'
+  const cu = clamp(c.tc / 0.35);
+  X.save(); X.setLineDash([9, 8]); X.lineDashOffset = -c.t * 20; X.strokeStyle = 'rgba(240,246,255,.85)'; X.lineWidth = 3.5;
+  for (let i = 0; i < 9; i++) {
+    const a = i * Math.PI * 2 / 9 + 0.2, L = (110 + rnd(i + 3) * 90) * cu;
+    X.beginPath(); X.moveTo(cx, cy);
+    X.lineTo(cx + Math.cos(a) * L * 0.45 + rnd(i) * 14 - 7, cy + Math.sin(a) * L * 0.45 + rnd(i + 9) * 14 - 7);
+    X.lineTo(cx + Math.cos(a + 0.08) * L, cy + Math.sin(a + 0.08) * L); X.stroke();
+  }
+  X.beginPath(); X.arc(cx, cy, 60 * cu, 0, Math.PI * 2); X.stroke();
+  X.restore();
+  const xu = a2_u(c, 'shatters', 0.3, 0.4);
+  lf_cross(cx, cy, xu, 7.5, '#ff3a2f');
+  lf_shake(c, a2_at(c, 'shatters', 0.4) + 0.15, 9, 0.25);
+  // after the X: a clean glint rolls across the intact pane
+  const gu = clamp((c.t - a2_at(c, 'shatters', 0.4) - 0.45) / 0.6);
+  if (gu > 0 && gu < 1) glint(lerp(wx + 40, wx + ww - 40, gu), lerp(wy + 60, wy + wh - 80, gu), 1.4, c.t);
+  // a moth bumping the glass
+  a2_moth(wx + ww - 90, wy + 90, c.t, 30, 2);
+}, { push: [1.0, 1.035], focus: [640, 330], hand: 1.8 });
+
+// ---------- hauling_cubes:movie_robber — NEW PLACE: a film-set street; a cartoon robber skips with a feather-light duffel ----------
+function a2_filmSet(t) {
+  // painted studio backdrop sky with canvas seams
+  const g = X.createLinearGradient(0, 0, 0, 470); g.addColorStop(0, '#6fbbe8'); g.addColorStop(1, '#d4ecf7');
+  X.fillStyle = g; X.fillRect(-200, -200, W + 400, 700);
+  for (let sx = 80; sx < W; sx += 260) line(sx, -100, sx, 470, 2, 'rgba(60,110,150,.12)');
+  // cardboard clouds hanging on wires, bobbing
+  for (const [cx, cy, k] of [[250, 92, 0], [930, 70, 1.7]]) {
+    const by = cy + Math.sin(t * 1.3 + k) * 6;
+    line(cx, -100, cx, by - 24, 1.5, '#3a3d44');
+    X.save(); X.translate(cx, by); X.rotate(Math.sin(t * 0.9 + k) * 0.04);
+    X.beginPath(); X.arc(-30, 6, 26, Math.PI * 0.5, Math.PI * 1.5); X.arc(0, -10, 32, Math.PI, 0); X.arc(34, 6, 24, Math.PI * 1.5, Math.PI * 0.5); X.closePath(); fs('#ffffff', 3);
+    X.restore();
+  }
+  // flat building facades (fronts only) with wooden braces showing at the gaps
+  const fac = [[40, 190, 330, '#c97b54', 'HOTEL'], [400, 150, 380, '#e9dcc0', 'BANK'], [810, 210, 300, '#7aa38a', 'DINER']];
+  for (const [fx, fy, fw, col, sign] of fac) {
+    line(fx + fw + 4, fy + 30, fx + fw + 26, 520, 7, '#a8814e'); line(fx + fw + 4, fy + 140, fx + fw + 26, 520, 5, '#8c6a3e');
+    rr(fx, fy, fw, 520 - fy, 4); fs(col, 3.5);
+    rr(fx + fw * 0.2, fy + 14, fw * 0.6, 40, 5); fs('#2a2f3e', 2.5);
+    bigText(fx + fw / 2, fy + 35, sign, 26, '#f4d36a', 'center', 'Anton');
+    for (let i = 0; i < 3; i++) { rr(fx + 24 + i * (fw - 48) / 3 + 6, fy + 84, (fw - 48) / 3 - 12, 70, 3); fs('#a9d2ec', 2.5); }
+    rr(fx + fw / 2 - 34, 400, 68, 120, 4); fs('#5a3e2c', 3);
+  }
+  for (const cx of [460, 690]) { rr(cx, 230, 26, 290, 3); fs('#f6f0e2', 2.5); }
+  // street + kerb
+  X.fillStyle = '#9a9aa2'; X.fillRect(-200, 520, W + 400, 26); line(-200, 520, W + 200, 520, 3, INK);
+  X.fillStyle = '#5c5f6a'; X.fillRect(-200, 546, W + 400, 300); line(-200, 546, W + 200, 546, 3, INK);
+  X.strokeStyle = '#f2e6a0'; X.lineWidth = 6; X.setLineDash([46, 30]); X.beginPath(); X.moveTo(-200, 668); X.lineTo(W + 200, 668); X.stroke(); X.setLineDash([]);
+  // studio lamps on stands, warm cones with a little flicker
+  for (const [lx, dir] of [[70, 1], [1210, -1]]) {
+    line(lx, 720, lx, 300, 6, '#2a2d36'); line(lx - 40, 720, lx, 640, 4, '#2a2d36'); line(lx + 40, 720, lx, 640, 4, '#2a2d36');
+    X.save(); X.translate(lx, 290); X.rotate(dir * 0.5); rr(-34, -26, 68, 52, 6); fs('#1d2028', 3); rr(30, -30, 10, 60, 2); fs('#3a3d48', 2); X.restore();
+    lf_flashlight(lx + dir * 30, 300, dir > 0 ? 0.55 : Math.PI - 0.55, 620, 0.12 + 0.02 * Math.sin(t * 13 + lx));
+  }
+}
+def('hauling_cubes:movie_robber', c => {
+  a2_filmSet(c.t);
+  // clapperboard snaps at the start, held in from the top-left, then leaves
+  const cl = c.tc;
+  if (cl < 1.0) {
+    const inK = ease(clamp(cl / 0.18)), outK = ease(clamp((cl - 0.6) / 0.35));
+    const bx = lerp(-160, 230, inK) - outK * 420, by = 210;
+    lf_hand(bx - 40, by + 120, -0.5, 0.7, '#2c3f63', null, '#efc098');
+    X.save(); X.translate(bx, by);
+    rr(-110, -40, 220, 120, 6); fs('#1d1f26', 3);
+    bigText(0, -6, 'HEIST MOVIE', 24, '#f1e6c8', 'center', 'Anton'); bigText(0, 40, 'TAKE 1', 20, '#f1e6c8', 'center', 'Anton');
+    const snap = cl < 0.3 ? -0.45 * (1 - ease(cl / 0.3)) : 0;
+    X.save(); X.translate(-110, -40); X.rotate(snap); rr(0, -26, 220, 24, 4); fs('#f4f4f0', 3);
+    for (let i = 0; i < 5; i++) poly([[10 + i * 44, -26], [32 + i * 44, -26], [22 + i * 44, -2], [0 + i * 44, -2]]), fs('#1d1f26', 0);
+    X.restore(); X.restore();
+    if (cl > 0.3 && cl < 0.5) lf_shake(c, c.start + 0.3, 6, 0.2);
+  }
+  // the cartoon movie robber skips across with a feather-light duffel he tosses like nothing
+  const x = lerp(150, 1060, clamp((c.tc - 0.15) / (c.dur - 0.2)));
+  const hop = Math.abs(Math.sin(c.tc * 7.5)) * 26;
+  const tT = a2_at(c, 'toss', 0.3), ph = ((c.t - tT) % 1.25 + 1.25) % 1.25 / 0.8;
+  const toss = c.t > tT && ph < 1 ? Math.sin(ph * Math.PI) * 150 : 0;
+  shadowAt(x, 606, 90 - hop * 0.6, 0.32);
+  robber({ x, y: 604 - hop, s: 0.9, face: 1, walk: 1, arms: toss > 20 ? 'lift' : 'carry', liftU: clamp(toss / 60), eyes: 1.1, t: c.t });
+  {
+    const bx = x + 52, by = 604 - hop - 112 - toss, sp = toss > 0 ? ph * Math.PI * 2 : Math.sin(c.t * 8) * 0.12;
+    X.save(); X.translate(bx, by); X.rotate(sp);
+    rr(-40, -22, 80, 44, 18); fs('#3e4656', 3);
+    X.beginPath(); X.arc(0, -22, 18, Math.PI, 0); X.lineWidth = 5; X.strokeStyle = INK; X.stroke();
+    bigText(0, 2, '$', 26, '#6cf296', 'center', 'Anton');
+    line(30, -10, 52, 14, 2); rr(42, 12, 34, 20, 3); fs('#f4efe0', 2); bigText(59, 22, 'PROP', 10, '#333', 'center', 'Anton');
+    X.restore();
+  }
+  // feathers puff out of the bag on 'feathers' and drift down
+  const fT = a2_at(c, 'feathers', 2.5);
+  if (c.t > fT) {
+    const fu = c.t - fT;
+    for (let i = 0; i < 7; i++) {
+      const fx = x + 40 + Math.sin(fu * 2.2 + i) * 50 + (i - 3) * 18 - fu * 40, fy = 430 - 70 * Math.exp(-fu * 3) * (1 + rnd(i)) + fu * 38;
+      X.save(); X.translate(fx, fy); X.rotate(Math.sin(fu * 3 + i) * 0.6);
+      ell(0, 0, 16, 5); fs('#ffffff', 1.8); line(-16, 0, 16, 0, 1.2, 'rgba(0,0,0,.3)'); X.restore();
+    }
+  }
+}, { cam: c => ({ x: lerp(30, -30, ease(c.u)), y: 0, z: lerp(1.0, 1.035, ease(c.u)), rot: 0 }), focus: [620, 420] });
+
+// ---------- everyday_wealth:price_tag — a 1997 price tag flips over on a tiny paper house on the ledger ----------
+def('everyday_wealth:price_tag', c => {
+  lf_desk(c.t);
+  // open ledger page under the house
+  paper(620, 440, 780, 400, -0.02, 12);
+  line(620, 250, 620, 630, 3, 'rgba(0,0,0,.18)');
+  // a pencil rolling a little on the page
+  const pr = Math.sin(c.t * 1.1) * 10;
+  X.save(); X.translate(980 + pr, 560); X.rotate(-0.3 + pr * 0.004); rr(-90, -8, 180, 16, 4); fs('#f2c14e', 2.5); poly([[90, -8], [112, 0], [90, 8]]); fs('#e8c49a', 2); X.restore();
+  // tiny paper house springs onto the page
+  const hp = easeOutBack(clamp(c.tc / 0.35));
+  shadowAt(470, 528, 230 * hp, 0.35);
+  lf_house(470, 470, 4.2 * hp, '#f2ecda', '#9a3b34');
+  // the price tag drops on its string from the roof on 'prices', swings, and flips over on 'median'
+  const dropT = a2_at(c, 'prices', 0.6), dk = c.t - dropT;
+  if (dk > 0) {
+    const fall = 1 - Math.exp(-6.5 * dk) * Math.cos(13 * dk);
+    const sw = Math.sin(c.t * 2.2) * 0.09 + Math.exp(-3 * dk) * Math.sin(dk * 9) * 0.25;
+    const ax = 560, ay = 300, len = lerp(20, 170, clamp(fall));
+    const tx = ax + Math.sin(-sw) * len + 120, ty = ay + Math.cos(sw) * len;
+    X.save(); X.strokeStyle = '#d8c8a0'; X.lineWidth = 3; X.beginPath(); X.moveTo(ax, ay); X.quadraticCurveTo(ax + 60, ay + len * 0.4, tx - 98, ty - 40); X.stroke(); X.restore();
+    const medT = a2_at(c, 'median', 3.0), flip = ease(clamp((c.t - medT) / 0.45));
+    lf_flipCard(tx, ty, 220, 128, flip,
+      () => { rr(-110, -64, 220, 128, 12); fs('#e8d4a2', 3); circ(-86, -40, 9); fs('#5a4a30', 2); bigText(10, -14, '1997', 46, '#5a2a1a', 'center', 'Anton'); bigText(10, 34, 'PRICE', 24, '#5a2a1a', 'center', 'Anton'); },
+      () => { rr(-110, -64, 220, 128, 12); fs('#f6efd8', 3); circ(-86, -40, 9); fs('#5a4a30', 2); bigText(8, -12, '$146,000', 40, '#1e5e34', 'center', 'Anton'); bigText(8, 36, 'MEDIAN', 22, '#333', 'center', 'Anton'); },
+      sw * 0.6);
+    // a hand reaches in from the right and flicks the tag over
+    const app = ease(clamp((c.t - medT + 0.55) / 0.5)), ret = ease(clamp((c.t - medT - 0.25) / 0.5));
+    const hk = app - ret;
+    if (hk > 0.01) lf_hand(lerp(1400, tx + 160, hk), ty + 40 + Math.sin(clamp((c.t - medT) / 0.3) * Math.PI) * -30, Math.PI * 0.42, 0.95, '#3b4a62', '#eef2f5', '#efc098');
+  }
+}, { push: [1.0, 1.035], focus: [600, 420] });
+
+// ---------- missed_camera:ceiling_cam — low angle up at the ceiling camera, red REC light blinking ----------
+def('missed_camera:ceiling_cam', c => {
+  X.fillStyle = '#141b2b'; X.fillRect(-200, -200, W + 400, H + 400);
+  const vx = 640, vy = 250;
+  // corrugated roof deck lines converging up into the dark
+  for (let i = -14; i <= 14; i++) line(vx + i * 12, vy, vx + i * 150, H + 120, 3, 'rgba(70,85,110,.45)');
+  // two steel I-beams crossing overhead
+  for (const [a, b, d] of [[[-200, 150], [1480, 420], 0], [[-200, 560], [1480, 120], 1]]) { X.save(); X.lineCap = 'butt'; line(a[0], a[1], b[0], b[1], 64, '#2f394d'); line(a[0], a[1] - 28, b[0], b[1] - 28, 6, '#46526a'); line(a[0], a[1] + 28, b[0], b[1] + 28, 6, '#46526a'); X.restore(); }
+  // fluorescent strips seen from below (foreshortened quads), one flickers
+  const fl = Math.sin(c.t * 39) > 0.9 ? 0.5 : 1;
+  for (const [sx, sy, k] of [[250, 600, 1], [1050, 610, fl]]) { poly([[sx - 90, sy], [sx + 90, sy], [sx + 60, sy - 40], [sx - 60, sy - 40]]); fs(k < 1 ? '#8fa0b5' : '#e6f2ff', 2.5); glow(sx, sy - 20, 260, 'rgba(180,220,255,A)', 0.2 * k); }
+  // dangling cable swaying
+  const sw = Math.sin(c.t * 1.4) * 14;
+  X.save(); X.strokeStyle = '#0c0f16'; X.lineWidth = 5; X.beginPath(); X.moveTo(700, 290); X.quadraticCurveTo(760 + sw, 420, 820 + sw * 1.4, 520); X.stroke(); X.restore();
+  // the camera, from below: mount arm, housing, big lens staring down
+  line(640, 220, 640, 270, 18, '#3a4254');
+  rr(520, 262, 240, 120, 18); fs('#c6cedb', 3.5);
+  rr(520, 262, 240, 30, 12); fs('#a9b3c3', 0);
+  circ(640, 330, 70); fs('#262c38', 3.5); circ(640, 330, 52); fs('#11151e', 3); circ(640, 330, 30); fs('#1f3550', 2.5);
+  X.save(); X.globalCompositeOperation = 'lighter'; X.beginPath(); X.arc(640, 330, 42, 3.6, 4.5); X.lineWidth = 8; X.strokeStyle = 'rgba(170,210,255,.35)'; X.stroke(); X.restore();
+  // REC LED + label on the housing; pulse rings on 'rolls'
+  const blink = Math.sin(c.t * 6) > -0.2;
+  circ(730, 290, 9); fs(blink ? '#ff332b' : '#5a1616', 2);
+  if (blink) glow(730, 290, 60, 'rgba(255,48,40,A)', 0.7);
+  bigText(700, 290, 'REC', 14, '#c83b32', 'right', 'Anton');
+  const rT = a2_at(c, 'rolls', 0.8);
+  for (let i = 0; i < 3; i++) { const ru = (c.t - rT - i * 0.3); if (ru > 0 && ru < 0.9) { X.beginPath(); X.arc(730, 290, 12 + ru * 90, 0, Math.PI * 2); X.lineWidth = 3; X.strokeStyle = `rgba(255,70,60,${(0.7 * (1 - ru / 0.9)).toFixed(2)})`; X.stroke(); } }
+  // dust motes drifting down through the strip light
+  for (let i = 0; i < 18; i++) { const y = (c.t * 22 + rnd(i) * 720) % 720, x = 120 + rnd(i + 4) * 1040 + Math.sin(c.t + i) * 18; circ(x, y, 1.6 + rnd(i + 2) * 1.6); fs('rgba(230,235,250,.22)', 0); }
+}, { cam: c => ({ x: 0, y: 0, z: lerp(1.0, 1.035, ease(c.u)), rot: lerp(-0.035, 0.02, ease(c.u)) }), focus: [640, 330], hand: 2.2 });
+
+// ---------- missed_camera:rec_screen — the grey monitor shows tiny Ghantt stacking bricks, timecode rolling ----------
+def('missed_camera:rec_screen', c => {
+  room(720, '#1a2130', '#141a26', false);
+  for (let gy = 0; gy < 720; gy += 60) line(-100, gy, W + 100, gy, 2, 'rgba(0,0,0,.18)');
+  // steel shelf + cables (all kept left of x = 900 so the bottom-right banter box stays clear)
+  rr(150, 540, 760, 22, 4); fs('#4a5262', 3); line(200, 562, 200, 720, 8, '#3a4252'); line(860, 562, 860, 720, 8, '#3a4252');
+  X.save(); X.strokeStyle = '#0c0f16'; X.lineWidth = 6; X.beginPath(); X.moveTo(860, 470); X.quadraticCurveTo(920, 560 + Math.sin(c.t) * 4, 880, 720); X.stroke(); X.restore();
+  const t1 = a2_atN(c, 'stack', 1, 0.05), t2 = a2_atN(c, 'stack', 2, 0.9), t3 = a2_at(c, 'cash', 1.45);
+  const sec = Math.floor((c.t * 30) % 60), code = `00:47:${String(sec).padStart(2, '0')}`;
+  a2_crtMonitor(520, 320, 560, 340, c.t, () => {
+    // high-angle CCTV view of the loading bay
+    X.fillStyle = '#2c3a34'; X.fillRect(-300, -200, 600, 400);
+    for (let i = -6; i < 7; i++) line(i * 60, -170, i * 90, 170, 1.5, 'rgba(0,0,0,.2)');
+    lf_vanOpen(150, 90, 0.5, { open: true, cash: 0.55, sag: 4 });
+    // the stack beside the van grows one brick on each spoken 'stack' and on 'cash'
+    const lands = [t1, t2, t3];
+    for (let i = 0; i < 3 + lands.length; i++) {
+      const lt = i < 3 ? -1 : lands[i - 3];
+      const k = i < 3 ? 1 : clamp((c.t - lt) / 0.25);
+      if (k <= 0) continue;
+      const sq = i >= 3 && k < 1 ? 1 + 0.25 * Math.sin(k * Math.PI) : 1;
+      X.save(); X.translate(-40, 110 - i * 22); X.scale(sq, 1 / sq); lf_cashCube(-32, -20 - (1 - k) * 60, 64, 22, 0.15); X.restore();
+    }
+    // tiny Ghantt shuttles bricks from the cages to the stack
+    const ph = (c.t * 0.9) % 1, gx = ph < 0.5 ? lerp(-240, -100, ph * 2) : lerp(-100, -240, (ph - 0.5) * 2);
+    lf_ghantt({ x: gx, y: 120, s: 0.42, face: ph < 0.5 ? 1 : -1, walk: 1, pose: ph < 0.5 ? 'carry' : 'stand', hold: ph < 0.5 ? (hx, hy) => lf_cashCube(hx - 14, hy - 18, 34, 22, 0.2) : null, t: c.t });
+  }, code, '● REC  CAM 02');
+  // the VCR below keeps recording: reels turning in its window
+  rr(330, 470, 380, 60, 6); fs('#2a303e', 3);
+  rr(350, 482, 180, 36, 4); fs('#10131a', 2.5);
+  for (const rx of [400, 480]) { X.save(); X.translate(rx, 500); X.rotate(c.t * 4); circ(0, 0, 13); fs('#c8ced8', 2); line(-10, 0, 10, 0, 3, '#4c5362'); line(0, -10, 0, 10, 3, '#4c5362'); X.restore(); }
+  const bl = Math.sin(c.t * 6) > 0; circ(680, 500, 8); fs(bl ? '#ff3a2f' : '#641818', 2); if (bl) glow(680, 500, 30, 'rgba(255,60,45,A)', 0.55);
+  lf_tag(520, 92, 'STACK AFTER STACK', a2_u(c, 'after', 0.3, 0.4), 32, '#c83b32');
+}, { push: [1.0, 1.035], focus: [520, 330], hand: 1.6 });
+
+// ---------- missed_camera:tapes_arm — Ghantt's arm full of cassettes hurries past the one recorder still running ----------
+def('missed_camera:tapes_arm', c => {
+  room(720, '#1b2232', '#151b27', false);
+  // the recorder rack on the back wall (kept above y = 420: EVERYMAN talks in the bottom-right during this cut)
+  lf_dof(1.6, () => {
+    rr(150, 110, 900, 300, 10); fs('#252b38', 4);
+    const slots = [[260, 170], [560, 170], [860, 170], [260, 320], [560, 320], [860, 320]];
+    slots.forEach(([sx, sy], i) => {
+      rr(sx - 130, sy - 50, 260, 100, 6); fs('#1d222e', 2.5);
+      rr(sx - 110, sy - 26, 140, 34, 4); fs('#0b0e14', 2.5);
+      if (i === 4) {   // the one still running: CAM 02
+        lf_vhs(sx - 40, sy - 6, 0.62, 'CAM 02');
+        rr(sx + 46, sy - 26, 70, 30, 4); fs('#0e1c16', 2); bigText(sx + 81, sy - 11, 'REC', 16, '#ff5a4a', 'center', 'Anton');
+      } else { rr(sx - 110, sy - 34, 140, 10, 2); fs('#3a4254', 1.5); circ(sx + 80, sy + 22, 6); fs('#2a2f3a', 1.5); }
+    });
+  });
+  // red REC light on the running deck: always blinking, and pulsing harder on 'almost'
+  const bl = Math.sin(c.t * 6) > -0.2, aT = a2_at(c, 'almost', 1.4), ak = clamp((c.t - aT) / 0.3);
+  circ(640, 342, 8); fs(bl ? '#ff332b' : '#5a1616', 2);
+  if (bl) glow(640, 342, 50 + 40 * ak, 'rgba(255,48,40,A)', 0.6 + 0.3 * ak);
+  if (ak > 0) { const r = 16 + ((c.t - aT) * 70) % 60; X.beginPath(); X.arc(640, 342, r, 0, Math.PI * 2); X.lineWidth = 3; X.strokeStyle = `rgba(255,80,60,${(0.7 * (1 - (r - 16) / 60)).toFixed(2)})`; X.stroke(); }
+  // Ghantt's uniformed torso and arm (deliberate close crop, head out of frame) hurrying left -> right past the rack
+  const tx = -330 + 640 * c.tc, bob = Math.abs(Math.sin(c.tc * 9)) * 10;
+  X.save(); X.translate(tx, 430 - bob); X.rotate(0.05);
+  rr(-180, -520, 360, 960, 70); fs('#243a62', 4);
+  X.save(); rr(-180, -520, 360, 960, 70); X.clip(); X.fillStyle = 'rgba(10,14,26,.25)'; X.fillRect(90, -530, 100, 980); X.restore();
+  poly([[-46, -520], [46, -520], [0, -250]]); fs('#d5e0ee', 3);
+  poly([[-10, -430], [10, -430], [16, -250], [0, -226], [-16, -250]]); fs('#162038', 2.5);
+  for (let k = 0; k < 4; k++) { circ(0, -180 + k * 90, 6); fs('#c9a24a', 1.5); }
+  rr(-140, -260, 70, 60, 8); fs(null, 2.5);
+  rr(-132, -330, 44, 36, 5); fs('#e8c448', 2.5);
+  // upper arm down his side, forearm across under the cassettes, mitten curled up the front
+  line(-150, -360, -120, 130, 40, INK); line(-150, -360, -120, 130, 33, '#243a62');
+  line(-120, 130, 170, 170, 40, INK); line(-120, 130, 170, 170, 33, '#243a62');
+  rr(150, 148, 28, 44, 6); fs('#d5e0ee', 2.5);
+  circ(198, 158, 24); fs('#efc098', 3);
+  // cassettes hugged against the chest: drawn top-down so every label stays readable
+  const labs = ['CAM 01', 'CAM 03', 'CAM 04', 'CAM 05', 'CAM 06'];
+  for (let i = labs.length - 1; i >= 0; i--) { X.save(); X.translate(70 + Math.sin(i * 1.7) * 8, 118 - i * 44); X.rotate(-0.06 + Math.sin(i * 2.3) * 0.05 + Math.sin(c.t * 9 + i) * 0.01); lf_vhs(0, 0, 0.6, labs[i]); X.restore(); }
+  X.restore();
+  // speed lines behind him
+  for (let i = 0; i < 4; i++) line(tx - 210 - i * 20, 360 + i * 46, tx - 300 - i * 30, 360 + i * 46, 4, 'rgba(220,235,255,.25)');
+  lf_tag(640, 70, 'STILL RECORDING', a2_u(c, 'almost', 0.3, 1.4), 32, '#c83b32');
+}, { push: [1.0, 1.035], focus: [560, 300], hand: 2.0 });
+
+// ---------- quiet_exit:van_wheel — Ghantt's hands easy on the wheel, streetlights sliding past ----------
+def('quiet_exit:van_wheel', c => {
+  X.fillStyle = '#0a101d'; X.fillRect(-200, -200, W + 400, H + 400);
+  // windshield view: the road ahead, lane dashes rushing in, amber streetlights sliding outward
+  const vx = 700, vy = 210;
+  X.save(); poly([[60, 40], [1220, 40], [1180, 330], [100, 330]]); X.clip();
+  const g = X.createLinearGradient(0, 40, 0, 330); g.addColorStop(0, '#0c1428'); g.addColorStop(1, '#1d2a44'); X.fillStyle = g; X.fillRect(0, 0, W, 340);
+  // 25 Nov: the same pine road as the wides outside (no city skyline)
+  X.fillStyle = '#121a2c'; for (let x = 40; x < 1260; x += 46) { const h = 40 + rnd(x + 3) * 60; poly([[x, vy + 14], [x + 23, vy + 14 - h], [x + 46, vy + 14]]); X.fill(); }
+  X.fillStyle = '#0c1322'; for (let x = 20; x < 1280; x += 70) { if (Math.abs(x + 35 - vx) < 120) continue; const h = 70 + rnd(x) * 70; poly([[x, vy + 40], [x + 35, vy + 40 - h], [x + 70, vy + 40]]); X.fill(); }
+  poly([[vx - 20, vy], [vx + 20, vy], [vx + 640, 340], [vx - 640, 340]]); fs('#232834', 0);
+  for (let i = 0; i < 5; i++) { const s = ((c.t * 0.9 + i / 5) % 1), y0 = vy + 130 * s * s, y1 = vy + 130 * Math.min(1, (s + 0.06)) ** 2; line(vx, y0, vx, y1, 2 + 8 * s, '#d4b44a'); }
+  for (let i = 0; i < 6; i++) {
+    const s = ((c.t * 0.55 + i / 6) % 1), side = i % 2 ? 1 : -1, ee = s * s;
+    const lx = vx + side * (40 + 900 * ee), ly = vy - 10 - 220 * ee;
+    line(lx, ly, lx, ly + 40 + 300 * ee, 2 + 6 * ee, '#1a1e28');
+    glow(lx, ly, 30 + 160 * ee, 'rgba(255,180,80,A)', 0.55);
+  }
+  // street sign slides past on 'suttle'
+  const sT = a2_at(c, 'suttle', 1.1), ss = clamp((c.t - sT + 0.2) / 1.2);
+  if (ss > 0 && ss < 1) { const e2 = ss * ss, sx = vx + 60 + 700 * e2, sy = vy - 20 - 140 * e2, k = 0.4 + 1.8 * e2;
+    line(sx, sy, sx, sy + 200 * k, 4 * k, '#3a4050'); rr(sx - 70 * k, sy - 22 * k, 140 * k, 40 * k, 4 * k); fs('#1f7a46', 2.5); bigText(sx, sy - 2 * k, 'SUTTLE AVE', 18 * k, '#fff', 'center', 'Anton'); }
+  X.restore();
+  // windshield frame + dashboard
+  poly([[60, 40], [1220, 40], [1180, 330], [100, 330]]); fs(null, 14); X.strokeStyle = '#1b2130'; X.lineWidth = 16; X.stroke();
+  X.beginPath(); X.moveTo(-100, 330); X.quadraticCurveTo(640, 290, 1380, 330); X.lineTo(1380, 820); X.lineTo(-100, 820); X.closePath(); fs('#1c2230', 4);
+  // gauge cluster (left of the wheel hub so the hub never hides it)
+  const pT = a2_at(c, 'pulls', 0.4), spd = ease(clamp((c.t - pT) / 1.4));
+  for (const [gx, val] of [[930, spd], [1080, 0.55]]) { circ(gx, 420, 56); fs('#0e1712', 3); glow(gx, 420, 80, 'rgba(80,235,140,A)', 0.18); const a = Math.PI * (0.8 + 1.4 * val); line(gx, 420, gx + Math.cos(a) * 42, 420 + Math.sin(a) * 42, 4, '#ff6a4a'); circ(gx, 420, 6); fs('#ccc', 1.5); }
+  // the steering wheel: eases into the turn on 'pulls', straightens on 'avenue'
+  const aT = a2_at(c, 'avenue', 1.45);
+  const rot = 0.42 * ease(clamp((c.t - pT) / 0.5)) * (1 - ease(clamp((c.t - aT) / 0.6))) + Math.sin(c.t * 1.3) * 0.02;
+  const wx = 520, wy = 560, R = 230;
+  line(wx, wy, wx + 60, 820, 70, '#151a24');
+  X.save(); X.translate(wx, wy); X.rotate(rot);
+  X.beginPath(); X.arc(0, 0, R, 0, Math.PI * 2); X.lineWidth = 46; X.strokeStyle = INK; X.stroke(); X.lineWidth = 38; X.strokeStyle = '#2a2f3a'; X.stroke();
+  for (const a of [Math.PI * 0.5, Math.PI * 1.15, Math.PI * 1.85]) { X.save(); X.rotate(a); rr(30, -16, R - 40, 32, 10); fs('#2f3542', 3); X.restore(); }
+  circ(0, 0, 66); fs('#252a35', 3.5); circ(0, 0, 40); fs('#2f3542', 2);
+  X.restore();
+  // hands at ten and two (they turn with the wheel), navy sleeves running off the bottom
+  for (const [base, sang] of [[Math.PI * 1.22, 0.42], [Math.PI * 1.78, -0.42]]) {
+    const a = base + rot, hx = wx + Math.cos(a) * R, hy = wy + Math.sin(a) * R;
+    lf_hand(hx, hy, sang + rot * 0.6, 0.95, '#243a62', '#d5e0ee', '#efc098');
+  }
+  // streetlight wash sliding across the cab
+  const sw = (c.t * 0.7) % 1, lx = lerp(-200, 1480, sw);
+  X.save(); X.globalCompositeOperation = 'lighter'; const lg = X.createLinearGradient(lx - 160, 0, lx + 160, 0); lg.addColorStop(0, 'rgba(255,190,85,0)'); lg.addColorStop(0.5, 'rgba(255,190,85,.16)'); lg.addColorStop(1, 'rgba(255,190,85,0)'); X.fillStyle = lg; X.fillRect(lx - 160, 300, 320, 520); X.restore();
+}, { push: [1.0, 1.035], focus: [560, 480], hand: 1.6 });
+
+// ---------- lot_arrival:lot_high — high angle: one white van swings into the empty lot under the lamp ----------
+function a2_carTop(x, y, ang, s, col) {   // a sedan seen from above, trunk lid up (25 Nov)
+  X.save(); X.translate(x, y); X.rotate(ang); X.scale(s, s);
+  X.fillStyle = 'rgba(0,0,0,.4)'; rr(-112, -44, 236, 100, 18); X.fill();
+  rr(-120, -50, 240, 100, 20); fs(col, 3.5);
+  rr(-20, -42, 74, 84, 10); fs('#263348', 2.5);
+  rr(-96, -40, 40, 80, 6); fs('#7d8b9e', 2.5);
+  for (const k of [-1, 1]) { rr(-124, k * 34 - 8, 8, 16, 2); fs('#a03028', 1.5); }
+  X.restore();
+}
+function a2_vanTop(x, y, ang, s, o = {}) {
+  X.save(); X.translate(x, y); X.rotate(ang); X.scale(s, s);
+  X.fillStyle = 'rgba(0,0,0,.42)'; rr(-142, -52, 300, 124, 16); X.fill();
+  if (o.lights) { X.save(); X.globalCompositeOperation = 'lighter'; for (const k of [-1, 1]) { poly([[150, k * 42], [460, k * 42 + k * 120], [460, k * 42 - k * 40]]); X.fillStyle = 'rgba(255,240,190,.13)'; X.fill(); } X.restore(); }
+  rr(-150, -62, 300, 124, 14); fs('#dde3ec', 3.5);
+  for (let k = -124; k < 60; k += 30) line(k, -54, k, 54, 2, 'rgba(0,0,0,.14)');
+  rr(88, -58, 60, 116, 12); fs('#cfd6e1', 2.5);
+  rr(66, -52, 26, 104, 6); fs('#3a4a62', 2.5);
+  rr(78, -74, 14, 12, 3); fs('#3a3d44', 2); rr(78, 62, 14, 12, 3); fs('#3a3d44', 2);
+  for (const k of [-1, 1]) { rr(-156, k * 44 - 9, 8, 18, 2); fs(o.brake ? '#ff4a3a' : '#a03028', 1.5); if (o.brake) glow(-160, k * 44, 46, 'rgba(255,50,40,A)', 0.6); }
+  X.restore();
+}
+def('lot_arrival:lot_high', c => {
+  X.fillStyle = '#1f242e'; X.fillRect(-200, -200, W + 400, H + 400);
+  for (let i = 0; i < 160; i++) { circ(rnd(i) * W, rnd(i + 70) * H, 1.5); fs('rgba(255,255,255,.05)', 0); }
+  // grass strip + shrubs along the top, kerb
+  X.fillStyle = '#16261c'; X.fillRect(-200, -200, W + 400, 250); line(-200, 50, W + 200, 50, 4, '#6c6e74');
+  for (let i = 0; i < 9; i++) { const sx = 60 + i * 150, sw = Math.sin(c.t * 1.2 + i) * 3; circ(sx + sw, 18, 30); fs('#1e3a26', 2.5); }
+  // painted stalls: top row and a bottom-right row
+  for (let i = 0; i < 11; i++) line(100 + i * 110, 60, 100 + i * 110, 210, 4, 'rgba(235,235,225,.55)');
+  for (let i = 0; i < 5; i++) line(820 + i * 110, 540, 820 + i * 110, 700, 4, 'rgba(235,235,225,.55)');
+  ell(340, 150, 50, 20); X.fillStyle = 'rgba(0,0,0,.25)'; X.fill(); ell(980, 610, 40, 16); X.fill();
+  // sodium pool of light (flickering) on the tarmac
+  const fl = 0.85 + 0.15 * Math.sin(c.t * 9) * (Math.sin(c.t * 2.7) > 0.4 ? 1 : 0.3);
+  glow(680, 390, 360, 'rgba(255,180,80,A)', 0.32 * fl);
+  // a scrap of paper tumbling across in the wind
+  const lp = (c.t * 70) % 1500 - 120; X.save(); X.translate(lp, 470 + Math.sin(c.t * 2) * 20); X.rotate(c.t * 3); rr(-10, -7, 20, 14, 2); fs('#e8e2d3', 1.5); X.restore();
+  // the van swings in along a curve and stops under the lamp
+  const u = ease(clamp(c.tc / 1.8));
+  const P = [[-260, 640], [60, 650], [170, 470], [300, 470]];   // 25 Nov: parks in its spot on the left (A2_LOT)
+  const bz = (k, uu) => (1 - uu) ** 3 * P[0][k] + 3 * (1 - uu) ** 2 * uu * P[1][k] + 3 * (1 - uu) * uu * uu * P[2][k] + uu ** 3 * P[3][k];
+  const uu = Math.min(u, 0.999), dxv = bz(0, uu + 0.001) - bz(0, uu), dyv = bz(1, uu + 0.001) - bz(1, uu);
+  // 25 Nov: the crew's cars and the crew, on the same marks as the side views (grey sedan right, purple car at the back)
+  a2_carTop(965, 470, -Math.PI / 2, 0.95, '#6d7a8c');
+  a2_carTop(1165, 300, -Math.PI / 2, 0.8, '#5a4f62');
+  for (const [hx, hy, hair] of [[520, 545, '#5b4330'], [670, 545, '#151515'], [820, 548, '#151515']]) { ell(hx, hy + 4, 26, 15); fs(hair === '#5b4330' ? '#5a5f6b' : '#141414', 2.5); circ(hx, hy, 15); fs(hair, 2.5); }
+  a2_vanTop(bz(0, u), bz(1, u), Math.atan2(dyv, dxv), 0.9, { lights: 1, brake: c.tc > 1.4 });
+  // lamp pole base + arm + head (the head is above the van, so drawn after it)
+  circ(800, 360, 16); fs('#3a3d48', 3);
+  line(800, 360, 700, 370, 10, '#2a2d36');
+  rr(660, 352, 80, 36, 8); fs('#f0a040', 3);
+  glow(700, 370, 140, 'rgba(255,200,110,A)', 0.5 * fl);
+  a2_moth(700, 370, c.t, 46, 4);
+}, { cam: c => ({ x: 0, y: 0, z: lerp(1.0, 1.035, ease(c.u)), rot: lerp(-0.03, 0.0, ease(c.u)) }), focus: [620, 420], hand: 1.5 });
+
+// ---------- lot_arrival:crew_wait — Chambers and two faceless helpers lean on their cars under the sodium lamp ----------
+def('lot_arrival:crew_wait', c => {
+  // 25 Nov: a closer view of the same lot (A2_LOT marks): the parked van's nose + headlights at the left edge,
+  // purple car idling at the back right; heads turn to the van on 'wait'
+  const wT = a2_at(c, 'wait', 1.2), look = c.t > wT;
+  X.save(); lf_cam(620, 470, 1.28);
+  a2_lotBack(c.t);
+  a2_purpleCar(c.t);
+  a2_parkedVan(c.t);
+  lf_sedanTrunk(A2_LOT.sedan, 598, 0.92, { lid: 0.92 + 0.08 * Math.sin(c.t * 2 + 1), cash: 0 });
+  a2_lotCrew(c, { look });
+  if (look) { const pu = easeOutBack(clamp((c.t - wT) / 0.3)); X.save(); X.translate(A2_LOT.helpA, 368); X.scale(pu, pu); bigText(0, 0, '!', 46, '#f2c14e', 'center', 'Anton'); X.restore(); }
+  X.restore();
+}, { push: [1.0, 1.035], focus: [620, 470], hand: 1.6 });
+
+// ---------- trunk_physics:cube_ft — a one-foot wire cube draws itself over the open trunk ----------
+def('trunk_physics:cube_ft', c => {
+  lf_lot(c.t);
+  // close on the open trunk from behind and above (kept left of x = 900: EVERYMAN speaks at the end of this cut)
+  X.save(); X.translate(480, 0);
+  poly([[-330, 200], [330, 200], [380, 560], [-380, 560]]); fs('#5e6b7e', 4);
+  poly([[-290, 230], [290, 230], [320, 520], [-320, 520]]); fs('#1a1f2a', 3.5);
+  ell(0, 470, 120, 34); fs('#232936', 2.5);
+  for (let i = 0; i < 7; i++) line(-280 + i * 94, 240, -306 + i * 102, 515, 2, 'rgba(255,255,255,.04)');
+  poly([[-330, 200], [330, 200], [300, 60], [-300, 60]]); fs('#6d7a8c', 3.5);
+  rr(-400, 556, 800, 40, 10); fs('#454c5a', 3.5);
+  for (const k of [-1, 1]) { rr(k * 360 - 24, 470, 48, 70, 6); fs('#d43c34', 2.5); glow(k * 360, 505, 60, 'rgba(255,50,40,A)', 0.25); }
+  X.restore();
+  // the wire cube draws itself edge by edge from 'single' to 'foot'
+  const t0 = a2_at(c, 'single', 0.2), t1 = a2_at(c, 'foot', 1.0) + 0.15;
+  const k = clamp((c.t - t0) / Math.max(0.3, t1 - t0));
+  const A = [[400, 310], [540, 310], [540, 450], [400, 450]], B = A.map(([x, y]) => [x + 70, y - 50]);
+  const edges = [[A[0], A[1]], [A[1], A[2]], [A[2], A[3]], [A[3], A[0]], [A[0], B[0]], [A[1], B[1]], [A[2], B[2]], [A[3], B[3]], [B[0], B[1]], [B[1], B[2]], [B[2], B[3]], [B[3], B[0]]];
+  if (k >= 1) { poly([...A]); X.fillStyle = 'rgba(114,216,255,.12)'; X.fill(); }
+  edges.forEach(([p, q], i) => { const e = clamp(k * 12 - i); if (e <= 0) return; line(p[0], p[1], lerp(p[0], q[0], e), lerp(p[1], q[1], e), 5, '#72d8ff'); });
+  if (k > 0) glow(470, 380, 160, 'rgba(114,216,255,A)', 0.18 * k);
+  lf_tag(470, 520, '1 FT', a2_u(c, 'cubic', 0.3, 0.6), 24);
+  lf_tag(640, 96, '1 CUBIC FOOT', a2_u(c, 'foot', 0.3, 1.0), 34);
+  // a moth wanders into the trunk light
+  a2_moth(700, 260, c.t, 40, 2);
+}, { push: [1.0, 1.035], focus: [480, 380], hand: 1.5 });
+
+// ---------- trunk_physics:tape_measure — a yellow tape measure snaps back into its case with a twang ----------
+def('trunk_physics:tape_measure', c => {
+  lf_lot(c.t);
+  // trunk-floor carpet close-up
+  X.fillStyle = '#1e2330'; X.fillRect(-200, 250, W + 400, 600);
+  for (let i = 0; i < 40; i++) line(-200 + i * 44, 250, -260 + i * 50, 820, 2, 'rgba(255,255,255,.03)');
+  rr(-200, 236, W + 400, 24, 4); fs('#5e6b7e', 3);
+  // the bundles nobody measured, stacked on the trunk floor beside the tape (kept left of x = 920)
+  for (let r = 0; r < 3; r++) for (let k = 0; k < 3 - (r === 2 ? 1 : 0); k++) lf_cashCube(640 + k * 92 + r * 20, 380 - r * 52, 88, 52, r === 2 ? 0.18 : 0.06);
+  shadowAt(770, 434, 330, 0.3);
+  const sT = a2_at(c, 'nobody', 0.95), d = c.t - sT;
+  const ext = d < 0 ? 380 + Math.sin(c.t * 3) * 6 : 380 * Math.max(0, 1 - d / 0.14);
+  // housing kicks back and spins a little on the snap
+  const kick = d > 0 ? Math.exp(-7 * d) * Math.sin(d * 30) : 0;
+  X.save(); X.translate(200 - kick * 40, 470 - Math.abs(kick) * 26); X.rotate(kick * 0.3); X.scale(1.4, 1.4);
+  a2_tapeMeasure(0, 0, ext, 1.0);
+  if (ext > 80) for (let n = 1; n * 64 < ext - 30; n++) bigText(24 + n * 64, 9, String(n), 11, INK, 'center', 'Anton');
+  X.restore();
+  lf_shake(c, sT + 0.12, 14, 0.35);
+  // twang vibration arcs + a little puff of trunk dust
+  if (d > 0.1 && d < 0.8) { const a = 1 - (d - 0.1) / 0.7; for (let i = 0; i < 3; i++) { X.beginPath(); X.arc(200, 470, 70 + i * 22 + (1 - a) * 40, -0.8, 0.8); X.lineWidth = 4; X.strokeStyle = `rgba(242,200,66,${(0.8 * a).toFixed(2)})`; X.stroke(); } }
+  if (d > 0) for (let i = 0; i < 5; i++) { const pu = clamp(d / 0.7); circ(140 + i * 34, 520 - pu * 40, 6 + pu * 14); fs(`rgba(200,205,215,${(0.3 * (1 - pu)).toFixed(2)})`, 0); }
+  lf_tag(640, 96, 'NO TAPE MEASURE', a2_u(c, 'nobody', 0.3, 0.95), 34, '#c83b32');
+  a2_moth(780, 140, c.t, 40, 2);
+}, { push: [1.0, 1.035], focus: [420, 440], hand: 1.4 });
+
+// ---------- left_behind:crew_quit — Chambers slams a trunk and waves everyone to the cars ----------
+def('left_behind:crew_quit', c => {
+  lf_lot(c.t);
+  a2_moth(600, 110, c.t, 56, 4);
+  lf_vanOpen(80, 600, 0.7, { open: true, cash: 0.68 });
+  // second car already rolling at the right edge, exhaust pumping
+  for (let i = 0; i < 3; i++) { const eu = (c.t * 1.6 + i * 0.33) % 1; circ(1120 + eu * 70, 590 - eu * 30, 7 + eu * 16); fs(`rgba(190,200,215,${(0.25 * (1 - eu)).toFixed(2)})`, 0); }
+  lf_sedanTrunk(1220, 600, 0.8, { lid: 0, col: '#5a4f62' });
+  // the trunk lid slams on 'quits' and bounces once on the overstuffed bundles
+  const qT = a2_at(c, 'quits', 0.2), d = c.t - qT;
+  const lid = d < 0 ? 1 : d < 0.12 ? 1 - d / 0.12 : 0.12 * Math.abs(Math.sin((d - 0.12) * 14)) * Math.exp(-6 * (d - 0.12));
+  lf_shake(c, qT + 0.12, 16, 0.32);
+  lf_sedanTrunk(800, 605, 1.0, { lid, cash: 5 });
+  if (d > 0.12 && d < 0.9) { const pu = (d - 0.12) / 0.78; for (let i = 0; i < 4; i++) a2_bill(700 + i * 30 + pu * (i - 1.5) * 60, 470 - Math.sin(pu * Math.PI) * (60 + i * 15), 0.7, pu * 5 + i); }
+  // Chambers: pushes the lid down, then turns and waves everyone to the cars on 'speeds'
+  const sT = a2_at(c, 'speeds', 1.1), go = c.t > sT;
+  shadowAt(600, 607, 96);
+  lf_steve({ x: 600, y: 605, s: 0.94, face: go ? -1 : 1, pose: go ? 'wave' : 'point', sweat: 1, eyes: go ? 'wide' : 'worry', mouth: go ? 'o' : 'frown', t: c.t });
+  // faceless helpers and Ghantt hustle from the van toward the cars
+  const run = clamp((c.t - qT + 0.1) / 1.3);
+  const gx = lerp(130, 440, ease(run)); shadowAt(gx, 607, 84);
+  lf_ghantt({ x: gx, y: 605, s: 0.86, face: 1, walk: 1, eyes: 'worry', sweat: 1, t: c.t });
+  for (const [x0, x1, k] of [[230, 1120, 0], [330, 1300, 1]]) { const hx = lerp(x0, x1, run); shadowAt(hx, 637, 84); a2_helper({ x: hx, y: 635, s: 0.88, face: 1, walk: 1, col: k ? '#3e4a5e' : '#4a5568', t: c.t }); }
+}, { push: [1.0, 1.035], focus: [640, 470], hand: 2.4 });
+
+// ---------- morning_alarm:home_porch — NEW PLACE: quiet suburban front porch at dawn, porch light still on ----------
+function a2_porch(t, o = {}) {
+  const g = X.createLinearGradient(0, 0, 0, 340); g.addColorStop(0, '#3d4a7a'); g.addColorStop(0.6, '#c98a8a'); g.addColorStop(1, '#f2b07a');
+  X.fillStyle = g; X.fillRect(-200, -200, W + 400, 560);
+  glow(1180, 300, 260, 'rgba(255,200,120,A)', 0.4);
+  X.fillStyle = '#3a3550'; for (let x = -40; x < W + 60; x += 46) { const h = 50 + rnd(x + 3) * 60; circ(x, 330 - h * 0.5, 30 + rnd(x) * 16); X.fill(); }
+  // birds crossing the dawn sky
+  for (let i = 0; i < 2; i++) gull(((t * 50 + i * 380) % 1600) - 160, 70 + i * 34 + Math.sin(t + i) * 6, 0.45, t + i);
+  // lawn + empty driveway (he never came home)
+  X.fillStyle = '#4d6b48'; X.fillRect(-200, 560, W + 400, 300); line(-200, 560, W + 200, 560, 3, INK);
+  poly([[1040, 560], [1260, 560], [1400, 760], [1000, 760]]); fs('#9a968c', 3);
+  ell(1170, 640, 46, 12); X.fillStyle = 'rgba(30,30,30,.25)'; X.fill();
+  for (let i = 0; i < 40; i++) { const gx = rnd(i) * 1000, sw = Math.sin(t * 1.6 + i) * 3; line(gx, 720, gx + sw, 690 - rnd(i + 2) * 20, 2, 'rgba(120,160,110,.6)'); }
+  // house front: clapboard siding
+  rr(140, 110, 900, 410, 4); fs('#9fb4c8', 3.5);
+  X.save(); rr(140, 110, 900, 410, 4); X.clip(); for (let y = 130; y < 520; y += 22) line(140, y, 1040, y, 2, 'rgba(40,60,90,.2)'); X.restore();
+  poly([[110, 120], [1070, 120], [1000, 60], [180, 60]]); fs('#4a3f4e', 3.5);
+  rr(110, 118, 960, 12, 3); fs('#d8dde4', 2);
+  // windows: left one lights up when the wife reports him missing
+  const wl = o.windowOn || 0;
+  for (const [wx, on] of [[230, wl], [820, 0]]) {
+    rr(wx, 230, 170, 150, 4); fs(on > 0 ? '#f4d27c' : '#2a3040', 3);
+    if (on > 0) glow(wx + 85, 305, 160, 'rgba(255,210,120,A)', 0.4 * on);
+    const cur = on > 0 ? 30 * on : 0;
+    rr(wx + 6, 236, 60 - cur, 138, 3); fs('#e9dcc8', 2); rr(wx + 104 + cur, 236, 60 - cur, 138, 3); fs('#e9dcc8', 2);
+    line(wx + 85, 230, wx + 85, 380, 4, '#f4f2ea'); line(wx, 305, wx + 170, 305, 4, '#f4f2ea');
+  }
+  // front door
+  rr(560, 280, 130, 240, 4); fs('#2f5a46', 3.5); rr(592, 304, 66, 54, 3); fs('#2a3040', 2); circ(670, 410, 7); fs('#c9a24a', 2);
+  // porch light still on (flicker) + moths
+  const fl = 0.85 + 0.15 * Math.sin(t * 23) * (Math.sin(t * 1.7) > 0.5 ? 1 : 0.2);
+  rr(724, 300, 30, 40, 6); fs('#f6e7a8', 2.5); rr(720, 292, 38, 10, 3); fs('#3a3d48', 2);
+  glow(739, 320, 150, 'rgba(255,225,140,A)', 0.55 * fl);
+  a2_moth(739, 322, t, 28, 3);
+  // porch floor, steps, railings
+  rr(100, 516, 980, 26, 3); fs('#a9845e', 3);
+  for (let i = 0; i < 3; i++) { rr(540 - i * 14, 542 + i * 22, 170 + i * 28, 22, 3); fs('#b8946a', 2.5); }
+  for (const [rx0, rx1] of [[120, 520], [730, 1060]]) { line(rx0, 450, rx1, 450, 8, '#f0ece2'); for (let x = rx0; x <= rx1; x += 34) line(x, 450, x, 516, 5, '#f0ece2'); }
+  // mailbox at the lawn edge
+  line(1250, 640, 1250, 520, 7, '#5a4030'); rr(1205, 490, 90, 40, 14); fs('#3a4a6a', 3); rr(1285, 470, 6, 26, 2); fs('#c83b32', 1.5);
+}
+def('morning_alarm:home_porch', c => {
+  const wT = a2_at(c, 'wife', 1.85);
+  a2_porch(c.t, { windowOn: ease(clamp((c.t - wT + 0.15) / 0.35)) });
+  // the morning paper is tossed in from the left and bounces onto the step
+  const pu = clamp((c.tc - 0.08) / 0.55);
+  if (pu > 0) {
+    const px = lerp(-80, 640, ease(pu)), py = pu < 1 ? lerp(380, 548, pu) - Math.sin(pu * Math.PI) * 140 : 548 - Math.abs(Math.sin((c.tc - 0.63) * 12)) * 14 * Math.exp(-(c.tc - 0.63) * 5);
+    X.save(); X.translate(px, py); X.rotate(pu < 1 ? pu * 9 : 0.1); rr(-40, -12, 80, 24, 10); fs('#e8e2d3', 2.5); line(-12, -12, -12, 12, 3, '#c83b32'); X.restore();
+    if (pu >= 1 && c.tc < 0.9) lf_shake(c, c.start + 0.63, 5, 0.2);
+  }
+  // a bird lands on the mailbox on 'home'
+  const hT = a2_at(c, 'home', 1.05), bk = ease(clamp((c.t - hT + 0.3) / 0.4));
+  if (bk > 0) { const bx = lerp(1400, 1250, bk), by = lerp(380, 478, bk) - Math.sin(bk * Math.PI) * 40; X.save(); X.translate(bx, by); ell(0, 0, 14, 10); fs('#5a4a3e', 2); circ(-12, -8, 7); fs('#5a4a3e', 2); poly([[-19, -9], [-26, -6], [-19, -5]]); fs('#e8a040', 1); const fl = bk < 1 ? Math.sin(c.t * 30) * 8 : 0; poly([[0, -4], [16, -14 - fl], [12, 2]]); fs('#4a3a30', 2); X.restore(); }
+}, { whipIn: 1, cam: c => ({ x: lerp(30, -40, ease(c.u)), y: 0, z: lerp(1.0, 1.035, ease(c.u)), rot: 0 }), focus: [700, 380] });
+
+// ---------- morning_alarm:cruiser_road — a police cruiser rolls slowly along a misty country road ----------
+function a2_cruiser(x, y, s, t, o = {}) {
+  X.save(); X.translate(x, y); X.scale(s, s);
+  shadowAt(0, 4, 340, 0.45);
+  X.save(); X.translate(0, -30); X.rotate(o.dip || 0); X.translate(0, 30);
+  rr(-160, -80, 320, 54, 14); fs('#f4f4f0', 3.5);
+  X.save(); rr(-160, -80, 320, 54, 14); X.clip(); X.fillStyle = '#1b1d24'; X.fillRect(-170, -90, 70, 80); X.fillRect(100, -90, 70, 80); X.restore();
+  rr(-160, -80, 320, 54, 14); fs(null, 3.5);
+  poly([[-92, -80], [-60, -124], [62, -124], [102, -80]]); fs('#f4f4f0', 3);
+  poly([[-80, -84], [-54, -118], [-2, -118], [-2, -84]]); fs('#8fb0cc', 2.5); poly([[6, -84], [6, -118], [56, -118], [88, -84]]); fs('#8fb0cc', 2.5);
+  rr(-36, -136, 72, 12, 4); fs('#2a2d36', 2.5);
+  const ph = Math.sin(t * 10) > 0;
+  rr(-34, -134, 32, 8, 3); fs(ph ? '#ff3b30' : '#5a1a18', 1.5); rr(2, -134, 32, 8, 3); fs(!ph ? '#3b7bff' : '#1a2a5a', 1.5);
+  glow(-18, -130, 150, 'rgba(255,50,40,A)', ph ? 0.6 : 0.06); glow(18, -130, 150, 'rgba(50,120,255,A)', ph ? 0.06 : 0.6);
+  bigText(-4, -54, 'POLICE', 20, '#1b2a52', 'center', 'Anton');
+  rr(150, -70, 12, 14, 3); fs('#fff6d0', 2); rr(-162, -70, 10, 14, 3); fs(o.brake ? '#ff4a3a' : '#a8322a', 2);
+  if (o.brake) glow(-166, -63, 70, 'rgba(255,50,40,A)', 0.75);
+  rr(160, -62, 14, 32, 3); fs('#2a2d36', 2);
+  X.restore();
+  wheel(-100, -24, 26, o.spin || 0); wheel(100, -24, 26, o.spin || 0);
+  X.restore();
+}
+def('morning_alarm:cruiser_road', c => {
+  lf_road(c.t, { dawn: true });
+  // 25 Nov continuity: this IS patrol car 1 arriving, in the same world as morning_alarm:road_wide (life/road.js ROAD_LIFE):
+  // a closer camera on that layout. The van sits open at its road_wide spot (640,585); the cruiser rolls in from the left
+  // behind it, brakes on 'deserted' and settles into its parked spot right of the van (ROAD_LIFE.car1), where the next cut finds it.
+  const P = ROAD_LIFE.car1, dT = a2_at(c, 'deserted', 1.2), d = c.t - dT;
+  const x = d < 0 ? lerp(380, P.x - 40, ease(clamp(c.tc / Math.max(0.5, dT - c.start)))) : P.x - 40 * Math.exp(-4 * d);
+  X.save(); lf_cam(1000, 320, 1.45);
+  lf_roadCruiser(x, P.y, P.s, c.t, { ph: P.ph, moving: d < 0, brake: d > 0 && d < 1.2, spin: d < 0 ? c.t * 6 : 0 });
+  lf_vanOpen(640, 585, 1.1, { open: true, cash: 0.68 });
+  X.restore();
+  // foreground mist bands drifting right to left
+  for (let i = 0; i < 3; i++) { const mx = ((-c.t * (30 + i * 14) + i * 400) % 1800 + 1800) % 1800 - 300; X.fillStyle = `rgba(215,225,240,${(0.1 + i * 0.03).toFixed(2)})`; rr(mx, 520 + i * 40, 700, 46, 23); X.fill(); }
+  // dew-heavy pine branch in the foreground corner, swaying
+  X.save(); X.translate(-20, 120); X.rotate(Math.sin(c.t * 0.9) * 0.03); for (let i = 0; i < 6; i++) { poly([[0, i * 30], [260 - i * 30, i * 30 + 14], [0, i * 30 + 26]]); fs('#0f1a24', 0); } X.restore();
+}, { cam: c => ({ x: lerp(-20, 30, ease(c.u)), y: 0, z: lerp(1.0, 1.035, ease(c.u)), rot: 0 }), focus: [640, 480], hand: 1.5 });
+
+// ---------- fbi_watches_tape:agent_bust — the unnamed agent leans back and taps Ghantt's photo ----------
+def('fbi_watches_tape:agent_bust', c => {
+  lf_fbi(c.t);
+  lf_dust(c.t, 10);
+  // pinned papers around the photo
+  paper(330, 180, 150, 110, -0.08, 5); paper(330, 340, 150, 110, 0.06, 5); pin(330, 135); pin(330, 295);
+  // Ghantt's pinned photo (one of the five convicted: may be named on screen)
+  const kT = a2_at(c, 'knows', 0.55), sT = a2_at(c, 'suspect', 1.75);
+  const tapAt = tt => { const dd = c.t - tt; return dd > 0 && dd < 0.35 ? Math.sin(dd / 0.35 * Math.PI) : 0; };
+  const tap = Math.max(tapAt(kT), tapAt(sT));
+  const jig = (c.t > kT ? Math.exp(-6 * (c.t - kT)) : 0) + (c.t > sT ? Math.exp(-6 * (c.t - sT)) : 0);
+  photo(560, 250, 200, 220, () => { X.fillStyle = '#243a62'; X.fillRect(-100, -130, 200, 260); lf_bust(0, -18, 0.85, LF_CAST.ghantt, { face: 1, eyes: 'dot', t: c.t }); }, -0.03 + Math.sin(c.t * 30) * 0.03 * jig, 'DAVID GHANTT');
+  pin(560, 150, '#2c7a44');
+  // red marker circle draws round the photo on 'suspect', stamp beside it
+  const ru = clamp((c.t - sT) / 0.5);
+  if (ru > 0) { X.save(); X.strokeStyle = '#e03c34'; X.lineWidth = 6; X.beginPath(); X.ellipse(560, 255, 135, 150, -0.1, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ru); X.stroke(); X.restore(); }
+  stamp(780, 140, 'SUSPECT', a2_u(c, 'suspect', 0.35, 1.75), '#c83b32', 0.12, 40);
+  // the agent's chair back, then the agent leaning back as he reaches for the board
+  const leanK = ease(clamp(c.tc / 0.5));
+  X.save(); X.translate(960, 720); X.rotate(0.07 * leanK); X.translate(-960, -720);
+  rr(830, 300, 270, 440, 40); fs('#2a2228', 3.5);
+  lf_bust(960, 440, 1.7, LF_CAST.fbi, { face: -1, eyes: 'sly', mouth: c.t > sT ? 'smile' : '', t: c.t });
+  X.restore();
+  // reaching arm: shoulder -> elbow -> finger on the photo, tapping on 'knows' and 'suspect'
+  const reach = ease(a2_u(c, 'fbi', 0.4, 0.35));
+  const sx = 880, sy = 560, hx = lerp(860, 650 + 18 * tap, reach), hy = lerp(620, 330 - 6 * tap, reach), ex = lerp(860, 760, reach), ey = lerp(640, 560, reach);
+  line(sx, sy, ex, ey, 30, INK); line(sx, sy, ex, ey, 24, '#222836');
+  line(ex, ey, hx + 20, hy + 26, 30, INK); line(ex, ey, hx + 20, hy + 26, 24, '#222836');
+  circ(hx + 22, hy + 28, 15); fs('#eef0f4', 2.5);
+  circ(hx, hy, 20); fs('#efc098', 3); line(hx - 6, hy - 6, hx - 22 - 8 * tap, hy - 18, 10, INK); line(hx - 6, hy - 6, hx - 22 - 8 * tap, hy - 18, 6, '#efc098');
+  if (tap > 0.6) for (let i = 0; i < 3; i++) { const a = -2.4 + i * 0.5; line(hx - 30 + Math.cos(a) * 14, hy - 24 + Math.sin(a) * 14, hx - 30 + Math.cos(a) * 30, hy - 24 + Math.sin(a) * 30, 3, '#f2c14e'); }
+}, { push: [1.0, 1.035], focus: [700, 340], hand: 1.4 });
+
+// ---------- fbi_watches_tape:monitor_star — the CRT: tiny Ghantt mid-stack as a gold star sticker slaps onto the screen ----------
+function a2_star(x, y, r, rot = 0) {
+  X.save(); X.translate(x, y); X.rotate(rot); X.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = i % 2 ? r * 0.45 : r; X.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2); }
+  X.closePath(); fs('#f2c14e', 3.5); X.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr2 = (i % 2 ? r * 0.45 : r) * 0.62; X.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2 - 3); }
+  X.closePath(); X.fillStyle = 'rgba(255,246,200,.45)'; X.fill(); X.restore();
+}
+def('fbi_watches_tape:monitor_star', c => {
+  // whole cut is under EVERYMAN: monitor and star stay left of x = 880, bottom-right kept clear
+  room(560, '#121a26', '#18202c');
+  rr(160, 560, 760, 30, 6); fs('#3a3028', 3);
+  glow(520, 330, 420, 'rgba(72,235,135,A)', 0.18 + 0.03 * Math.sin(c.t * 11));
+  lf_dust(c.t, 10);
+  const mT = a2_at(c, 'missed', 0.8), paused = c.t > mT, stT = a2_at(c, 'starring', 1.68);
+  const jit = paused ? (Math.sin(c.t * 47) > 0.6 ? 3 : 0) : 0;
+  const frozenT = paused ? mT : c.t;
+  a2_crtMonitor(520, 320, 600, 380, c.t, () => {
+    X.fillStyle = '#2c3a34'; X.fillRect(-320, -200, 640, 400);
+    for (let i = -6; i < 7; i++) line(i * 60, -190, i * 90, 190, 1.5, 'rgba(0,0,0,.2)');
+    lf_vanOpen(170, 120, 0.62, { open: true, cash: 0.7, sag: 4 });
+    X.save(); X.translate(0, jit);
+    lf_ghantt({ x: -60, y: 140, s: 0.62, face: 1, pose: 'carry', mouth: 'smile', eyes: 'dot', hold: (hx, hy) => lf_cashCube(hx - 22, hy - 30 - Math.abs(Math.sin(frozenT * 2.6)) * 20, 50, 34, 0.22), t: frozenT + (paused ? Math.sin(c.t * 3) * 0.02 : 0) });
+    X.restore();
+    if (paused) { X.fillStyle = 'rgba(200,255,220,.10)'; X.fillRect(-300, -40 + ((c.t * 220) % 200) - 100, 600, 6); }
+  }, paused ? '00:51:07' : `00:51:0${Math.floor((c.t * 2) % 7)}`, paused ? '❚❚ PAUSE  CAM 02' : '▶ PLAY  CAM 02');
+  // tape tag on the bezel
+  lf_tag(520, 104, 'STARRING GHANTT', a2_u(c, 'starring', 0.3, 1.68), 32, '#2c7a44');
+  // a hand slaps a gold star sticker beside tiny Ghantt on 'starring'
+  const d = c.t - stT, app = ease(clamp((d + 0.4) / 0.4));
+  const sx = 400, sy = 300;
+  if (d > 0) {
+    const sq = d < 0.18 ? 1 + 0.25 * Math.sin(d / 0.18 * Math.PI) : 1;
+    X.save(); X.translate(sx, sy); X.scale(sq, 1 / sq); a2_star(0, 0, 58, -0.12); X.restore();
+    glint(sx + 36, sy - 40, 1.2, c.t);
+    if (d < 0.5) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r0 = 70 + d * 160; line(sx + Math.cos(a) * r0, sy + Math.sin(a) * r0, sx + Math.cos(a) * (r0 + 24), sy + Math.sin(a) * (r0 + 24), 4, `rgba(242,193,78,${(1 - d / 0.5).toFixed(2)})`); }
+  }
+  lf_shake(c, stT, 10, 0.28);
+  const ret = ease(clamp((d - 0.25) / 0.4)), hk = app - ret;
+  if (hk > 0.01) { if (d <= 0) a2_star(lerp(-60, sx - 20, hk), lerp(-60, sy - 30, hk), 58, -0.4); lf_hand(lerp(-80, sx - 30, hk), lerp(-100, sy - 50, hk), -Math.PI * 0.78, 1.0, '#222836', '#eef0f4', '#efc098'); }
+}, { push: [1.0, 1.035], focus: [520, 330], hand: 1.4 });

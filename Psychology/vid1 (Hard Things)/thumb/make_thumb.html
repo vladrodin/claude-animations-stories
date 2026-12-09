@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- make_thumb: the two YouTube thumbnail candidates for Hard Things, built in the film's own 3D HOME set (stage3d.js + places_home.js
+     + cast.js, loaded exactly as the animatic bench loads them). Nothing shared is edited: the thumbnail's own props (the kitchen's
+     right-wall counter + tiles, the hall table + th_laptop in A; the desk slate in B), light overrides and chalk live in this file.
+     drawThumb('A' | 'B') draws one 1920x1080 frame (GL supersampled by ?ss=); make_thumb.py grades, downsizes and checks it. -->
+<html><head><meta charset="utf-8"><title>Hard Things: thumbnail</title>
+<style>
+@font-face { font-family: 'Kalam'; src: url('../../../../_shared/fonts/Kalam-Regular.ttf'); }
+@font-face { font-family: 'KalamL'; src: url('../../../../_shared/fonts/Kalam-Light.ttf'); }
+@font-face { font-family: 'KalamB'; src: url('../../../../_shared/fonts/Kalam-Bold.ttf'); }
+html, body { margin: 0; background: #111; } canvas { display: block; width: 100vw; height: auto; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../../../_shared/story-kit/vendor/three/three.module.js" } }</script>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../../_shared/story-kit/js/core.js"></script>
+<script src="../../channel/look_chalk_noir.js"></script>
+<script src="../../../../_shared/story-kit/js/stage3d.js"></script>
+<script src="../animatic/build/story.js"></script>
+<script src="../animatic/build/timing.js"></script>
+<script src="../animatic/build/timeline.js"></script>
+<script src="../animatic/places.js"></script>
+<script src="../animatic/cast.js"></script>
+<script src="../animatic/places_home.js"></script>
+<script src="../../../../_shared/story-kit/js/engine.js"></script>
+<script>
+let T = 20.3;                                   // a fixed moment (blinks / boil / cursor: chosen so eyes are open and the cursor shows)
+window.TH_SET = window.TH_SET || {}; const TH_REF = {};                       // tweak overrides from make_thumb.py (--set key=json)
+const TH_PI2 = Math.PI / 2; let TH_PAGE = '#D2CEC6';
+const TH_COLD = [0.87, 0.91, 0.94], TH_WARM = [1.0, 0.93, 0.82];
+const thMul = (c, k) => c.map(v => v * k);
+const th_yawTo = (from, to) => Math.atan2(to[0] - from[0], to[2] - from[2]);   // rot y so a group's +z faces 'to'
+
+// ---------- shared thumbnail props ----------
+// the blank page: a word processor's white page on a dark bezel, a cursor bar at the first line (unlit: it is the light)
+function th_pageCanvas(w, h) { const c = S3D.canvas(w, h), q = c.getContext('2d');
+  q.fillStyle = '#5C5E64'; q.fillRect(0, 0, w, h);                               // the app's grey surround
+  q.fillStyle = '#4A4C52'; q.fillRect(0, 0, w, h * 0.09);                        // a toolbar strip
+  const px = w * 0.16, py = h * 0.15, pw = w * 0.68, ph = h * 0.85;
+  q.fillStyle = '#F2EFE8'; q.fillRect(px, py, pw, ph);                            // the page
+  q.fillStyle = '#141416'; q.fillRect(px + pw * 0.12, py + ph * 0.1, Math.max(3, w * 0.012), h * 0.12);   // the cursor
+  return c; }
+function th_laptop(parent, scale = 1) {          // base + open lid + the page; group +z = the side the screen faces
+  const g = S3D.group([0, 0, 0], { parent }), s = scale, R = {};
+  S3D.box(0.34 * s, 0.016 * s, 0.24 * s, '#3E3F45', [0, 0.008 * s, 0], { parent: g, idg: 'thLapB' });
+  S3D.box(0.30 * s, 0.002 * s, 0.11 * s, '#26272C', [0, 0.017 * s, 0.01 * s], { parent: g, noInk: true });
+  const lid = S3D.group([0, 0.016 * s, -0.115 * s], { parent: g, rot: [-0.2, 0, 0] });
+  S3D.box(0.34 * s, 0.235 * s, 0.012 * s, '#3E3F45', [0, 0.1175 * s, -0.006 * s], { parent: lid, idg: 'thLapL' });
+  R.scr = S3D.plane(0.31 * s, 0.195 * s, TH_PAGE, [0, 0.12 * s, 0.0012 * s], { parent: lid, emit: true, map: S3D.tex(th_pageCanvas(620, 390)), noInk: true });
+  R.g = g; R.lid = lid; return R; }
+// chalk gleams (the "spotless" sparkle): chalk-white four-point stars at world points, size in metres
+function th_gleam(P, m, a = 1) { const c = S3D.toScreen(P); if (!(c[2] > 0.1)) return; const s = m * S3D.ppm(P); X.save(); X.globalAlpha = a;
+  X.strokeStyle = CN.chalkW; X.lineCap = 'round'; X.lineWidth = Math.max(2, s * 0.1); X.beginPath();
+  X.moveTo(c[0] - s, c[1]); X.lineTo(c[0] + s, c[1]); X.moveTo(c[0], c[1] - s); X.lineTo(c[0], c[1] + s); X.stroke();
+  X.lineWidth = Math.max(1.2, s * 0.055); const q = s * 0.36; X.beginPath();
+  X.moveTo(c[0] - q, c[1] - q); X.lineTo(c[0] + q, c[1] + q); X.moveTo(c[0] + q, c[1] - q); X.lineTo(c[0] - q, c[1] + q); X.stroke(); X.restore(); }
+
+// ---------- A: "anything but this" ----------
+// The camera stands in the clean kitchen looking +x at its right wall (x -2.4): the doorway (z -2.1..-1.1) screen-left, a tiled
+// counter run along the wall (the chalk surface), the hero big on screen-right in rubber-glove cleaning mode, side-eyeing left
+// through the doorway to the hall table where the th_laptop's blank page glows, facing him.
+const TH_A = { cam: { pos: [-6.15, 1.5, 0.05], at: [-2.4, 1.28, -0.75], fov: 34 }, hero: [-4.85, 0, 0.42], look: -0.85, lookY: 0.05,
+  table: [-0.55, 0, -2.45], lapScale: 1.25, keyP: [-4.2, 2.6, -0.1], keyR: 4.2, keyK: 1.15, tilesZ: [-0.98, 2.3], tilesY: [0.93, 1.74],
+  textU: 0.3, textV: 0.42, textM: 0.19, rack: [-2.68, 0, -0.62] };
+function th_propsA(t, A) { const S = HOME.S;
+  S3D.pool(S, 'thA', () => { const g = S3D.group([0, 0, 0]);
+    const z0 = A.tilesZ[0], z1 = A.tilesZ[1], zc = (z0 + z1) / 2, L = z1 - z0, y0 = A.tilesY[0], y1 = A.tilesY[1];
+    // base cabinets + counter along the right wall
+    S3D.box(0.6, 0.88, L, '#34353A', [-2.7, 0.44, zc], { parent: g, idg: 'thCab' });
+    for (let i = 1; i < 4; i++) S3D.box(0.004, 0.8, 0.008, '#1E1F23', [-3.0, 0.45, z0 + L * i / 4], { parent: g, noInk: true });
+    for (let i = 0; i < 4; i++) S3D.box(0.02, 0.12, 0.025, '#6A6B70', [-3.01, 0.74, z0 + L * (i + 0.5) / 4 + 0.18], { parent: g, idg: 'thH' + i });
+    S3D.box(0.64, 0.045, L + 0.04, '#4E4F55', [-2.72, 0.905, zc], { parent: g, idg: 'thTop' });
+    // the tiled backsplash (the chalk surface): square tiles, a darker grout
+    const tc = S3D.canvas(1024, Math.round(1024 * (y1 - y0) / L)), q = tc.getContext('2d'), n = Math.round(L / 0.15), ts = tc.width / n;
+    q.fillStyle = '#2A2B30'; q.fillRect(0, 0, tc.width, tc.height); q.strokeStyle = '#1A1B1F'; q.lineWidth = 3;
+    for (let i = 0; i <= n; i++) { q.beginPath(); q.moveTo(i * ts, 0); q.lineTo(i * ts, tc.height); q.stroke(); }
+    for (let y = tc.height; y > -ts; y -= ts) { q.beginPath(); q.moveTo(0, y); q.lineTo(tc.width, y); q.stroke(); }
+    S3D.plane(L, y1 - y0, '#ffffff', [-2.478, (y0 + y1) / 2, zc], { parent: g, rot: [0, -TH_PI2, 0], map: S3D.tex(tc), idg: 'thTiles' });
+    // upper cabinets over the tiles (two doors per 0.6 m, handles low), a dish rack of clean upright plates near the doorway end
+    S3D.box(0.36, 2.55 - y1 - 0.02, L, '#34353A', [-2.58, (y1 + 2.55) / 2 + 0.01, zc], { parent: g, idg: 'thUp' });
+    { const nd = Math.max(2, Math.round(L / 0.55)); for (let i = 1; i < nd; i++) S3D.box(0.004, 2.55 - y1 - 0.1, 0.008, '#1E1F23', [-2.762, (y1 + 2.55) / 2, z0 + L * i / nd], { parent: g, noInk: true });
+      for (let i = 0; i < nd; i++) S3D.box(0.02, 0.1, 0.022, '#6A6B70', [-2.77, y1 + 0.12, z0 + L * (i + 0.5) / nd + (i % 2 ? -0.2 : 0.2)], { parent: g, idg: 'thUh' + i }); }
+    const rk = A.rack; S3D.box(0.3, 0.025, 0.5, '#55565C', [rk[0], 0.94, rk[2]], { parent: g, idg: 'thRack' });
+    for (let i = 0; i < 6; i++) S3D.cyl(0.115, 0.115, 0.012, i % 2 ? '#A8A49C' : '#9A968F', [rk[0], 1.07, rk[2] - 0.2 + i * 0.08], { parent: g, rot: [TH_PI2 - 0.12, 0, 0], seg: 28, idg: 'thPl' + i });
+    S3D.contactShadow(rk[0], 0.932, rk[2], 0.45, 0.7, 0.5);
+    // the hall table + the th_laptop facing the kitchen
+    const tg = S3D.group([A.table[0], 0, A.table[2]], { parent: g, rot: [0, th_yawTo(A.table, A.cam.pos), 0] });
+    S3D.box(0.8, 0.04, 0.5, '#3A3C42', [0, 0.72, 0], { parent: tg, idg: 'thTab' });
+    for (const [x, z] of [[-0.36, -0.2], [0.36, -0.2], [-0.36, 0.2], [0.36, 0.2]]) S3D.box(0.04, 0.7, 0.04, '#2E2F35', [x, 0.35, z], { parent: tg, idg: 'thTab' });
+    const lp = S3D.group([0, 0.74, 0.02], { parent: tg }); th_laptop(lp, A.lapScale);
+    S3D.contactShadow(A.table[0], 0.002, A.table[2], 1.0, 0.7, 0.7);
+    return g; });
+  S3D.surface(S, 'thTiles', { c: [-2.481, (A.tilesY[0] + A.tilesY[1]) / 2, (A.tilesZ[0] + A.tilesZ[1]) / 2], n: [-1, 0, 0], w: A.tilesZ[1] - A.tilesZ[0], h: A.tilesY[1] - A.tilesY[0] });
+  HOME.S.R.kcone.visible = HOME.S.R.kdust.visible = false;    // the ceiling lamp's cone + dust stay with the lamp (behind the camera here)
+  // one modest cold pool over the hero and the tiles (the kitchen ceiling light, moved over the right-wall counter), the page's glow
+  S3D.light(S, 'key', { p: A.keyP, c: thMul(TH_COLD, A.keyK), r: A.keyR });
+  S3D.light(S, 'G', { p: [A.table[0] - 0.25, 1.0, A.table[2] + 0.12], c: thMul(TH_COLD, 0.55), r: 1.3 });
+}
+function th_heroA(t, A) {
+  return TH_REF.hero = S3D.person('hero', HERO, A.hero, { t, pose: 'hold', sleevesUp: true, look: A.look, lookY: A.lookY, lid: 0.55, brow: 'flat', mouth: -0.15,
+    prop: { R: 'cloth', L: 'bottle' }, light: 1, ...(A.heroO || {}) });
+}
+function th_chalkA(t, A) {
+  TH_REF.textBox = HOME.text('thTiles', 'anything\nbut this', A.textU, A.textV, A.textM, { key: 'this', keyCol: CN.chalkW, under: true, markCol: RED, wt: 700, lh: 1.08, name: 'A words' });
+  for (const [p, m] of A.gleams || [[[-2.75, 1.17, -0.5], 0.06], [[-3.02, 0.93, 0.35], 0.05]]) th_gleam(p, m);
+}
+function th_drawA() { const A = { ...TH_A, ...(TH_SET.A || {}) };
+  PLACES.home(T, { area: 'kitchen', cam: cam3(A.cam.pos, A.cam.at, A.cam.fov, { range: A.range ?? 2.2, focus: A.focus, dof: A.dof ?? 2.2 }), dishes: 0, rack: 6, tap: 'off',
+    lamp: 0, bulb: 0, fill: 0, lid: 0, light: 1, clock: 20.1,
+    props: t => th_propsA(t, A), behind: t => th_heroA(t, A), front: t => th_chalkA(t, A) });
+  TH_REF.probe = { table: A.table, door: [-2.4, 1.05, -1.6], hero: A.hero, plates: [-2.72, 0.95, 1.55] };
+}
+
+// ---------- B: "report" ----------
+// The camera stands behind the desk (the hero's side) looking -x down the flat: the th_laptop's blank page big in the foreground left,
+// a desk slate with "report" and a red chalk ✗, and the hero beyond, walking off toward the lit kitchen doorway, side-eyeing back.
+const TH_B = { cam: { pos: [6.85, 1.2, -1.1], at: [0.0, 1.0, -1.95], fov: 40 }, hero: [3.7, 0, -1.75], look: -0.9, lookY: 0.05,
+  lap: [5.95, 0.75, -0.72], lapScale: 1.0, slate: [5.72, 0.75, -1.55], slateWH: [0.56, 0.4], textM: 0.13, keyK: 1.0 };
+function th_propsB(t, B) { const S = HOME.S;
+  S3D.pool(S, 'thB', () => { const g = S3D.group([0, 0, 0]);
+    const lg = S3D.group(B.lap, { parent: g, rot: [0, th_yawTo(B.lap, B.cam.pos), 0] }); TH_REF.lapB = th_laptop(lg, B.lapScale);
+    const [w, h] = B.slateWH, sg = S3D.group(B.slate, { parent: g, rot: [0, th_yawTo(B.slate, B.cam.pos), 0] });
+    const sf = TH_REF.slate = S3D.group([0, h / 2 + 0.03, 0], { parent: sg, rot: [-0.1, 0, 0] });
+    S3D.box(w + 0.05, h + 0.05, 0.022, '#3A3C42', [0, 0, -0.012], { parent: sf, idg: 'thSlF' });
+    S3D.plane(w, h, '#1D1E21', [0, 0, 0.0005], { parent: sf, idg: 'thSl' });
+    S3D.box(0.03, h * 0.8, 0.03, '#2E2F35', [0, -h * 0.25, -0.12], { parent: sg, rot: [0.5, 0, 0], idg: 'thSlLeg' });   // the easel leg behind
+    S3D.contactShadow(B.slate[0], B.slate[1] + 0.004, B.slate[2], 0.6, 0.3, 0.5);
+    S3D.contactShadow(B.lap[0], B.lap[1] + 0.004, B.lap[2], 0.45, 0.4, 0.55);
+    return g; });
+  // the set's own laptop (closed, its screen faces the seat) is hidden: this frame's laptop is the thumbnail's own, page to camera
+  if (!TH_REF.hidLap) { TH_REF.hidLap = true; const own = S.dyn.thB.obj, c = new THREE.Vector3(5.84, 0.77, -1.55), w = new THREE.Vector3();
+    S.scene.traverse(m => { if (!m.isMesh) return; let p = m; while (p) { if (p === own) return; p = p.parent; } m.getWorldPosition(w); if (w.distanceTo(c) < 0.3) { m.visible = false; m.userData.thHide = true; } }); }
+  S.scene.traverse(m => { if (m.userData.thHide) m.visible = false; });
+  const sl = TH_REF.slate; sl.updateMatrixWorld(true);
+  const c = sl.localToWorld(new THREE.Vector3(0, 0, 0.002)).toArray();
+  const n = sl.localToWorld(new THREE.Vector3(0, 0, 1)).sub(sl.localToWorld(new THREE.Vector3(0, 0, 0))).normalize().toArray();
+  S3D.surface(S, 'thSlate', { c, n, w: B.slateWH[0], h: B.slateWH[1] });
+  S3D.light(S, 'key', { c: thMul(TH_WARM, 1.25 * B.keyK) });                     // the kitchen far down the flat: warm, on
+  if (B.L3) S3D.light(S, 'L3', B.L3);
+  if (B.L2) S3D.light(S, 'L2', B.L2);
+  if (B.K) S3D.light(S, 'key', B.K);
+  if (B.G2) S3D.light(S, 'G2', B.G2);
+}
+function th_heroB(t, B) {
+  return TH_REF.hero = S3D.person('hero', HERO, B.hero, { t, pose: B.pose || 'hold', prop: B.prop || { R: 'cloth', L: 'bottle' }, sleevesUp: true, light: B.heroLight ?? 1, look: B.look, lookY: B.lookY, lid: 0.6, brow: 'flat', mouth: -0.1, ...(B.heroO || {}) });
+}
+function th_chalkB(t, B) {
+  TH_REF.textBox = HOME.text('thSlate', 'report', B.textU ?? 0.38, B.textV ?? 0.45, B.textM, { wt: 700, mark: '✗', markCol: RED, name: 'B words' });
+}
+function th_drawB() { const B = { ...TH_B, ...(TH_SET.B || {}) };
+  PLACES.home(T, { area: 'desk', cam: cam3(B.cam.pos, B.cam.at, B.cam.fov, { range: B.range ?? 3.5, focus: B.focus, dof: B.dof ?? 2.5 }), chairEmpty: true,
+    lid: 0, lamp: B.lamp ?? 0.8, bulb: 0, fill: B.fill ?? 0.5, light: 1, dishes: 0, rack: 6, doorSpill: B.spill ?? 0.9, kitchenGlow: B.glow ?? 0.6,
+    props: t => th_propsB(t, B), behind: t => th_heroB(t, B), front: t => th_chalkB(t, B) });
+  TH_REF.probe = { lap: B.lap, slate: B.slate, door: [-2.4, 1.05, -1.6], lamp: [5.92, 1.04, -2.18], hero: B.hero };
+}
+
+window.drawThumb = k => { OFFX = 0; X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = LOOK.bg; X.fillRect(0, 0, 1920, 1080); CN.t = T;
+  X.save(); (k === 'A' ? th_drawA : th_drawB)(); X.restore(); X.setTransform(1, 0, 0, 1, 0, 0); LOOK.finish(T);
+  const pr = {}; for (const [n, p] of Object.entries(TH_REF.probe || {})) pr[n] = S3D.toScreen(p).slice(0, 2).map(Math.round);
+  const h = TH_REF.hero; if (h) { pr.heroHead = h.head && S3D.toScreen(h.head).slice(0, 2).map(Math.round); pr.heroBox = h.box && Object.values(h.box).map(Math.round); }
+  for (const sname of ['thTiles', 'thSlate']) if (HOME.S.surfaces[sname]) { const f = S3D.surf(HOME.S, sname); pr[sname] = [f.x0, f.y0, f.x1, f.y1].map(Math.round).concat([+f.facing.toFixed(2)]); }
+  if (TH_REF.textBox) pr.text = ['x0', 'y0', 'x1', 'y1'].map(k => Math.round(TH_REF.textBox[k])); else pr.text = String(TH_REF.textBox);
+  return JSON.stringify({ light: S3D.lastLight, probe: pr }); };
+window.READY = false;
+Promise.all([document.fonts.load('40px Kalam'), document.fonts.load('40px KalamL'), document.fonts.load('40px KalamB'),
+  (window.THREE ? Promise.resolve() : new Promise(r => addEventListener('three', r, { once: true })))]).then(() => { plan(); window.READY = true; });
+</script>
+<script type="module">import * as THREE from 'three'; window.THREE = THREE; window.dispatchEvent(new Event('three'));</script>
+</body></html>

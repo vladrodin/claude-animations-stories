@@ -1,0 +1,28 @@
+{
+ "home_dusk": {
+  "request_id": "cba09b48-37cb-4d55-9f63-49ad30908796",
+  "status": "completed",
+  "architecture": "gpt_image_2",
+  "model_id": "gpt-image-2.5-sunburst",
+  "created_at": "2026-11-25T20:18:55.740Z",
+  "updated_at": "2026-11-25T20:19:19.862Z",
+  "billing": {
+   "mode": "gems",
+   "gems_charged": 37
+  },
+  "result": {
+   "type": "image",
+   "url": "https://cdn3.mage.space/temp/30d/creations/YPyF34acTGZ2R63hCHydipKmgNf1/image/bfe91108fba4c36d4add5062d42f0f8f.jpg",
+   "width": 2688,
+   "height": 1536,
+   "seed": -1,
+   "expires_at": "2026-12-25T20:18:55.740Z",
+   "moderation": {
+    "nsfw": false
+   }
+  },
+  "error": null,
+  "status_url": "https://api.mage.space/v1/requests/cba09b48-37cb-4d55-9f63-49ad30908796/status",
+  "cancel_url": "https://api.mage.space/v1/requests/cba09b48-37cb-4d55-9f63-49ad30908796/cancel"
+ }
+}

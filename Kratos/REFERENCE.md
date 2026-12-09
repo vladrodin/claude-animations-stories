@@ -71,3 +71,20 @@ That proves demand and also means we compete with it head-on: our version has to
 - **IP:** Kratos, Ares, the Blades of Chaos and the God of War story are Sony's. All three channels make unofficial lore
   recaps of others' IP (God of War, Halo, Star Wars, Marvel), which is a common format; Story Arcade names the rights holder in
   every description. The owner decides the risk.
+
+## Style check against Born in Lore, Rover Explains, Story Arcade (25 Nov 2026, owner asked "is our style unique?")
+Looked at 3 in-video frames (YouTube's auto frames hq1-3) of 2-3 recent videos each, beside frames of the Oath to Ares sketch.
+- **Born in Lore** (@Borninlore, 47.8K subs, 4.4M on Ghost): "What If You Were Born as X?" (second person, "You're a baby…"),
+  Prologue + chapters I-IX. Look: adult-proportioned vector people (Archer-like), soft gradients, cinematic dusk light, speech
+  bubbles, name labels with arrows. **Different look from ours; closest in format** (whole life of a game character, chapters).
+- **Rover Explains** (@roverexplainsthings, 14.9K subs, 1.2M on Doctor Doom): "The ENTIRE History of X". Look: flat vector,
+  short round-headed cartoon people with big googly eyes and coloured costumes, isometric islands. **Closest to our proportions**
+  (big round heads, short bodies), but its faces are big-eyed and colourful where ours are minimal slits on plain heads.
+- **Story Arcade**: flat vector with outlines, adult proportions, game HUD labels ("STAGE · HIGHWAY · D.C.", "STARE TIME").
+  Our counters and place cards do the same job as its HUD, in a different (stone) look.
+- **Ours**: plain white/skin round heads with tiny slit eyes and no nose, grey outline, no edge line on bodies, flat Olive Noon /
+  Night Fire palettes, Carved Stone cards. Not a copy of any of them, but in the same broad "simple round-head chibi" family as
+  Rover Explains, Kino (chibi stickers) and Wallace (white round-head doodles). Kratos's ash-white head is the closest to Wallace.
+- **Options drawn 25 Nov** (`look-test-3/`, free code test: 1 black-figure vase, 2 fresco, 3 ink + halftone, each a runtime patch
+  in one `treat*.js`). **Owner, 25 Nov: "Let's keep the style 0 for now"** (current Hero Chibi look stays). The vase look was the
+  recommended alternative (with Kratos as the one white figure, to keep the ash-white rule) if this is revisited.

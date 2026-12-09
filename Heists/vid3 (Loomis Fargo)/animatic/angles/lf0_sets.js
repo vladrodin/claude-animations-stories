@@ -262,12 +262,15 @@ function lf_road(t, o={}) {
     const h = 135 + (rnd(x + 9) * 85);
     poly([[x, 440], [x + 42, 440 - h], [x + 84, 440]]); X.fill();
   }
+  // 25 Nov life (angles/life/road.js): a distant car's lights flicker through the near pines on the far road
+  if (o.life !== false && typeof lf_roadFar === 'function') lf_roadFar(t, dawn);
   // Closer dark pine silhouettes
   X.fillStyle = dawn ? '#152030' : '#0b1322';
   for (let x = -40; x < W + 60; x += 54) {
     const h = 95 + (rnd(x) * 80);
     poly([[x, 440], [x + 32, 440 - h], [x + 64, 440]]); X.fill();
   }
+  if (o.life !== false && typeof lf_roadFarWash === 'function') lf_roadFarWash(t, dawn);
   // Asphalt road + shoulder + puddle sheen
   X.fillStyle = '#202530'; X.fillRect(-200, 430, W + 400, 390);
   X.fillStyle = '#2d3342'; X.fillRect(-200, 430, W + 400, 18);
@@ -276,13 +279,16 @@ function lf_road(t, o={}) {
   ell(960, 650, 220, 20); X.fillStyle = dawn ? 'rgba(180,195,220,.08)' : 'rgba(120,150,200,.07)'; X.fill();
   X.strokeStyle = '#d4b44a'; X.lineWidth = 6; X.setLineDash([42, 34]);
   X.beginPath(); X.moveTo(-200, 585); X.lineTo(W + 200, 585); X.stroke(); X.setLineDash([]);
+  // 25 Nov life: the two parked patrol cars while the police are at the van (one layout: ROAD_LIFE in angles/life/road.js)
+  const copsOn = o.life !== false && typeof lf_roadPolice === 'function' && lf_roadPolice();
+  if (copsOn) lf_roadLife(t, dawn);
   // Drifting mist band
   X.fillStyle = dawn ? 'rgba(215,225,240,.15)' : 'rgba(120,150,190,.09)';
   X.fillRect(-200, 385 + Math.sin(t * 0.7) * 8, W + 400, 68);
   // Optional flashing police beacon + puddle bounce
   if (o.police) {
     const red = Math.sin(t * 9) > 0;
-    const px = o.policeX || 1050;
+    const px = copsOn ? ROAD_LIFE.car1.x : (o.policeX || 1050);   // the wash comes from the parked car, same spot in every angle
     glow(px, 430, 210, red ? 'rgba(255,48,48,A)' : 'rgba(48,130,255,A)', 0.5);
     ell(px - 80, 645, 180, 16); X.fillStyle = red ? 'rgba(255,50,50,.18)' : 'rgba(50,130,255,.18)'; X.fill();
   }
@@ -323,6 +329,7 @@ function lf_vault(t, o={}) {
   for (let sy = 155; sy < 465; sy += 24) line(914, sy, 1216, sy, 2, '#1c2230');
   // Red blinking CCTV camera
   lf_camRed(1120, 92, t, 1);
+  if (!empty && o.life !== false && lf_lifeOn(LF_DEPOT_EMPTY)) lf_vaultLife(t);
   if (fl < 1) shade(0.08);
 }
 
@@ -352,6 +359,7 @@ function lf_trailer(t, o={}) {
   // Bug zapper glow
   circ(714, 290, 10); fs('#7be0ff', 2);
   glow(714, 290, 46, 'rgba(110,220,255,A)', 0.35 + 0.15*Math.sin(t*13));
+  if (o.life !== false) lf_trailerLife(t, o);   // 25 Nov: neighbour's trailer + porch light, chained dog, zapper moths (angles/life/trailer_out.js)
 }
 
 function lf_kitchen(t, o={}) {
@@ -360,6 +368,7 @@ function lf_kitchen(t, o={}) {
   // Box TV on counter left
   rr(90, 290, 140, 110, 10); fs('#3e434e', 3);
   rr(104, 304, 96, 78, 6); fs('#78a0b8', 2);
+  if (o.life !== false) lf_kitchenLife(t);   // 25 Nov: counter, flickering TV, kettle, sleeping cat (angles/life/kitchen.js)
   // Laminate kitchen table centre
   rr(330, 445, 620, 28, 6); fs('#d4c9b2', 3);
   rr(365, 473, 18, 130, 4); fs('#6c6e78', 3);
@@ -376,9 +385,10 @@ function lf_lot(t, o={}) {
   // Asphalt
   X.fillStyle = '#222733'; X.fillRect(0, 430, W, 290);
   line(0, 430, W, 430, 4, INK);
-  // Flickering sodium streetlamp
-  streetLamp(640, 430, t);
-  glow(640, 190, 290, 'rgba(255,192,90,A)', 0.22 + 0.04*Math.sin(t*9));
+  // Flickering sodium streetlamp; 25 Nov life (angles/life/lot.js): an occasional real flicker + a stray cat at the back
+  const fk = lf_lotLamp(t);
+  if (o.life !== false) lf_lotCat(t);
+  glow(640, 190, 290, 'rgba(255,192,90,A)', (0.22 + 0.04*Math.sin(t*9)) * fk);
 }
 
 function lf_mexico(t, o={}) {
@@ -409,6 +419,7 @@ function lf_mexico(t, o={}) {
   rr(760, 420, 380, 90, 10); fs('#f7f2e8', 3);
   rr(760, 466, 380, 44, 6); fs('#e07c5a', 2.5);
   rr(760, 380, 90, 44, 10); fs('#ffffff', 2.5);
+  if (o.life !== false) lf_mexicoLife(t);
 }
 
 function lf_bankFront() {
@@ -416,6 +427,7 @@ function lf_bankFront() {
   rr(740, 330, 500, 190, 6); fs('#ece8de', 3.5);
   rr(740, 396, 500, 14, 2); fs('#d8b85a', 2);
   rr(732, 316, 516, 22, 4); fs('#faf8f2', 3);
+  if (window._lfBankLife) lf_bankLifeFront(window.CUR ? window.CUR.t : 0);   // the far-window customer stands in front of the counter
 }
 
 function lf_bank(t, o={}) {
@@ -441,6 +453,8 @@ function lf_bank(t, o={}) {
   X.fillStyle = 'rgba(170,224,255,.28)'; X.fillRect(760, 150, 460, 166);
   X.strokeStyle = '#7c98b6'; X.lineWidth = 3; X.strokeRect(760, 150, 460, 166);
   circ(870, 250, 22); fs('#cfe2f2', 2);
+  if (o.life !== false) lf_bankLife(t);
+  window._lfBankLife = o.life !== false;
   lf_bankFront();
 }
 
@@ -459,6 +473,7 @@ function lf_mansion(t, o={}) {
       X.restore();
     }
   }
+  if (typeof lf_mansionBack === 'function') lf_mansionBack(t, o);   // 25 Nov: hill road + mail van behind the house (angles/life/mansion.js)
   // Vivid emerald lawn + brick driveway
   X.fillStyle = o.night ? '#1d3626' : '#52b858'; X.fillRect(-200, 430, W + 400, 390);
   line(-200, 430, W + 200, 430, 3, INK);
@@ -475,6 +490,7 @@ function lf_mansion(t, o={}) {
     rr(wx, 210, 64, 72, 4); fs(o.night ? '#f4d278' : '#d2eeff', 2.5);
     rr(wx, 320, 64, 72, 4); fs(o.night ? '#f4d278' : '#d2eeff', 2.5);
   }
+  if (typeof lf_mansionLife === 'function') lf_mansionLife(t, o);   // 25 Nov: neighbour behind his hedge (right), dog along the back hedge (angles/life/mansion.js)
   // Sweeping lawn sprinkler spray
   const sp = Math.sin(t * 3.5) * 0.7;
   X.strokeStyle = 'rgba(200,242,255,.85)'; X.lineWidth = 3;
@@ -497,6 +513,7 @@ function lf_fbi(t, o={}) {
   rr(180, 70, 920, 380, 8); fs('#946e48', 4);
   rr(194, 84, 892, 352, 4); fs('#a67e56', 0);
   glow(640, 180, 320, 'rgba(255,225,160,A)', 0.16);
+  if (o.life !== false && typeof lf_fbiOfficeLife === 'function') lf_fbiOfficeLife(t);   // 25 Nov: bullpen doorway left of the board (angles/life/fbi_office.js; office shots only)
 }
 
 function lf_courtBench() {
@@ -513,6 +530,7 @@ function lf_court(t, o={}) {
   bigText(640, 120, 'US', 32, '#2a2016', 'center', 'Anton');
   lf_courtBench();
   clock(1090, 130, 40, 2, 10 + (t * 0.4) % 60);
+  if (o.life !== false && typeof lf_courtLife === 'function') lf_courtLife(t);   // 25 Nov: gallery, stenographer, bailiff by the side door (angles/life/court.js)
 }
 
 function lf_desk(t, o={}) {
@@ -524,6 +542,7 @@ function lf_desk(t, o={}) {
   for (let y = 64; y < H - 32; y += 64) { X.beginPath(); X.moveTo(32, y); X.lineTo(W - 32, y); X.stroke(); }
   // Drifting dust motes in the warm lamp light
   lf_dust(t);
+  if (o.life !== false && o.lamp !== false && typeof lf_deskLife === 'function') lf_deskLife(t);   // 25 Nov: mug steam + lamp flicker (angles/life/desk.js)
 }
 
 function lf_dust(t, n=16) {
@@ -600,7 +619,10 @@ function lf_bust(x, y, s, cast, o = {}) {
   if (p.tie) { poly([[-6, 66], [6, 66], [9, 118], [0, 130], [-9, 118]]); fs(p.tie, 2); }
   if (p.badge) { rr(18 * f - 10, 86, 20, 17, 3); fs(p.badge, 2); }
   if (p.arms) p.arms(76);
-  // Head (reusing flat.js head())
+  // Head (reusing flat.js head()); 24 Nov: blinks on its own seeded clock, 0.14 s every 2.7-4.2 s (MOTION.md)
+  let sd = 0; for (const ch of String(p.col || '') + String(p.hairCol || p.hair || '')) sd = (sd * 31 + ch.charCodeAt(0)) % 997;
+  const per = 2.7 + (sd % 16) / 10, bt = ((p.t || 0) + sd * 0.37) % per;
+  if (bt < 0.14 && [undefined, 'idle', 'dot', 'worry', 'sly', 'down'].includes(p.eyes)) p.eyes = 'shut';
   head(p, 0, f);
   // Optional animated sweat drop
   if (p.sweat) {
@@ -823,6 +845,14 @@ function lf_blackCard(c, text, sub = '', typeDur = 0.35) {
   window._pbNoVig = true;
   lf_screen(() => {
     X.fillStyle = '#000000'; X.fillRect(0, 0, W, H);
+    // 24 Nov (base rule: nothing still over 1 s): a slow push, drifting specks and a breathing float keep the card alive
+    for (let i = 0; i < 46; i++) {
+      const sx = (i * 263.7 + c.t * (9 + (i % 5) * 4)) % (W + 40) - 20, sy = (i * 151.3 + 37 * Math.sin(c.t * 0.4 + i)) % H;
+      X.fillStyle = `rgba(255,255,255,${(0.05 + 0.07 * (0.5 + 0.5 * Math.sin(c.t * 1.7 + i * 2.1))).toFixed(3)})`;
+      X.fillRect(sx, sy, 1.6 + (i % 3) * 0.7, 1.6 + (i % 3) * 0.7);
+    }
+    const push = 1 + 0.045 * ease(clamp(c.tc / Math.max(1.2, c.dur || 2.4)));
+    X.save(); X.translate(640, 360); X.scale(push, push); X.translate(-640, -360 + 2.2 * Math.sin(c.t * 1.9));
     const dur = Math.min(0.36, Math.max(0.18, typeDur));
     const k = clamp(c.tc / dur);
     const n = Math.max(1, Math.ceil(text.length * k));
@@ -850,6 +880,15 @@ function lf_blackCard(c, text, sub = '', typeDur = 0.35) {
       X.fillText(sub, 0, 0);
       X.restore();
     }
+    // a hand-drawn underline sweeps in once the line has typed on
+    const ul = ease(clamp((c.tc - dur - 0.15) / 0.45));
+    if (ul > 0) {
+      const half = Math.min(560, mw * sc / 2) * 0.82;
+      X.strokeStyle = 'rgba(244,162,97,.85)'; X.lineWidth = 4; X.lineCap = 'round';
+      X.beginPath(); X.moveTo(640 - half, (sub ? 326 : 360) + 40);
+      X.quadraticCurveTo(640, (sub ? 326 : 360) + 46, 640 - half + 2 * half * ul, (sub ? 326 : 360) + 40); X.stroke();
+    }
+    X.restore();
     X.restore();
   });
 }
@@ -1019,5 +1058,134 @@ function lf_mousetrap(x, y, s = 1, snap = 0) {
   if (snap > 0.85 && snap < 1.35) {
     bigText(0, -56, 'SNAP!', 42, '#ff3b30', 'center', 'Anton');
   }
+  X.restore();
+}
+
+// ---------- 24 Nov (owner note: "persons with long hair look square") ----------
+// The kit draws long/bob hair behind the head as one rounded box. This episode draws its own: hair that hugs the skull,
+// falls in soft locks with rounded, slightly swaying tips (long) or curls in at the jaw (bob), and a parted fringe on top.
+// Kit file left untouched (shared); the same change is suggested for flat.js in the session report.
+(function () {
+  const kitHead = window.head;
+  const R = 58;
+  function backLong(hy, hc, sw) {
+    X.beginPath();
+    X.arc(0, hy, R + 8, Math.PI, Math.PI * 2);
+    X.bezierCurveTo(R + 20, hy + R * 0.55, R + 14 + sw, hy + R + 18, R + 4 + sw, hy + R + 40);     // right lock down to the shoulder
+    X.quadraticCurveTo(R - 8 + sw, hy + R + 50, R - 18 + sw * 0.5, hy + R + 30);                      // rounded tip
+    X.quadraticCurveTo(R - 10, hy + R * 0.7, R - 22, hy + R * 0.35);                                  // inner edge back up behind the jaw
+    X.lineTo(-R + 22, hy + R * 0.35);
+    X.quadraticCurveTo(-R + 10, hy + R * 0.7, -R + 18 - sw * 0.5, hy + R + 30);
+    X.quadraticCurveTo(-R + 8 - sw, hy + R + 50, -R - 4 - sw, hy + R + 40);
+    X.bezierCurveTo(-R - 14 - sw, hy + R + 18, -R - 20, hy + R * 0.55, -R - 8, hy);
+    X.closePath(); fs(hc, 3);
+    X.save(); X.globalAlpha = 0.25; X.lineWidth = 3; X.strokeStyle = '#fff3';                         // two soft strands
+    X.beginPath(); X.moveTo(R - 2, hy + 6); X.quadraticCurveTo(R + 10 + sw, hy + R * 0.6, R + 2 + sw, hy + R + 30); X.stroke();
+    X.beginPath(); X.moveTo(-R + 2, hy + 6); X.quadraticCurveTo(-R - 10 - sw, hy + R * 0.6, -R - 2 - sw, hy + R + 30); X.stroke();
+    X.restore();
+  }
+  function backBob(hy, hc) {
+    X.beginPath();
+    X.arc(0, hy, R + 8, Math.PI, Math.PI * 2);
+    X.quadraticCurveTo(R + 14, hy + R * 0.45, R + 4, hy + R * 0.72);          // side falls to the jaw
+    X.quadraticCurveTo(R - 6, hy + R * 0.86, R - 20, hy + R * 0.62);          // curls in under it
+    X.lineTo(-R + 20, hy + R * 0.62);
+    X.quadraticCurveTo(-R + 6, hy + R * 0.86, -R - 4, hy + R * 0.72);
+    X.quadraticCurveTo(-R - 14, hy + R * 0.45, -R - 8, hy);
+    X.closePath(); fs(hc, 3);
+  }
+  function fringe(hy, hc, f, kind) {
+    const part = 10 * f;                                                       // a side part, on the side the face looks to
+    X.beginPath();
+    X.arc(0, hy, R + 2, Math.PI * 1.02, Math.PI * 1.98);
+    X.quadraticCurveTo(R * 0.55, hy - R * (kind === 'bob' ? 0.2 : 0.35), part, hy - R * 0.62);
+    X.quadraticCurveTo(-R * 0.6, hy - R * (kind === 'bob' ? 0.3 : 0.42), -R - 1, hy - 4);
+    X.closePath(); fs(hc, 3);
+  }
+  window.head = function (o, hy, f) {
+    if (o.hair !== 'long' && o.hair !== 'bob') return kitHead(o, hy, f);
+    const hc = o.hairCol || '#3b2a20', sw = Math.sin((o.t || 0) * 1.7 + (o.x || 0) * 0.01) * 3;
+    if (o.hair === 'long') backLong(hy, hc, sw); else backBob(hy, hc);
+    kitHead(Object.assign({}, o, { hair: 'lf_none' }), hy, f);               // skin, light and face from the kit, no kit hair
+    fringe(hy, hc, f || 1, o.hair);
+  };
+})();
+
+// ---------- 24 Nov (owner note: "add more life… the scene must feel like it's from the real world") ----------
+// Background life per place, drawn by the set so every angle of that place gets it. Rules kept:
+// extras are generic, unnamed, wordless, muted in colour and smaller (further back) than the cast; each place gets one
+// small thing that catches the eye; a place that must be empty in the story stays empty (the depot on the Saturday,
+// the Sunday morning vault, the deserted lot).
+const LF_EXTRAS = [
+  { col: '#6b5a4a', col2: '#e8e2d6', hair: 'short', hairCol: '#2e2620', skin: '#d9a982', legCol: '#3a3630', shoe: '#222' },
+  { col: '#7a6a8a', col2: '#f0ecf4', hair: 'bob', hairCol: '#2a1e18', skin: '#f0c8a8', legCol: '#3a3444', shoe: '#2a2026' },
+  { col: '#4f6b5a', col2: '#e6ece6', hair: 'grey', glasses: 1, skin: '#e8bc98', legCol: '#2e3430', shoe: '#1e1e1e' },
+  { col: '#8a6a3e', col2: '#f2ead8', hair: 'curly', hairCol: '#1e1612', skin: '#8a5a3c', legCol: '#3a3024', shoe: '#1c1610' },
+  { col: '#5a6478', col2: '#eef0f4', hair: 'long', hairCol: '#c89a52', skin: '#f2cbaa', legCol: '#2c3240', shoe: '#22222a' },
+  { col: '#3e4a5e', col2: '#dfe6ee', hair: 'cap', skin: '#c99a76', legCol: '#232a38', shoe: '#18181e' },
+];
+function lf_extra(i, o) { person(Object.assign({ t: (o && o.t) || 0, extra: 1 }, LF_EXTRAS[i % LF_EXTRAS.length], o)); }   // extra: 1 lets the sound plan walk them quieter
+function lf_lifeOn(off) { const c = window.CUR; return !(c && off.includes(c.shot)); }
+// 25 Nov rollout: a background sound marker. Life drawings call lf_sfx('key') on the frames where something you can hear happens
+// (typing, a car passing, the kettle…). It draws nothing; sfx_plan.py wraps it and turns each first call per cut into one sound.
+function lf_sfx(key) {}
+function lf_loop(t, period, phase = 0) { return ((t + phase) % period) / period; }   // 0..1 repeating
+
+// Bank lobby: two customers filling slips at a stand-up desk, a second teller counting, a customer at the far window,
+// and the street outside the window (a car rolls past, a bird crosses) — the eye-catcher.
+function lf_bankLife(t) {
+  // street outside the window (clipped to the glass)
+  X.save(); rr(67, 201, 406, 226, 6); X.clip();
+  const cu = lf_loop(t, 7.5, 2);
+  if (cu < 0.55) { const cx = lerp(-80, 560, cu / 0.55); rr(cx - 44, 392, 88, 24, 8); fs('#c8553d', 2); rr(cx - 26, 380, 50, 16, 6); fs('#9fd6ff', 2); circ(cx - 26, 418, 7); fs('#222', 0); circ(cx + 26, 418, 7); fs('#222', 0); }
+  const bu = lf_loop(t, 11, 6); if (bu < 0.4) gull(lerp(500, 40, bu / 0.4), 250 + Math.sin(bu * 20) * 8, 0.5, t);
+  X.restore();
+  // stand-up slip desk at the back of the lobby with two customers writing
+  const sw = Math.sin(t * 0.9);
+  lf_extra(0, { x: 262 + sw * 3, y: 506, s: 0.6, face: 1, pose: 'write', t });
+  lf_extra(1, { x: 392, y: 506, s: 0.6, face: -1, pose: 'write', t: t + 1.3 });
+  rr(282, 430, 92, 14, 3); fs('#c9b48a', 2.5); rr(316, 444, 24, 62, 3); fs('#b39a6e', 2);   // the little desk between them
+  // second teller behind the glass, far window, counting bills (hands busy)
+  lf_extra(2, { x: 1160, y: 392, s: 0.78, face: -1, pose: 'write', t: t + 0.7 });
+}
+function lf_bankLifeFront(t) {
+  // a customer at the far window, in front of the counter, shifting his weight, slip in hand
+  lf_extra(3, { x: 1196 + Math.sin(t * 0.8) * 4, y: 548, s: 0.74, face: 1, pose: 'carry', t,
+    hold: (x, y) => { rr(x - 14, y - 10, 28, 20, 2); fs('#f4f1e6', 2); } });
+}
+
+// Depot on a working day: a handler wheels a cash cart along the back aisle, a dispatcher checks a clipboard by the bay,
+// and the forklift warning light turns over the bay door — the eye-catcher.
+const LF_DEPOT_UNIFORM = { col: '#2a3650', col2: '#c9d2de', tie: '#162038', badge: '#a8985a', legCol: '#1b2438', shoe: '#14141a' };
+const LF_DEPOT_EMPTY = ['sat_shift', 'hauling_cubes', 'loading_grind', 'morning_alarm', 'vault_timer_vcr', 'missed_camera'];
+function lf_vaultLife(t) {
+  const bl = (Math.sin(t * 5) + 1) / 2;   // rotating amber light over the bay
+  circ(1066, 120, 12); fs('#f2a33a', 2); glow(1066, 120, 70 + 30 * bl, 'rgba(255,170,60,A)', 0.25 + 0.25 * bl);
+  // depot staff wear the Loomis uniform (owner 25 Nov: no street clothes inside a secure cash depot), a shade darker than the cast
+  lf_extra(5, Object.assign({ x: 1080, y: 486, s: 0.56, face: -1, pose: 'write', t: t + 2.1 }, LF_DEPOT_UNIFORM));
+  const u = lf_loop(t, 12, 3);
+  if (u < 0.72) {
+    const x = lerp(1340, -140, u / 0.72);
+    lf_extra(0, { ...LF_DEPOT_UNIFORM, hair: 'short', hairCol: '#2e2620', x, y: 488, s: 0.56, face: -1, walk: t * 6, pose: 'carry', t,
+      hold: (hx, hy) => { rr(hx - 70, hy - 6, 64, 40, 4); fs('#3a4456', 2.5); lf_billStack(hx - 38, hy - 10, 0.5, '#e8c448', 0); circ(hx - 62, hy + 40, 7); fs('#111', 0); circ(hx - 14, hy + 40, 7); fs('#111', 0); } });
+  }
+}
+
+// Mexico room: alone, but the world outside keeps going — a sail crossing the bay, a gull, the waves rolling in, and a gecko
+// on the wall that freezes, then darts (the eye-catcher).
+function lf_mexicoLife(t) {
+  X.save(); rr(140, 110, 320, 230, 4); X.clip();
+  for (let k = 0; k < 3; k++) { const wx = 142 + ((t * 26 + k * 110) % 330); line(wx, 286 + k * 14, wx + 40, 286 + k * 14, 3, 'rgba(255,255,255,.55)'); }   // waves rolling
+  const su = lf_loop(t, 16, 4); { const sx = lerp(500, 120, su); poly([[sx, 262], [sx, 230], [sx + 18, 262]]); fs('#ffffff', 1.5); line(sx - 8, 264, sx + 22, 264, 3, '#7a5236'); }
+  const gu = lf_loop(t, 9, 1); if (gu < 0.45) gull(lerp(120, 480, gu / 0.45), 180 + Math.sin(gu * 18) * 10, 0.45, t);
+  X.restore();
+  // gecko on the wall: still, then a quick dart, then still
+  const GP = 8, gk = lf_loop(t, GP), dart = ease(clamp((gk - 0.6) / 0.12)), n = Math.floor(t / GP) % 6;   // 25 Nov: ping-pong over 4 spots, never jumps back
+  const from = [0, 1, 2, 3, 2, 1][n], to = [1, 2, 3, 2, 1, 0][n], pos = from + (to - from) * dart, dir = to > from ? 1 : -1;
+  const gx = 560 + pos * 55, gy = 262 - pos * 12;   // flatter path: stays on the wall below the ceiling line in closer angles too
+  X.save(); X.translate(gx, gy); X.rotate(-0.35); X.scale(1.7 * dir, 1.7);   // big enough to catch the eye; faces the way it runs
+  ell(0, 0, 16, 6); fs('#6aa84f', 1.5); circ(15, 0, 5); fs('#6aa84f', 1.5);
+  X.beginPath(); X.moveTo(-14, 0); X.quadraticCurveTo(-30, 6 + Math.sin(t * 3) * 3, -38, 0); X.lineWidth = 3; X.strokeStyle = '#6aa84f'; X.stroke();
+  for (const [lx, ly] of [[8, -6], [8, 6], [-8, -6], [-8, 6]]) line(lx, ly * 0.8, lx + (lx > 0 ? 6 : -6), ly * 1.6, 2.5, '#6aa84f');
   X.restore();
 }

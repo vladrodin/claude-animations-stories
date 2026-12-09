@@ -1,0 +1,17 @@
+{
+ "voice": "af_nicole",
+ "speed": 0.92,
+ "lang": "en-us",
+ "lead_in": 0.3,
+ "lines": [
+  {
+   "id": "s0",
+   "text": "Sunday night. You have one job: start the report that's due on Friday. You open the laptop, read the first line of the brief, and think: just a glass of water first."
+  },
+  {
+   "id": "s1",
+   "text": "Now compare the two sides. The cost is here and now, and it's certain. The payoff is distant and uncertain. That's why, when you sit down to the hard thing, the scale tips toward the cost. Not because you're weak. Because the scale gives the most weight to what it can feel right now.",
+   "pause_before": 0.6
+  }
+ ]
+}

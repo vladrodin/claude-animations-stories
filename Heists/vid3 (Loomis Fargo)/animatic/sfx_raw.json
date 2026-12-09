@@ -1,0 +1,3988 @@
+{
+"events": [
+{
+"t": 0.067,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.57,
+"see": "walk",
+"cut": "van_found:road_wide"
+},
+{
+"t": 1.933,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CHARLOTTE, NORTH CAROLINA",
+"cut": "van_found:road_wide"
+},
+{
+"t": 5.267,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 3.03,
+"see": "walk",
+"cut": "van_found:van_rear"
+},
+{
+"t": 9.733,
+"sfx": "door-hard-shut.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 9.694",
+"cut": "van_found:van_open"
+},
+{
+"t": 10.333,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"Hold on.\"]",
+"cut": "van_found:van_open"
+},
+{
+"t": 11.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $3,300,000 LEFT BEHIND",
+"cut": "van_found:cash_pile"
+},
+{
+"t": 13.8,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"!\"]",
+"cut": "van_found:van_inside_low"
+},
+{
+"t": 16.0,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $3.3 MILLION",
+"cut": "van_found:tag_33"
+},
+{
+"t": 16.133,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 16.09",
+"cut": "van_found:tag_33"
+},
+{
+"t": 22.058,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "van_clues:keys_cu"
+},
+{
+"t": 22.467,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 22.438",
+"cut": "van_clues:keys_cu"
+},
+{
+"t": 25.533,
+"sfx": "tape-switch.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 25.483999999999998",
+"cut": "van_clues:tapes_cu"
+},
+{
+"t": 26.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ZERO FORCED ENTRY",
+"cut": "van_clues:lock_cu"
+},
+{
+"t": 33.018,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "van_math:desk_top"
+},
+{
+"t": 33.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 1997 DOLLARS",
+"cut": "van_math:desk_top"
+},
+{
+"t": 35.2,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 35.168",
+"cut": "van_math:desk_top"
+},
+{
+"t": 36.667,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 22",
+"cut": "van_math:scale_pan"
+},
+{
+"t": 39.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 39.568",
+"cut": "van_math:desk_q"
+},
+{
+"t": 41.067,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard Zero gunfire. Zero alarms.",
+"cut": "van_math:van_open"
+},
+{
+"t": 45.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag WHY WALK AWAY?",
+"cut": "van_math:cash_pile"
+},
+{
+"t": 53.133,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 17300000",
+"cut": "cold_hook:desk_top"
+},
+{
+"t": 53.2,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 53.193999999999996",
+"cut": "cold_hook:desk_top"
+},
+{
+"t": 56.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MISSED ONE TAPE",
+"cut": "cold_hook:vhs_cu"
+},
+{
+"t": 57.6,
+"sfx": "tape-switch.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 57.6",
+"cut": "cold_hook:vhs_cu"
+},
+{
+"t": 60.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ALL IN",
+"cut": "cold_hook:bet_push"
+},
+{
+"t": 60.4,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 60.4",
+"cut": "cold_hook:bet_push"
+},
+{
+"t": 61.0,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard They had one simple rule...",
+"cut": "cold_hook:tape_cu"
+},
+{
+"t": 63.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag OCTOBER 1997",
+"cut": "bank_pipeline:depot_wide"
+},
+{
+"t": 63.533,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 4.0,
+"see": "walk",
+"cut": "bank_pipeline:depot_wide"
+},
+{
+"t": 63.6,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag SUTTLE AVENUE \u00b7 CHARLOTTE, NC",
+"cut": "bank_pipeline:depot_wide"
+},
+{
+"t": 67.778,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "bank_pipeline:branch_ext"
+},
+{
+"t": 67.8,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.3,
+"see": "walk",
+"cut": "bank_pipeline:branch_ext"
+},
+{
+"t": 75.192,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "bank_pipeline:sign_cu"
+},
+{
+"t": 77.133,
+"sfx": "door-slam.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 77.112",
+"cut": "bank_pipeline:bay_doors"
+},
+{
+"t": 81.667,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.57,
+"see": "walk",
+"cut": "weekend_float:cage_aisle"
+},
+{
+"t": 84.13,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "weekend_float:store_till"
+},
+{
+"t": 84.867,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 84.84",
+"cut": "weekend_float:store_till"
+},
+{
+"t": 88.333,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 88.32",
+"cut": "weekend_float:weekend_float_cut1"
+},
+{
+"t": 92.59,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "weekend_float:cal_sat"
+},
+{
+"t": 104.667,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.23,
+"see": "walk",
+"cut": "freight_feeling:cage_cu"
+},
+{
+"t": 108.133,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag DAVID GHANTT \u00b7 VAULT SUPERVISOR (28)",
+"cut": "freight_feeling:ghantt_mid"
+},
+{
+"t": 111.287,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "freight_feeling:key_cu"
+},
+{
+"t": 115.109,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "ghantt_pay:stub_insert"
+},
+{
+"t": 117.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 75-HOUR WEEKS",
+"cut": "ghantt_pay:clock_spin"
+},
+{
+"t": 124.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 1,000+ YEARS",
+"cut": "ghantt_pay:calc_tape"
+},
+{
+"t": 129.6,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.97,
+"see": "walk",
+"cut": "late_lockup:lot_ext"
+},
+{
+"t": 132.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 131.954",
+"cut": "late_lockup:padlock_cu"
+},
+{
+"t": 144.204,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "inside_access:check_mid"
+},
+{
+"t": 144.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag OUTSIDE BURGLARS",
+"cut": "inside_access:check_mid"
+},
+{
+"t": 145.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag VAULT SUPERVISOR",
+"cut": "inside_access:check_mid"
+},
+{
+"t": 145.933,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"?\"]",
+"cut": "inside_access:check_mid"
+},
+{
+"t": 151.0,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag NO HOMEWORK",
+"cut": "inside_access:ghantt_keys"
+},
+{
+"t": 153.733,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 153.69400000000002",
+"cut": "inside_access:timer_cu"
+},
+{
+"t": 156.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag RUNS IT ALONE",
+"cut": "inside_access:cal_cu"
+},
+{
+"t": 157.133,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.03,
+"see": "walk",
+"cut": "kelly_intro:porch_mid"
+},
+{
+"t": 160.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag KELLY CAMPBELL \u00b7 FORMER COWORKER",
+"cut": "kelly_intro:kelly_intro_cut1"
+},
+{
+"t": 170.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STEVE CHAMBERS \u00b7 LOCAL HUSTLER",
+"cut": "chambers_intro:steve_mid"
+},
+{
+"t": 173.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag DOUBLE-WIDE TRAILER OUTSIDE CHARLOTTE",
+"cut": "chambers_intro:chambers_intro_cut2"
+},
+{
+"t": 177.4,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 960,345",
+"cut": "chambers_intro:hand_empty"
+},
+{
+"t": 184.6,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "michelle_glimpse:kitchen_mid"
+},
+{
+"t": 186.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MICHELLE CHAMBERS \u00b7 STEVE'S WIFE",
+"cut": "michelle_glimpse:michelle_cu"
+},
+{
+"t": 188.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag KEEP HER FACE HANDY",
+"cut": "michelle_glimpse:michelle_glimpse_cut4"
+},
+{
+"t": 194.855,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "napkin_plan:table_top"
+},
+{
+"t": 199.667,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,-72",
+"cut": "napkin_plan:napkin_cu"
+},
+{
+"t": 199.8,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,14",
+"cut": "napkin_plan:napkin_cu"
+},
+{
+"t": 199.933,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,100",
+"cut": "napkin_plan:napkin_cu"
+},
+{
+"t": 202.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 202.585",
+"cut": "napkin_plan:key_cu"
+},
+{
+"t": 204.0,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick -222,-72",
+"cut": "napkin_plan:key_cu"
+},
+{
+"t": 206.4,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 420,235",
+"cut": "napkin_plan:napkin_plan_cut1"
+},
+{
+"t": 209.0,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 935,235",
+"cut": "napkin_plan:napkin_plan_cut1"
+},
+{
+"t": 209.525,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "napkin_plan:map_nc_mx"
+},
+{
+"t": 209.6,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STEP 3: HIDE IN MEXICO",
+"cut": "napkin_plan:map_nc_mx"
+},
+{
+"t": 212.2,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,-72",
+"cut": "napkin_plan:napkin_cu"
+},
+{
+"t": 212.2,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,14",
+"cut": "napkin_plan:napkin_cu"
+},
+{
+"t": 212.2,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,100",
+"cut": "napkin_plan:napkin_cu"
+},
+{
+"t": 214.467,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 214.406",
+"cut": "napkin_plan:ticket_keys"
+},
+{
+"t": 215.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 215.486",
+"cut": "napkin_plan:ticket_keys"
+},
+{
+"t": 219.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag DARK PRINTING-PLANT LOT",
+"cut": "pitch_beach:lot_sketch"
+},
+{
+"t": 224.148,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "pitch_beach:palm_sketch"
+},
+{
+"t": 227.533,
+"sfx": "paper-page-big.mp3",
+"gain": -12,
+"len": 0.8,
+"see": "news DEPOT HEIST",
+"cut": "pitch_beach:pitch_beach_cut1"
+},
+{
+"t": 231.909,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "why_twenties:desk_top"
+},
+{
+"t": 237.933,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 640,420",
+"cut": "why_twenties:why_twenties_cut1"
+},
+{
+"t": 239.533,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 835,395",
+"cut": "why_twenties:stack_100"
+},
+{
+"t": 244.933,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 244.929",
+"cut": "why_twenties:till_tray"
+},
+{
+"t": 246.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 5\u00d7 THE PAPER",
+"cut": "why_twenties:stack_20"
+},
+{
+"t": 246.933,
+"sfx": "money-bag-drop.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 246.91899999999998",
+"cut": "why_twenties:stack_20"
+},
+{
+"t": 247.2,
+"sfx": "money-bag-drop.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 247.13899999999998",
+"cut": "why_twenties:stack_20"
+},
+{
+"t": 247.4,
+"sfx": "money-bag-drop.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 247.35899999999998",
+"cut": "why_twenties:stack_20"
+},
+{
+"t": 247.6,
+"sfx": "money-bag-drop.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 247.57899999999998",
+"cut": "why_twenties:stack_20"
+},
+{
+"t": 247.8,
+"sfx": "money-bag-drop.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 247.79899999999998",
+"cut": "why_twenties:stack_20"
+},
+{
+"t": 251.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $17.3M IN TWENTIES",
+"cut": "why_twenties:car_seesaw"
+},
+{
+"t": 252.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 252.216",
+"cut": "why_twenties:car_seesaw"
+},
+{
+"t": 253.133,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ABOUT THE SAME",
+"cut": "why_twenties:car_seesaw"
+},
+{
+"t": 253.733,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard Tidy on paper.",
+"cut": "two_blind_spots:desk_top"
+},
+{
+"t": 256.067,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick -222,-72",
+"cut": "two_blind_spots:desk_top"
+},
+{
+"t": 256.067,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick -222,14",
+"cut": "two_blind_spots:desk_top"
+},
+{
+"t": 256.067,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick -222,100",
+"cut": "two_blind_spots:desk_top"
+},
+{
+"t": 258.867,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick -222,-72",
+"cut": "two_blind_spots:stamp_cu"
+},
+{
+"t": 258.867,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick -222,14",
+"cut": "two_blind_spots:stamp_cu"
+},
+{
+"t": 258.867,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,100",
+"cut": "two_blind_spots:stamp_cu"
+},
+{
+"t": 258.933,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp UNCHECKED",
+"cut": "two_blind_spots:stamp_cu"
+},
+{
+"t": 259.0,
+"sfx": "stamp-thud.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 258.956",
+"cut": "two_blind_spots:stamp_cu"
+},
+{
+"t": 262.467,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 262.446",
+"cut": "two_blind_spots:scale_cu"
+},
+{
+"t": 266.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag A SECRET WORTH MILLIONS",
+"cut": "two_blind_spots:trailer_ext"
+},
+{
+"t": 268.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag SATURDAY \u00b7 OCTOBER 4, 1997",
+"cut": "sat_shift:vault_wide"
+},
+{
+"t": 268.067,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "sat_shift:vault_wide"
+},
+{
+"t": 274.2,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.37,
+"see": "walk",
+"cut": "sat_shift:staff_exit"
+},
+{
+"t": 274.2,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 0.9,
+"see": "walk",
+"cut": "sat_shift:staff_exit"
+},
+{
+"t": 275.067,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 275.003",
+"cut": "sat_shift:staff_exit"
+},
+{
+"t": 278.467,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 640,320",
+"cut": "sat_shift:window_cu"
+},
+{
+"t": 278.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 278.59299999999996",
+"cut": "sat_shift:window_cu"
+},
+{
+"t": 283.086,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "sat_shift:bay_cu"
+},
+{
+"t": 284.8,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 284.743",
+"cut": "sat_shift:bay_cu"
+},
+{
+"t": 285.333,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 3.17,
+"see": "walk",
+"cut": "hauling_cubes:clock_fast"
+},
+{
+"t": 290.067,
+"sfx": "money-bag-drop.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 290.064",
+"cut": "hauling_cubes:hauling_cubes_cut1"
+},
+{
+"t": 292.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MOSTLY $20 BILLS",
+"cut": "hauling_cubes:van_full"
+},
+{
+"t": 294.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 294.23900000000003",
+"cut": "hauling_cubes:movie_robber"
+},
+{
+"t": 297.244,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "hauling_cubes:springs_cu"
+},
+{
+"t": 297.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag REAL PAPER FIGHTS BACK",
+"cut": "hauling_cubes:springs_cu"
+},
+{
+"t": 298.133,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 298.124",
+"cut": "hauling_cubes:springs_cu"
+},
+{
+"t": 299.133,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 3.63,
+"see": "walk",
+"cut": "loading_grind:cart_1"
+},
+{
+"t": 302.684,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "loading_grind:clock_40"
+},
+{
+"t": 303.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MINUTE 40",
+"cut": "loading_grind:clock_40"
+},
+{
+"t": 308.067,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 308.064",
+"cut": "loading_grind:loading_grind_cut1"
+},
+{
+"t": 309.8,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 309.744",
+"cut": "loading_grind:tire_cu"
+},
+{
+"t": 311.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 310.984",
+"cut": "loading_grind:tire_cu"
+},
+{
+"t": 318.933,
+"sfx": "money-bag-drop.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 318.874",
+"cut": "gram_math:lb_stack"
+},
+{
+"t": 319.0,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp 1 LB",
+"cut": "gram_math:lb_stack"
+},
+{
+"t": 320.6,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 17300000",
+"cut": "gram_math:lb_stack"
+},
+{
+"t": 322.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $17.3M IN $20s + STRAPS + BAGS",
+"cut": "gram_math:gram_math_cut1"
+},
+{
+"t": 324.333,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 324.314",
+"cut": "gram_math:gram_math_cut1"
+},
+{
+"t": 325.59,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "gram_math:car_compare"
+},
+{
+"t": 325.933,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 325.93",
+"cut": "gram_math:car_compare"
+},
+{
+"t": 326.933,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag = ONE SMALL CAR",
+"cut": "gram_math:car_compare"
+},
+{
+"t": 329.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 1997 EVERYDAY PRICES",
+"cut": "everyday_wealth:desk_top"
+},
+{
+"t": 332.6,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 676,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 332.667,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 678,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 332.733,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 680,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 332.8,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 683,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 332.867,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 685,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 332.933,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 687,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 333.0,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 689,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 333.067,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 690,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 333.133,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 692,470",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 333.2,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 693,469",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 333.267,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 694,469",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 333.333,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 695,469",
+"cut": "everyday_wealth:price_tag"
+},
+{
+"t": 335.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 22 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 335.933,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 27 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.0,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 33 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 39 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.133,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 46 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 52 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 59 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 66 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 72 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 79 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 85 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.6,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 91 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 97 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 103 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 108 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 112 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 336.933,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 116 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 337.0,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 118 AMERICAN HOMES",
+"cut": "everyday_wealth:houses_grid"
+},
+{
+"t": 342.267,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 467",
+"cut": "everyday_wealth:everyday_wealth_cut1"
+},
+{
+"t": 343.733,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 343.73",
+"cut": "everyday_wealth:everyday_wealth_cut1"
+},
+{
+"t": 344.733,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.43,
+"see": "walk",
+"cut": "vault_timer_vcr:vcr_mid"
+},
+{
+"t": 352.158,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "vault_timer_vcr:vcr_cu"
+},
+{
+"t": 356.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag LIKE A SEASONED THIEF",
+"cut": "vault_timer_vcr:tapes_hand"
+},
+{
+"t": 357.8,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.77,
+"see": "walk",
+"cut": "missed_camera:bay_high"
+},
+{
+"t": 360.499,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "missed_camera:cam_cu"
+},
+{
+"t": 360.533,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard Good instinct.",
+"cut": "missed_camera:cam_cu"
+},
+{
+"t": 365.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ROLLING FOR THE ENTIRE HOUR",
+"cut": "missed_camera:rec_cu"
+},
+{
+"t": 366.867,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.5,
+"see": "walk",
+"cut": "missed_camera:rec_cu"
+},
+{
+"t": 368.333,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.77,
+"see": "walk",
+"cut": "missed_camera:rec_screen"
+},
+{
+"t": 368.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STACK AFTER STACK",
+"cut": "missed_camera:rec_screen"
+},
+{
+"t": 372.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STILL RECORDING",
+"cut": "missed_camera:tapes_arm"
+},
+{
+"t": 378.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag NO SIRENS \u00b7 NO CHASE",
+"cut": "quiet_exit:street_empty"
+},
+{
+"t": 399.081,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "lot_arrival:van_rear"
+},
+{
+"t": 399.133,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag THE TEST NOBODY REHEARSED",
+"cut": "lot_arrival:van_rear"
+},
+{
+"t": 399.467,
+"sfx": "door-hard-shut.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 399.461",
+"cut": "lot_arrival:van_rear"
+},
+{
+"t": 405.4,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 534,468",
+"cut": "trunk_physics:trunk_empty"
+},
+{
+"t": 406.251,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "trunk_physics:van_full"
+},
+{
+"t": 409.867,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 340,338",
+"cut": "trunk_physics:trunk_physics_cut1"
+},
+{
+"t": 410.067,
+"sfx": "door-hard-shut.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 410.061",
+"cut": "trunk_physics:trunk_physics_cut1"
+},
+{
+"t": 411.467,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 700,338",
+"cut": "trunk_physics:trunk_physics_cut1"
+},
+{
+"t": 411.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ZERO PLANNING \u00b7 ZERO MEASUREMENTS",
+"cut": "trunk_physics:trunk_physics_cut1"
+},
+{
+"t": 412.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 1 FT",
+"cut": "trunk_physics:cube_ft"
+},
+{
+"t": 412.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 1 CUBIC FOOT",
+"cut": "trunk_physics:cube_ft"
+},
+{
+"t": 415.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag NO TAPE MEASURE",
+"cut": "trunk_physics:tape_measure"
+},
+{
+"t": 415.333,
+"sfx": "tape-switch.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 415.295",
+"cut": "trunk_physics:tape_measure"
+},
+{
+"t": 416.932,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "transfer_chaos:lot_mid"
+},
+{
+"t": 417,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.3,
+"see": "walk",
+"cut": "transfer_chaos:lot_mid"
+},
+{
+"t": 417,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.3,
+"see": "walk",
+"cut": "transfer_chaos:lot_mid"
+},
+{
+"t": 419.467,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 419.442",
+"cut": "transfer_chaos:transfer_chaos_cut1"
+},
+{
+"t": 420.2,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 420.16200000000003",
+"cut": "transfer_chaos:transfer_chaos_cut1"
+},
+{
+"t": 420.933,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 420.882",
+"cut": "transfer_chaos:transfer_chaos_cut1"
+},
+{
+"t": 421.667,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 421.60200000000003",
+"cut": "transfer_chaos:transfer_chaos_cut1"
+},
+{
+"t": 422.467,
+"sfx": "door-hard-shut.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 422.43903703703705",
+"cut": "transfer_chaos:trunk_cu"
+},
+{
+"t": 422.6,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"!\"]",
+"cut": "transfer_chaos:trunk_cu"
+},
+{
+"t": 423.2,
+"sfx": "door-hard-shut.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 423.17977777777776",
+"cut": "transfer_chaos:trunk_cu"
+},
+{
+"t": 423.933,
+"sfx": "door-hard-shut.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 423.9205185185185",
+"cut": "transfer_chaos:trunk_cu"
+},
+{
+"t": 424.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 424.262",
+"cut": "transfer_chaos:seat_cu"
+},
+{
+"t": 424.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag BACK SEATS FULL TO THE GLASS",
+"cut": "transfer_chaos:seat_cu"
+},
+{
+"t": 425.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 425.102",
+"cut": "transfer_chaos:seat_cu"
+},
+{
+"t": 425.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 425.522",
+"cut": "transfer_chaos:seat_cu"
+},
+{
+"t": 426.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 425.942",
+"cut": "transfer_chaos:seat_cu"
+},
+{
+"t": 426.822,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "transfer_chaos:transfer_chaos_cut2"
+},
+{
+"t": 430.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STILL A GREEN HILL LEFT INSIDE",
+"cut": "transfer_chaos:van_full"
+},
+{
+"t": 432.333,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.17,
+"see": "walk",
+"cut": "left_behind:van_open"
+},
+{
+"t": 434.467,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard Geometry wins.",
+"cut": "left_behind:left_behind_cut1"
+},
+{
+"t": 436.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "left_behind:crew_quit"
+},
+{
+"t": 436.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "left_behind:crew_quit"
+},
+{
+"t": 436.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "left_behind:crew_quit"
+},
+{
+"t": 436.733,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 436.688",
+"cut": "left_behind:crew_quit"
+},
+{
+"t": 439.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $3,300,000 ABANDONED",
+"cut": "left_behind:cash_pile"
+},
+{
+"t": 446.029,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "left_behind:gear_cu"
+},
+{
+"t": 446.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag GHANTT'S OWN WORK PISTOL",
+"cut": "left_behind:gear_cu"
+},
+{
+"t": 447.879,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "morning_alarm:vault_wide"
+},
+{
+"t": 447.933,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard Sunday morning.",
+"cut": "morning_alarm:vault_wide"
+},
+{
+"t": 450.2,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 0.57,
+"see": "walk",
+"cut": "morning_alarm:vault_wide"
+},
+{
+"t": 450.649,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "morning_alarm:home_porch"
+},
+{
+"t": 451.333,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 451.299",
+"cut": "morning_alarm:home_porch"
+},
+{
+"t": 452.867,
+"sfx": "phone-old-ring.mp3",
+"gain": -14,
+"len": 1.6,
+"see": "ring -68,-72",
+"cut": "morning_alarm:phone_cu"
+},
+{
+"t": 453.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 453.569",
+"cut": "morning_alarm:phone_cu"
+},
+{
+"t": 453.8,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp MISSING",
+"cut": "morning_alarm:phone_cu"
+},
+{
+"t": 456.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ZERO FORCED ENTRY",
+"cut": "morning_alarm:lock_cu"
+},
+{
+"t": 457.0,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"Nobody broke in.\"]",
+"cut": "morning_alarm:lock_cu"
+},
+{
+"t": 461.839,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "morning_alarm:road_wide"
+},
+{
+"t": 461.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MOORS CHAPEL ROAD \u00b7 $3.3M INTACT",
+"cut": "morning_alarm:road_wide"
+},
+{
+"t": 470.667,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 470.648",
+"cut": "fbi_watches_tape:vcr_hand"
+},
+{
+"t": 474.0,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag AN INSTRUCTIONAL VIDEO",
+"cut": "fbi_watches_tape:monitor_cu"
+},
+{
+"t": 474,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 3.1,
+"see": "walk",
+"cut": "fbi_watches_tape:monitor_cu"
+},
+{
+"t": 474.333,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"!\"]",
+"cut": "fbi_watches_tape:monitor_cu"
+},
+{
+"t": 479.0,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp SUSPECT",
+"cut": "fbi_watches_tape:agent_bust"
+},
+{
+"t": 481.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag WHERE IS HE?",
+"cut": "fbi_watches_tape:board_blank"
+},
+{
+"t": 482.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag WHO HELPED?",
+"cut": "fbi_watches_tape:board_blank"
+},
+{
+"t": 485.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STARRING GHANTT",
+"cut": "fbi_watches_tape:monitor_star"
+},
+{
+"t": 485.8,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 485.743",
+"cut": "fbi_watches_tape:monitor_star"
+},
+{
+"t": 486.921,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "split_math:map_wide"
+},
+{
+"t": 487.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CHARLOTTE \u2192 MEXICO",
+"cut": "split_math:map_wide"
+},
+{
+"t": 489.267,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 14000000",
+"cut": "split_math:split_math_cut1"
+},
+{
+"t": 496.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $50,000 \u00b7 BARELY A THIRD OF ONE PERCENT",
+"cut": "split_math:sliver_cu"
+},
+{
+"t": 500.8,
+"sfx": "typewriter-click.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 500.734",
+"cut": "split_math:desk_calc"
+},
+{
+"t": 502.383,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "trust_bet:map_split"
+},
+{
+"t": 502.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 99.65% NORTH \u00b7 0.35% SOUTH",
+"cut": "trust_bet:map_split"
+},
+{
+"t": 508.867,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 116,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 508.933,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 123,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.0,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 131,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.067,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 139,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.133,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 148,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.133,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -263,-152",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.2,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 157,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.267,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 166,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.333,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 176,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.4,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 186,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.467,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 197,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.533,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 207,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.6,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 218,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.667,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 228,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.733,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 239,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.8,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 249,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.867,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 260,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 509.933,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 270,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.0,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 279,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.067,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 289,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.133,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 298,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.2,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 307,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.267,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 315,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.333,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 322,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.4,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 329,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.467,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 336,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.533,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 341,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.6,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 346,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.667,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 349,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.733,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 352,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.8,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 354,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 510.867,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 355,-38",
+"cut": "trust_bet:border_cu"
+},
+{
+"t": 514.68,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "trust_bet:steve_smug"
+},
+{
+"t": 516.53,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "mexico_hideout:mexico_wide"
+},
+{
+"t": 519.733,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.7,
+"see": "walk",
+"cut": "mexico_hideout:mexico_hideout_cut1"
+},
+{
+"t": 519.733,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.7,
+"see": "walk",
+"cut": "mexico_hideout:mexico_hideout_cut1"
+},
+{
+"t": 519.733,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.7,
+"see": "walk",
+"cut": "mexico_hideout:mexico_hideout_cut1"
+},
+{
+"t": 522.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "mexico_hideout:beach_street"
+},
+{
+"t": 522.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "mexico_hideout:beach_street"
+},
+{
+"t": 522.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "mexico_hideout:beach_street"
+},
+{
+"t": 522.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "mexico_hideout:beach_street"
+},
+{
+"t": 525.733,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 470,355",
+"cut": "mexico_hideout:window_cu"
+},
+{
+"t": 526.6,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 830,370",
+"cut": "mexico_hideout:window_cu"
+},
+{
+"t": 545.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $14M SAFE & UNTOUCHED? (HE THINKS)",
+"cut": "mexico_wait:vault_dream"
+},
+{
+"t": 547.445,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "launder_problem:desk_top"
+},
+{
+"t": 554.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag REAL MONEY LAUNDERING: ONE RULE",
+"cut": "launder_problem:bank_icon"
+},
+{
+"t": 556.4,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 445,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.467,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 556.423",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.467,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 430,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.533,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 428,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.6,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 437,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.667,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 451,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.733,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 463,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.8,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 471,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 556.867,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 475,265",
+"cut": "launder_problem:launder_problem_cut1"
+},
+{
+"t": 563.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag TINY INVISIBLE DRIPS",
+"cut": "launder_problem:tape_cu"
+},
+{
+"t": 564.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MEXICO",
+"cut": "normal_rule_split:split_normal"
+},
+{
+"t": 564.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag NORTH CAROLINA",
+"cut": "normal_rule_split:split_normal"
+},
+{
+"t": 568.467,
+"sfx": "tape-switch.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 568.415",
+"cut": "normal_rule_split:tape_cu"
+},
+{
+"t": 568.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag JUST ACT NORMAL",
+"cut": "normal_rule_split:tape_cu"
+},
+{
+"t": 571.733,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 325,225",
+"cut": "normal_rule_split:normal_rule_split_cut1"
+},
+{
+"t": 573.4,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 960,295",
+"cut": "normal_rule_split:normal_rule_split_cut1"
+},
+{
+"t": 575.333,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard Just act normal.",
+"cut": "normal_rule_split:cal_flip"
+},
+{
+"t": 577.591,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "monday_morning:bank_wide"
+},
+{
+"t": 577.667,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "monday_morning:bank_wide"
+},
+{
+"t": 582.867,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "monday_morning:monday_morning_cut2"
+},
+{
+"t": 590.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag DON'T ALERT THE FEDS",
+"cut": "monday_morning:monday_morning_cut1"
+},
+{
+"t": 616.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $9,500 CASH DEPOSIT",
+"cut": "nine_five_deposit:cash_slide"
+},
+{
+"t": 622.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STILL WEARING ORIGINAL LOOMIS STRAPS",
+"cut": "nine_five_deposit:band_cu"
+},
+{
+"t": 626.133,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $500 UNDER",
+"cut": "nine_five_deposit:nine_five_deposit_cut1"
+},
+{
+"t": 626.733,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "nine_five_deposit:michelle_exit"
+},
+{
+"t": 631.8,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 631.755",
+"cut": "sar_explained:sar_explained_cut2"
+},
+{
+"t": 634.067,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 634.048",
+"cut": "sar_explained:rule_card"
+},
+{
+"t": 634.2,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp STRUCTURING",
+"cut": "sar_explained:rule_card"
+},
+{
+"t": 635.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag DODGING $10,000 = FEDERAL CRIME",
+"cut": "sar_explained:rule_card"
+},
+{
+"t": 641.133,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 236,245",
+"cut": "sar_explained:sar_cu"
+},
+{
+"t": 641.533,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 236,307",
+"cut": "sar_explained:sar_cu"
+},
+{
+"t": 641.933,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 236,369",
+"cut": "sar_explained:sar_cu"
+},
+{
+"t": 642.333,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 236,431",
+"cut": "sar_explained:sar_cu"
+},
+{
+"t": 642.667,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 642.6379999999999",
+"cut": "sar_explained:sar_cu"
+},
+{
+"t": 642.8,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp FILED",
+"cut": "sar_explained:sar_cu"
+},
+{
+"t": 644.667,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "sar_explained:michelle_exit_happy"
+},
+{
+"t": 649.226,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "trailer_to_mansion:mansion_wide"
+},
+{
+"t": 651.355,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "trailer_to_mansion:trailer_door"
+},
+{
+"t": 651.4,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.37,
+"see": "walk",
+"cut": "trailer_to_mansion:trailer_door"
+},
+{
+"t": 652.4,
+"sfx": "door-slam.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 652.336",
+"cut": "trailer_to_mansion:trailer_door"
+},
+{
+"t": 657.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CRAMER MOUNTAIN \u00b7 GATED COMMUNITY",
+"cut": "trailer_to_mansion:gate_cu"
+},
+{
+"t": 659.6,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag EXCLUSIVE \u00b7 GATED",
+"cut": "trailer_to_mansion:gate_cu"
+},
+{
+"t": 662.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 662.509",
+"cut": "trailer_to_mansion:tag_cu"
+},
+{
+"t": 662.533,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 635000",
+"cut": "trailer_to_mansion:tag_cu"
+},
+{
+"t": 666.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 4.3\u00d7 A TYPICAL 1997 AMERICAN HOME",
+"cut": "trailer_to_mansion:house_row"
+},
+{
+"t": 670.733,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"What did they say he does?\"]",
+"cut": "luxury_spree:drive_mid"
+},
+{
+"t": 672.242,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "luxury_spree:car_cu"
+},
+{
+"t": 672.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag BMW Z3 CONVERTIBLE",
+"cut": "luxury_spree:car_cu"
+},
+{
+"t": 680.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag PAID OUT OF BAGS OF $20s",
+"cut": "luxury_spree:luxury_spree_cut1"
+},
+{
+"t": 683.2,
+"sfx": "tape-switch.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 683.144",
+"cut": "luxury_spree:tape_mansion"
+},
+{
+"t": 683.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag \"JUST ACT NORMAL\"",
+"cut": "luxury_spree:tape_mansion"
+},
+{
+"t": 685.8,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 600,380",
+"cut": "luxury_spree:trailer_swap"
+},
+{
+"t": 689.946,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "paper_trail:desk_top"
+},
+{
+"t": 690.467,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 295,405",
+"cut": "paper_trail:desk_top"
+},
+{
+"t": 690.867,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 640,385",
+"cut": "paper_trail:desk_top"
+},
+{
+"t": 691.267,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 985,405",
+"cut": "paper_trail:desk_top"
+},
+{
+"t": 694.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag EVERY GIANT PURCHASE = PUBLIC RECORD",
+"cut": "paper_trail:paper_trail_cut1"
+},
+{
+"t": 696.133,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 640,392",
+"cut": "paper_trail:deed_cu"
+},
+{
+"t": 699.897,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "paper_trail:title_cu"
+},
+{
+"t": 700.067,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 640,392",
+"cut": "paper_trail:title_cu"
+},
+{
+"t": 702.067,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 640,392",
+"cut": "paper_trail:tax_cu"
+},
+{
+"t": 702.667,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 702.656",
+"cut": "paper_trail:tax_cu"
+},
+{
+"t": 702.8,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp RED FLAG",
+"cut": "paper_trail:tax_cu"
+},
+{
+"t": 708.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag HARDER TO HIDE THAN TO STEAL",
+"cut": "storage_headache:closet_mid"
+},
+{
+"t": 710.6,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross 995,372",
+"cut": "storage_headache:storage_headache_cut1"
+},
+{
+"t": 717.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag LOCAL SAFE DEPOSIT BOXES",
+"cut": "storage_headache:box_cu"
+},
+{
+"t": 722.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 8 CORE PLOTTERS",
+"cut": "sixteen_helpers:desk_top"
+},
+{
+"t": 724.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 8 CORE + 16 FRIENDS & RELATIVES = 24",
+"cut": "sixteen_helpers:crowd_cu"
+},
+{
+"t": 727.467,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard One secret.",
+"cut": "sixteen_helpers:sixteen_helpers_cut4"
+},
+{
+"t": 729.467,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 24",
+"cut": "sixteen_helpers:sixteen_helpers_cut4"
+},
+{
+"t": 736.133,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 736.082",
+"cut": "sixteen_helpers:line_cu"
+},
+{
+"t": 736.133,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag EVERY EXTRA PAIR OF HANDS = ANOTHER LEAK",
+"cut": "sixteen_helpers:line_cu"
+},
+{
+"t": 740.297,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "mexico_calls:split_calls"
+},
+{
+"t": 740.333,
+"sfx": "phone-old-ring.mp3",
+"gain": -14,
+"len": 1.6,
+"see": "ring -68,-72",
+"cut": "mexico_calls:split_calls"
+},
+{
+"t": 740.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MEXICO COAST",
+"cut": "mexico_calls:split_calls"
+},
+{
+"t": 740.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CRAMER MOUNTAIN",
+"cut": "mexico_calls:split_calls"
+},
+{
+"t": 742.8,
+"sfx": "phone-old-ring.mp3",
+"gain": -14,
+"len": 1.6,
+"see": "ring -68,-72",
+"cut": "mexico_calls:mexico_calls_cut1"
+},
+{
+"t": 750.133,
+"sfx": "phone-old-ring.mp3",
+"gain": -14,
+"len": 1.6,
+"see": "ring -68,-72",
+"cut": "mexico_calls:booth_cu"
+},
+{
+"t": 754.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag WHERE IS THE REST OF HIS SHARE?",
+"cut": "mexico_calls:chambers_cold"
+},
+{
+"t": 756.134,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "fbi_ledger:board_wide"
+},
+{
+"t": 757.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag FBI CHARLOTTE \u00b7 EVIDENCE BOARD",
+"cut": "fbi_ledger:board_wide"
+},
+{
+"t": 762.667,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 762.604",
+"cut": "fbi_ledger:fbi_ledger_cut1"
+},
+{
+"t": 771.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag THE DOTS CONNECT THEMSELVES",
+"cut": "fbi_ledger:yarn_cu"
+},
+{
+"t": 772.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 772.504",
+"cut": "fbi_ledger:yarn_cu"
+},
+{
+"t": 783.267,
+"sfx": "stamp-thud.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 783.217",
+"cut": "warrant_signed:stamp_ok"
+},
+{
+"t": 783.333,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp APPROVED",
+"cut": "warrant_signed:stamp_ok"
+},
+{
+"t": 786.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CHAMBERS LINE",
+"cut": "warrant_signed:phone_line"
+},
+{
+"t": 788.087,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "wiretap_on:cal_feb"
+},
+{
+"t": 788.133,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard February 11, 1998.",
+"cut": "wiretap_on:cal_feb"
+},
+{
+"t": 790.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 790.207",
+"cut": "wiretap_on:cal_feb"
+},
+{
+"t": 791.533,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.3,
+"see": "walk",
+"cut": "wiretap_on:listen_room"
+},
+{
+"t": 806.267,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag THE LISTENING ROOM GOES COLD",
+"cut": "dark_turn:wire_cu"
+},
+{
+"t": 813.0,
+"sfx": "phone-old-ring.mp3",
+"gain": -14,
+"len": 1.6,
+"see": "ring -68,-72",
+"cut": "dark_turn:mexico_phone"
+},
+{
+"t": 824.667,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -140,-18",
+"cut": "cold_math:pad_dark"
+},
+{
+"t": 831.867,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 831.833",
+"cut": "cold_math:board_dark"
+},
+{
+"t": 831.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag IF GHANTT CRACKS \u00b7 EVERYTHING COLLAPSES",
+"cut": "cold_math:board_dark"
+},
+{
+"t": 838.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 837.9730000000001",
+"cut": "cold_math:pad_dark"
+},
+{
+"t": 841.4,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 841.334",
+"cut": "mckinney_hired:board_edge"
+},
+{
+"t": 843.933,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard The jokes stop here.",
+"cut": "mckinney_hired:mckinney_hired_cut1"
+},
+{
+"t": 849.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MURDER-FOR-HIRE PLOT",
+"cut": "mckinney_hired:map_line"
+},
+{
+"t": 850.421,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "fbi_clock:fbi_wide"
+},
+{
+"t": 850.467,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 3.17,
+"see": "walk",
+"cut": "fbi_clock:fbi_wide"
+},
+{
+"t": 853.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 853.5",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 854.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 854",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 854.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 854.5",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 855.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 855",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 855.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 855.5",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 856.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 856",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 856.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 856.5",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 857.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 857",
+"cut": "fbi_clock:fbi_clock_cut1"
+},
+{
+"t": 860.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CALLS TRACED TO PLAYA DEL CARMEN",
+"cut": "fbi_clock:map_mx"
+},
+{
+"t": 864.2,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"!\"]",
+"cut": "fbi_clock:fbi_clock_cut2"
+},
+{
+"t": 864.467,
+"sfx": "phone-old-ring.mp3",
+"gain": -14,
+"len": 1.6,
+"see": "ring -68,-72",
+"cut": "fbi_clock:phone_cu"
+},
+{
+"t": 864.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ALERTING MEXICAN AUTHORITIES",
+"cut": "fbi_clock:phone_cu"
+},
+{
+"t": 866.77,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "mexico_knock:cal_mar"
+},
+{
+"t": 867.133,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 867.08",
+"cut": "mexico_knock:cal_mar"
+},
+{
+"t": 870.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag THE ARRESTS BEGIN",
+"cut": "mexico_knock:cal_mar"
+},
+{
+"t": 871.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 871.558",
+"cut": "mexico_knock:mexico_knock_cut2"
+},
+{
+"t": 872.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 871.958",
+"cut": "mexico_knock:mexico_knock_cut2"
+},
+{
+"t": 872.4,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 872.3580000000001",
+"cut": "mexico_knock:mexico_knock_cut2"
+},
+{
+"t": 873.867,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 0.83,
+"see": "walk",
+"cut": "mexico_knock:door_open"
+},
+{
+"t": 880.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag GETTING CAUGHT LIKELY SAVES HIS LIFE",
+"cut": "mexico_knock:ghantt_relief"
+},
+{
+"t": 882.1,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "nc_raids:mansion_wide"
+},
+{
+"t": 882.133,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.23,
+"see": "walk",
+"cut": "nc_raids:mansion_wide"
+},
+{
+"t": 883.6,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag SAME DAY \u00b7 NORTH CAROLINA",
+"cut": "nc_raids:mansion_wide"
+},
+{
+"t": 887.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 887.25",
+"cut": "nc_raids:map_nc"
+},
+{
+"t": 888.133,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 888.07",
+"cut": "nc_raids:map_nc"
+},
+{
+"t": 888.8,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 888.77",
+"cut": "nc_raids:map_nc"
+},
+{
+"t": 888.923,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "nc_raids:sedans_road"
+},
+{
+"t": 890.933,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "nc_raids:steps_cu"
+},
+{
+"t": 890.933,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "nc_raids:steps_cu"
+},
+{
+"t": 890.933,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.9,
+"see": "walk",
+"cut": "nc_raids:steps_cu"
+},
+{
+"t": 893.067,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.77,
+"see": "walk",
+"cut": "nc_raids:arrest_mid"
+},
+{
+"t": 893.267,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.3,
+"see": "walk",
+"cut": "nc_raids:arrest_mid"
+},
+{
+"t": 893.267,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 2.3,
+"see": "walk",
+"cut": "nc_raids:arrest_mid"
+},
+{
+"t": 893.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CHAMBERS",
+"cut": "nc_raids:arrest_mid"
+},
+{
+"t": 894.933,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 0.9,
+"see": "walk",
+"cut": "nc_raids:arrest_mid"
+},
+{
+"t": 895.0,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag MICHELLE",
+"cut": "nc_raids:arrest_mid"
+},
+{
+"t": 895.8,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 3.5,
+"see": "walk",
+"cut": "nc_raids:nc_raids_cut1"
+},
+{
+"t": 899.267,
+"sfx": "footsteps-tunnel.mp3",
+"gain": -17,
+"len": 1.83,
+"see": "walk",
+"cut": "nc_raids:sprinkler_cu"
+},
+{
+"t": 899.933,
+"sfx": "pop-bubble.mp3",
+"gain": -13,
+"len": 0.5,
+"see": "bubble [\"!\"]",
+"cut": "nc_raids:sprinkler_cu"
+},
+{
+"t": 901.039,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "flight_north:map_return"
+},
+{
+"t": 903.436,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "flight_north:plane_window"
+},
+{
+"t": 905.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag CHARLOTTE, NORTH CAROLINA",
+"cut": "flight_north:plane_cu"
+},
+{
+"t": 908.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag THE PLOT TO KILL HIM",
+"cut": "flight_north:tape_play"
+},
+{
+"t": 910.333,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 910.3090000000001",
+"cut": "flight_north:photo_tear"
+},
+{
+"t": 912.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag COOPERATING WITNESS",
+"cut": "flight_north:photo_tear"
+},
+{
+"t": 914.8,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 914.769",
+"cut": "flight_north:pad_cu"
+},
+{
+"t": 914.867,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp SIGNED",
+"cut": "flight_north:pad_cu"
+},
+{
+"t": 918.909,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "seizure_sweep:tag_house"
+},
+{
+"t": 921.4,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 921.389",
+"cut": "seizure_sweep:tag_house"
+},
+{
+"t": 921.6,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp SEIZED",
+"cut": "seizure_sweep:tag_house"
+},
+{
+"t": 922.333,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 922.269",
+"cut": "seizure_sweep:tag_car"
+},
+{
+"t": 923.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 923.249",
+"cut": "seizure_sweep:tag_car"
+},
+{
+"t": 934.913,
+"sfx": "gavel-wood.mp3",
+"gain": -6,
+"len": 1.0,
+"see": "gavel",
+"cut": "auction_hammer:gavel_cu"
+},
+{
+"t": 934.933,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag GOVERNMENT AUCTIONS",
+"cut": "auction_hammer:gavel_cu"
+},
+{
+"t": 936.333,
+"sfx": "gavel-wood.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 936.287",
+"cut": "auction_hammer:gavel_cu"
+},
+{
+"t": 938.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 938.507",
+"cut": "auction_hammer:car_tag"
+},
+{
+"t": 938.98,
+"sfx": "gavel-wood.mp3",
+"gain": -6,
+"len": 1.0,
+"see": "gavel",
+"cut": "auction_hammer:auction_hammer_cut1"
+},
+{
+"t": 941.133,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 410,415",
+"cut": "auction_hammer:auction_hammer_cut1"
+},
+{
+"t": 941.2,
+"sfx": "paper-flick.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "flip 870,415",
+"cut": "auction_hammer:auction_hammer_cut1"
+},
+{
+"t": 941.6,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 1030,365",
+"cut": "auction_hammer:bills_return"
+},
+{
+"t": 948.467,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 948.4399999999999",
+"cut": "twenty_four_caught:docket_cu"
+},
+{
+"t": 948.733,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 948.6999999999999",
+"cut": "twenty_four_caught:docket_cu"
+},
+{
+"t": 949.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 948.9599999999999",
+"cut": "twenty_four_caught:docket_cu"
+},
+{
+"t": 949.267,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 949.2199999999999",
+"cut": "twenty_four_caught:docket_cu"
+},
+{
+"t": 949.533,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 949.4799999999999",
+"cut": "twenty_four_caught:docket_cu"
+},
+{
+"t": 950.267,
+"sfx": "paper-page-big.mp3",
+"gain": -12,
+"len": 0.8,
+"see": "news 24 INDICTED",
+"cut": "twenty_four_caught:docket_cu"
+},
+{
+"t": 953.6,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard One Saturday shift.",
+"cut": "twenty_four_caught:count_cu"
+},
+{
+"t": 956.0,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 955.94",
+"cut": "twenty_four_caught:count_cu"
+},
+{
+"t": 956.0,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 24",
+"cut": "twenty_four_caught:count_cu"
+},
+{
+"t": 959.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag WESTERN DISTRICT OF NORTH CAROLINA",
+"cut": "court_main:court_wide"
+},
+{
+"t": 962.4,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag THE JUDGE TOTALS THE BILL",
+"cut": "court_main:gavel_court"
+},
+{
+"t": 963.18,
+"sfx": "gavel-wood.mp3",
+"gain": -6,
+"len": 1.0,
+"see": "gavel",
+"cut": "court_main:gavel_court"
+},
+{
+"t": 963.267,
+"sfx": "gavel-wood.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 963.2040000000001",
+"cut": "court_main:gavel_court"
+},
+{
+"t": 978.2,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 780,451",
+"cut": "court_rest:tally_row4"
+},
+{
+"t": 983.0,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 780,451",
+"cut": "court_rest:tally_row5"
+},
+{
+"t": 988.399,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "recovery_bar:desk_top"
+},
+{
+"t": 991.067,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $3.3M VAN",
+"cut": "recovery_bar:seg_van"
+},
+{
+"t": 992.533,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag HIDDEN STASHES",
+"cut": "recovery_bar:seg_van"
+},
+{
+"t": 998.067,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 998.056",
+"cut": "recovery_bar:bar_cu"
+},
+{
+"t": 998.667,
+"sfx": "correct-ding.mp3",
+"gain": -15,
+"len": 0.6,
+"see": "tick 860,440",
+"cut": "recovery_bar:bar_cu"
+},
+{
+"t": 1002.667,
+"sfx": "coins-handling.mp3",
+"gain": -16,
+"len": 0.9,
+"see": "counter 12",
+"cut": "missing_two_million:pct_cu"
+},
+{
+"t": 1005.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag ~$2,000,000 VANISHED INTO THIN AIR",
+"cut": "missing_two_million:bills_drift"
+},
+{
+"t": 1009.467,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag STILL UNFOUND AFTER EVERY VERDICT",
+"cut": "missing_two_million:gap_cu"
+},
+{
+"t": 1014.333,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag 13 AVERAGE HOUSES NEVER FOUND",
+"cut": "missing_two_million:missing_two_million_cut4"
+},
+{
+"t": 1019.067,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 1019.044",
+"cut": "final_irony:final_irony_cut2"
+},
+{
+"t": 1020.733,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $3.3 MILLION LEFT IN THE VAN",
+"cut": "final_irony:line_2"
+},
+{
+"t": 1026.6,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp CONVICTED",
+"cut": "final_irony:crowd_24"
+},
+{
+"t": 1026.933,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 1026.8439999999998",
+"cut": "final_irony:final_irony_cut4"
+},
+{
+"t": 1026.933,
+"sfx": "stamp-thud.mp3",
+"gain": -8,
+"len": 0.8,
+"see": "stamp 24 CONVICTED",
+"cut": "final_irony:final_irony_cut4"
+},
+{
+"t": 1030.267,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,-72",
+"cut": "final_irony:napkin_callback"
+},
+{
+"t": 1030.467,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,14",
+"cut": "final_irony:napkin_callback"
+},
+{
+"t": 1030.667,
+"sfx": "impact-blow.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "cross -222,100",
+"cut": "final_irony:napkin_callback"
+},
+{
+"t": 1031.6,
+"sfx": "impact-of-a-blow.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 1031.5439999999999",
+"cut": "final_irony:napkin_callback"
+},
+{
+"t": 1031.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag JUST ACT NORMAL",
+"cut": "closing_van:road_wide"
+},
+{
+"t": 1034.8,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag NO LOCK BROKEN",
+"cut": "closing_van:closing_van_cut2"
+},
+{
+"t": 1035.667,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag NO GUN FIRED",
+"cut": "closing_van:closing_van_cut2"
+},
+{
+"t": 1038.2,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag GRADE-SCHOOL MATH",
+"cut": "closing_van:van_open"
+},
+{
+"t": 1039.697,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "closing_van:trunk_callback"
+},
+{
+"t": 1041.0,
+"sfx": "door-hard-shut.mp3",
+"gain": -9,
+"len": 0.7,
+"see": "shake 1040.939",
+"cut": "closing_van:trunk_callback"
+},
+{
+"t": 1041.547,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "closing_van:mansion_flash"
+},
+{
+"t": 1044.861,
+"sfx": "whoosh-fast.mp3",
+"gain": -12,
+"len": 0.5,
+"see": "whip pan",
+"cut": "closing_van:closing_van_cut1"
+},
+{
+"t": 1045.867,
+"sfx": "pop-explainer.mp3",
+"gain": -14,
+"len": 0.5,
+"see": "tag $14,000,000 IN YOUR LAP TONIGHT",
+"cut": "closing_van:closing_van_cut1"
+},
+{
+"t": 1048.267,
+"sfx": "typewriter-soft.mp3",
+"gain": -12,
+"len": 0.45,
+"see": "blackcard How long could you...",
+"cut": "closing_van:tape_cu"
+}
+]
+}

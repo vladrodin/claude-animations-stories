@@ -48,7 +48,7 @@ A near-monochrome graphite night. The world is dark and neutral, the people are 
 5. Light may take a meaning colour's tint (the phone's amber glow, the green glow on the slack rope, a red pool). Ambient light is cold and neutral.
 
 ## 3. Light, line and surfaces
-- **Light:** one motivated pool per set (an overhead lamp, a spot, a screen), falling off into near-black, with real cast and contact shadows. No even, all-over brightness.
+- **Light:** one motivated pool per set (an overhead lamp, a spot, a screen), falling off into near-black, with real cast and contact shadows. No even, all-over brightness. **Not too much (owner, 7 Dec, on the sketch pilot: "sometimes there is too much light ... the lights are fine, but as long as they are not too much"):** keep the lamps, cones and pools, but no glaring white cone wedges, blown bulb hotspots or bright glows; the light stays modest and the dark stays dominant.
 - **Line:** characters have a hand-drawn stone/chalk-white outline (6 px design) so they read on the dark. The 3D world's edge ink is dark on dark (`#070709`), so the set reads as shapes and light, not as a drawing.
 - **Surfaces:** flat tones with soft falloff; a light grain over the whole frame. Chalk marks on floors and walls (dashed centre lines, end marks, footprints) are part of the world.
 - **Depth:** a real 3D set with a real camera. Depth of field pushes the background back. **No top views** (the camera looks down 35° at most).

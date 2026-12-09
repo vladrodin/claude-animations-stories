@@ -13,12 +13,13 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v4")
+ROOT = Path(__file__).resolve().parent                       # this folder (no absolute paths: 2D base BUILD.md)
+REPO = next(p for p in ROOT.parents if (p / "_shared" / "toolkit").is_dir())
 PARTS = ROOT / "parts"
-AUDIO = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/2D/Kratos/vid1 (Kratos test)/kratos-v3/audio")
+AUDIO = ROOT.parent / "kratos-v3" / "audio"                  # original voice; the free Kokoro remake is in voice/ (voice_job.json)
 OUT = ROOT / "out"
 OUT.mkdir(parents=True, exist_ok=True)
-SOUND_PACK = Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation/_shared/sound-pack")
+SOUND_PACK = REPO / "_shared" / "sound-pack"
 
 W, H, FPS = 1280, 720, 30
 F_TITLE = ImageFont.truetype("/System/Library/Fonts/Supplemental/Copperplate.ttc", 54)

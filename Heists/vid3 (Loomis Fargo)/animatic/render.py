@@ -1,13 +1,14 @@
 """Render the 1920x1080 HD code-drawn animatic.
 usage: render.py [--stills t1,t2,...|--shots id1,id2|--sheet] [--tag NAME] [--from S --to S] [--pages N] [--out FILE]
 --sheet: one still per cut (middle of the cut) -> stills/cut_<n>.jpg + contact sheets sheet_<tag>_<k>.jpg
-default: full 1920x1080 HD video (24 fps, narration track)."""
+default: full 1920x1080 HD video at 30 fps: 4 motion-blur subframes over half a frame, libx264 CRF 17, the mix.wav track,
+then a scan for single-frame jumps that are not planned cuts (written to jumps.json). --blur 1 turns motion blur off for quick tests."""
 import json, sys, subprocess, base64, pathlib, asyncio
 from playwright.async_api import async_playwright
 
 H = pathlib.Path(__file__).resolve().parent
 EP = H.parent
-MAIN_ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+MAIN_ROOT = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "_shared" / "toolkit").is_dir())  # repo root, found from this file
 sys.path.insert(0, str(MAIN_ROOT / "_shared" / "toolkit"))
 from tk import CHROME
 
@@ -28,8 +29,17 @@ async def page(b):
     return pg
 
 
-async def grab(pg, t, q=0.86):
-    d = await pg.evaluate(f"(()=>{{try{{draw({t})}}catch(e){{return 'ERR'+e.stack}};return document.getElementById('c').toDataURL('image/jpeg',{q}).split(',')[1]}})()")
+BLUR = int(arg("--blur", 4))   # subframes per frame, spread over half a frame (BUILD.md, Finn)
+
+
+async def grab(pg, t, q=0.86, sub=1):
+    # sub > 1: draw sub frames across half a frame and keep their running average (motion blur)
+    d = await pg.evaluate(f"""(()=>{{try{{const C=document.getElementById('c');
+      if({sub}>1){{if(!window._acc){{window._acc=document.createElement('canvas');window._acc.width=C.width;window._acc.height=C.height}}
+        const A=window._acc.getContext('2d');A.setTransform(1,0,0,1,0,0);
+        for(let k=0;k<{sub};k++){{draw({t}+k*{0.5 / FPS / max(1, sub)});A.globalAlpha=1/(k+1);A.drawImage(C,0,0)}}
+        A.globalAlpha=1;return window._acc.toDataURL('image/jpeg',{q}).split(',')[1]}}
+      draw({t})}}catch(e){{return 'ERR'+e.stack}};return document.getElementById('c').toDataURL('image/jpeg',{q}).split(',')[1]}})()""")
     if d.startswith("ERR"):
         raise RuntimeError(f"t={t}: {d[3:300]}")
     return base64.b64decode(d)
@@ -84,11 +94,11 @@ async def main():
             segs.append((k, seg))
             ff = subprocess.Popen(
                 ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-i", "-",
-                 "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-crf", "20", "-threads", "2", str(seg)],
+                 "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-crf", "17", "-threads", "2", str(seg)],
                 stdin=subprocess.PIPE
             )
             for j, f in enumerate(fr):
-                ff.stdin.write(await grab(pg, f / FPS))
+                ff.stdin.write(await grab(pg, f / FPS, 0.92, BLUR))
                 if j % 600 == 0:
                     print(f"page {k}: {j}/{len(fr)}", flush=True)
             ff.stdin.close()
@@ -110,6 +120,24 @@ async def main():
         for _, s in segs:
             s.unlink()
         print("Rendered 1920x1080 HD:", out)
+        scan_jumps(out, t0)
+
+
+def scan_jumps(video, t0=0.0):
+    """BUILD.md: after a render, list single-frame jumps (a big change that is not at a planned cut) -> jumps.json"""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", "scale=160:90,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    a = np.frombuffer(raw, np.uint8).reshape(-1, 90, 160).astype(np.float32)
+    d = np.abs(np.diff(a, axis=0)).mean(axis=(1, 2))
+    cuts = np.array([c["t"] for c in CUTS["cuts"]])
+    bad = []
+    for i in range(1, len(d) - 1):
+        t = t0 + (i + 1) / FPS
+        if d[i] > 12 and d[i] > 4 * max(d[i - 1], d[i + 1], 1) and not (np.abs(cuts - t) < 0.12).any():
+            bad.append({"t": round(t, 3), "diff": round(float(d[i]), 1)})
+    (H / "jumps.json").write_text(json.dumps(bad, indent=1))
+    print(f"jump scan: {len(bad)} single-frame jumps away from planned cuts" + (f" (first at {bad[0]['t']} s)" if bad else ""))
 
 
 asyncio.run(main())

@@ -6,7 +6,7 @@ import sys, json, re, pathlib, subprocess, difflib
 
 H = pathlib.Path(__file__).resolve().parent
 EP = H.parent
-MAIN_ROOT = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+MAIN_ROOT = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "_shared" / "toolkit").is_dir())  # repo root, found from this file
 sys.path.insert(0, str(MAIN_ROOT / "_shared" / "toolkit"))
 import scriptfmt
 

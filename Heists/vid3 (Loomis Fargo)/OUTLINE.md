@@ -4,7 +4,7 @@
 - **Channel:** Heist Anatomy (`@HeistAnatomy`; name locked 23 Nov 2026)
 - **Working Title:** `Why America's Dumbest $17 Million Heist Left $3 Million Behind`
 - **Thumbnail Concept C:** `TOO MUCH CASH` (red `TOO MUCH`, white `CASH`) — Paper Billions–style high-drama cartoon close-up (giant expressive sweating face, wide white eyes, bursting van doors / glowing green cash stacks). 2–3 variants for YouTube Test & Compare.
-- **Technical Export:** **1920×1080 HD** (24 fps, `render.py` upgraded from 960×540), full YouTube tags, Category **Education (27)** or **Entertainment (24)**, English language, and `.srt` captions.
+- **Technical Export:** **1920×1080 HD** (30 fps, `render.py` upgraded from 960×540; 30 fps is the 2D rule, owner 24 Nov), full YouTube tags, Category **Education (27)** or **Entertainment (24)**, English language, and `.srt` captions.
 - **Runtime & Voice:** ~16:30–18:00 (~2,750–2,950 words at 165 wpm, Paper Billions narrator-only formula: 25–40 narrator questions, everyday-money comparisons, recurring motif, silent speech bubbles on unnamed people only, ending back at the opening image). Same narrator (Oliver Silk, dry wit, calm documentary).
 
 ## Hook & Core Math Spine

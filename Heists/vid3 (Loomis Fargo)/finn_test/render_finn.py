@@ -6,7 +6,7 @@ import cv2, numpy as np
 from playwright.async_api import async_playwright
 
 DIR = pathlib.Path(__file__).resolve().parent
-MAIN = pathlib.Path("/Users/ameliasletgauer/Desktop/ClaudeFiles/Animation")
+MAIN = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "_shared" / "toolkit").is_dir())  # repo root, found from this file
 sys.path.insert(0, str(MAIN / "_shared" / "toolkit"))
 from tk import CHROME
 

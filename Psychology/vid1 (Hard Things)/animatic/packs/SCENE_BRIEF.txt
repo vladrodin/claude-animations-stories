@@ -1,0 +1,40 @@
+Video: "2D/Psychology/vid1 (Hard Things)" (work from /Users/ameliasletgauer/Desktop/ClaudeFiles/Animation). Scene: SID. Stage: sketch, in 3D. Draw the scene from nothing: animatic/scenes/SID.js. Your pack: animatic/packs/SID.md (it holds the brief, continuity, script, timing and API). Its "3D (8 Dec 2026)" section overrides every 2D rule.
+
+Decisions from the main chat:
+- The film is 3D in every shot: real 3D sets (S3D, stage3d.js), a real moving camera (glides, orbits, cranes, crash zooms, rack focus, through doors and windows), hand-drawn flat figures (cast.js standees), all words and marks as chalk on surfaces.
+- Pace: energetic. Visuals follow the voice; never re-time the voice.
+- Light: modest. Lamps and pools are fine, but the dark stays dominant: no glare, no blown bulbs, no bright cones. The LIGHT check must pass.
+- Meaning colours: red chalk = cost, green = reward, amber = doubt. Everything else is plain white chalk.
+- Camera never looks down more than 35°.
+- The pilot animatic/scenes/p14.js is the approved 3D model for structure and style. Read only the parts you need.
+- cast.js is being improved right now: hands, arms, held props, and seated chin/temple/slump poses. Use the pose names that exist when you start. If a pose you need is missing, note it as "PLACE (cast): ...".
+- Lessons from the first scenes:
+  - No near-black frames: the key prop and the people must read, so lift them with a modest local light.
+  - Hands must read clearly, and held props must sit IN the hand: no gesture that could look rude, no stick arms.
+  - Never cut people at the frame edge mid-move, and keep feet in frame on full-body shots.
+  - Chalk words must be big enough to read at 1080p (use the place's write/surfText helpers so CHALK FIT passes).
+  - No 3 s stretch without a camera move or an action.
+  - Every key action happens inside the frame, and is not hidden behind a table, laptop lid or island.
+  - A chalk mark carried from an earlier scene keeps its exact size and spot.
+  - Never let the camera see past the edge of a set into the black void.
+
+Files you own: animatic/scenes/SID.js and animatic/packs/SID.notes.md. NEVER edit places.js, places_home.js, places_lab.js, cast.js, stage3d.js, CONTINUITY.md or any other scene: other helpers are drawing at the same time.
+- The neighbouring scenes are being drawn at the same time. Match your seams to the planned rows in your pack.
+- If a place is missing a prop, build it inside your scene file with S3D calls.
+- If something truly needs a place change, write it in your notes as "PLACE: ...".
+- Write how your scene actually ends (positions, held items, chalk on surfaces, camera) under an "Ended" heading in your notes file. The main chat copies it into CONTINUITY.
+
+Check: `python3 _shared/story-kit/tools/scenecheck.py "2D/Psychology/vid1 (Hard Things)" SID` in the foreground with timeout 600000.
+- It takes the shared render lock itself. NEVER wrap it in turn.sh: that deadlocks.
+- Several helpers share the lock, so it may wait. If it times out, run the same command again.
+- Look at every sheet it lists. Label every fault in your notes as FIX: / DRAW: / TASTE.
+
+Never commit, never run afplay, nothing paid. Look at images only through look.py, run as `.venv/bin/python _shared/toolkit/look.py` (plain python3 has no PIL). Hand back in a few lines: the scenecheck rows, the counts of FIX/DRAW, and any PLACE: needs.
+
+Added by the main chat (9th chat, 8 Dec; append to every brief):
+- Any calendar view on the home end wall: use the shared HOME.calChalk(t, o) from places_home.js (o.report 'smear'|{wipe}|false, o.fri, o.ring, o.hard, o.weak, o.more(sf)); never redraw the calendar by hand. Keep the marks where CONTINUITY says they are at your scene's start.
+- Use the CAST PASS 2 poses in cast.js where they fit: sitFront, lookHands, slumpDeep, run, phoneDown, and HAND sleeve 'fit'.
+- Never frame a wiped-word smudge close up (it reads as a blurred white bar): skip that smudge in that view, as p15's m_willing and p18's t_paradox (o.noSmudge) do.
+- Start by reading only your pack, then the parts of p14.js / places you need (python3 _shared/story-kit/tools/kitdoc.py for code by name; section reads, never whole big files).
+- The peg rack in the head room: roomRack's tally numbers are now 0.14 m at v 0.3 just above the pegs (changed 8 Dec after p23). The rack sits outside the lamp pool: lift it with a modest local light in your scene, as p23 does (its own L2 light), and keep the LIGHT check passing.
+- New cast pose 'reachUp' (right arm straight up, open hand) for taking things off high places.

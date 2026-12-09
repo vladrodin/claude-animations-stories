@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- written by _shared/story-kit/tools/kit.py on every tool run: edit story.json, not this file -->
+<html><head><meta charset="utf-8"><title>Hard Things: animatic</title>
+<style>
+@font-face { font-family: 'Kalam'; src: url('../../../../_shared/fonts/Kalam-Regular.ttf'); }
+@font-face { font-family: 'KalamL'; src: url('../../../../_shared/fonts/Kalam-Light.ttf'); }
+@font-face { font-family: 'KalamB'; src: url('../../../../_shared/fonts/Kalam-Bold.ttf'); }
+html, body { margin: 0; background: #111; }
+canvas { display: block; width: 100vw; height: auto; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../../../_shared/story-kit/vendor/three/three.module.js" } }</script></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<!-- the look (loaded, never copied) -->
+<script src="../../../../_shared/story-kit/js/core.js"></script>
+<script src="../../channel/look_chalk_noir.js"></script>
+<script src="../../../../_shared/story-kit/js/stage3d.js"></script>
+<!-- this video -->
+<script src="build/story.js"></script>
+<script src="build/timing.js"></script>
+<script src="build/timeline.js"></script>
+<script src="places.js"></script>
+<script src="cast.js"></script>
+<script src="places_home.js"></script>
+<script src="places_lab.js"></script>
+<script src="labels.js"></script>
+<script src="labels_a.js"></script>
+<script src="labels_b.js"></script>
+<script src="labels_c.js"></script>
+<script src="labels_d.js"></script>
+<script src="../../../../_shared/story-kit/js/engine.js"></script>
+<!-- one file per scene -->
+<script src="scenes/p01.js"></script>
+<script src="scenes/p02.js"></script>
+<script src="scenes/p03.js"></script>
+<script src="scenes/p04.js"></script>
+<script src="scenes/p05.js"></script>
+<script src="scenes/p06.js"></script>
+<script src="scenes/p07.js"></script>
+<script src="scenes/p08.js"></script>
+<script src="scenes/p09.js"></script>
+<script src="scenes/p10.js"></script>
+<script src="scenes/p11.js"></script>
+<script src="scenes/p12.js"></script>
+<script src="scenes/p13.js"></script>
+<script src="scenes/p14.js"></script>
+<script src="scenes/p15.js"></script>
+<script src="scenes/p16.js"></script>
+<script src="scenes/p17.js"></script>
+<script src="scenes/p18.js"></script>
+<script src="scenes/p19.js"></script>
+<script src="scenes/p20.js"></script>
+<script src="scenes/p21.js"></script>
+<script src="scenes/p22.js"></script>
+<script src="scenes/p23.js"></script>
+<script src="scenes/p24.js"></script>
+<script src="scenes/p25.js"></script>
+<script src="scenes/p26.js"></script>
+<script src="scenes/p27.js"></script>
+<script src="scenes/p28.js"></script>
+<script src="scenes/p29.js"></script>
+<script src="scenes/p30.js"></script>
+<script src="scenes/p31.js"></script>
+<script src="scenes/p32.js"></script>
+<script src="scenes/p33.js"></script>
+<script src="scenes/p34.js"></script>
+<script src="scenes/p35.js"></script>
+<script src="scenes/p36.js"></script>
+<script src="scenes/p37.js"></script>
+<script src="scenes/p38.js"></script>
+<script src="scenes/p39.js"></script>
+<script src="scenes/p40.js"></script>
+<script src="scenes/p41.js"></script>
+<script src="scenes/p42.js"></script>
+<script src="scenes/p43.js"></script>
+<script src="scenes/p44.js"></script>
+<script src="scenes/p45.js"></script>
+<script src="scenes/p46.js"></script>
+<script src="scenes/p47.js"></script>
+<script type="module">import * as THREE from 'three'; window.THREE = THREE; window.dispatchEvent(new Event('three'));</script>
+<script>
+window.READY = false;
+Promise.all([document.fonts.load('40px Kalam'), document.fonts.load('40px KalamL'), document.fonts.load('40px KalamB'), (window.THREE ? Promise.resolve() : new Promise(r => addEventListener('three', r, { once: true })))]).then(() => {
+  plan(); window.EVENTS = EV; window.AMB = AMB; window.END = END; window.TLV = ALLV.map(v => ({ v: v.v, t: v.t, t1: v.t1, shot: v.shot.id }));
+  draw(+(new URLSearchParams(location.search).get('t') || 0)); window.READY = true; });
+window.draw = draw; window.UNDRAWN = UNDRAWN;
+</script></body></html>

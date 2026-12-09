@@ -1,0 +1,40 @@
+{
+ "_note": "Regenerates the v4 narration for free (Kokoro). Original v3/v4 voice: kratos-v3/audio/vo.wav (engine unknown, kept). Text and beat starts from kratos-v3/audio/beats.json.",
+ "voice": "am_onyx",
+ "speed": 1.0,
+ "lang": "en-us",
+ "lead_in": 0.2,
+ "total": 25.031,
+ "lines": [
+  {
+   "id": "b1",
+   "text": "The barbarian king swings his hammer straight down. Kratos blocks, and his sword snaps in two.",
+   "start": 0.2
+  },
+  {
+   "id": "b2",
+   "text": "For the first time in his life, he looks up at the sky and begs.",
+   "start": 5.589
+  },
+  {
+   "id": "b3",
+   "text": "Ares! Destroy my enemies, and my life is yours!",
+   "start": 8.995
+  },
+  {
+   "id": "b4",
+   "text": "Ares tears the clouds apart, and drives two burning chains straight into Kratos's arms.",
+   "start": 12.334
+  },
+  {
+   "id": "b5",
+   "text": "The iron sears into his flesh. The Blades of Chaos ignite.",
+   "start": 17.424
+  },
+  {
+   "id": "b6",
+   "text": "And the barbarian king never finishes his swing.",
+   "start": 20.958
+  }
+ ]
+}

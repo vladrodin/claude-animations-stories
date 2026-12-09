@@ -1,0 +1,32 @@
+# label batch c: plan rows still to add (from labels/plan.json). time (approx, plan) | scene | style | colour | label | where | narration
+301.0|p21|TAG|green|paid for trying|on that table|people for trying hard, not for getting things right.
+303.9|p21|TAG|white|paid at random|on the other table|Others got money too, but at random.
+317.3|p22|PILE|green|the effort itself|stays on the head-room wall from here|Back in the room, something changes.
+319.7|p22|TAG|green|+ small weight|on the reward pan|The strain starts adding a small weight to the reward side.
+329.2|p23|BIG|amber|5 WAYS|full frame, the five pegs numbered 1-5|Here are five ways to do it.
+339.0|p25|TAG|amber|weeks away|beside the calendar|But the end might be weeks away.
+343.7|p25|TAG|red|tonight|on the strain|For your brain, that celebration may come too
+346.0|p25|BIG|red|PURE COST|full frame|late to change how tonight's strain feels.
+349.4|p26|SUM|green|reward → effort|arrow moves the reward|Move the reward to the effort itself.
+354.0|p26|TAG|green|coffee · walk · episode|tags on the three things|a good coffee, a walk outside, an episode.
+361.0|p26|TAG|white|lab: money|beside the coins|The lab version used money. This everyday version is adapted from
+368.5|p26|SUM|green|strain + good = different|upper third|it, and hasn't been tested on its own. But the idea is the same.
+373.0|p26|SUM|amber|effort ✓  avoidance ✗|the honesty rule|and over time, the strain feels
+383.1|p28|TAG|green|show · podcast · audiobook|tags on each|Two. Bundle it with something you love.
+389.6|p29|TAG|amber|both sides|two arrows, one to each pan|and save it for the hard thing only.
+392.2|p29|TAG|green|right here|beside the earbuds|The reward side gets a weight that's right here,
+394.8|p29|CROSS|white|not far off|struck out|in your ears, not far off in the dark.
+397.2|p29|SUM|green|strain + story|beside the treadmill|And every session pairs the strain with something you look forward
+400.2|p29|TAG|white|university gym|on the gym sign|And every session pairs the strain with something you look forward
+407.3|p30|SUM|amber|showed up more ↑ … faded|on the door|People could listen to gripping audiobooks only while they worked out,
+411.2|p30|TAG|white|bigger test|beside the windows|A later, much bigger test simply gave people audiobooks
+417.4|p30|TAG|green|held for months|beside the steady line|The effect was smaller, but it held for months.
+420.3|p30|BIG|green|NUDGES ADD UP|full frame|It isn't magic. It's a nudge, and nudges add up.
+427.0|p32|TAG|red|the start|arrow to the hovering hand|Many hard things fail at the start. It's the moment you think:
+430.6|p32|THINK|white|start now… or in a minute?|bubble on his line|Many hard things fail at the start. It's the moment you think:
+435.9|p32|TAG|red|couch|arrow to the couch|The scale, as you've seen, leans toward the couch.
+438.8|p33|CROSS|white|decision|struck out|Take the decision away before it arrives.
+450.0|p33|SUM|amber|choice → cue|upper third|Psychologists call this an implementation intention.
+456.1|p34|TAG|green|already attached|on the lid|to weigh. The action is already attached to it.
+458.7|p34|SUM|green|plan ✓ goal ↑||People with these plans reached their goals more
+466.3|p34|TAG|green|start ✓  stay on track ✓|along the path|helped with getting started, and with staying on track.

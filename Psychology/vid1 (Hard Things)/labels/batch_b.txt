@@ -1,0 +1,32 @@
+# label batch b: plan rows still to add (from labels/plan.json). time (approx, plan) | scene | style | colour | label | where | narration
+127.6|p09|BIG|amber|INSIDE YOUR HEAD|full frame, chapter open|Everyone does. The question is what's doing the math, and how to change the numbers.
+146.2|p12|TAG|white|the window|arrow to the window|everything else you could be doing right now.
+148.8|p12|TAG|white|phone · couch · fridge|small tags in the window view|can see the glow of your phone, the couch, the fridge.
+151.7|p12|SUM|red|better view → heavier|beside the left pan|The better the view through that window, the heavier this
+157.4|p13|TAG|green|report · body · exam|tags on the reward weights|side gets. The right side holds the reward:
+161.0|p13|TAG|white|long string|along the string|the finished report, the stronger body, the passed exam.
+164.8|p13|TAG|amber|tonight · Friday · 3 months|distance marks along the string into the dark|far off in the dark. Out there,
+171.7|p13|SUM|amber|months away = lighter|beside the far weights|A reward months away weighs far less tonight
+174.4|p13|RING|green|the day it arrives|ring round the weight|than it will on the day it arrives.
+176.3|p14|TAG|red|here + now|on the cost pan|Now compare the two sides. The cost is here and now,
+186.4|p14|TAG|red|tips →|arrow on the beam|the scale tips toward the cost.
+193.5|p14|TAG|amber|the dial|arrow to the dial|weight to what it can feel right now.
+204.6|p15|TAG|amber|dopamine ↑|beside the pill|It isn't mainly about pleasure. It's closer to willingness.
+207.1|p15|SUM|green|value of hard thinking ↑|upper third|made people value the payoff of hard thinking more.
+210.8|p15|TAG|white|still want it|beside the rat|Animals with less of it still want the food.
+213.0|p15|TAG|red|won't work for it|beside the sitting rat|They just won't work as hard for it. That's the brain's side of the math.
+222.5|p16|CROSS|white|battery|drawn battery, struck out|And here's what's missing from this room: a fuel tank.
+229.1|p16|TAG|white|dozens of labs|on the benches|Then dozens of labs ran large, careful repeats,
+232.2|p16|SUM|white|effect → almost 0|upper third|and the effect shrank to almost nothing.
+234.6|p16|CROSS|white|running dry|struck out|Your willpower probably isn't running
+239.1|p16|RING|amber|why you give up|ring round the scale|give up is the scale in front of you.
+241.1|p17|SUM|green|tank: only down / scale: ⇄|two lines, side by side|That matters, because a tank can
+249.6|p18|TAG|white|marathon · mountain|tags on the runners|nobody would run marathons or climb mountains.
+255.0|p18|SUM|amber|avoid it ✗  value it ✓|split in two halves of the frame|you avoid effort, and yet you value it.
+257.9|p18|TAG|green|because it was hard|beside the medal|Sometimes a thing matters more to you precisely because it was hard to get.
+261.9|p19|TAG|white|flat-pack|on the box|You can see it in something as ordinary as flat-pack furniture.
+265.8|p19|TAG|green|built it myself|beside the built box|People value a storage box they built themselves
+271.0|p19|RING|green|finished ✓|ring round the finished box|more than the same box sold already built.
+273.2|p19|TAG|red|taken apart|beside the pieces|But only when the work gets finished.
+275.1|p19|TAG|red|value fades|beside the fading box|or never finish it, the extra value fades.
+278.0|p19|BIG|green|LEAVE A TRACE|full frame|The effort has to leave a trace.

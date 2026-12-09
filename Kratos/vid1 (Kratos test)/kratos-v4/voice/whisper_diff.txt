@@ -1,0 +1,6 @@
+b3
+  script : Ares! Destroy my enemies, and my life is yours!
+  whisper: Aries, destroy my enemies and my life is yours.
+b4
+  script : Ares tears the clouds apart, and drives two burning chains straight into Kratos's arms.
+  whisper: Ares tears the clouds apart and drives two burning chains straight into Kratos' arms.
