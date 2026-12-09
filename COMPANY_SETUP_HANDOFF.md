@@ -10,8 +10,8 @@ Written at: stories `d4c8422` (baseline commit of all current 2D work, owner OK)
 - Roles: Director (main chat), Planner (Opus), Place builder (Opus), Casting (Sonnet), Scene artist (story-scene, Opus), Fixer (story-fix, Sonnet), Sound (Sonnet + sound-design skill).
 
 ## Owner, 9 Dec (later): Greek mythology dropped
-- Kratos vid2 (Oath to Ares) and Lore vid1 (The War Before the Gods) are no longer live: no timelines, no tidy, no trims. Live story videos: Hard Things, Loomis Fargo. Helpers told to skip them.
-- Only timeline still open: Loomis Fargo.
+- Kratos vid2 (Oath to Ares) and Lore vid1 (The War Before the Gods) are no longer live: no timelines, no tidy, no trims. Helpers told to skip them.
+- 10 Dec (owner): Loomis Fargo deleted for now (folder moved to the Mac's Trash as "Loomis Fargo (deleted 10 Dec 2026)", removal committed in git). Owner only cares about Psychology and Billion Counter. Live: Hard Things (Psychology vid1) + Billion Counter.
 
 ## Done
 - Baseline commit `d4c8422` (no media, no out/ folders).
@@ -30,4 +30,4 @@ Written at: stories `d4c8422` (baseline commit of all current 2D work, owner OK)
 - Company built: `_shared/story-kit/roles/` (ROLE_RULES + 6 manuals), agents story-planner/place/cast/sound (+ links in 2D/.claude/agents), scene_pack.py `--part`/`--index` (default pack byte-identical: Lore c8/c1/c5 by helper, Hard Things p01 by main chat).
 - Commits: 2D b6d5936, Billion Counter 1482ef4, shared 68eb393 (only this setup's lines; earlier uncommitted edits in AGENTS.md, story-scene/fix descriptions, Billion Counter kit_b etc. left as they were). Nothing pushed.
 - Not built yet (marked in the manuals): canon timeline.json for 2D, scene brief tool, place/cast checks, per-scene sound check; sound helpers one at a time.
-- Open owner questions: old Hard Things trial voices to _old_tests? Loomis Fargo canon timeline? Next: try the roles on the next Hard Things scene, compare tokens.
+- Open owner questions: old Hard Things trial voices to _old_tests? Next: try the roles on the next Hard Things scene, compare tokens.
