@@ -115,44 +115,55 @@ const P13_C = {
 };
 
 // ---------- 5. views ----------
-VIEW('m_right_pan', (t, V) => {     // push in on the empty right pan; its 'reward ✓' face pulses green on "reward"
-  const T = p13_T(); let c = S3D.keys(t, [[V.t, P13_C.panA], [V.t1, P13_C.panB, 'out']]); c = S3D.pulse(c, t, T.reward, 0.04);
+// CAMERA LEADS THE NARRATION (10 Dec 2026, owner); CALMER 11 Dec (owner: "Sometimes it's too much"): one move per new idea or
+// contrast (whip on "right side", follow the string, pull back on "dark", push on "discounts", ride the report in); lists and landing
+// lines held; no zoom pulses. Old cameras: git 56c6ccd.
+const P13_COST = cam3([0.7, 1.72, 2.6], [-1.25, 1.15, 0], 38, { range: 1.5 });   // the heavy left pan, seen from the reward side
+VIEW('m_right_pan', (t, V) => {     // held on the heavy cost pan; on "right side" a whip across to the empty right pan, push in as 'reward ✓' pulses green
+  const T = p13_T();
+  const c = S3D.lead(t, V.t1, [[V.t, P13_COST], [T.right, P13_C.panA, { whip: true, dur: 0.32, lead: 0.05 }]], { creep: 0.02 });   // CALM: the contrast = ONE whip, then held
   const g = t < T.reward ? 0 : 0.9 * Math.exp(-1.6 * (t - T.reward));
   p13_room(t, c, { rightGlow: g });
 });
 VIEW('m_reward_items', (t, V) => {  // close tele glide across the three far weights, landing on each on its word (they read lit, place unknown)
-  const T = p13_T(), k = t < T.body - 0.25 ? 0.15 * ease(clamp((t - V.t) / (T.body - 0.25 - V.t)))
-    : t < T.exam - 0.25 ? lerp(0.15, 1, ease(clamp((t - T.body + 0.25) / 0.5))) : lerp(1, 2, ease(clamp((t - T.exam + 0.25) / 0.5))) + 0.12 * clamp((t - T.exam) / 1.0);
-  const c = { fov: 30, range: 1.2, haze: 0.05, pos: [0, 0, 0], at: [0, 0, 0] };
-  const tgt = () => { const i = Math.min(2, Math.floor(k)), f = k - i, a = p13_farP(i), b = p13_farP(Math.min(2, i + 1)); return [lerp(a[0], b[0], f), lerp(a[1], b[1], f), lerp(a[2], b[2], f)]; };
-  p13_room(t, c, { farLit: 0.85, farAt: tgt, cam3: cc => { const P = tgt(); cc.at = [P[0], P[1] + 0.02, P[2]]; cc.pos = [P[0] - 0.35, P[1] + 0.3, P[2] + 2.3]; } });
+  // CALM (11 Dec): a list = one held frame with all three weights; the tags name each on its word (no glide)
+  const c = { fov: 34, range: 1.6, haze: 0.05, pos: [0, 0, 0], at: [0, 0, 0] }, u = clamp((t - V.t) / (V.t1 - V.t));
+  p13_room(t, c, { farLit: 0.85, farR: 3.6, farAt: () => p13_farP(1), cam3: cc => { const A = p13_farP(0), B = p13_farP(1), P = [lerp(A[0], B[0], 0.75), lerp(A[1], B[1], 0.75), lerp(A[2], B[2], 0.75)];
+    cc.at = [P[0], P[1] + 0.02, P[2]]; cc.pos = [P[0] - 0.6, P[1] + 0.4, P[2] + 4.1 - 0.12 * u]; } });   // aimed a little toward the report so all three sit inside the frame
 });
 VIEW('m_pan_empty', (t, V) => {     // the pan still empty; tilt to the string under it; on "They hang" FOLLOW it right into the dark
   const T = p13_T(), hang = V.beat('m_follow_string');
-  const c = S3D.keys(t, [[V.t, P13_C.emptyA], [T.weights + 0.1, P13_C.emptyB], [hang, S3D.push(P13_C.emptyB, 1, 0.04)], [hang + 0.55, P13_C.followB], [V.t1, P13_C.followC, 'out']]);
+  const c = S3D.keys(t, [[V.t, P13_C.emptyB], [hang, P13_C.emptyB], [hang + 0.55, P13_C.followB], [V.t1, P13_C.followC, 'out']]);   // CALM: held on the empty pan, ONE follow along the string on "They hang"
   p13_room(t, c, { farDim: 0.2, farLit: 1.5, farR: 4.5, farAt: () => { const P = p13_farP(0); return [P[0] - 0.8, P[1], P[2] + 0.6]; } });
 });
-VIEW('m_far', (t, V) => {           // wide reveal: far off in the dark the three weights hang small and dim
-  const c = S3D.keys(t, [[V.t, P13_C.farA], [V.t1, P13_C.farB]]);
+VIEW('m_far', (t, V) => {           // close on the far weights; on "far off" a big pull back: the scale near, the weights tiny and far away
+  const T = p13_T(), close = cam3([6.4, 1.3, 1.5], [8.6, 0.95, -0.9], 30, { range: 3.0, haze: 0.05 }), wide = cam3([1.6, 1.85, 5.4], [5.0, 1.05, -0.8], 50, { range: 5.0, haze: 0.05 });
+  const c = S3D.lead(t, V.t1, [[V.t, close], [T.dark, wide, { dur: T.dark - 0.1 - T.farOff + 0.25, lead: 0.1, ease: 'smooth' }]], { creep: 0.02 });
   p13_room(t, c, { farDim: 0.1, farLit: 1.5, farR: 4.5, farAt: () => { const P = p13_farP(1); return [P[0] - 0.6, P[1], P[2] + 0.8]; } });
 });
 VIEW('m_slack', (t, V) => {         // back at the scale: the string barely tugs the right pan on "pull", the beam stays on cost
-  const T = p13_T(), c = S3D.keys(t, [[V.t, P13_C.slackA], [V.t1, P13_C.slackB, 'out']]);
+  // the camera travels back along the string from the far weights and lands on the right pan on "pull"; on "scale" it eases out to the beam
+  const T = p13_T(), c = S3D.lead(t, V.t1, [[V.t, P13_C.slackB]], { creep: 0.02 });   // CALM: the landing line: held on the whole scale; the weak tug shows in the frame
   const a = clamp((t - T.pull) / 0.25), r = clamp((t - T.less) / 0.5), tug = 0.35 * easeOut(a) * (1 - 0.7 * ease(r));
   const tip = P13_TIP + 0.05 * easeOut(a) * (1 - ease(r)) + (r > 0 ? 0.012 * Math.sin(12 * (t - T.less)) * Math.exp(-5 * (t - T.less)) : 0);
   p13_room(t, c, { tug, tip, farDim: 0.35 });
 });
 VIEW('m_later', (t, V) => {         // front-on: 'later' chalks on the back wall, the arrow falls on "discounts"; pulse on "later"
-  const T = p13_T(); let c = S3D.keys(t, [[V.t, P13_C.laterA], [V.t1, P13_C.laterB, 'out']]); c = S3D.pulse(c, t, T.later, 0.04);
+  // "Your brain": the back wall with the scale's beam below as 'later' writes; on "discounts" a push in to the word + its falling arrow; on "later" in closer
+  const T = p13_T(), wide = cam3([1.5, 2.05, 3.0], [1.9, 2.45, RS.zb], 40, { range: 2.0 });
+  const c = S3D.lead(t, V.t1, [[V.t, wide], [T.disc, P13_C.laterA, { dur: 0.8, ease: 'smooth' }]], { creep: 0.02 });   // CALM: the key term = ONE push, no pulse
   p13_room(t, c, { farDim: 0.4, props: () => S3D.light(ROOM.S, 'G2', { p: [2.2, 2.75, RS.zb + 1.7], c: RGB('#E8E4DA', 2.0), r: 4.2 }) });
 });
 VIEW('m_far_dim', (t, V) => {       // the far weights, dimmer still: they dim on "weighs far less", the camera pulls back
-  const T = p13_T(), c = S3D.keys(t, [[V.t, P13_C.dimA], [V.t1, P13_C.dimB]]);
+  // held close as they dim on "weighs far less"; on "tonight" the camera pulls back toward tonight's side: the near scale
+  const T = p13_T(), c = S3D.lead(t, V.t1, [[V.t, P13_C.dimA]], { creep: 0.02 });   // CALM: held; the weights dim in the frame
   p13_room(t, c, { farDim: 0.2 + 0.5 * ease(clamp((t - T.months) / (T.weighs + 0.9 - T.months))), farLit: 1.5, farR: 4.5, farAt: () => { const P = p13_farP(1); return [P[0] - 0.6, P[1], P[2] + 0.8]; } });
 });
 VIEW('m_day_arrives', (t, V) => {   // the report swings close, full size and bright, lands on "the day", drifts back out; zoom pulse
-  const T = p13_T(); let c = S3D.keys(t, [[V.t, P13_C.dayA], [V.t1, P13_C.dayB, 'out']]); c = S3D.pulse(c, t, T.day, 0.06);
-  const u = p13_swingU(t);
+  // the camera rides with the report as it swings in from the dark: it aims at the weight all the way and lands on it on "day"
+  const T = p13_T(), u = p13_swingU(t), P0 = [8.0, 0.95, -1.0], P1 = [2.0, 1.2, 2.9];
+  const ride = tt => { const k = p13_swingU(tt); return cam3([0.3, 1.5, 4.9], [lerp(P0[0], P1[0], k), lerp(P0[1], P1[1], k) + 0.2 * Math.sin(k * Math.PI), lerp(P0[2], P1[2], k)], lerp(30, 40, k), { range: 2.0 }); };
+  let c = S3D.lead(t, V.t1, [[V.t, P13_C.dayA], [T.swing0 + 0.35, ride, { dur: 0.35 }]], { creep: 0.0 }); // CALM: no zoom pulse on "day" (the swing itself is the move)
   p13_room(t, c, { farDim: 0.9 * (1 - u), far: u > 0.01 ? [{ shape: 'report', s: 0.01 }, P13_FAR[1], P13_FAR[2]] : undefined, props: () => p13_swing(t) });
 });
 

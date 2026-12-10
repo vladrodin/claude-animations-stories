@@ -13,17 +13,20 @@ lblAdd('b', H => { const R = [], { sh, w, life, vEnd } = H;
 
   // 146.2 TAG "the window" on "The room has a window", under the window in the left wall, arrow up to its sill
   { const t0 = w('p12', 'window') - 0.25;
-    R.push({ id: 'tag window', style: 'TAG', t0, ...life('p12', t0), draw: (t, L) => lblTagX(t, L, 'the window', CN.chalkW, [360, 850], [[500, 790], [512, 740], [516, 690]], 54) }); }
+    R.push({ id: 'tag window', style: 'TAG', t0, ...life('p12', t0), draw: (t, L) => {   // 11 Dec: pinned to the window's lower-left corner on the glass (the old screen spot, as seen at the push's end)
+      const q = [-RS.hw - 0.12, 1.44, -0.50], off = (rx, uy) => { const s = S3D.toScreen([q[0], q[1] + uy, q[2] - rx]); return [s[0], s[1]]; };
+      return lblTagX(t, L, 'the window', CN.chalkW, off(-0.228, -0.175), [off(-0.023, -0.11), off(-0.006, -0.055), off(0, 0)], 54); } }); }
 
   // 148.8 TAG "phone · couch · fridge": three small tags, each on its word, following the slow push through the glass (scale about
   // (960, 532), measured 149.4 -> 151.2: x1.35); the cut takes all three
-  { const T = sh('p12'), v0 = 148.78, v1 = vEnd('p12', 149.5), sAt = t => Math.pow(1 - 0.3 * clamp((t - v0) / (v1 - v0)), -1.36) / Math.pow(1 - 0.3 * 0.212, -1.36);
-    const P = (t, p) => { const s = sAt(t); return [960 + (p[0] - 960) * s, 532 + (p[1] - 532) * s]; };
-    const tag = (id, word, text, at, arrow) => { const t0 = w('p12', word) - 0.25;
-      R.push({ id, style: 'TAG', t0, ...cut('p12', t0), draw: (t, L) => lblTagX(t, L, text, CN.chalkW, P(t, at), arrow.map(q => P(t, q)), 50) }); };
-    tag('tag phone', 'phone', 'phone', [640, 360], [[730, 380], [800, 470], [840, 615]]);
-    tag('tag couch', 'couch', 'couch', [400, 800], [[540, 772], [580, 748], [612, 722]]);
-    tag('tag fridge', 'fridge', 'fridge', [1390, 470], [[1385, 430], [1340, 420], [1298, 430]]); }
+  // Camera pass 10 Dec: the camera now PANS to each thing on its word, so every tag is pinned to its thing on the glass (P12_ON in
+  // scenes/p12.js) and projected with this frame's camera: off(p, right m, up m) on the window plane (screen right = -z).
+  { const off = (p, rx, uy) => { const s = S3D.toScreen([p[0], p[1] + uy, p[2] - rx]); return [s[0], s[1]]; };
+    const tag = (id, word, text, k, at, arrow) => { const t0 = w('p12', word) - 0.25, p = P12_ON[k];
+      R.push({ id, style: 'TAG', t0, ...cut('p12', t0), draw: (t, L) => lblTagX(t, L, text, CN.chalkW, off(p, ...at), arrow.map(q => off(p, ...q)), 50) }); };
+    tag('tag phone', 'phone', 'phone', 'phone', [-0.30, 0.27], [[-0.12, 0.25], [-0.06, 0.15], [-0.015, 0.04]]);
+    tag('tag couch', 'couch', 'couch', 'couch', [0.04, -0.21], [[0.03, -0.17], [0.0, -0.13], [-0.03, -0.09]]);
+    tag('tag fridge', 'fridge', 'fridge', 'fridge', [0.30, 0.08], [[0.29, 0.16], [0.24, 0.16], [0.19, 0.13]]); }
 
   // 151.7 SUM "better view → heavier" (red) on "The better the view through that window, the heavier this side gets", upper left,
   // beside the sinking left pan and over the bright window
@@ -32,13 +35,12 @@ lblAdd('b', H => { const R = [], { sh, w, life, vEnd } = H;
 
   // 157.4 TAG "report · body · exam" (green): one small tag under each far weight as the camera lands on it (m_reward_items glide:
   // the tags ride the same glide (16th chat: rubbed out before each glide starts, else they slid off the left edge), k = the weight index in the middle of the frame, 898 px apart); each rubbed out as the next glide starts
-  { const T = p13_T(), kAt = t => t < T.body - 0.25 ? 0.15 * ease(clamp((t - 157.42) / (T.body - 0.25 - 157.42)))
-      : t < T.exam - 0.25 ? lerp(0.15, 1, ease(clamp((t - T.body + 0.25) / 0.5))) : lerp(1, 2, ease(clamp((t - T.exam + 0.25) / 0.5))) + 0.12 * clamp((t - T.exam) / 1.0);
-    const tag = (id, i, text, t0, bottom, lf) => R.push({ id, style: 'TAG', t0, ...lf, draw: (t, L) => { const W = lblLineLayout(text, 54, {}).W,   // 17th chat: cx held inside title-safe (+26 margin) while it rubs out during the glide
-      cx = clamp(952 + (i - kAt(t)) * 898, SAFE_X + 26 + W / 2, 1920 - SAFE_X - 26 - W / 2);
-      return lblTagX(t, L, text, GREEN, [cx - W / 2, 935], [[cx, 872], [cx, bottom]], 54); } });
-    { const t0 = w('p13', 'report') - 0.25, w0 = T.body - 0.45; tag('tag report', 0, 'report', t0, 812, { w0, w1: w0 + 0.36 }); }
-    { const t0 = w('p13', 'body') - 0.08, w0 = T.exam - 0.45; tag('tag body', 1, 'body', t0, 676, { w0, w1: w0 + 0.36 }); }
+  { const T = p13_T();   // CALM 11 Dec: the camera holds on all three, so each tag is pinned under its weight (projected with this frame's camera)
+    const tag = (id, i, text, t0, _b, lf) => R.push({ id, style: 'TAG', t0, ...lf, draw: (t, L) => { const W = lblLineLayout(text, 54, {}).W, P = p13_farP(i),
+      h = ROOM.weightH(P13_FAR[i].shape, 1.25), s = S3D.toScreen([P[0], P[1] - h / 2, P[2]]), cx = s[0], by = s[1];
+      return lblTagX(t, L, text, GREEN, [cx - W / 2, by + 150], [[cx, by + 92], [cx, by + 18]], 54); } });
+    { const t0 = w('p13', 'report') - 0.25, w0 = T.body - 0.45; tag('tag report', 0, 'report', t0, 0, cut('p13', t0)); }
+    { const t0 = w('p13', 'body') - 0.08, w0 = T.exam - 0.45; tag('tag body', 1, 'body', t0, 0, cut('p13', t0)); }
     { const t0 = w('p13', 'exam') - 0.14; tag('tag exam', 2, 'exam', t0, 800, cut('p13', t0)); } }
 
   // 161.0 TAG "long string" on "the end of a long string", above the string, the arrow running along it toward the weights

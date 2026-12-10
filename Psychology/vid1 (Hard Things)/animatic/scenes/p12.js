@@ -19,7 +19,7 @@ function p12_T() {
   const sh = TL.shots.find(s => s.id === 'p12'), w = (p, n = 1) => wordAt(p, n, sh.t0);
   const T = { t0: sh.t0, t1: sh.t1, cost: w('cost'), strain: w('strain'), boredom: w('boredom'), fail: w('fail'), oneW: w('one weight'), forget: w('forget'),
     every: w('everything else'), els: w('else'), could: w('could be'), window: w('window'), glow: w('glow'), phone: w('phone'), couch: w('couch'),
-    fridge: w('fridge'), better: w('better'), heavier: w('heavier') };
+    fridge: w('fridge'), better: w('better'), heavier: w('heavier'), left: w('left side'), through: w('Through it'), now: w('right now') };
   T.Ls = T.strain + 0.1; T.Lb = T.boredom + 0.1; T.Lf = T.fail + 0.1;        // the small weights land on their words
   T.dark0 = T.every; T.Ld = T.els + 0.12;                                      // the dark weight lowers from the cut, lands on "else"
   T.hop0 = T.Ld + 0.15; T.hop1 = T.Ld + 0.5;                                   // the small stack hops onto it
@@ -122,35 +122,46 @@ function p12_orbit(u) {          // m_w_fail: low, three-quarter from the right,
 }
 
 // ---------- 4. views ----------
-VIEW('m_left_pan', (t, V) => {      // the empty left pan, slow push; 'cost' chalks onto its face in red, red ✗
-  const T = p12_T(); let c = S3D.push(P12_C.pan, V.u, 0.12); c = S3D.pulse(c, t, T.cost + 0.3, 0.03);
+// CAMERA LEADS THE NARRATION (10 Dec 2026, owner: "play more with camera and have it lead with the narration"); CALMER 11 Dec (owner:
+// "Sometimes it's too much"): moves follow the sentence's role, not every word: one move per new idea / contrast, lists and landing
+// lines held, no zoom pulses. 4 moves here (was ~15). Old cameras: git 56c6ccd; the busy version: camera chat 2 scratch copy.
+const P12_WIDE = cam3([0.0, 1.8, 5.4], [0.0, 1.45, 0], 40, { range: 3.0 });   // the whole scale, both pans: where "the left side" starts from
+const P12_WIN = [-RS.hw - 0.12, 1.6, -1.15];                                   // the window glass centre (left wall)
+const P12_ON = { phone: [-RS.hw - 0.12, 1.42, -0.93], couch: [-RS.hw - 0.12, 1.36, -0.82], fridge: [-RS.hw - 0.12, 1.63, -1.6] };   // the lit things on the glass
+VIEW('m_left_pan', (t, V) => {      // the whole scale; on "left side" the camera travels to the left pan and lands as 'cost' writes (red ✗)
+  const T = p12_T(); const c = S3D.lead(t, V.t1, [[V.t, P12_WIDE], [T.cost, P12_C.pan, { dur: T.cost - 0.15 - T.left, ease: 'smooth' }]], { creep: 0.02 });
   p12_room(t, c, { leftFace: { text: 'cost', mark: '✗', col: RED, t0: T.cost - 0.05, size: 0.095 } });
 });
-VIEW('m_w_strain', (t, V) => {      // close: 'strain' drops onto the pan, then 'boredom'; a zoom pulse on each landing
-  const T = p12_T(); let c = S3D.push(P12_C.strain, V.u, 0.08); c = S3D.pulse(c, t, T.Ls, 0.035); c = S3D.pulse(c, t, T.Lb, 0.035);
+VIEW('m_w_strain', (t, V) => {      // close: the camera steps in on each landing ('strain', then 'boredom'), as if knocked closer by the weight
+  const c = p12_listCam(t);   // CALM (11 Dec): a list = one held frame; the weights drop into it (shared with m_w_fail: the cut between them is invisible)
   p12_room(t, c);
 });
-VIEW('m_w_fail', (t, V) => {        // low orbit: 'fail' lands; "one weight people forget": a dashed chalk gap is left in the middle
-  const T = p12_T(); let c = p12_orbit(ease(V.u)); c = S3D.pulse(c, t, T.Lf, 0.035);
+function p12_listCam(t) { const T = p12_T(); return S3D.lead(t, T.t1, [[T.Ls - 0.6, S3D.push(P12_C.strain, 1, -0.2)]], { creep: 0.015 }); }   // creep counted from the list's start
+function p12_gapCam() { const f = ROOM.pans(-0.22).L.p; return S3D.aimAt([f[0] - 0.13, f[1] + 0.06, 0.14], { dist: 2.85, yaw: 4, pitch: 4, fov: 19, range: 1.0 }); }
+VIEW('m_w_fail', (t, V) => {        // low orbit as 'fail' lands; on "one weight" the camera pushes into the dashed gap it leaves, landing on "forget"
+  const T = p12_T();   // CALM: same held frame as the list; ONE push into the gap on "forget" (the contrast)
+  const c = S3D.lead(t, V.t1, [[V.t, tt => p12_listCam(tt)], [T.forget, p12_gapCam(), { dur: 0.8, ease: 'smooth' }]], { creep: 0.02 });
   p12_room(t, c);
 });
-VIEW('m_w_else', (t, V) => {        // tilt down with the dark heavy weight; it lands in the gap ("else"), the camera wobbles, the stack hops on
-  const T = p12_T(); let c = S3D.keys(t, [[V.t, P12_C.elseA], [T.Ld, P12_C.elseB], [V.t1, S3D.push(P12_C.elseB, 1, 0.06)]]);
-  const d = t - T.Ld; c = S3D.pulse(c, t, T.Ld, 0.03); if (d > 0) c = { ...c, roll: 1.0 * Math.sin(d * 17) * Math.exp(-d * 5) };   // the wobble: a small roll + a zoom pulse
+VIEW('m_w_else', (t, V) => {        // tilt down with the dark heavy weight; it lands in the gap ("else"), wobble; on "right now" push in on it: the forgotten weight
+  const T = p12_T();   // CALM: the landing line of this idea: held; the weight lowers into the frame and lands (no push, no camera wobble)
+  const c = S3D.lead(t, V.t1, [[V.t, P12_C.elseB]], { creep: 0.02 });
   p12_room(t, c);
 });
-VIEW('m_window', (t, V) => {        // the wide room, glide left to the window in the left wall: its glass dark
-  const T = p12_T(), c = S3D.keys(t, [[V.t, P12_C.winA], [T.window + 0.15, P12_C.winB], [V.t1, S3D.push(P12_C.winB, 1, 0.07)]]);
+VIEW('m_window', (t, V) => {        // the loaded scale; on "window" the camera swings left to the window; on "Through it" it pushes toward the glass
+  const T = p12_T(), near = cam3([-2.7, 1.62, 0.55], P12_WIN, 31, { range: 3.0 });
+  const c = S3D.lead(t, V.t1, [[V.t, P12_C.winB], [T.through, near, { dur: 1.1, ease: 'smooth' }]], { creep: 0.02 });   // CALM: window + scale held; ONE slow push on "Through it"
   p12_room(t, c, { leftFace: { ...P12_FACE, check: false }, lite: { p: [-1.5, 2.0, 1.4], k: 1.1, r: 4.5 } });   // small and off-axis in this wide glide: the inscribed-box fit fails though it reads (see notes)
 });
-VIEW('m_window_view', (t, V) => {   // through the window: the phone's glow, the couch, the fridge light up one after another
-  const T = p12_T(); let c = S3D.push(P12_C.view, V.u, 0.3);
-  for (const k of [T.glow, T.couch, T.fridge]) c = S3D.pulse(c, t, k + 0.05, 0.025);
+VIEW('m_window_view', (t, V) => {   // through the window: the camera pans to each lit thing on its word: the phone, the couch, the fridge
+  const O = P12_C.view.pos;   // CALM: a list = one held frame with all three; each lights up on its word, the tags point (no pans, no pulses)
+  const c = S3D.lead(t, V.t1, [[V.t, cam3(O, [-RS.hw - 0.12, 1.5, -1.22], 34, { range: 1.6 })]], { creep: 0.02 });
   p12_room(t, c, { leftFace: null, lite: { p: [-2.3, 1.7, -0.4], k: 1.0, r: 3 } });   // the pan is behind the camera here
 });
-VIEW('m_left_sinks', (t, V) => {    // low angle up at the left pan, the window beyond: the window brightens, the pan sinks lower, the beam creaks
-  const T = p12_T(), c = S3D.keys(t, [[V.t, P12_C.sinkA], [V.t1, P12_C.sinkB]]);
-  p12_room(t, c, { lite: { p: [-1.4, 1.9, 1.4], k: 0.8, r: 4 } });
+VIEW('m_left_sinks', (t, V) => {    // cause, then effect: held on the bright window ("the better the view"), on "heavier" the camera drops to the pan as it sinks
+  const T = p12_T(), cause = cam3([-1.7, 1.58, 1.7], [-4.3, 1.58, -1.3], 32, { range: 2.4 });
+  const c = S3D.lead(t, V.t1, [[V.t, cause], [T.heavier, P12_C.sinkB, { dur: 0.9, lead: 0.05, ease: 'smooth' }]], { creep: 0.02 });
+  p12_room(t, c, { lite: { p: [-1.4, 1.9, 1.4], k: 0.8, r: 4 }, leftFace: { ...P12_FACE, check: t >= T.heavier - 0.1 } });   // fit-checked once the move has landed (mid-move it slides in from the edge)
 });
 
 SHOT('p12', {
