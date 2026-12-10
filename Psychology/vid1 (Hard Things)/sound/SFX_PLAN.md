@@ -50,3 +50,14 @@ Items 14-15 can be skipped (the free beds in 6-7 cover them): then 28 generation
 ## Order once OK'd
 Make the sounds -> catalog.py measures them -> pick takes by the numbers -> wire: label sounds (LOOK.plan), scene sfx() names,
 moments.json for the beam slams -> render.py --mix -> check: buried list, clarity band, -14 LUFS -> sound-only cut for the owner.
+
+## Round 2 (APPROVED 10 Dec, owner "ok for the 5", 10 generations ~$0.04; DONE 17th chat)
+Owner, 10 Dec: "remove the swoosh and the sparkle, it's so annoying and we need new ones for these ones". All 47 swoosh/sweep/whoosh/sparkle cue lines cut (`// swoosh/sparkle cut 10 Dec (owner):`, 51 plays). Replacements by action:
+- Camera whips, crash zooms, crane, split wipe (17: p02 x2, p03, p07, p10, p14, p16, p17, p18 x2, p21, p26, p27, p30, p42, p43, p45): silent, the room sound carries the move (recommended); or 1 new soft low thud for crash-ins only.
+- Cleaning (7: p02 wipe, 2 sprays, island wipe x2; p04 scrubbed, wipe): NEW spray-bottle squirt + cloth wiping a counter.
+- Gleams/glows (6: p02 gleam/spark, p04 far point + plate gleam, p20 light along beam, p29 pans glow): NEW soft warm glass tone (no sparkle).
+- Weights (14: p04 fall, p06 rise/slide, p13 report swing, p26/p34/p37/p42 off peg, p29 drop, p46 x5 off peg): NEW weight lifted off a metal hook; falls/drops reuse owned iron-weight/brass-weight (free).
+- Board wipes / ✓ crumbles (4: p20 x2, p41, p19): owned chalk-eraser (free).
+- Ink rings (2: p11, p20): NEW soft low ink drop.
+Price: 5 new sounds x 2 takes = 10 generations (~1.6 s each), about $0.04 (+2 gens / ~$0.01 for the crash-in thud).
+Done 10 Dec (17th chat): picks in `sound/own/` (raw takes in `sound/pixellab/` 16-20): spray-squirt (spray a), cloth-wipe (wipe b), glass-tone (tone a), hook-lift (lift b), ink-drop (drop a). Wired as `// replacement 10 Dec (owner OK)` lines (27) + p46's five off-peg lifts. Weight FALLS left silent (p04 fall: the beam slam carries it; p29 drop: lands with stamp-thud, hook-lift added as its 0.42 s flight starts). Camera whips/crashes/crane/split wipe stay silent; crash-in thud NOT made (not approved).

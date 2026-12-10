@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!-- stick.html: PsychToons-format thumbnails drawn in code (owner 10 Dec 2026: "check how that channel is doing it and try to copy it ... a style you can draw in three.js or with html").
+     Style read from their 18 most-viewed thumbnails: marker stick figure, round white head, eye whites + pupils carry the emotion,
+     single-line limbs, mitten hands, one strong prop, pure white background, heavy black caps headline with ONE red word, often an arrow.
+     Our hero = round head + crown curl (stem + one spiral). Keys P1 P2 P3 via make_sketch.py. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:PopB;src:url(fonts/Poppins-Black.ttf)}
+html,body{margin:0;background:#fff}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d');
+const INK = '#161616', RED = '#e8392f', GREEN = '#1fa463', BLUE = '#8fd0f5', GREY = '#d9dde2';
+let SC = 1; function fig(ox, oy, k, fn) { X.save(); X.translate(ox, oy); X.scale(k, k); X.translate(-ox, -oy); SC = k * 0.82; fn(); X.restore(); SC = 1; }
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, J = a => (rnd() - 0.5) * 2 * a;
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+// ---- marker strokes: points smoothed with midpoint quadratics, tiny wobble so it reads hand-drawn ----
+function path(pts, closed) {
+  X.beginPath(); const n = pts.length;
+  if (closed) { const s = mid(pts[n - 1], pts[0]); X.moveTo(...s); for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); X.quadraticCurveTo(...pts[i], ...m); } X.closePath(); }
+  else { X.moveTo(...pts[0]); for (let i = 1; i < n - 1; i++) X.quadraticCurveTo(...pts[i], ...mid(pts[i], pts[i + 1])); X.lineTo(...pts[n - 1]); }
+}
+function ink(pts, o = {}) {
+  const j = o.jit ?? 1.6; pts = pts.map(p => [p[0] + J(j), p[1] + J(j)]);
+  if (o.sharp) { X.beginPath(); pts.forEach((q, i) => i ? X.lineTo(...q) : X.moveTo(...q)); X.closePath(); } else path(pts, o.closed);
+  X.lineCap = X.lineJoin = 'round';
+  if (o.fill) { X.fillStyle = o.fill; X.fill(); }
+  if (o.w !== 0) { X.strokeStyle = o.col || INK; X.lineWidth = (o.w || 11) / SC; X.stroke(); }
+}
+const ring = (cx, cy, rx, ry, n = 30, wob = 0.01, a0 = 0) => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * Math.PI * 2, k = 1 + J(wob); return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]; });
+const arc = (cx, cy, rx, ry, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+const oval = (cx, cy, rx, ry, o = {}) => ink(ring(cx, cy, rx, ry, 30, o.wob ?? 0.01), { closed: true, ...o });
+
+// ---- headline: Poppins Black caps, per-word colours, auto-fit ----
+function headline(parts, cx, y, size, maxW) {
+  let f = size; const sp = () => f * 0.26;
+  const meas = () => { X.font = `${f}px PopB`; return parts.reduce((s, [t]) => s + X.measureText(t).width, 0) + sp() * (parts.length - 1); };
+  while (meas() > maxW) f -= 2;
+  let x = cx - meas() / 2; const boxes = [];
+  X.textBaseline = 'alphabetic';
+  for (const [t, col] of parts) { X.fillStyle = col; X.fillText(t, x, y); const w = X.measureText(t).width; boxes.push({ t, x, w, y, f }); x += w + sp(); }
+  return boxes;
+}
+
+// ---- hero head: round white head, crown curl, face ----
+function head(cx, cy, r, face) {
+  // crown curl first (head covers its root): stem up, then one spiral
+  const bx = cx + r * 0.08, by = cy - r * 0.97;
+  ink([[bx, by + 6], [bx + r * 0.02, by - r * 0.16], [bx + r * 0.12, by - r * 0.3], [bx + r * 0.26, by - r * 0.27], [bx + r * 0.27, by - r * 0.15], [bx + r * 0.16, by - r * 0.12], [bx + r * 0.14, by - r * 0.2]], { w: 8, jit: 0.6 });
+  oval(cx, cy, r, r * 1.02, { fill: '#fff', w: 11, wob: 0.008 });
+  face(cx, cy, r);
+}
+// eyes: whites + pupils; look = [-1..1, -1..1]; size k
+function eyes(cx, cy, r, look, o = {}) {
+  const k = o.k || 1, ex = r * 0.34, ey = cy - r * 0.06, rx = r * 0.2 * k, ry = r * 0.25 * k;
+  for (const s of [-1, 1]) {
+    const x = cx + s * ex;
+    oval(x, ey, rx, ry, { fill: '#fff', w: 7, wob: 0.02 });
+    const pr = r * (o.pr || 0.1);
+    X.beginPath(); X.arc(x + look[0] * (rx - pr - 4), ey + look[1] * (ry - pr - 4), pr, 0, 7); X.fillStyle = INK; X.fill();
+    X.beginPath(); X.arc(x + look[0] * (rx - pr - 4) - pr * 0.35, ey + look[1] * (ry - pr - 4) - pr * 0.35, pr * 0.28, 0, 7); X.fillStyle = '#fff'; X.fill();
+  }
+  return { ey, ry, ex };
+}
+function brows(cx, cy, r, kind, ey, ry) {
+  for (const s of [-1, 1]) {
+    const x = cx + s * r * 0.34, y = ey - ry - r * 0.1;
+    if (kind === 'worried') ink([[x + s * r * 0.22, y + r * 0.05], [x - s * r * 0.02, y - r * 0.05], [x - s * r * 0.2, y - r * 0.16]], { w: 9 });   // inner end (toward nose) high
+    if (kind === 'angry') ink([[x - s * r * 0.2, y - r * 0.12], [x + s * r * 0.18, y + r * 0.04]], { w: 10 });
+  }
+}
+function sweat(x, y, s) {
+  ink([[x, y - s * 1.3], [x + s * 0.55, y - s * 0.1], [x + s * 0.6, y + s * 0.45], [x, y + s * 0.85], [x - s * 0.6, y + s * 0.45], [x - s * 0.55, y - s * 0.1]], { closed: true, fill: BLUE, w: 5, jit: 0.4 });
+}
+function grimace(cx, y, w, h) {   // forced tight grin, teeth showing
+  const pts = [[cx - w, y - h * 0.15], [cx - w * 0.5, y - h * 0.05], [cx, y - h * 0.08], [cx + w * 0.5, y - h * 0.05], [cx + w, y - h * 0.2], [cx + w * 0.85, y + h * 0.45], [cx + w * 0.4, y + h * 0.75], [cx - w * 0.4, y + h * 0.75], [cx - w * 0.85, y + h * 0.45]];
+  ink(pts, { closed: true, fill: '#fff', w: 8, jit: 0.8 });
+  ink([[cx - w * 0.88, y + h * 0.28], [cx, y + h * 0.33], [cx + w * 0.88, y + h * 0.25]], { w: 5, jit: 0.5 });
+  for (const t of [-0.55, -0.18, 0.18, 0.55]) ink([[cx + w * t, y - h * 0.02], [cx + w * t, y + h * 0.62]], { w: 4, jit: 0.4 });
+}
+
+// ---- body: stick limbs, mitten hands ----
+const limb = (pts, w = 12) => ink(pts, { w, jit: 1.2 });
+const hand = (x, y, r = 19) => oval(x, y, r, r * 0.92, { fill: '#fff', w: 8, wob: 0.05 });
+function foot(x, y, dir, r = 30) { ink([[x - dir * 6, y - 4], [x + dir * r, y - 2], [x + dir * r * 1.05, y + 6]], { w: 13 }); }
+
+// ---- props ----
+function sparkle(x, y, s, col = '#f6c445') {
+  const p = []; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? s * 0.28 : s; p.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); }
+  X.beginPath(); p.forEach((q, i) => i ? X.lineTo(...q) : X.moveTo(...q)); X.closePath(); X.fillStyle = col; X.fill(); X.strokeStyle = INK; X.lineWidth = 4; X.lineJoin = 'round'; X.stroke();
+}
+function laptop(x, y, w, o = {}) {   // x,y = bottom-centre of base; screen faces viewer
+  const h = w * 0.64, sx = x - w / 2, sy = y - w * 0.07 - h;
+  if (o.glow) { const g = X.createRadialGradient(x, sy + h / 2, 10, x, sy + h / 2, w * 0.9); g.addColorStop(0, 'rgba(150,200,255,0.35)'); g.addColorStop(1, 'rgba(150,200,255,0)'); X.fillStyle = g; X.fillRect(x - w, sy - w * 0.4, w * 2, h + w * 0.8); }
+  ink([[sx, sy], [sx + w, sy], [sx + w, sy + h], [sx, sy + h]], { closed: true, sharp: true, fill: '#3b4048', w: 10, jit: 0.8 });
+  ink([[sx + w * 0.06, sy + w * 0.06], [sx + w * 0.94, sy + w * 0.06], [sx + w * 0.94, sy + h - w * 0.05], [sx + w * 0.06, sy + h - w * 0.05]], { closed: true, sharp: true, fill: '#fff', w: 0, jit: 0.3 });
+  if (o.doc) { X.fillStyle = '#2b5fb4'; X.fillRect(sx + w * 0.06, sy + w * 0.06, w * 0.88, w * 0.055); X.fillStyle = '#eef1f5'; X.fillRect(sx + w * 0.06, sy + w * 0.115, w * 0.1, h - w * 0.165); X.fillRect(sx + w * 0.84, sy + w * 0.115, w * 0.1, h - w * 0.165); }
+  // blank page: blinking cursor
+  X.fillStyle = INK; X.fillRect(sx + w * (o.doc ? 0.21 : 0.16), sy + w * (o.doc ? 0.16 : 0.13), w * 0.022, w * 0.11);
+  ink([[sx - w * 0.08, y - w * 0.07], [sx + w * 1.08, y - w * 0.07], [sx + w * 1.02, y], [sx - w * 0.02, y]], { closed: true, sharp: true, fill: '#c7ccd3', w: 10, jit: 0.8 });
+}
+function arrow(pts, col = INK, w = 13) {
+  ink(pts, { w, col, jit: 0.8 });
+  const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), L = w * 3.2;
+  ink([[b[0] - Math.cos(ang - 0.5) * L, b[1] - Math.sin(ang - 0.5) * L], b, [b[0] - Math.cos(ang + 0.5) * L, b[1] - Math.sin(ang + 0.5) * L]], { w, col, jit: 0.5 });
+}
+const shadow = (x, y, rx) => { X.fillStyle = 'rgba(0,0,0,0.07)'; X.beginPath(); X.ellipse(x, y, rx, rx * 0.11, 0, 0, 7); X.fill(); };
+const wipe = () => { X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#fff'; X.fillRect(0, 0, 1920, 1080); };
+
+// ============ P1: YOU'RE AVOIDING IT: kneels scrubbing a spotless floor, eyes cut to the blank laptop; red arrow from IT ============
+function P1() {
+  seed = 11; wipe();
+  const hb = headline([["YOU'RE", INK], ['AVOIDING', INK], ['IT', RED]], 960, 200, 150, 1720);
+  shadow(660, 992, 330); shadow(1560, 1000, 260);
+  laptop(1560, 995, 400, { glow: true });
+  fig(640, 995, 1.3, () => {
+    sparkle(905, 915, 26); sparkle(950, 968, 17); sparkle(745, 985, 13); sparkle(930, 870, 11);
+    // back leg + support arm
+    limb([[600, 800], [630, 975], [480, 985]]); foot(480, 985, -1, 24);
+    limb([[700, 650], [655, 725], [600, 800]], 13);
+    limb([[600, 800], [690, 805], [712, 820], [715, 980]]); foot(712, 982, 1, 28);
+    limb([[685, 700], [690, 770], [708, 818]]); hand(710, 816, 19);
+    // scrub arm + sponge
+    ink([[805, 940], [895, 936], [898, 984], [808, 988]], { closed: true, sharp: true, fill: '#f4d24c', w: 8 });
+    ink([[805, 940], [895, 936], [896, 954], [806, 958]], { closed: true, sharp: true, fill: '#3fae5a', w: 7 });
+    limb([[695, 690], [800, 790], [850, 930]]); hand(850, 928, 20);
+    for (const [q, w] of [[[915, 830], [945, 812]], [[925, 860], [962, 852]]]) ink([q, w], { w: 7 });
+    head(735, 540, 118, (cx, cy, r) => {
+      const e = eyes(cx, cy, r, [0.95, 0.2], { k: 1.08, pr: 0.11 });
+      brows(cx, cy, r, 'worried', e.ey, e.ry);
+      grimace(cx + r * 0.05, cy + r * 0.5, r * 0.38, r * 0.3);
+      sweat(cx - r * 0.84, cy - r * 0.3, 24);
+    });
+  });
+  const it = hb[2];
+  arrow([[it.x + it.w * 0.5, it.y + 30], [it.x + it.w * 0.55 + 20, it.y + 190], [1610, 560]], RED, 15);
+  return { headline: hb.map(b => [b.t, Math.round(b.x), Math.round(b.w), b.f]) };
+}
+
+// ============ P2: EASY | HARD split: content at the dishes | dread behind the blank laptop ============
+function P2() {
+  seed = 23; wipe();
+  X.fillStyle = 'rgba(31,164,99,0.06)'; X.fillRect(0, 0, 960, 1080); X.fillStyle = 'rgba(232,57,47,0.06)'; X.fillRect(960, 0, 960, 1080);
+  ink([[960, 0], [962, 540], [960, 1080]], { w: 12, jit: 1 });
+  const l = headline([['EASY', GREEN]], 480, 205, 175, 800), r = headline([['HARD', RED]], 1440, 205, 175, 800);
+  // LEFT: relaxed, washing a plate
+  limb([[480, 720], [482, 900], [478, 1090]], 13);
+  limb([[440, 760], [370, 900], [440, 900]]);
+  limb([[520, 760], [640, 840], [600, 790]]);
+  oval(560, 830, 135, 120, { fill: '#fff', w: 10 }); oval(560, 830, 82, 72, { w: 6, wob: 0.02 });
+  hand(440, 900, 22);
+  ink([[565, 770], [665, 775], [662, 830], [562, 825]], { closed: true, sharp: true, fill: '#f4d24c', w: 8 });
+  ink([[565, 770], [665, 775], [664, 795], [564, 790]], { closed: true, sharp: true, fill: '#3fae5a', w: 7 }); hand(620, 800, 22);
+  sparkle(700, 700, 30); sparkle(420, 760, 20); sparkle(650, 940, 16);
+  head(480, 540, 140, (cx, cy, r) => {
+    for (const s of [-1, 1]) ink(arc(cx + s * r * 0.34, cy - r * 0.02, r * 0.17, r * 0.15, Math.PI * 1.1, Math.PI * 1.9, 10), { w: 9 });   // happy closed eyes
+    ink(arc(cx, cy + r * 0.3, r * 0.3, r * 0.22, Math.PI * 0.15, Math.PI * 0.85, 12), { w: 9 });
+    X.fillStyle = 'rgba(240,120,120,0.35)'; for (const s of [-1, 1]) { X.beginPath(); X.ellipse(cx + s * r * 0.55, cy + r * 0.22, r * 0.13, r * 0.08, 0, 0, 7); X.fill(); }
+  });
+  // RIGHT: dread behind the laptop, hands gripping head
+  head(1440, 470, 140, (cx, cy, r) => {
+    const e = eyes(cx, cy, r, [0, 0.85], { k: 1.15, pr: 0.085 });
+    brows(cx, cy, r, 'worried', e.ey, e.ry);
+    ink([[cx - r * 0.3, cy + r * 0.52], [cx - r * 0.15, cy + r * 0.45], [cx, cy + r * 0.53], [cx + r * 0.15, cy + r * 0.45], [cx + r * 0.3, cy + r * 0.52]], { w: 8 });   // wavy mouth
+    sweat(cx + r * 0.85, cy - r * 0.3, 28); sweat(cx - r * 0.9, cy + r * 0.05, 20);
+  });
+  limb([[1380, 640], [1250, 560], [1300, 440]]); limb([[1500, 640], [1630, 560], [1580, 440]]);
+  hand(1305, 445, 24); hand(1575, 445, 24);
+  laptop(1440, 1060, 520, { glow: true });
+  return { left: l[0].f, right: r[0].f };
+}
+
+// ============ P3: ANYTHING BUT THIS: runs off with a mop, looking back at the laptop in panic ============
+function P3() {
+  seed = 41; wipe();
+  const hb = headline([['ANYTHING', INK], ['BUT', INK], ['THIS', RED]], 960, 200, 150, 1720);
+  shadow(640, 1000, 260); shadow(1560, 1000, 260);
+  laptop(1560, 995, 400, { glow: true });
+  for (const [y, x0, x1] of [[620, 960, 1110], [710, 990, 1170], [800, 960, 1090], [890, 1000, 1140]]) ink([[x0, y], [x1, y]], { w: 7, col: '#9aa1a9' });   // speed lines
+  fig(640, 1000, 1.14, () => {
+  // mop over shoulder
+  // mop dragged along in the front hand (head trailing on the floor ahead-left)
+  ink([[522, 612], [340, 930]], { w: 12, jit: 0.4 });
+  for (let i = 0; i < 9; i++) ink([[336, 935], [320 - i * 12 + 40, 975 + (i % 2) * 6], [300 - i * 16 + 60, 1000 + (i % 3) * 3]], { w: 10, jit: 1.5 });
+  oval(338, 935, 30, 20, { fill: '#9ea5ad', w: 9 });
+  // back leg kicked up, back arm
+  limb([[700, 760], [800, 840], [880, 760]]); foot(880, 760, 1, 26);
+  limb([[650, 630], [760, 690], [800, 620]]); hand(800, 620);
+  limb([[650, 590], [675, 680], [700, 765]], 13);
+  // front leg striding, front arm on the mop
+  limb([[700, 760], [600, 860], [525, 975]]); foot(525, 975, -1, 30);
+  limb([[650, 630], [560, 690], [520, 615]]); hand(522, 612, 21);
+  ink([[470, 1000], [440, 975]], { w: 6, col: '#b8bec5' }); ink([[490, 1010], [455, 1012]], { w: 6, col: '#b8bec5' });
+  head(630, 470, 118, (cx, cy, r) => {
+    const e = eyes(cx, cy, r, [0.95, 0.1], { k: 1.15, pr: 0.085 });
+    brows(cx, cy, r, 'worried', e.ey, e.ry);
+    grimace(cx + r * 0.05, cy + r * 0.48, r * 0.4, r * 0.32);
+    sweat(cx + r * 0.95, cy - r * 0.5, 22); sweat(cx + r * 1.15, cy - r * 0.15, 15);
+  });
+  });
+  const t = hb[2];
+  arrow([[t.x + t.w * 0.55, t.y + 30], [t.x + t.w * 0.62, t.y + 190], [1640, 560]], RED, 15);
+  return { headline: hb.map(b => [b.t, Math.round(b.x), Math.round(b.w), b.f]) };
+}
+
+
+// ================= round 2 (owner 10 Dec: "I like anything but this. Play with the style and emotions and detail, and add accent to the hard thing") =================
+// panic face: huge eyes, pinprick pupils, brows up, mouth open in a scream
+function panic(cx, cy, r, look) {
+  const e = eyes(cx, cy, r, look, { k: 1.32, pr: 0.055 });
+  for (const s of [-1, 1]) { const x = cx + s * r * 0.34, y = e.ey - e.ry - r * 0.12; ink([[x + s * r * 0.24, y + r * 0.02], [x, y - r * 0.08], [x - s * r * 0.2, y - r * 0.2]], { w: 9 }); }
+  const my = cy + r * 0.58;
+  ink([[cx - r * 0.2, my - r * 0.12], [cx + r * 0.22, my - r * 0.13], [cx + r * 0.27, my + r * 0.12], [cx, my + r * 0.3], [cx - r * 0.25, my + r * 0.13]], { closed: true, fill: '#3a1717', w: 8 });
+  X.save(); path([[cx - r * 0.2, my - r * 0.12], [cx + r * 0.22, my - r * 0.13], [cx + r * 0.27, my + r * 0.12], [cx, my + r * 0.3], [cx - r * 0.25, my + r * 0.13]], true); X.clip();
+  X.fillStyle = '#fff'; X.fillRect(cx - r * 0.3, my - r * 0.16, r * 0.6, r * 0.09);
+  X.fillStyle = '#e0626b'; X.beginPath(); X.ellipse(cx, my + r * 0.27, r * 0.15, r * 0.1, 0, 0, 7); X.fill(); X.restore();
+  // stress lines over the head
+  for (const [a, l] of [[-2.85, 0.3], [-2.5, 0.36], [-2.15, 0.3]]) ink([[cx + Math.cos(a) * r * 1.18, cy + Math.sin(a) * r * 1.18], [cx + Math.cos(a) * r * (1.18 + l), cy + Math.sin(a) * r * (1.18 + l)]], { w: 8 });
+}
+// desperate grin: big eyes, worried brows, forced wide teeth
+function desperate(cx, cy, r, look) {
+  const e = eyes(cx, cy, r, look, { k: 1.18, pr: 0.07 });
+  brows(cx, cy, r, 'worried', e.ey, e.ry);
+  grimace(cx + r * 0.04, cy + r * 0.52, r * 0.44, r * 0.32);
+}
+// clothed body pieces: outlined tubes and a sweater torso
+function tube(pts, w, fill) { pts = pts.map(p => [p[0] + J(1), p[1] + J(1)]); ink(pts, { w: w + 11, jit: 0 }); ink(pts, { w, col: fill, jit: 0 }); }
+function torso(n, h, ws, wh, fill) {
+  const dx = h[0] - n[0], dy = h[1] - n[1], L = Math.hypot(dx, dy), px = -dy / L, py = dx / L;
+  ink([[n[0] + px * ws, n[1] + py * ws], [n[0] - dx * 0.08, n[1] - dy * 0.08], [n[0] - px * ws, n[1] - py * ws], [h[0] - px * wh, h[1] - py * wh], [h[0] + dx * 0.05, h[1] + dy * 0.05], [h[0] + px * wh, h[1] + py * wh]], { closed: true, fill, w: 10 });
+}
+const shoe = (x, y, dir, a = 0) => { X.save(); X.translate(x, y); X.rotate(a); oval(dir * 14, 0, 34, 17, { fill: '#222', w: 8, wob: 0.03 }); X.restore(); };
+const SWEATER = '#2f6f73', PANTS = '#4a4f57';
+// the hard thing, accented: red dread aura, shake marks, document on screen, red deadline note, stack of books, optional storm cloud
+function hardThing(x, y, w, o = {}) {
+  const h = w * 0.64, sx = x - w / 2, sy = y - w * 0.07 - h, mx = x, my = sy + h / 2;
+  const g = X.createRadialGradient(mx, my, w * 0.1, mx, my, w * 1.05); g.addColorStop(0, 'rgba(232,57,47,0.30)'); g.addColorStop(0.6, 'rgba(232,57,47,0.10)'); g.addColorStop(1, 'rgba(232,57,47,0)');
+  X.fillStyle = g; X.fillRect(mx - w * 1.1, my - w * 1.1, w * 2.2, w * 2.2);
+  if (o.books) { const bx = x + w * 0.62, cols = ['#c94b3c', '#3f6fb5', '#d9a441', '#6b8f4e'];
+    cols.forEach((c, i) => { const bw = w * (0.42 - i * 0.03), bh = w * 0.085, yy = y - bh * (i + 1); ink([[bx - bw / 2 + J(6), yy], [bx + bw / 2 + J(6), yy], [bx + bw / 2, yy + bh], [bx - bw / 2, yy + bh]], { closed: true, sharp: true, fill: c, w: 8 }); }); }
+  laptop(x, y, w, { doc: true });
+  // red deadline note stuck on the bezel corner
+  X.save(); X.translate(sx + w * 0.86, sy + h * 0.02); X.rotate(0.16);
+  ink([[-w * 0.13, -w * 0.1], [w * 0.13, -w * 0.1], [w * 0.13, w * 0.12], [-w * 0.13, w * 0.12]], { closed: true, sharp: true, fill: '#ffe066', w: 7 });
+  X.fillStyle = RED; X.font = `${Math.round(w * 0.075)}px PopB`; X.textAlign = 'center'; X.fillText('DUE', 0, -w * 0.005); X.fillText('9AM', 0, w * 0.08); X.textAlign = 'left'; X.restore();
+  // shake marks either side (it is vibrating, menacing)
+  for (const s of [-1, 1]) for (const k of [0, 1]) { const ex = x + s * (w * 0.62 + k * w * 0.08); ink(arc(ex - s * w * 0.3, my, w * 0.3 + k * w * 0.08, w * (0.16 + k * 0.05), s > 0 ? -0.5 : Math.PI - 0.5, s > 0 ? 0.5 : Math.PI + 0.5, 8), { w: 8, col: RED }); }
+  if (o.cloud) { const cx = x, cy = sy - w * 0.28;
+    for (const [dx, dy, r] of [[-0.3, 0.04, 0.17], [-0.1, -0.06, 0.21], [0.13, -0.03, 0.19], [0.32, 0.05, 0.15], [0, 0.08, 0.2]]) oval(cx + dx * w, cy + dy * w, r * w, r * w * 0.85, { fill: '#5b626e', w: 9, wob: 0.03 });
+    X.fillStyle = '#5b626e'; X.fillRect(cx - w * 0.36, cy + w * 0.02, w * 0.7, w * 0.1);
+    ink([[cx - w * 0.04, cy + w * 0.12], [cx - w * 0.14, cy + w * 0.3], [cx - w * 0.03, cy + w * 0.29], [cx - w * 0.12, cy + w * 0.46], [cx + w * 0.1, cy + w * 0.22], [cx - w * 0.01, cy + w * 0.23], [cx + w * 0.06, cy + w * 0.12]], { closed: true, sharp: true, fill: '#ffd23f', w: 7 });
+  }
+  return { sx, sy, w, h };
+}
+const dust = (x, y, s) => { for (const [dx, dy, r] of [[0, 0, 1], [-1.1, 0.2, 0.75], [-1.9, 0.35, 0.5]]) oval(x + dx * s, y + dy * s, r * s * 0.6, r * s * 0.45, { fill: '#eef0f2', w: 6, wob: 0.06 }); };
+
+// Q1: stick style, sharper emotion (scream), the hard thing accented, flying sweat, dust, chores left behind
+function Q1() {
+  seed = 51; wipe();
+  const hb = headline([['ANYTHING', INK], ['BUT', INK], ['THIS', RED]], 960, 200, 150, 1720);
+  shadow(620, 1000, 260); shadow(1530, 1000, 300);
+  const L = hardThing(1530, 995, 400, { books: true });
+  for (const [y, x0, x1] of [[640, 960, 1100], [730, 990, 1150], [820, 960, 1080]]) ink([[x0, y], [x1, y]], { w: 7, col: '#9aa1a9' });
+  // left-behind: sponge + bucket by the laptop side of the frame
+  fig(640, 1000, 1.14, () => {
+    ink([[522, 612], [340, 930]], { w: 12, jit: 0.4 });
+    for (let i = 0; i < 9; i++) ink([[336, 935], [360 - i * 12, 975 + (i % 2) * 6], [360 - i * 16, 1000 + (i % 3) * 3]], { w: 10, jit: 1.5 });
+    oval(338, 935, 30, 20, { fill: '#9ea5ad', w: 9 });
+    limb([[700, 760], [810, 830], [890, 745]]); foot(890, 745, 1, 26);
+    limb([[650, 630], [765, 660], [830, 585]]); hand(830, 585);
+    limb([[650, 585], [675, 680], [700, 765]], 13);
+    limb([[700, 760], [600, 860], [520, 975]]); foot(520, 975, -1, 30);
+    limb([[650, 630], [560, 690], [520, 615]]); hand(522, 612, 21);
+    dust(870, 985, 40);
+    head(630, 465, 122, (cx, cy, r) => { panic(cx, cy, r, [0.95, 0.05]); });
+    sweat(790, 380, 22); sweat(825, 440, 16); sweat(470, 420, 18);
+  });
+  const t = hb[2];
+  arrow([[t.x + t.w * 0.55, t.y + 30], [t.x + t.w * 0.6, t.y + 150], [L.sx + L.w * 0.55, L.sy - 70]], RED, 15);
+  return { headline: hb.map(b => [b.t, Math.round(b.x), Math.round(b.w), b.f]) };
+}
+
+// Q2: clothed style (sweater, trousers, shoes), same run, more weight and detail
+function Q2() {
+  seed = 63; wipe();
+  const hb = headline([['ANYTHING', INK], ['BUT', INK], ['THIS', RED]], 960, 200, 150, 1720);
+  shadow(620, 1000, 280); shadow(1530, 1000, 300);
+  const L = hardThing(1530, 995, 400, { books: true });
+  for (const [y, x0, x1] of [[620, 980, 1120], [720, 1010, 1170], [820, 980, 1100]]) ink([[x0, y], [x1, y]], { w: 7, col: '#9aa1a9' });
+  fig(640, 1000, 1.12, () => {
+    ink([[515, 618], [330, 930]], { w: 13, jit: 0.4, col: '#a0703f' }); ink([[515, 618], [330, 930]], { w: 0 });
+    for (let i = 0; i < 9; i++) ink([[326, 935], [350 - i * 12, 975 + (i % 2) * 6], [350 - i * 16, 1000 + (i % 3) * 3]], { w: 10, jit: 1.5 });
+    oval(328, 935, 30, 20, { fill: '#9ea5ad', w: 9 });
+    tube([[655, 640], [765, 668], [830, 595]], 30, SWEATER); hand(832, 590, 22);
+    tube([[700, 750], [810, 830], [880, 745]], 36, PANTS); shoe(895, 742, 1, -0.6);
+    torso([652, 600], [700, 760], 62, 50, SWEATER);
+    ink([[620, 610], [652, 625], [685, 612]], { w: 7 });   // collar
+    tube([[700, 755], [605, 860], [530, 965]], 36, PANTS); shoe(520, 975, -1, 0.15);
+    tube([[648, 640], [560, 695], [520, 622]], 30, SWEATER); hand(518, 615, 22);
+    dust(880, 985, 40); dust(470, 1000, 28);
+    head(632, 470, 122, (cx, cy, r) => { panic(cx, cy, r, [0.95, 0.05]); });
+    sweat(795, 385, 22); sweat(830, 445, 16);
+  });
+  const t = hb[2];
+  arrow([[t.x + t.w * 0.55, t.y + 30], [t.x + t.w * 0.6, t.y + 150], [L.sx + L.w * 0.55, L.sy - 70]], RED, 15);
+  return { headline: hb.map(b => [b.t, Math.round(b.x), Math.round(b.w), b.f]) };
+}
+
+// Q3: clothed, clinging to a laundry basket (the easy chore), twisted away from a looming laptop under a storm cloud
+function Q3() {
+  seed = 77; wipe();
+  const hb = headline([['ANYTHING', INK], ['BUT', INK], ['THIS', RED]], 960, 200, 150, 1720);
+  shadow(600, 1000, 300); shadow(1450, 1000, 380);
+  hardThing(1450, 995, 520, { cloud: true });
+  fig(600, 1000, 1.08, () => {
+    tube([[650, 770], [735, 880], [770, 985]], 38, PANTS); shoe(785, 988, 1);
+    tube([[650, 770], [585, 880], [535, 985]], 38, PANTS); shoe(522, 988, -1);
+    torso([640, 590], [650, 775], 66, 56, SWEATER);
+    // basket of laundry hugged in front
+    for (const [x, y, r, c] of [[420, 615, 52, '#d9534f'], [560, 612, 50, '#f2c14e'], [495, 585, 58, '#5b8fd1'], [455, 560, 38, '#ffffff'], [540, 560, 30, '#7cc47f']]) oval(x, y, r, r * 0.7, { fill: c, w: 8, wob: 0.08 });
+    ink([[372, 650], [612, 650], [590, 835], [395, 835]], { closed: true, sharp: true, fill: '#c89a5b', w: 10 });
+    for (let i = 1; i < 4; i++) ink([[372 + i * 6, 650 + i * 46], [612 - i * 6, 650 + i * 46]], { w: 5, jit: 0.8 });
+    for (let i = 1; i < 5; i++) ink([[372 + i * 48, 655], [395 + i * 40, 830]], { w: 5, jit: 0.8 });
+    tube([[668, 625], [650, 720], [600, 668]], 30, SWEATER); hand(596, 665, 23);
+    tube([[615, 622], [500, 590], [385, 660]], 30, SWEATER); hand(382, 662, 23);
+    head(668, 455, 124, (cx, cy, r) => { desperate(cx, cy, r, [0.95, 0.1]); sweat(cx - r * 0.86, cy - r * 0.3, 24); });
+    for (const [a, b] of [[[830, 360], [870, 330]], [[845, 410], [895, 400]]]) ink([a, b], { w: 7 });
+  });
+  return { headline: hb.map(b => [b.t, Math.round(b.x), Math.round(b.w), b.f]) };
+}
+
+const SKETCHES = { P1, P2, P3, Q1, Q2, Q3 };
+window.drawSketch = k => SKETCHES[k]();
+window.READY = false;
+document.fonts.load('100px PopB').then(() => { window.READY = true; });
+</script></body></html>

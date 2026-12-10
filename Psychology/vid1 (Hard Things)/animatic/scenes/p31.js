@@ -50,10 +50,10 @@ SHOT('p31', {
   plan(S) {
     const T = p31_T();
     for (let s = Math.ceil(T.t0); s < T.t1; s++) sfx(s, 'wall-clock-tick', 0.22);   // the loud clock, on the second hand's ticks
-    sfx(T.t0 + 0.04, 'short-wind-swoosh', 0.1);              // the crane down
-    sfx(T.three, 'pen-signing', 0.16);                         // the tally strokes
-    sfx(T.decide - 0.02, 'pen-writing', 0.2);                  // line one chalking on
-    sfx(T.in, 'pen-writing', 0.18);                            // line two
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.04, 'short-wind-swoosh', 0.1);              // the crane down
+    sfx(T.three, 'chalk-tick', 0.16);                         // the tally strokes
+    sfx(T.decide - 0.02, 'chalk-phrase', 0.2);                  // line one chalking on
+    sfx(T.in, 'chalk-phrase', 0.18);                            // line two
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

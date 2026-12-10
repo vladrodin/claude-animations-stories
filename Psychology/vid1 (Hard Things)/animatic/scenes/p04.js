@@ -205,19 +205,23 @@ VIEW('c_scale_flash', (t, V) => {          // the room in the dark: the lamp cli
 SHOT('p04', {
   plan(S) {
     const T = p04_T();
-    sfx(T.scrubbed, 'sweep-small', 0.14);                    // the counters gleam
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.scrubbed, 'sweep-small', 0.14);                    // the counters gleam
+    sfx(T.scrubbed, 'cloth-wipe', 0.14);  // replacement 10 Dec (owner OK)
     sfx(T.hard - 0.04, 'drum-impact-subtle', 0.12);          // zoom pulse on "hard"
-    sfx(T.payoff + 0.05, 'sparkle-whoosh', 0.08);            // the far point brightens
-    sfx(T.paid - 0.1, 'sweep-small', 0.12);                  // the plate gleam
-    sfx(T.wipe - 0.1, 'sweep-small', 0.25);                  // the wipe
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.payoff + 0.05, 'sparkle-whoosh', 0.08);            // the far point brightens
+    sfx(T.payoff + 0.05, 'glass-tone', 0.08);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.paid - 0.1, 'sweep-small', 0.12);                  // the plate gleam
+    sfx(T.paid, 'glass-tone', 0.12);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.wipe - 0.1, 'sweep-small', 0.25);                  // the wipe
+    sfx(T.wipe - 0.1, 'cloth-wipe', 0.25);  // replacement 10 Dec (owner OK)
     sfx(T.plate, 'metal-tap-pin', 0.22);                     // the plate lands in the rack
     sfx(T.towelDown + 0.2, 'paper-slide', 0.16);             // the towel set down
     sfx(T.done, 'drum-impact-subtle', 0.2);                  // zoom pulse on "done"
-    sfx(T.something - 0.05, 'whoosh-air', 0.14);             // the push into the hair
+    // swoosh cut 10 Dec: sfx(T.something - 0.05, 'whoosh-air', 0.14);             // the push into the hair
     sfx(T.lampOn, 'light-switch', 0.4);                      // the lamp clicks on
-    sfx(T.drop0, 'quick-swoosh-accent', 0.25);               // the weight falls
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.drop0, 'quick-swoosh-accent', 0.25);               // the weight falls
     sfx(T.slam, 'impact-big', 0.7); sfx(T.slam + 0.02, 'metal-plate-drop', 0.35);   // the beam slams to cost
-    sfx(T.anything - 0.04, 'pen-writing', 0.22);             // 'anything but this' chalked
+    sfx(T.anything - 0.04, 'chalk-phrase', 0.22);             // 'anything but this' chalked
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

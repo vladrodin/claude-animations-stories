@@ -111,13 +111,13 @@ VIEW('c_sideeye', (t, V) => {       // he side-eyes left; dutch creeps in; the c
 SHOT('p01', {
   plan(S) {
     const T = p01_T();
-    sfx(T.job, 'short-wind-swoosh', 0.12);                   // the zoom pulse at the window
-    sfx(T.start - 0.05, 'pen-writing', 0.22);                // 'report' chalked
-    sfx(T.friday - 0.08, 'pen-signing', 0.22);               // the ring round Friday
+    // swoosh cut 10 Dec: sfx(T.job, 'short-wind-swoosh', 0.12);                   // the zoom pulse at the window
+    sfx(T.start - 0.05, 'chalk-word', 0.22);                // 'report' chalked
+    sfx(T.friday - 0.08, 'chalk-circle', 0.22);               // the ring round Friday
     sfx(T.lid0 + 0.05, 'lock-tap', 0.18);                    // the lid unlatches
     sfx(T.and - 0.1, 'pop-bubble', 0.1);                     // the tap drips in the kitchen
-    sfx(T.turn0, 'whoosh-air', 0.12);                        // the camera turns to the doorway
+    // swoosh cut 10 Dec: sfx(T.turn0, 'whoosh-air', 0.12);                        // the camera turns to the doorway
     sfx(T.water + 0.05, 'pop-bubble', 0.12);                 // and drips again
   },
-  amb: [{ name: 'city-night', gain: 0.05 }, { name: 'suspense-ambience', gain: 0.05 }],
+  amb: [{ name: 'suspense-ambience', gain: 0.05 }],   // wind cut 10 Dec (owner): city-night removed
 });

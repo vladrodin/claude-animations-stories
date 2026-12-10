@@ -166,13 +166,13 @@ VIEW('k_windows', (t, V) => {           // rows of lit windows, drift right, sto
 SHOT('p09', {
   plan(S) {
     sfx(S.w('real') + 0.05, 'paper-slide', 0.12);          // the first one pushes the paper away
-    sfx(S.w('why') - 0.03, 'pen-writing', 0.2);            // 'why ?' chalked on the board
+    sfx(S.w('why') - 0.03, 'chalk-phrase', 0.2);            // 'why ?' chalked on the board
     sfx(S.w('avoid') + 0.05, 'paper-flick', 0.1);
-    sfx(S.w('things') + 0.02, 'pen-signing', 0.25);        // the strike through 'why'
-    sfx(S.w('Everyone') - 0.08, 'city-night', 0.07);       // the street at night
-    sfx(S.w("what's doing") - 0.2, 'pen-writing', 0.18);   // 'what does the math?' chalked on his window (label plan WALL)
+    sfx(S.w('things') + 0.02, 'chalk-line', 0.25);        // the strike through 'why'
+    // wind cut 10 Dec (owner): sfx(S.w('Everyone') - 0.08, 'city-night', 0.07);       // the street at night
+    sfx(S.w("what's doing") - 0.2, 'chalk-phrase', 0.18);   // 'what does the math?' chalked on his window (label plan WALL)
     sfx(S.w('math') + 0.05, 'paper-slide', 0.12);          // the hero pushes back from the desk
-    sfx(S.w('and how') - 0.05, 'whoosh-air', 0.2);          // the push through the window to the curl
+    // swoosh cut 10 Dec: sfx(S.w('and how') - 0.05, 'whoosh-air', 0.2);          // the push through the window to the curl
   },
   amb: [{ name: 'suspense-ambience', gain: 0.07 }],
 });

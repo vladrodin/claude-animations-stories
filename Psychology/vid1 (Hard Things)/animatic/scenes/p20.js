@@ -270,23 +270,28 @@ VIEW('t_turns', (t, V) => {           // the weight arcs over to the reward pan,
 SHOT('p20', {
   plan(S) {
     const T = p20_T();
-    sfx(T.cost - 0.05, 'pen-writing', 0.2);                  // 'cost' chalked
-    sfx(T.reward - 0.05, 'pen-writing', 0.2);                // 'reward' chalked
-    sfx(T.reward + 0.4, 'marker-line', 0.15);                // the amber ?
-    sfx(T.run0, 'sparkle-whoosh', 0.12);                     // the light runs along the beam
+    sfx(T.cost - 0.05, 'chalk-word', 0.2);                  // 'cost' chalked
+    sfx(T.reward - 0.05, 'chalk-word', 0.2);                // 'reward' chalked
+    sfx(T.reward + 0.4, 'chalk-line', 0.15);                // the amber ?
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.run0, 'sparkle-whoosh', 0.12);                     // the light runs along the beam
+    sfx(T.run0, 'glass-tone', 0.12);  // replacement 10 Dec (owner OK)
     sfx(T.lift1a, 'wood-plank-pile', 0.12);                  // the carton comes up
     sfx(T.sit1 + 0.15, 'wood-hard-hit', 0.15);               // he sits
     sfx(T.lift2a, 'wood-plank-pile', 0.12);
     sfx(T.sit2 + 0.15, 'wood-hard-hit', 0.15);
     sfx(T.crack0, 'shovel-stab', 0.12);                      // the ✗ cracks
     sfx(T.change, 'debris-fall', 0.12);                      // red chalk crumbs
-    sfx(T.lift0, 'whoosh-air', 0.12);                        // it lifts off the pan
-    sfx(T.fly0, 'short-wind-swoosh', 0.16);                  // the arc over
-    sfx(T.land, 'metal-plate-drop', 0.3); sfx(T.land + 0.02, 'impact-whoosh-deep', 0.16);   // lands on the reward pan, the ink ring
-    sfx(T.wipe, 'sweep-small', 0.18);                        // ✗ wiped
-    sfx(T.check, 'pen-signing', 0.25);                       // green ✓
-    sfx(T.oldWipe, 'sweep-small', 0.15);                     // p18's words wiped
-    sfx(T.learned - 0.05, 'pen-writing', 0.22);              // 'learned industriousness'
+    // swoosh cut 10 Dec: sfx(T.lift0, 'whoosh-air', 0.12);                        // it lifts off the pan
+    sfx(T.lift0, 'hook-lift', 0.12);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.fly0, 'short-wind-swoosh', 0.16);                  // the arc over
+    sfx(T.land, 'metal-plate-drop', 0.3); // lands on the reward pan, the ink ring   // swoosh/sparkle cut 10 Dec (owner)
+    sfx(T.land + 0.02, 'ink-drop', 0.16);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.wipe, 'sweep-small', 0.18);                        // ✗ wiped
+    sfx(T.wipe, 'chalk-eraser', 0.18);  // replacement 10 Dec (owner OK)
+    sfx(T.check, 'chalk-tick', 0.25);                       // green ✓
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.oldWipe, 'sweep-small', 0.15);                     // p18's words wiped
+    sfx(T.oldWipe, 'chalk-eraser', 0.15);  // replacement 10 Dec (owner OK)
+    sfx(T.learned - 0.05, 'chalk-phrase', 0.22);              // 'learned industriousness'
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

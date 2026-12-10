@@ -111,8 +111,8 @@ SHOT('p17', {
   plan(S) {
     const T = p17_T();
     sfx(T.hit, 'metal-tap-pin', 0.28);                  // the needle hits the stop
-    sfx(T.hit + 0.05, 'pen-signing', 0.22);             // the red ✗ at E
-    sfx(T.whip - 0.02, 'quick-swoosh-accent', 0.35);    // the whip pan
+    sfx(T.hit + 0.05, 'chalk-line', 0.22);             // the red ✗ at E
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.whip - 0.02, 'quick-swoosh-accent', 0.35);    // the whip pan
     sfx(T.wob0 + 0.02, 'metal-tap-pin', 0.16);          // the beam lifts
     sfx(T.reb + 0.02, 'metal-tap-pin', 0.12);           // the second nudge
   },

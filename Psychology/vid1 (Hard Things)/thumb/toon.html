@@ -1,0 +1,226 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hard Things: cartoon thumbnails</title>
+<style>
+@font-face { font-family: 'PopB'; src: url('fonts/Poppins-Black.ttf'); }
+html, body { margin: 0; background: #111; } canvas { display: block; width: 100vw; height: auto; }
+</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// PsychToons-format thumbnails (owner, 10 Dec 2026): 2-3 word bold caps hook with one red word,
+// one big character with a readable face emotion, an exaggerated metaphor, any background.
+// The character keeps our hero's marks (off-white round head, side shade, crown curl: STYLE.md).
+const C = document.getElementById('c'), X = C.getContext('2d');
+const INK = '#151515', LW = 10, BG = '#F6F3EC', SKIN = '#F3EFE6', SHADE = '#D9D3C7';
+const RED = '#E8352B', GREEN = '#1FA463', SHIRT = '#3F6D8E', SHIRT2 = '#5B6E7A';
+const TAU = Math.PI * 2;
+
+function P() { X.beginPath(); }
+function fs(fill, lw = LW) { if (fill) { X.fillStyle = fill; X.fill(); } if (lw) { X.lineWidth = lw; X.strokeStyle = INK; X.lineJoin = 'round'; X.lineCap = 'round'; X.stroke(); } }
+function ell(x, y, rx, ry, fill, rot = 0, lw = LW) { P(); X.ellipse(x, y, rx, ry, rot, 0, TAU); fs(fill, lw); }
+function poly(pts, fill, lw = LW) { P(); X.moveTo(...pts[0]); for (const p of pts.slice(1)) X.lineTo(...p); X.closePath(); fs(fill, lw); }
+function smooth(pts) { P(); X.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) { const xc = (pts[i][0] + pts[i + 1][0]) / 2, yc = (pts[i][1] + pts[i + 1][1]) / 2; X.quadraticCurveTo(pts[i][0], pts[i][1], xc, yc); } X.lineTo(...pts[pts.length - 1]); }
+function line(pts, lw, col) { smooth(pts); X.lineWidth = lw; X.strokeStyle = col; X.lineCap = 'round'; X.lineJoin = 'round'; X.stroke(); }
+function limb(pts, w, fill) { line(pts, w + LW * 2, INK); line(pts, w, fill); }
+function rrect(x, y, w, h, r, fill, lw = LW) { P(); X.roundRect(x, y, w, h, r); fs(fill, lw); }
+
+// ---------- headline: heavy caps, words coloured individually, centred ----------
+function headline(words, cx, y, size) {
+  X.font = `${size}px PopB`; X.textBaseline = 'alphabetic';
+  const sp = size * 0.26, ws = words.map(([w]) => X.measureText(w).width);
+  let x = cx - (ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1)) / 2; const boxes = [];
+  words.forEach(([w, col], i) => { X.fillStyle = col; X.fillText(w, x, y); boxes.push({ x0: x, x1: x + ws[i], y0: y - size * 0.72, y1: y }); x += ws[i] + sp; });
+  return boxes;
+}
+
+// ---------- the hero's head: round, side shade, crown curl; face drawn in local coords ----------
+function head(x, y, r, rot, face) {
+  X.save(); X.translate(x, y); X.rotate(rot);
+  // crown curl (behind the outline join): stem + one spiral turn
+  const curl = [[r * 0.05, -r * 0.97], [r * 0.02, -r * 1.2], [r * 0.16, -r * 1.34], [r * 0.32, -r * 1.25], [r * 0.27, -r * 1.1], [r * 0.14, -r * 1.14]];
+  line(curl, 30, INK); line(curl, 14, SKIN);
+  P(); X.arc(0, 0, r, 0, TAU); X.fillStyle = SHADE; X.fill();
+  X.save(); P(); X.arc(0, 0, r, 0, TAU); X.clip(); P(); X.arc(-r * 0.16, -r * 0.1, r * 0.97, 0, TAU); X.fillStyle = SKIN; X.fill(); X.restore();
+  P(); X.arc(0, 0, r, 0, TAU); fs(null);
+  face(r);
+  X.restore();
+}
+
+function eye(x, y, rx, ry, px, py) { ell(x, y, rx, ry, '#FFFFFF', 0, LW * 0.8); ell(x + px * rx * 0.45, y + py * ry * 0.45, rx * 0.46, rx * 0.46, INK, 0, 0); ell(x + px * rx * 0.45 - rx * 0.14, y + py * ry * 0.45 - rx * 0.16, rx * 0.12, rx * 0.12, '#FFFFFF', 0, 0); }
+function sweat(x, y, s) { P(); X.moveTo(x, y - s); X.quadraticCurveTo(x + s * 0.75, y + s * 0.2, x, y + s * 0.6); X.quadraticCurveTo(x - s * 0.75, y + s * 0.2, x, y - s); fs('#8ED2F2', LW * 0.7); }
+
+// manic grin + side-eye toward the thing being avoided (look = +1 right / -1 left)
+const faceManic = look => r => {
+  eye(-r * 0.33, -r * 0.12, r * 0.2, r * 0.25, look, -0.1); eye(r * 0.3, -r * 0.12, r * 0.2, r * 0.25, look, -0.1);
+  line([[-r * 0.55, -r * 0.5], [-r * 0.35, -r * 0.6], [-r * 0.14, -r * 0.52]], LW * 1.3, INK);
+  line([[r * 0.1, -r * 0.55], [r * 0.3, -r * 0.62], [r * 0.5, -r * 0.5]], LW * 1.3, INK);
+  P(); X.moveTo(-r * 0.48, r * 0.24); X.quadraticCurveTo(0, r * 0.36, r * 0.46, r * 0.2); X.quadraticCurveTo(r * 0.3, r * 0.78, -r * 0.05, r * 0.74); X.quadraticCurveTo(-r * 0.4, r * 0.7, -r * 0.48, r * 0.24); X.closePath();
+  X.save(); X.fillStyle = '#6A2323'; X.fill(); X.clip(); X.fillStyle = '#FFFFFF'; X.fillRect(-r, r * 0.1, 2 * r, r * 0.27); X.restore(); fs(null);
+  line([[-r * 0.36, r * 0.37], [r * 0.34, r * 0.35]], LW * 0.5, INK);
+  sweat(-r * 0.72, -r * 0.42, r * 0.17);
+};
+// dread: heavy lids, worried brows, frown, sweat
+const faceDread = r => {
+  for (const ex of [-r * 0.32, r * 0.3]) {
+    ell(ex, -r * 0.05, r * 0.19, r * 0.2, '#FFFFFF', 0, LW * 0.8);
+    ell(ex, r * 0.04, r * 0.08, r * 0.08, INK, 0, 0);
+    X.save(); P(); X.ellipse(ex, -r * 0.05, r * 0.19, r * 0.2, 0, 0, TAU); X.clip(); X.fillStyle = SHADE; X.fillRect(ex - r * 0.3, -r * 0.4, r * 0.6, r * 0.33); X.restore();
+    line([[ex - r * 0.19, -r * 0.07], [ex + r * 0.19, -r * 0.07]], LW * 0.8, INK);
+    ell(ex, -r * 0.05, r * 0.19, r * 0.2, null, 0, LW * 0.8);
+  }
+  line([[-r * 0.55, -r * 0.33], [-r * 0.33, -r * 0.38], [-r * 0.12, -r * 0.5]], LW * 1.3, INK);
+  line([[r * 0.1, -r * 0.5], [r * 0.3, -r * 0.38], [r * 0.52, -r * 0.33]], LW * 1.3, INK);
+  line([[-r * 0.3, r * 0.55], [-r * 0.1, r * 0.4], [r * 0.12, r * 0.4], [r * 0.3, r * 0.56]], LW * 1.2, INK);
+  sweat(r * 0.7, -r * 0.35, r * 0.16); sweat(-r * 0.74, r * 0.05, r * 0.12);
+};
+// pure joy: closed happy eyes, open smile, blush
+const faceJoy = r => {
+  for (const ex of [-r * 0.32, r * 0.3]) line([[ex - r * 0.15, -r * 0.08], [ex, -r * 0.24], [ex + r * 0.15, -r * 0.08]], LW * 1.3, INK);
+  ell(-r * 0.52, r * 0.2, r * 0.13, r * 0.08, 'rgba(232,90,80,0.35)', 0, 0); ell(r * 0.5, r * 0.2, r * 0.13, r * 0.08, 'rgba(232,90,80,0.35)', 0, 0);
+  P(); X.moveTo(-r * 0.36, r * 0.2); X.quadraticCurveTo(0, r * 0.3, r * 0.36, r * 0.2); X.quadraticCurveTo(r * 0.3, r * 0.72, 0, r * 0.72); X.quadraticCurveTo(-r * 0.3, r * 0.72, -r * 0.36, r * 0.2); X.closePath();
+  X.save(); X.fillStyle = '#6A2323'; X.fill(); X.clip(); ell(0, r * 0.72, r * 0.2, r * 0.14, '#E8746A', 0, 0); X.restore(); fs(null);
+};
+
+function torso(cx, top, w, col) {
+  poly([[cx - w * 0.62, 1100], [cx - w * 0.55, top + w * 0.25], [cx - w * 0.3, top], [cx + w * 0.3, top], [cx + w * 0.55, top + w * 0.25], [cx + w * 0.62, 1100]], col);
+}
+function sparkle(x, y, s, col = '#FFD84A') {
+  P(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 ? s * 0.32 : s; i ? X.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : X.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } X.closePath(); fs(col, LW * 0.7);
+}
+function bubble(x, y, r) { ell(x, y, r, r, 'rgba(255,255,255,0.9)', 0, LW * 0.6); P(); X.arc(x - r * 0.3, y - r * 0.3, r * 0.35, Math.PI * 1.1, Math.PI * 1.6); X.lineWidth = LW * 0.5; X.strokeStyle = INK; X.stroke(); }
+function plate(x, y, rx, ry, rot) { X.save(); X.translate(x, y); X.rotate(rot); ell(0, 0, rx, ry, '#FFFFFF'); ell(0, 0, rx * 0.62, ry * 0.62, null, 0, LW * 0.6); P(); X.ellipse(-rx * 0.3, -ry * 0.25, rx * 0.3, ry * 0.25, 0, Math.PI * 1.05, Math.PI * 1.5); X.lineWidth = LW * 0.8; X.strokeStyle = '#BFE6F5'; X.stroke(); X.restore(); }
+function sponge(x, y, w, h, rot) { X.save(); X.translate(x, y); X.rotate(rot); rrect(-w / 2, -h / 2, w, h, 14, '#F7C843'); X.fillStyle = '#5FB06A'; X.fillRect(-w / 2 + 5, -h / 2 + 5, w - 10, h * 0.3); X.restore(); }
+function laptop(x0, y0, w, h, page) {
+  // open laptop, screen facing us: dark bezel, blank white page, cursor, base
+  rrect(x0, y0, w, h, 18, '#2B2D33');
+  X.fillStyle = page; X.fillRect(x0 + 26, y0 + 26, w - 52, h - 52);
+  X.fillStyle = INK; X.fillRect(x0 + 70, y0 + 70, 9, 52);
+  poly([[x0 - 50, y0 + h + 50], [x0 + w + 50, y0 + h + 50], [x0 + w + 10, y0 + h], [x0 - 10, y0 + h]], '#9EA3AB');
+}
+function arrow(pts, col, w = 16) {
+  line(pts, w, col); const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]]; const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), s = w * 3.4;
+  line([[b[0] - Math.cos(ang - 0.55) * s, b[1] - Math.sin(ang - 0.55) * s], b, [b[0] - Math.cos(ang + 0.55) * s, b[1] - Math.sin(ang + 0.55) * s]], w, col);
+}
+
+// ---------- T1: ANYTHING BUT THIS ----------
+function T1() {
+  X.fillStyle = BG; X.fillRect(0, 0, 1920, 1080);
+  const b = headline([['ANYTHING', INK], ['BUT', INK], ['THIS', RED]], 960, 205, 165);
+  // the blank page, on a desk at right, big enough to read at feed size
+  rrect(1150, 950, 820, 44, 6, '#C99A6B');
+  laptop(1240, 520, 560, 380, '#FFFFFF');
+  const t = b[2]; arrow([[(t.x0 + t.x1) / 2, t.y1 + 40], [(t.x0 + t.x1) / 2 - 10, 360], [1540, 490]], RED);
+  // hero, scrubbing a spotless plate, side-eyeing the laptop
+  torso(640, 760, 340, SHIRT);
+  head(640, 540, 205, -0.08, faceManic(1));
+  plate(630, 920, 235, 140, -0.12);
+  limb([[460, 840], [380, 950], [440, 1010]], 52, SHIRT);
+  limb([[820, 840], [900, 930], [760, 890]], 52, SHIRT);
+  sponge(735, 885, 135, 78, -0.5);
+  bubble(850, 815, 30); bubble(895, 760, 18); bubble(480, 870, 22); bubble(545, 830, 14);
+  sparkle(320, 790, 46); sparkle(950, 990, 36); sparkle(330, 1010, 30); sparkle(990, 720, 28);
+  return JSON.stringify({ headline: b });
+}
+
+// ---------- T2: HARD | EASY split ----------
+function T2() {
+  X.fillStyle = BG; X.fillRect(0, 0, 1920, 1080);
+  P(); X.moveTo(960, 0); X.lineTo(960, 1080); X.lineWidth = 12; X.strokeStyle = INK; X.stroke();
+  headline([['HARD', RED]], 480, 215, 190); headline([['EASY', GREEN]], 1440, 215, 190);
+  // left: dread, peering over the lid of the laptop (lid back to us), hands on cheeks, gloom overhead
+  torso(480, 780, 270, SHIRT2);
+  limb([[340, 900], [300, 760], [355, 650]], 44, SHIRT2); limb([[620, 900], [660, 760], [605, 650]], 44, SHIRT2);
+  head(480, 590, 175, 0.05, faceDread);
+  ell(355, 650, 30, 34, SKIN, 0.3); ell(605, 650, 30, 34, SKIN, -0.3);
+  line([[320, 340], [360, 308], [395, 345], [440, 305], [480, 345], [520, 305], [565, 345], [600, 308], [640, 340]], LW * 0.9, INK);
+  rrect(200, 790, 560, 340, 22, '#8C929B');
+  ell(480, 940, 34, 34, null, 0, LW * 0.6);
+  // right: joy, holding up a gleaming plate, sponge in the other hand
+  torso(1440, 760, 270, SHIRT);
+  head(1440, 570, 175, -0.06, faceJoy);
+  limb([[1590, 820], [1680, 700], [1690, 560]], 44, SHIRT);
+  plate(1700, 470, 140, 140, 0);
+  limb([[1290, 820], [1230, 900], [1300, 930]], 44, SHIRT);
+  sponge(1305, 915, 110, 64, 0.3);
+  sparkle(1820, 360, 46); sparkle(1590, 380, 30); sparkle(1830, 600, 32); sparkle(1180, 720, 26);
+  bubble(1250, 840, 22); bubble(1210, 800, 14); bubble(1370, 960, 18);
+  return '{}';
+}
+
+
+// ---------- T3: YOU'RE AVOIDING IT (rough 3 picked by owner, 10 Dec): tight on the eyes, lit by the screen, the blank page in the pupils ----------
+function eyeT3(cx, cy, w, h, side) {
+  const L = side; // -1 = viewer's left eye, +1 = right (shape mirrored, reflection not)
+  const pt = (dx, dy) => [cx + dx * L, cy + dy];
+  const alm = () => { P(); X.moveTo(...pt(-w / 2, h * 0.12)); X.bezierCurveTo(...pt(-w * 0.28, -h * 0.95), ...pt(w * 0.25, -h * 1.0), ...pt(w / 2, -h * 0.02)); X.bezierCurveTo(...pt(w * 0.25, h * 0.72), ...pt(-w * 0.25, h * 0.75), ...pt(-w / 2, h * 0.12)); X.closePath(); };
+  // eye bag + lid crease (soft shade)
+  X.save(); X.filter = 'blur(12px)';
+  P(); X.moveTo(...pt(-w * 0.52, h * 0.3)); X.bezierCurveTo(...pt(-w * 0.2, h * 1.35), ...pt(w * 0.3, h * 1.3), ...pt(w * 0.56, h * 0.25));
+  X.lineWidth = 46; X.strokeStyle = 'rgba(95,88,78,0.2)'; X.lineCap = 'round'; X.stroke(); X.lineWidth = 18; X.strokeStyle = 'rgba(70,64,56,0.18)'; X.stroke();
+  P(); X.moveTo(...pt(-w * 0.3, -h * 0.9)); X.bezierCurveTo(...pt(-w * 0.1, -h * 1.32), ...pt(w * 0.25, -h * 1.3), ...pt(w * 0.42, -h * 0.85));
+  X.lineWidth = 22; X.strokeStyle = 'rgba(70,64,56,0.3)'; X.stroke(); X.restore();
+  P(); X.moveTo(...pt(-w * 0.26, -h * 0.98)); X.bezierCurveTo(...pt(-w * 0.08, -h * 1.3), ...pt(w * 0.22, -h * 1.28), ...pt(w * 0.38, -h * 0.92)); X.lineWidth = 4; X.strokeStyle = 'rgba(40,37,32,0.45)'; X.stroke();
+  // sclera
+  alm(); let g = X.createRadialGradient(cx, cy, h * 0.2, cx, cy, w * 0.55); g.addColorStop(0, '#FBFAF6'); g.addColorStop(0.7, '#ECE6DC'); g.addColorStop(1, '#D9B9AE'); X.fillStyle = g; X.fill();
+  X.save(); alm(); X.clip();
+  // veins
+  X.strokeStyle = 'rgba(190,60,55,0.55)'; X.lineWidth = 2.5;
+  for (const [a, b, c] of [[[-0.5, 0.05], [-0.36, 0.0], [-0.3, -0.12]], [[-0.5, 0.15], [-0.38, 0.22], [-0.3, 0.3]], [[0.5, 0], [0.38, -0.08], [0.33, -0.2]], [[0.5, 0.1], [0.4, 0.2], [0.32, 0.25]]]) { P(); X.moveTo(...pt(a[0] * w, a[1] * h)); X.quadraticCurveTo(...pt(b[0] * w, b[1] * h), ...pt(c[0] * w, c[1] * h)); X.stroke(); }
+  // iris
+  const ir = h * 0.66, ix = cx + L * w * 0.02, iy = cy - h * 0.02;
+  g = X.createRadialGradient(ix, iy, ir * 0.3, ix, iy, ir); g.addColorStop(0, '#7A6A55'); g.addColorStop(0.6, '#4E4234'); g.addColorStop(1, '#221D18'); X.fillStyle = g; P(); X.arc(ix, iy, ir, 0, TAU); X.fill();
+  X.strokeStyle = 'rgba(25,20,16,0.35)'; X.lineWidth = 2; for (let i = 0; i < 40; i++) { const a = i / 40 * TAU; P(); X.moveTo(ix + Math.cos(a) * ir * 0.45, iy + Math.sin(a) * ir * 0.45); X.lineTo(ix + Math.cos(a) * ir * 0.92, iy + Math.sin(a) * ir * 0.92); X.stroke(); }
+  X.fillStyle = '#0D0B0A'; P(); X.arc(ix, iy, ir * 0.5, 0, TAU); X.fill();
+  // the blank page, reflected (same way round in both eyes)
+  const rw = ir * 0.86, rh = ir * 0.58, rx = ix - rw * 0.55, ry = iy - rh * 0.75;
+  X.save(); X.translate(rx, ry); X.transform(1, 0, -0.08, 1, 0, 0);
+  X.shadowColor = 'rgba(220,235,255,0.9)'; X.shadowBlur = 18; X.fillStyle = 'rgba(245,248,255,0.96)'; X.beginPath(); X.roundRect(0, 0, rw, rh, 5); X.fill(); X.shadowBlur = 0;
+  X.fillStyle = 'rgba(205,212,222,1)'; X.fillRect(rw * 0.08, rh * 0.1, rw * 0.84, rh * 0.8); X.fillStyle = '#FFFFFF'; X.fillRect(rw * 0.1, rh * 0.12, rw * 0.8, rh * 0.76);
+  X.fillStyle = '#1A1A1A'; X.fillRect(rw * 0.2, rh * 0.26, Math.max(3, rw * 0.035), rh * 0.3);
+  X.restore();
+  ell(ix + ir * 0.42, iy + ir * 0.38, ir * 0.07, ir * 0.07, 'rgba(255,255,255,0.7)', 0, 0);
+  // lid shadow on the eyeball
+  g = X.createLinearGradient(0, cy - h, 0, cy - h * 0.2); g.addColorStop(0, 'rgba(60,50,45,0.55)'); g.addColorStop(1, 'rgba(60,50,45,0)'); X.fillStyle = g; X.fillRect(cx - w, cy - h * 1.2, w * 2, h);
+  X.restore();
+  // lash line (heavy), lower lid (light)
+  P(); X.moveTo(...pt(-w / 2, h * 0.12)); X.bezierCurveTo(...pt(-w * 0.28, -h * 0.95), ...pt(w * 0.25, -h * 1.0), ...pt(w / 2, -h * 0.02)); X.lineWidth = 15; X.strokeStyle = '#1E1C19'; X.stroke();
+  P(); X.moveTo(...pt(w / 2, -h * 0.02)); X.bezierCurveTo(...pt(w * 0.25, h * 0.72), ...pt(-w * 0.25, h * 0.75), ...pt(-w / 2, h * 0.12)); X.lineWidth = 5; X.strokeStyle = 'rgba(40,36,32,0.8)'; X.stroke();
+  X.strokeStyle = '#1E1C19'; X.lineWidth = 5; for (let i = 0; i < 9; i++) { const t = 0.12 + i * 0.1, bx = -w / 2 + w * t, by = -h * 0.72 * Math.sin(Math.PI * t) + h * 0.06; P(); X.moveTo(...pt(bx, by)); X.lineTo(...pt(bx + w * 0.03 * (t - 0.4), by - h * 0.16)); X.stroke(); }
+}
+function browT3(cx, cy, w, side) {
+  const L = -side, pt = (dx, dy) => [cx + dx * L, cy + dy];
+  // worried: inner end (toward the nose) lifted and pinched
+  P(); X.moveTo(...pt(-w * 0.5, 30)); X.bezierCurveTo(...pt(-w * 0.2, -10), ...pt(w * 0.2, -30), ...pt(w * 0.5, -70));
+  X.bezierCurveTo(...pt(w * 0.42, -30), ...pt(w * 0.1, 14), ...pt(-w * 0.5, 34)); X.closePath();
+  X.fillStyle = '#34312C'; X.fill(); X.lineWidth = 6; X.strokeStyle = '#1E1C19'; X.lineJoin = 'round'; X.stroke();
+}
+function T3() {
+  // skin, lit from below by the screen
+  let g = X.createLinearGradient(0, 200, 0, 1080); g.addColorStop(0, '#9E978A'); g.addColorStop(0.45, '#E2DDD2'); g.addColorStop(1, '#F4F1EA'); X.fillStyle = g; X.fillRect(0, 0, 1920, 1080);
+  g = X.createRadialGradient(960, 760, 200, 960, 700, 1150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(25,24,22,0.7)'); X.fillStyle = g; X.fillRect(0, 0, 1920, 1080);
+  g = X.createLinearGradient(0, 0, 1920, 0); g.addColorStop(0, 'rgba(70,65,58,0.0)'); g.addColorStop(0.8, 'rgba(70,65,58,0.0)'); g.addColorStop(1, 'rgba(70,65,58,0.35)'); X.fillStyle = g; X.fillRect(0, 0, 1920, 1080);
+  // forehead lines + furrow between the brows
+  X.lineCap = 'round'; X.strokeStyle = 'rgba(55,50,44,0.45)'; X.lineWidth = 6;
+  for (const [y, a] of [[300, 300], [345, 380]]) { P(); X.moveTo(960 - a, y + 14); X.quadraticCurveTo(960, y - 18, 960 + a, y + 14); X.stroke(); }
+  X.lineWidth = 7; X.strokeStyle = 'rgba(45,41,36,0.6)'; for (const d of [-1, 1]) { P(); X.moveTo(960 + d * 40, 400); X.quadraticCurveTo(960 + d * 22, 470, 960 + d * 36, 540); X.stroke(); }
+  browT3(560, 430, 540, -1); browT3(1360, 430, 540, 1);
+  // nose bridge shade
+  X.save(); X.filter = 'blur(40px)'; X.fillStyle = 'rgba(80,74,66,0.32)'; P(); X.moveTo(1040, 600); X.lineTo(1110, 600); X.lineTo(1170, 1120); X.lineTo(1060, 1120); X.closePath(); X.fill();
+  X.fillStyle = 'rgba(255,253,245,0.35)'; P(); X.moveTo(930, 620); X.lineTo(1000, 620); X.lineTo(1010, 1120); X.lineTo(930, 1120); X.closePath(); X.fill(); X.restore();
+  P(); X.moveTo(1030, 900); X.quadraticCurveTo(1080, 990, 1040, 1060); X.lineWidth = 7; X.strokeStyle = 'rgba(45,41,36,0.35)'; X.stroke();
+    eyeT3(560, 640, 580, 232, -1); eyeT3(1360, 640, 580, 232, 1);
+  X.save(); X.globalAlpha = 0.85; sweat(150, 470, 52); X.restore();
+  // headline bar
+  X.fillStyle = '#121212'; X.fillRect(0, 0, 1920, 235);
+  let size = 170; X.font = `${size}px PopB`; const sp = () => size * 0.26;
+  const tw = () => X.measureText("YOU'RE").width + X.measureText('AVOIDING').width + X.measureText('IT').width + 2 * sp();
+  while (tw() > 1640) { size -= 2; X.font = `${size}px PopB`; }
+  const b = headline([["YOU'RE", '#F3F0E8'], ['AVOIDING', '#F3F0E8'], ['IT', RED]], 960, 118 + size * 0.36, size);
+  return JSON.stringify({ size, headline: b });
+}
+
+const SKETCHES = { T1, T2, T3 };
+window.drawSketch = k => { X.setTransform(1, 0, 0, 1, 0, 0); return SKETCHES[k](); };
+window.READY = false;
+document.fonts.load('100px PopB').then(() => { window.READY = true; });
+</script>
+</body></html>

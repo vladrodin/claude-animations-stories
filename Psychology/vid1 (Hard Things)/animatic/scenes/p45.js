@@ -248,17 +248,17 @@ VIEW('x_reward', (t, V) => {          // the cup by the kettle; 'for the / effor
 SHOT('p45', {
   plan(S) {
     const T = p45_T();
-    sfx(T.report, 'short-wind-swoosh', 0.1);                 // the pulse at the window
+    // swoosh cut 10 Dec: sfx(T.report, 'short-wind-swoosh', 0.1);                 // the pulse at the window
     for (let s = Math.ceil(T.eight - 1.2); s < T.eight; s++) sfx(s, 'wall-clock-tick', 0.2);
     sfx(T.eight, 'wall-clock-tick', 0.36);                   // the minute hand reaches twelve
     sfx(T.over + 0.05, 'metal-plate-drop', 0.1);             // the plate set in the sink
     sfx(T.open - 0.05, 'lock-tap', 0.18);                    // the lid unlatches
     sfx(T.write, 'keyboard-typing', 0.14);                   // the lines fill
-    sfx(T.next - 0.1, 'short-wind-swoosh', 0.08);            // the glide settles on the empty spot
-    sfx(T.forE - 0.05, 'pen-writing', 0.2);                  // 'for the' chalked
-    sfx(T.effort - 0.04, 'pen-writing', 0.18);               // 'effort'
-    sfx(T.effort + 0.4, 'pen-signing', 0.2);                 // the green check
-    sfx(T.dishes - 0.07, 'whoosh-fast', 0.14);               // the whip to the sink
+    // swoosh cut 10 Dec: sfx(T.next - 0.1, 'short-wind-swoosh', 0.08);            // the glide settles on the empty spot
+    sfx(T.forE - 0.05, 'chalk-phrase', 0.2);                  // 'for the' chalked
+    sfx(T.effort - 0.04, 'chalk-word', 0.18);               // 'effort'
+    sfx(T.effort + 0.4, 'chalk-tick', 0.2);                 // the green check
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.dishes - 0.07, 'whoosh-fast', 0.14);               // the whip to the sink
     sfx(T.sink, 'pop-bubble', 0.1);                          // the tap drips
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],

@@ -139,9 +139,9 @@ VIEW('k_tag_feeling', (t, V) => {   // insert: the tag sharp, 'price tag'; it tu
 SHOT('p08', {
   plan(S) {
     const T = p08_T();
-    sfx(T.across - 0.05, 'short-wind-swoosh', 0.15);        // k_drawers: the glide
-    sfx(T.across + 0.05, 'pen-writing', 0.2);                 // the arrows chalking on
-    sfx(T.across + 0.65, 'pen-signing', 0.12);
+    // swoosh cut 10 Dec: sfx(T.across - 0.05, 'short-wind-swoosh', 0.15);        // k_drawers: the glide
+    sfx(T.across + 0.05, 'chalk-line', 0.2);                 // the arrows chalking on
+    sfx(T.across + 0.65, 'chalk-line', 0.12);
     sfx(T.harder, 'papers-moving', 0.18);                     // k_row: the stacks thicken
     sfx(T.think, 'paper-page-big', 0.14);
     sfx(T.turned, 'paper-flick', 0.15);                       // the tag turns

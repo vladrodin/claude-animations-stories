@@ -279,10 +279,10 @@ VIEW('h4_page', (t, V) => {       // insert: his diary page lifted into frame; '
 SHOT('p38', {
   plan(S) {
     const T = p38_T();
-    T.reach.forEach((r, i) => sfx(r + 0.3, 'pen-writing', 0.1));          // a tally each
-    sfx(T.how, 'pen-writing', 0.14);                                       // the step paths climb
+    T.reach.forEach((r, i) => sfx(r + 0.3, 'chalk-tick', 0.1));          // a tally each
+    sfx(T.how, 'chalk-line', 0.14);                                       // the step paths climb
     for (let i = 0; i < 4; i++) sfx(T.walk[1] + 0.2 + 0.36 * i, 'wood-porch-step', 0.05);
-    sfx(T.goals, 'pen-signing', 0.16);                                     // 'goals' ✓
+    sfx(T.goals, 'chalk-tick', 0.16);                                     // 'goals' ✓
     sfx(T.written - 0.1, 'pen-writing', 0.12);                             // the notebook
     sfx(T.diaries, 'pen-writing', 0.06);                                   // the office pens
     sfx(T.t0 + (T.progress - T.t0) - 0.45, 'paper-page-big', 0.12);        // the page lifted into frame

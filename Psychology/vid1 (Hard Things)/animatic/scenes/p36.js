@@ -135,7 +135,7 @@ VIEW('h4_reel', (t, V) => {          // the reel winds; the report slides along 
 SHOT('p36', {
   plan(S) {
     const T = p36_T();
-    sfx(T.far - 0.2, 'short-wind-swoosh', 0.12);          // the glide out toward the far weights
+    // swoosh cut 10 Dec: sfx(T.far - 0.2, 'short-wind-swoosh', 0.12);          // the glide out toward the far weights
     sfx(T.reel0, 'rewind-tape-fast', 0.14);               // the reel starts winding
     sfx(T.pulls, 'creak-ship-hull', 0.15);                // the string tightens
     sfx(T.slide1, 'metal-tap-pin', 0.1);                  // the report stops near the scale

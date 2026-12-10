@@ -298,14 +298,14 @@ VIEW('t_medal', (t, V) => {         // insert: the worn medal on an open hand; o
 SHOT('p18', {
   plan(S) {
     const T = p18_T();
-    sfx(T.twist - 0.06, 'quick-swoosh-accent', 0.3);       // the dutch snap
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.twist - 0.06, 'quick-swoosh-accent', 0.3);       // the dutch snap
     sfx(T.twist, 'impact-blow', 0.45); sfx(T.twist + 0.02, 'metal-tap-pin', 0.3);   // the beam flips: SHAKE 3 of 3
     sfx(T.pc, 'metal-tap-pin', 0.16);                      // the beam dips back to cost
     sfx(T.nobody - 0.05, 'running-forest', 0.22);          // the runners' feet
-    sfx(T.climb, 'short-wind-swoosh', 0.18);               // the crane up to the ridge
-    sfx(T.effort - 0.05, 'pen-writing', 0.22);             // 'effort paradox' chalked
-    sfx(T.paradox + 0.6, 'pen-signing', 0.18);             // the amber ?
-    sfx(T.avoid - 0.24, 'quick-swoosh-accent', 0.16);      // the split wipes in (view start)
+    // swoosh cut 10 Dec: sfx(T.climb, 'short-wind-swoosh', 0.18);               // the crane up to the ridge
+    sfx(T.effort - 0.05, 'chalk-phrase', 0.22);             // 'effort paradox' chalked
+    sfx(T.paradox + 0.6, 'chalk-line', 0.18);             // the amber ?
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.avoid - 0.24, 'quick-swoosh-accent', 0.16);      // the split wipes in (view start)
     sfx(T.avoid + 0.3, 'running-forest', 0.12);            // the runner's feet in the right half
     sfx(T.some, 'coins-clink', 0.2);                       // the medal settles in the palm
     sfx(T.close0 + 0.2, 'coin-bag-touch', 0.32);           // the fist closes on it

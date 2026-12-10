@@ -95,8 +95,8 @@ SHOT('p23', {
     const T = p23_T();
     sfx(T.pop, 'pop-explainer', 0.3);                     // the rack springs on
     sfx(T.pop + 0.08, 'wood-hard-hit', 0.14);             // and knocks against the wall
-    sfx(T.tally0, 'pen-writing', 0.2);                    // the tally numbers chalked
-    sfx(T.pull0, 'short-wind-swoosh', 0.16);              // the pull-out
+    sfx(T.tally0, 'chalk-tick', 0.2);                    // the tally numbers chalked
+    // swoosh cut 10 Dec: sfx(T.pull0, 'short-wind-swoosh', 0.16);              // the pull-out
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

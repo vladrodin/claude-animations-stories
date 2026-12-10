@@ -118,7 +118,7 @@ VIEW('h3_couch', (t, V) => {        // the whole scale and the lit window (the c
 SHOT('p32', {
   plan(S) {
     const T = p32_T();
-    sfx(T.or - 0.12, 'short-wind-swoosh', 0.14);           // the split's couch half warms up
+    // swoosh cut 10 Dec: sfx(T.or - 0.12, 'short-wind-swoosh', 0.14);           // the split's couch half warms up
     sfx(T.drop0 + 0.2, 'creak-ship-hull', 0.1);            // the weight's line pays out
     sfx(T.land, 'metal-plate-drop', 0.3);                  // the weight lands on the reward pan
     sfx(T.land + 0.05, 'metal-tap-pin', 0.15);

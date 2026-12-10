@@ -219,13 +219,14 @@ SHOT('p37', {
     sfx(T.finished, 'metal-tap-pin', 0.12);                 // the report lifts in its light
     T.clockTicks.forEach(x => sfx(x, 'wall-clock-tick', 0.3));
     T.pebbles.forEach((x, k) => { sfx(x - 0.01, 'wall-clock-tick', 0.26); sfx(x + 0.01, 'lock-tap', 0.12 + 0.01 * (k % 3)); });   // tick + the pebble lands
-    sfx(T.reward - 0.25, 'short-wind-swoosh', 0.1);         // the glide right to the bare pan
-    sfx(T.stroke0, 'pen-signing', 0.22);                     // the first tally
-    for (let i = 1; i < 5; i++) sfx(T.g1 + i * 0.3, 'pen-signing', 0.16);
-    for (let i = 0; i < 3; i++) sfx(T.g2 + i * 0.5, 'pen-signing', 0.16);
-    sfx(T.lift, 'quick-swoosh-accent', 0.18);                // off peg four
+    // swoosh cut 10 Dec: sfx(T.reward - 0.25, 'short-wind-swoosh', 0.1);         // the glide right to the bare pan
+    sfx(T.stroke0, 'chalk-tick', 0.22);                     // the first tally
+    for (let i = 1; i < 5; i++) sfx(T.g1 + i * 0.3, 'chalk-line', 0.16);
+    for (let i = 0; i < 3; i++) sfx(T.g2 + i * 0.5, 'chalk-line', 0.16);
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.lift, 'quick-swoosh-accent', 0.18);                // off peg four
+    sfx(T.lift, 'hook-lift', 0.18);  // replacement 10 Dec (owner OK)
     sfx(T.land, 'metal-plate-drop', 0.2);                    // onto the reward pan
-    sfx(T.check, 'pen-signing', 0.18);                       // the green check
+    sfx(T.check, 'chalk-tick', 0.18);                       // the green check
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

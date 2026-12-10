@@ -191,18 +191,18 @@ VIEW('m_beam', (t, V) => {          // low close on the beam, tipped toward cost
 SHOT('p16', {
   plan(S) {
     const T = p16_T();
-    sfx(T.missing - 0.2, 'short-wind-swoosh', 0.12);        // the glide along the wall
-    sfx(T.fuel - 0.7, 'pen-writing', 0.2);                 // the tank outline + 'fuel tank'
-    sfx(T.years + 0.3, 'pen-writing', 0.2);                 // the battery draws
-    sfx(T.will - 0.05, 'pen-writing', 0.16);                // 'willpower'
+    // swoosh cut 10 Dec: sfx(T.missing - 0.2, 'short-wind-swoosh', 0.12);        // the glide along the wall
+    sfx(T.fuel - 0.7, 'chalk-line', 0.2);                 // the tank outline + 'fuel tank'
+    sfx(T.years + 0.3, 'chalk-line', 0.2);                 // the battery draws
+    sfx(T.will - 0.05, 'chalk-word', 0.16);                // 'willpower'
     for (let i = 0; i < 4; i++) sfx(T.battery + 0.1 * i, 'pop-bubble', 0.09);   // the bars pop in
     T.wipes.forEach(tw => sfx(tw, 'paper-slide', 0.12));    // each bar wiped
     sfx(T.labs - 0.2, 'papers-moving', 0.12);               // the lab at work
-    sfx(T.dozens, 'pen-writing', 0.14);                     // tallies on the board
+    sfx(T.dozens, 'chalk-tick', 0.14);                     // tallies on the board
     sfx(T.repeats - 0.25, 'key-single', 0.1);               // the test blocks hop
-    sfx(T.effect - 0.38, 'quick-swoosh-accent', 0.3);       // the crash zoom
-    sfx(T.shrank, 'whoosh-air', 0.14);                      // the battery shrinks
-    sfx(T.nothing, 'pen-signing', 0.28);                    // the red ✗
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.effect - 0.38, 'quick-swoosh-accent', 0.3);       // the crash zoom
+    // swoosh cut 10 Dec: sfx(T.shrank, 'whoosh-air', 0.14);                      // the battery shrinks
+    sfx(T.nothing, 'chalk-line', 0.28);                    // the red ✗
     sfx(T.your - 0.05, 'keyboard-typing', 0.14);            // the hero typing
     sfx(T.give, 'metal-tap-pin', 0.16);                     // the beam dips
     sfx(T.scale, 'metal-tap-pin', 0.12);                    // the beam rocks

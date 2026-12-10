@@ -260,15 +260,15 @@ SHOT('p15', {
   plan(S) {
     const T = p15_T();
     sfx(T.howMuch, 'metal-tap-pin', 0.14);                  // the needle swings
-    sfx(T.dopa - 0.05, 'pen-writing', 0.22);                // 'dopamine' chalked
-    sfx(T.pleasure - 0.05, 'pen-writing', 0.2);             // 'pleasure'
-    sfx(T.strike, 'pen-signing', 0.28);                     // the red strike
-    sfx(T.willing - 0.05, 'pen-writing', 0.22);             // 'willingness'
-    sfx(T.payoff - 0.05, 'pen-writing', 0.18);              // 'payoff'
+    sfx(T.dopa - 0.05, 'chalk-word', 0.22);                // 'dopamine' chalked
+    sfx(T.pleasure - 0.05, 'chalk-word', 0.2);             // 'pleasure'
+    sfx(T.strike, 'chalk-line', 0.28);                     // the red strike
+    sfx(T.willing - 0.05, 'chalk-word', 0.22);             // 'willingness'
+    sfx(T.payoff - 0.05, 'chalk-word', 0.18);              // 'payoff'
     sfx(T.hard + 0.15, 'paper-slide', 0.25);                // the puzzle pulled in off the stack
     sfx(T.brain, 'wall-clock-tick', 0.3);                   // the gauge needle ticks
     sfx(T.brain + 0.5, 'wall-clock-tick', 0.22);
-    sfx(T.your - 0.05, 'pen-writing', 0.18);                // 'your side' chalked as it comes down
+    sfx(T.your - 0.05, 'chalk-phrase', 0.18);                // 'your side' chalked as it comes down
     sfx(T.land, 'metal-plate-drop', 0.35);                  // the weight lands on the reward pan
     sfx(T.land + 0.05, 'metal-tap-pin', 0.16);              // the beam eases
   },

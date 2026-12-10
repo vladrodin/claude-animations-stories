@@ -217,18 +217,20 @@ SHOT('p06', {
     const T = p06_T();
     sfx(T.t0 + 0.05, 'keyboard-typing', 0.12);              // k_frown: he types
     sfx(T.on, 'light-switch', 0.3);                          // k_shelf: the pool clicks on
-    sfx(T.systems - 0.02, 'marker-line', 0.12);              // the slot outlines
-    sfx(T.j0 + 0.05, 'whoosh-air', 0.2);                     // the weights rise into the juggle
+    sfx(T.systems - 0.02, 'chalk-line', 0.12);              // the slot outlines
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.j0 + 0.05, 'whoosh-air', 0.2);                     // the weights rise into the juggle
+    sfx(T.j0 + 0.05, 'hook-lift', 0.2);  // replacement 10 Dec (owner OK)
     T.land.forEach((l, i) => sfx(l, 'wood-hard-hit', 0.22 + 0.04 * i));   // each lands in its slot
-    sfx(T.few - 0.03, 'pen-writing', 0.2);                   // 'a few'
-    sfx(T.once, 'marker-line', 0.18);                        // its underline
-    sfx(T.lift, 'sweep-small', 0.25);                        // the left weight slides out
-    sfx(T.grow + 0.1, 'pen-writing', 0.2);                   // 'hard task'
+    sfx(T.few - 0.03, 'chalk-phrase', 0.2);                   // 'a few'
+    sfx(T.once, 'chalk-line', 0.18);                        // its underline
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.lift, 'sweep-small', 0.25);                        // the left weight slides out
+    sfx(T.lift, 'hook-lift', 0.25);  // replacement 10 Dec (owner OK)
+    sfx(T.grow + 0.1, 'chalk-phrase', 0.2);                   // 'hard task'
     sfx(T.slam, 'body-fall-heavy', 0.5); sfx(T.slam + 0.01, 'wood-hard-hit', 0.35);   // it slams in
     sfx(T.slam + 0.05, 'paper-slide', 0.2);                  // the phone shoved
     sfx(T.slam + 0.2 + Math.sqrt(P06_Y0 / 4.9), 'metal-tool-drop', 0.18);   // the phone hits the floor in the dark
     sfx(T.in2 + 0.05, 'paper-flick', 0.12);                  // k_tag: the tag swinging
-    sfx(T.price - 0.05, 'pen-writing', 0.22);                // 'price tag'
+    sfx(T.price - 0.05, 'chalk-phrase', 0.22);                // 'price tag'
     sfx(T.best - 0.05, 'message-pop', 0.18);                 // the phone lights up
   },
   amb: [{ name: 'suspense-ambience', gain: 0.07 }],

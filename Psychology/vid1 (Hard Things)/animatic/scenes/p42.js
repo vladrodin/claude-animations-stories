@@ -288,13 +288,14 @@ VIEW('h5_near_far', (t, V) => {      // wide: the near weight lit; glide out alo
 SHOT('p42', {
   plan(S) {
     const T = p42_T();
-    sfx(T.purpose, 'pen-signing', 0.14);                     // 'purpose' on the back wall
-    sfx(T.write0, 'pen-signing', 0.18);                      // 'helping others' on the slate
-    sfx(T.areason + 0.05, 'pen-signing', 0.16);              // 'a reason' on the weight
-    sfx(T.lift, 'quick-swoosh-accent', 0.18);                // off peg five
+    sfx(T.purpose, 'chalk-word', 0.14);                     // 'purpose' on the back wall
+    sfx(T.write0, 'chalk-phrase', 0.18);                      // 'helping others' on the slate
+    sfx(T.areason + 0.05, 'chalk-phrase', 0.16);              // 'a reason' on the weight
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.lift, 'quick-swoosh-accent', 0.18);                // off peg five
+    sfx(T.lift, 'hook-lift', 0.18);  // replacement 10 Dec (owner OK)
     sfx(T.land, 'metal-tap-pin', 0.22);                      // onto the hook
-    sfx(T.reward, 'pen-signing', 0.16);                      // the green check
-    sfx(T.right - 0.05, 'whoosh-fast', 0.12);                // the whip back to the near weight
+    sfx(T.reward, 'chalk-tick', 0.16);                      // the green check
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.right - 0.05, 'whoosh-fast', 0.12);                // the whip back to the near weight
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

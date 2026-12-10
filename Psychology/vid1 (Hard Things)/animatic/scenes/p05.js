@@ -142,8 +142,8 @@ SHOT('p05', {
     sfx(T.sit + 0.38, 'wood-hard-hit', 0.18);              // he drops onto the chair
     sfx(T.t0 + 0.3, 'typewriter-click', 0.07);             // a light tap on the trackpad (POV insert)
     sfx(T.tip - 0.02, 'typewriter-click', 0.12);           // the tap on "tip"
-    sfx(T.write, 'pen-writing', 0.22);                     // 'the hard thing' chalked
-    sfx(T.under, 'pen-signing', 0.25);                     // the underline
+    sfx(T.write, 'chalk-phrase', 0.22);                     // 'the hard thing' chalked
+    sfx(T.under, 'chalk-line', 0.25);                     // the underline
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

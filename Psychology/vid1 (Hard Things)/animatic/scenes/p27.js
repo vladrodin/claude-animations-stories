@@ -163,9 +163,9 @@ SHOT('p27', {
   plan(S) {
     const T = p27_T();
     sfx(T.t0 + 0.05, 'keyboard-typing', 0.12);              // he types (seen)
-    sfx(T.doesnt - 0.32, 'quick-swoosh-accent', 0.3);       // the crash in
-    sfx(T.doesnt - 0.03, 'pen-writing', 0.22);              // 'doesn't count' chalked
-    sfx(T.count + 0.12, 'pen-signing', 0.3);                // the red ✗
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.doesnt - 0.32, 'quick-swoosh-accent', 0.3);       // the crash in
+    sfx(T.doesnt - 0.03, 'chalk-word', 0.22);              // 'doesn't count' chalked
+    sfx(T.count + 0.12, 'chalk-line', 0.3);                // the red ✗
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

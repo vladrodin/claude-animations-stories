@@ -46,9 +46,9 @@ VIEW('h4_title', (t, V) => {         // glide in and square up to the tally wall
 SHOT('p35', {
   plan(S) {
     const T = p35_T();
-    sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the glide in
-    sfx(T.four, 'pen-signing', 0.16);                          // the four tally strokes
-    sfx(T.make - 0.02, 'pen-writing', 0.2);                    // the title chalking on
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the glide in
+    sfx(T.four, 'chalk-tick', 0.16);                          // the four tally strokes
+    sfx(T.make - 0.02, 'chalk-word', 0.2);                    // the title chalking on
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

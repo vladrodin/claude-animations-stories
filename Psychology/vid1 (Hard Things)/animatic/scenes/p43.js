@@ -160,10 +160,10 @@ SHOT('p43', {
     T.pages.forEach((x, i) => sfx(x, 'paper-flick', 0.14 + 0.02 * (i % 2)));   // each page weight lands on the stack
     sfx(T.stack + 0.15, 'paper-slide', 0.16);                 // a draft slides onto the pile
     sfx(T.drafts + 0.15, 'paper-slide', 0.14);
-    sfx(T.whip, 'quick-swoosh-accent', 0.16);                 // the whip pan to the hall
-    sfx(T.every - 0.05, 'pen-signing', 0.16);                 // the last row of tallies
-    sfx(T.and + 0.06, 'pen-writing', 0.2);                    // 'who it's for' chalks on
-    sfx(T.name, 'pen-signing', 0.2);                          // the name scribble
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.whip, 'quick-swoosh-accent', 0.16);                 // the whip pan to the hall
+    sfx(T.every - 0.05, 'chalk-tick', 0.16);                 // the last row of tallies
+    sfx(T.and + 0.06, 'chalk-phrase', 0.2);                    // 'who it's for' chalks on
+    sfx(T.name, 'chalk-line', 0.2);                          // the name scribble
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

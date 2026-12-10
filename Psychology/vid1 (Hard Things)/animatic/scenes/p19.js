@@ -264,12 +264,13 @@ SHOT('p19', {
     for (let i = 0; i < 4; i++) sfx(T.walk0 + 0.2 + i * 0.45, 'wood-porch-step', 0.08);   // his steps to the table
     for (const d of [0.15, 0.6, 1.05]) sfx(T.people + d, 'key-single', 0.14);  // the Allen key turns
     sfx(T.built - 0.02, 'wood-hard-hit', 0.14);                               // the last side closes
-    sfx(T.more + 0.08, 'pen-writing', 0.22);                                  // 'more' chalked
-    sfx(T.check, 'marker-line', 0.14);                                        // the ✓
+    sfx(T.more + 0.08, 'chalk-word', 0.22);                                  // 'more' chalked
+    sfx(T.check, 'chalk-tick', 0.14);                                        // the ✓
     sfx(T.finished - 0.05, 'wood-hard-hit', 0.12);                            // the loose panel flops
     sfx(T.when + 0.58, 'wood-plank-pile', 0.14);                              // the lid lands on the stack
     sfx(T.when + 1.98, 'wood-plank-pile', 0.1);                               // the side panel lands on it (just after the cut)
-    sfx(T.never + 0.05, 'sweep-small', 0.1);                                  // the ✓ crumbles to dust
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.never + 0.05, 'sweep-small', 0.1);                                  // the ✓ crumbles to dust
+    sfx(T.never + 0.05, 'chalk-eraser', 0.1);  // replacement 10 Dec (owner OK)
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

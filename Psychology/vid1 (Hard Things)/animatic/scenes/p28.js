@@ -49,10 +49,10 @@ VIEW('h2_title', (t, V) => {         // glide in and square up to the locker doo
 SHOT('p28', {
   plan(S) {
     const T = p28_T();
-    sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the glide in
-    sfx(T.two, 'pen-signing', 0.16);                           // the two tally strokes
-    sfx(T.bundle - 0.02, 'pen-writing', 0.2);                  // 'bundle it with'
-    sfx(T.something, 'pen-writing', 0.18);                     // 'something you love'
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the glide in
+    sfx(T.two, 'chalk-tick', 0.16);                           // the two tally strokes
+    sfx(T.bundle - 0.02, 'chalk-phrase', 0.2);                  // 'bundle it with'
+    sfx(T.something, 'chalk-phrase', 0.18);                     // 'something you love'
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

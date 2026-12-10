@@ -1,0 +1,164 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hard Things: thumbnail roughs</title>
+<style>
+@font-face { font-family: 'PopB'; src: url('fonts/Poppins-Black.ttf'); }
+@font-face { font-family: 'Kalam'; src: url('../../../../_shared/fonts/Kalam-Regular.ttf'); }
+html, body { margin: 0; background: #111; } canvas { display: block; width: 100vw; height: auto; }
+</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Rough pencil concept sketches (owner, 10 Dec 2026: the cartoon T1/T2 were "too childish, give sketches,
+// not the final thumbnail"). Adult proportions and tone, PsychToons' format (bold caps hook, one red word,
+// one strong image), drawn loose so the owner judges the idea, not the finish.
+const C = document.getElementById('c'), X = C.getContext('2d');
+const G = '#34342F', G2 = '#6E6C64', PAPER = '#F3F0E8', RP = '#C23A2E', GP = '#2F8A5A';
+let SEED = 7; const rnd = () => (SEED = (SEED * 16807) % 2147483647) / 2147483647;
+
+function dens(pts, step = 14) { const o = []; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step)); for (let k = 0; k < n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } o.push(pts[pts.length - 1]); return o; }
+function pen(pts, w = 5, col = G, passes = 2) {
+  const d = dens(pts);
+  for (let p = 0; p < passes; p++) { X.beginPath(); let ox = (rnd() - 0.5) * w, oy = (rnd() - 0.5) * w;
+    d.forEach(([x, y], i) => { ox += (rnd() - 0.5) * w * 0.35; oy += (rnd() - 0.5) * w * 0.35; ox *= 0.8; oy *= 0.8; i ? X.lineTo(x + ox, y + oy) : X.moveTo(x + ox, y + oy); });
+    X.lineWidth = p ? w * 0.55 : w; X.strokeStyle = col; X.globalAlpha = p ? 0.45 : 0.85; X.lineCap = 'round'; X.lineJoin = 'round'; X.stroke(); }
+  X.globalAlpha = 1;
+}
+function oval(cx, cy, rx, ry, rot = 0, a0 = 0, a1 = Math.PI * 2) { const o = []; for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40, x = Math.cos(a) * rx, y = Math.sin(a) * ry; o.push([cx + x * Math.cos(rot) - y * Math.sin(rot), cy + x * Math.sin(rot) + y * Math.cos(rot)]); } return o; }
+function rect(x, y, w, h) { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]]; }
+function path(pts) { X.beginPath(); pts.forEach(([x, y], i) => i ? X.lineTo(x, y) : X.moveTo(x, y)); X.closePath(); }
+function tone(pts, col = G, a = 0.18) { path(pts); X.globalAlpha = a; X.fillStyle = col; X.fill(); X.globalAlpha = 1; }
+function hatch(pts, gap = 22, col = G, a = 0.5, ang = 0.9) { X.save(); path(pts); X.clip(); const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); const x0 = Math.min(...xs) - 400, x1 = Math.max(...xs) + 400, y0 = Math.min(...ys), y1 = Math.max(...ys);
+  X.globalAlpha = a; X.strokeStyle = col; X.lineWidth = 2.5; for (let x = x0; x < x1; x += gap) { X.beginPath(); X.moveTo(x, y1); X.lineTo(x + (y1 - y0) * ang, y0); X.stroke(); } X.restore(); }
+function glow(x, y, r, a = 0.9) { const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); X.fillStyle = g; X.fillRect(x - r, y - r, r * 2, r * 2); }
+function word(t, x, y, size, col = G, align = 'left') { X.font = `${size}px PopB`; X.textAlign = align; X.globalAlpha = 0.88; X.fillStyle = col; X.fillText(t, x, y); X.globalAlpha = 0.5; X.lineWidth = 3; X.strokeStyle = col; X.strokeText(t, x + 3, y - 2); X.globalAlpha = 1; X.textAlign = 'left'; return X.measureText(t).width; }
+function arrowP(pts, col = RP, w = 9) { pen(pts, w, col); const a = pts[pts.length - 2], b = pts[pts.length - 1], an = Math.atan2(b[1] - a[1], b[0] - a[0]), s = 45; pen([[b[0] - Math.cos(an - 0.5) * s, b[1] - Math.sin(an - 0.5) * s], b, [b[0] - Math.cos(an + 0.5) * s, b[1] - Math.sin(an + 0.5) * s]], w, col); }
+function spark(x, y, s) { pen([[x - s, y], [x + s, y]], 3.5, G2, 1); pen([[x, y - s], [x, y + s]], 3.5, G2, 1); }
+function curl(x, y, s) { pen([[x, y], [x + s * 0.1, y - s * 0.5], [x + s * 0.5, y - s * 0.75], [x + s * 0.75, y - s * 0.45], [x + s * 0.5, y - s * 0.25], [x + s * 0.3, y - s * 0.4]], 4); }
+function laptopOpen(x, y, w, h) { glow(x + w / 2, y + h / 2, w * 0.9, 0.95); tone(rect(x, y, w, h), '#FFFFFF', 1); pen(rect(x, y, w, h), 5); pen([[x + w * 0.12, y + h * 0.18], [x + w * 0.12, y + h * 0.36]], 5); pen([[x - w * 0.12, y + h + h * 0.22], [x + w * 1.12, y + h + h * 0.22], [x + w, y + h], [x, y + h], [x - w * 0.12, y + h + h * 0.22]], 5); }
+
+
+// adult head, 3/4 view: look = -1..1 (where the eyes cut), face = 'tense' | 'spent' | 'flat'
+function headA(cx, cy, sz, turn, face, look = 0) {
+  const fx = cx + turn * sz * 0.22;
+  const sk = oval(cx, cy, sz * 0.78, sz, 0); tone(sk, '#FFFFFF', 0.7); pen(sk, 5);
+  hatch(oval(cx, cy, sz * 0.78, sz, 0, turn > 0 ? Math.PI * 0.55 : -Math.PI * 0.45, turn > 0 ? Math.PI * 1.45 : Math.PI * 0.45).concat([[cx, cy]]), 12, G, 0.45);
+  const ex = cx - turn * sz * 0.7; pen(oval(ex, cy + sz * 0.05, sz * 0.12, sz * 0.2), 4);
+  curl(cx - sz * 0.05, cy - sz * 0.98, sz * 0.75);
+  for (const d of [-1, 1]) {
+    const x = fx + d * sz * 0.3, y = cy - sz * 0.08;
+    if (face === 'spent') { pen([[x - sz * 0.13, y + sz * 0.02], [x, y + sz * 0.07], [x + sz * 0.13, y + sz * 0.02]], 4.5); pen([[x - sz * 0.15, y - sz * 0.2], [x + sz * 0.14, y - sz * 0.13 * d]], 5); }
+    else { pen([[x - sz * 0.15, y], [x, y - sz * 0.07], [x + sz * 0.15, y], [x, y + sz * 0.06], [x - sz * 0.15, y]], 3.5); tone(oval(x + look * sz * 0.08, y, sz * 0.055, sz * 0.055), G, 1);
+      pen(face === 'tense' ? [[x - sz * 0.17, y - sz * 0.17 + d * sz * 0.03], [x + sz * 0.15, y - sz * 0.2 - d * sz * 0.03]] : [[x - sz * 0.16, y - sz * 0.18], [x + sz * 0.15, y - sz * 0.18]], 6); }
+  }
+  pen([[fx + turn * sz * 0.08, cy - sz * 0.02], [fx + turn * sz * 0.16, cy + sz * 0.28], [fx, cy + sz * 0.32]], 4);
+  if (face === 'tense') { pen([[fx - sz * 0.2, cy + sz * 0.52], [fx + sz * 0.22, cy + sz * 0.5]], 5); pen([[fx + sz * 0.22, cy + sz * 0.5], [fx + sz * 0.27, cy + sz * 0.45]], 4); }
+  else if (face === 'spent') { pen(oval(fx, cy + sz * 0.55, sz * 0.12, sz * 0.09), 4.5); }
+  else pen([[fx - sz * 0.18, cy + sz * 0.52], [fx + sz * 0.18, cy + sz * 0.52]], 5);
+}
+
+// ---------- 1: ANYTHING BUT THIS ----------
+function R1() {
+  hatch(rect(1080, 200, 520, 700), 16, G, 0.5); pen([[1080, 200], [1080, 900]], 5);
+  pen([[1100, 700], [1600, 700]], 6); laptopOpen(1230, 520, 220, 145);
+  const body = [[330, 900], [360, 660], [470, 600], [800, 600], [910, 660], [940, 900]]; hatch(body.concat([[330, 900]]), 18, G, 0.3, 0.7); pen(body, 5);
+  pen([[580, 560], [585, 610]], 5); pen([[690, 560], [688, 610]], 5);
+  headA(640, 420, 150, 0.5, 'tense', 1);
+  pen([[840, 380], [828, 410], [846, 412], [840, 380]], 3.5, G2, 1);
+  pen([[400, 700], [300, 790], [230, 790]], 7); pen([[470, 760], [380, 830], [270, 820]], 6);
+  pen(oval(250, 820, 170, 46, -0.1), 6); pen(oval(250, 820, 110, 28, -0.1), 3.5, G2, 1); pen(oval(250, 800, 60, 30, -0.2), 5); hatch(oval(250, 800, 60, 30, -0.2), 10, G, 0.6);
+  spark(80, 720, 24); spark(440, 860, 18); spark(150, 640, 16);
+  word('ANYTHING BUT', 60, 130, 105); word('THIS', 60, 270, 150, RP);
+  arrowP([[470, 210], [900, 150], [1160, 300], [1300, 500]]);
+}
+// ---------- 2: YOU'RE NOT LAZY ----------
+function R2() {
+  tone(rect(0, 300, 1600, 450), G, 0.1); pen([[0, 300], [1600, 300]], 6); pen([[0, 750], [1600, 750]], 5);
+  for (const x of [250, 560, 1050, 1350]) pen([[x, 320], [x, 730]], 3, G2, 1);
+  laptopOpen(1260, 170, 160, 105); arrowP([[1180, 120], [1240, 150], [1265, 190]], RP, 6);
+  const t = [[650, 560], [930, 560], [900, 790], [680, 790], [650, 560]]; hatch(t, 18, G, 0.3, 0.7); pen(t, 5);
+  for (const L of [[[680, 760], [600, 590], [540, 600], [500, 860], [580, 870], [610, 680], [720, 800]], [[900, 760], [980, 590], [1040, 600], [1080, 860], [1000, 870], [970, 680], [860, 800]]]) { tone(L.concat([L[0]]), '#FFFFFF', 0.85); hatch(L.concat([L[0]]), 16, G, 0.3); pen(L.concat([L[0]]), 5); }
+  pen([[660, 580], [600, 600], [560, 700], [575, 760]], 7); pen([[920, 580], [980, 600], [1020, 700], [1005, 760]], 7);
+  headA(790, 420, 125, 0, 'spent');
+  pen([[910, 520], [960, 500]], 3, G2, 1); pen([[915, 545], [975, 540]], 3, G2, 1);
+  pen([[300, 880], [380, 560]], 6); pen([[340, 860], [260, 880], [280, 900], [380, 890], [340, 860]], 5);
+  for (const s of [[180, 820], [1220, 830], [1420, 800], [480, 860]]) spark(s[0], s[1], 20);
+  word("YOU'RE NOT", 60, 130, 110); word('LAZY', 760, 130, 110, RP);
+}
+// ---------- 3: close-up eyes, blank page reflected ----------
+function R3() {
+  tone(rect(0, 0, 1600, 900), G, 0.1);
+  for (const cx of [470, 1130]) {
+    const dir = cx < 800 ? 1 : -1;
+    pen([[cx - 220, 330 + (dir > 0 ? 25 : -5)], [cx, 300], [cx + 220, 330 + (dir > 0 ? -5 : 25)]], 14);
+    const eye = [[cx - 200, 520], [cx - 80, 445], [cx + 80, 440], [cx + 200, 515], [cx + 80, 590], [cx - 80, 595], [cx - 200, 520]];
+    tone(eye, '#FFFFFF', 0.8); pen(eye, 6);
+    X.save(); path(eye); X.clip(); tone(oval(cx, 515, 78, 78), G, 0.55); hatch(oval(cx, 515, 78, 78), 10, G, 0.7); tone(oval(cx, 515, 34, 34), G, 1);
+    tone(rect(cx - 34, 488, 46, 32), '#FFFFFF', 0.95); X.restore();
+    pen([[cx - 190, 470], [cx - 60, 425], [cx + 80, 422], [cx + 195, 470]], 4, G2, 1);
+    pen([[cx - 170, 630], [cx, 660], [cx + 170, 630]], 3.5, G2, 1); pen([[cx - 140, 680], [cx + 10, 700], [cx + 150, 676]], 3, G2, 1);
+  }
+  pen([[800, 560], [780, 760], [840, 790]], 4, G2, 1);
+  tone(rect(0, 0, 1600, 200), '#1F1F1C', 0.95);
+  X.font = '120px PopB'; const a = X.measureText("YOU'RE AVOIDING ").width, b = X.measureText('IT').width; const x0 = 800 - (a + b) / 2;
+  X.fillStyle = '#F3F0E8'; X.fillText("YOU'RE AVOIDING", x0, 150); X.fillStyle = '#E0473A'; X.fillText('IT', x0 + a, 150);
+}
+// ---------- 4: EASY | HARD, hands only ----------
+function R4() {
+  pen([[800, 0], [800, 900]], 8);
+  word('EASY', 400, 170, 150, GP, 'center'); word('HARD', 1200, 170, 150, RP, 'center');
+  pen(oval(400, 620, 240, 85), 6); pen(oval(400, 620, 150, 52), 3.5, G2, 1);
+  pen([[120, 900], [330, 640]], 7); pen([[230, 900], [420, 660]], 7); pen(oval(380, 620, 70, 40, -0.6), 6); hatch(oval(380, 620, 70, 40, -0.6), 12, GP, 0.6);
+  for (const s of [[180, 480], [620, 520], [560, 760], [250, 760]]) spark(s[0], s[1], 20);
+  laptopOpen(960, 240, 480, 290);
+  const kb = [[900, 600], [1500, 600], [1570, 740], [830, 740], [900, 600]]; pen(kb, 5); hatch(kb, 26, G, 0.3, 0);
+  pen([[1600, 900], [1330, 560]], 7); pen([[1500, 900], [1250, 580]], 7); pen(oval(1270, 545, 70, 45, 0.6), 6);
+  for (const f of [0, 1, 2, 3]) pen([[1215 + f * 28, 560], [1205 + f * 28, 610]], 5);
+  pen([[1150, 520], [1130, 500]], 3.5, G2, 1); pen([[1350, 500], [1370, 478]], 3.5, G2, 1);
+}
+// ---------- 5: the brain's math is rigged (profile + scale) ----------
+function R5() {
+  const headP = [[1000, 260], [820, 110], [560, 130], [420, 260], [400, 360], [340, 440], [395, 470], [380, 510], [405, 580], [540, 640], [580, 720], [580, 900], [930, 900], [930, 720], [1020, 470], [1000, 260]];
+  tone(headP, '#FFFFFF', 0.6); pen(headP, 6); curl(760, 118, 70);
+  pen([[430, 330], [470, 322]], 5); tone(oval(452, 345, 8, 8), G, 1); pen([[380, 550], [410, 548]], 4);
+  pen([[720, 200], [720, 560]], 7); pen(oval(720, 570, 70, 16), 6); pen([[500, 420], [940, 250]], 9); tone(oval(720, 335, 14, 14), G, 1);
+  for (const [px, py, w] of [[500, 420, 110], [940, 250, 90]]) { pen([[px, py], [px - w * 0.8, py + 110]], 3.5); pen([[px, py], [px + w * 0.8, py + 110]], 3.5); pen(oval(px, py + 112, w, 14), 5); }
+  for (let i = 0; i < 4; i++) pen(oval(500, 510 - i * 16, 75, 12), 4.5);
+  spark(410, 450, 14); spark(595, 440, 12);
+  pen(rect(905, 320, 70, 40), 4); pen([[918, 330], [918, 345]], 3);
+  word('NOW', 500, 600, 50, GP, 'center'); word('LATER', 940, 230, 50, RP, 'center');
+  word('YOUR', 1060, 330, 120); word('BRAIN IS', 1060, 470, 120); word('RIGGED', 1060, 630, 150, RP);
+}
+// ---------- 6: YOU'RE HIDING (his shadow runs) ----------
+function R6() {
+  tone(rect(0, 0, 1600, 700), G, 0.05); tone(rect(0, 700, 1600, 200), G, 0.14); pen([[0, 700], [1600, 700]], 6);
+  pen(rect(80, 520, 470, 180), 5); pen(oval(320, 540, 170, 22), 4); pen([[320, 430], [320, 500], [360, 500]], 5);
+  const sh = 'rgba(40,40,36,0.72)';
+  const thick = (pts, w) => { X.beginPath(); pts.forEach(([x, y], i) => i ? X.lineTo(x, y) : X.moveTo(x, y)); X.lineWidth = w; X.strokeStyle = sh; X.lineCap = 'round'; X.lineJoin = 'round'; X.stroke(); };
+  thick([[760, 700], [900, 700]], 30); thick([[900, 700], [1000, 610], [1120, 540]], 46); thick([[1120, 540], [1250, 610], [1340, 560]], 44); thick([[1120, 540], [1050, 640], [1120, 700]], 40);
+  thick([[1120, 540], [1230, 330]], 90); X.beginPath(); X.arc(1270, 240, 66, 0, Math.PI * 2); X.fillStyle = sh; X.fill();
+  thick([[1220, 360], [1340, 420], [1400, 360]], 34); thick([[1220, 360], [1120, 400], [1060, 470]], 34);
+  for (const y of [260, 330, 400, 470]) pen([[1420, y], [1540, y]], 4, G2, 1);
+  const body = [[600, 700], [610, 460], [660, 400], [820, 400], [860, 460], [840, 700]]; hatch(body.concat([[600, 700]]), 18, G, 0.35, 0.7); pen(body, 5);
+  headA(720, 290, 105, -0.6, 'flat', -1);
+  pen([[640, 450], [560, 520], [480, 540]], 7); pen([[660, 500], [580, 560], [500, 560]], 6);
+  word("YOU'RE", 60, 130, 110); word('HIDING', 60, 270, 150, RP);
+}
+
+const PANELS = [['1 · ANYTHING BUT THIS', 'scrubbing a clean counter, eyes on the laptop', R1], ["2 · YOU'RE NOT LAZY", 'wrecked on a spotless floor, report still blank', R2], ["3 · YOU'RE AVOIDING IT", 'tight on the eyes, the blank page reflected', R3],
+  ['4 · EASY | HARD', 'hands only: sponge vs frozen over the keys', R4], ['5 · YOUR BRAIN IS RIGGED', 'the scale in his head: dishes now beat the report later', R5], ["6 · YOU'RE HIDING", 'he washes up; his shadow runs away', R6]];
+
+window.drawSketch = () => {
+  X.fillStyle = PAPER; X.fillRect(0, 0, 1920, 1080);
+  X.font = '40px Kalam'; X.fillStyle = G; X.fillText('Hard Things: thumbnail roughs (ideas only, not finished art)', 40, 52);
+  const W = 580, H = 326, xs = [40, 670, 1300], ys = [90, 590];
+  PANELS.forEach(([t, d, fn], i) => {
+    const x = xs[i % 3], y = ys[Math.floor(i / 3)]; SEED = 11 + i * 97;
+    X.save(); X.beginPath(); X.rect(x, y, W, H); X.clip(); X.translate(x, y); X.scale(W / 1600, H / 900); fn(); X.restore();
+    X.lineWidth = 3; X.strokeStyle = G; X.strokeRect(x, y, W, H);
+    X.font = '34px Kalam'; X.fillStyle = G; X.fillText(t, x, y + H + 42); X.font = '26px Kalam'; X.fillStyle = G2; X.fillText(d, x, y + H + 76);
+  });
+  return '{}';
+};
+window.READY = false;
+Promise.all([document.fonts.load('100px PopB'), document.fonts.load('30px Kalam')]).then(() => { window.READY = true; });
+</script>
+</body></html>

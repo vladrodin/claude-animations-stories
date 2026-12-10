@@ -133,15 +133,15 @@ SHOT('p14', {
   plan(S) {
     const T = p14_T();
     sfx(T.two + 0.02, 'metal-tap-pin', 0.18);               // the beam rocks
-    sfx(T.certain - 0.05, 'pen-writing', 0.22);             // 'certain' chalked
-    sfx(T.glide0 + 0.1, 'short-wind-swoosh', 0.18);         // the glide right
-    sfx(T.uncertain - 0.05, 'pen-writing', 0.22);           // 'uncertain' chalked
+    sfx(T.certain - 0.05, 'chalk-word', 0.22);             // 'certain' chalked
+    // swoosh cut 10 Dec: sfx(T.glide0 + 0.1, 'short-wind-swoosh', 0.18);         // the glide right
+    sfx(T.uncertain - 0.05, 'chalk-word', 0.22);           // 'uncertain' chalked
     sfx(T.sit - 0.05, 'wood-hard-hit', 0.18);               // he drops onto the chair
-    sfx(T.slam - 0.18, 'quick-swoosh-accent', 0.4);         // the crash zoom
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.slam - 0.18, 'quick-swoosh-accent', 0.4);         // the crash zoom
     sfx(T.slam, 'impact-big', 0.7); sfx(T.slam + 0.02, 'metal-plate-drop', 0.35);   // the beam slams to cost
-    sfx(T.not - 0.05, 'pen-writing', 0.2);                  // 'weak' chalked
-    sfx(T.strike, 'pen-signing', 0.3);                      // the red strike
-    sfx(T.rightNow - 0.05, 'pen-writing', 0.22);            // 'right now' chalked
+    sfx(T.not - 0.05, 'chalk-word', 0.2);                  // 'weak' chalked
+    sfx(T.strike, 'chalk-line', 0.3);                      // the red strike
+    sfx(T.rightNow - 0.05, 'chalk-phrase', 0.22);            // 'right now' chalked
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

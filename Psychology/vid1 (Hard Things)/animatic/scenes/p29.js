@@ -221,16 +221,18 @@ VIEW('h2_treadmill', (t, V) => {       // the hero runs on treadmill 2 toward us
 SHOT('p29', {
   plan(S) {
     const T = p29_T();
-    sfx(T.t0 + 0.03, 'short-wind-swoosh', 0.1);              // the bench glide
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.03, 'short-wind-swoosh', 0.1);              // the bench glide
     sfx(T.show, 'message-pop', 0.14);                          // the phone screen lights
     sfx(T.podcast, 'pop-bubble', 0.12);                        // the case's light
-    sfx(T.audiobook, 'pen-signing', 0.14);                     // the headphones mark on the book
+    sfx(T.audiobook, 'chalk-line', 0.14);                     // the headphones mark on the book
     sfx(T.for + 0.02 + 0.2, 'door-hard-shut', 0.3);            // the locker door shuts
-    sfx(T.hard - 0.04, 'pen-writing', 0.2);                    // 'hard thing only'
-    sfx(T.both, 'sparkle-whoosh', 0.1);                        // both pans glow
-    sfx(p29_land() - 0.3, 'whoosh-air', 0.1);                  // the earbud weight drops
+    sfx(T.hard - 0.04, 'chalk-phrase', 0.2);                    // 'hard thing only'
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.both, 'sparkle-whoosh', 0.1);                        // both pans glow
+    sfx(T.both, 'glass-tone', 0.1);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(p29_land() - 0.3, 'whoosh-air', 0.1);                  // the earbud weight drops
+    sfx(p29_land() - 0.42, 'hook-lift', 0.1);  // replacement 10 Dec (owner OK): the weight leaves as its flight starts (f0)
     sfx(p29_land(), 'stamp-thud', 0.45);                       // and lands on the reward pan
-    sfx(T.far - 0.05, 'short-wind-swoosh', 0.1);               // the glide out along the string
+    // swoosh cut 10 Dec: sfx(T.far - 0.05, 'short-wind-swoosh', 0.1);               // the glide out along the string
     sfx(T.every - 0.08, 'footsteps-tunnel', 0.12);             // the runner's steps on the belt
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],

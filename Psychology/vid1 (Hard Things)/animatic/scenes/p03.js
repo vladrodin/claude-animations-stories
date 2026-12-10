@@ -163,12 +163,12 @@ VIEW('c_glow_edges', (t, V) => {      // from the dark kitchen, low, a long push
 SHOT('p03', {
   plan(S) {
     const T = p03_T();
-    sfx(T.swipe0, 'whoosh-air', 0.12);                     // the thumb drags 'report' off the calendar
-    sfx(T.exam - 0.1, 'short-wind-swoosh', 0.16);          // the swoop down onto the textbook
-    sfx(T.email + 0.05, 'pen-writing', 0.2);               // the chalk envelope
+    // swoosh cut 10 Dec: sfx(T.swipe0, 'whoosh-air', 0.12);                     // the thumb drags 'report' off the calendar
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.exam - 0.1, 'short-wind-swoosh', 0.16);          // the swoop down onto the textbook
+    sfx(T.email + 0.05, 'chalk-line', 0.2);               // the chalk envelope
     for (let i = 0; i < 3; i++) sfx(T.hard + 0.04 + 0.22 * i, 'pop-explainer', 0.18);   // the three panels pop in
     sfx(T.pattern, 'suspense-bass', 0.2);                  // the panels dim together
-    sfx(T.moment - 0.05, 'whoosh-air', 0.1);               // the push down the flat
+    // swoosh cut 10 Dec: sfx(T.moment - 0.05, 'whoosh-air', 0.1);               // the push down the flat
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

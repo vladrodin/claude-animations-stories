@@ -1,0 +1,534 @@
+{
+ "01_chalk_word_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/01_chalk_word_a.wav",
+  "len": 1.58,
+  "attack_ms": 1348,
+  "peak_s": 1.404,
+  "onset_s": 0.056,
+  "level_db": -39.3,
+  "punch_db": 17.3,
+  "tail_s": 0.17,
+  "bright_hz": 3015,
+  "bands": {
+   "sub": 0.002,
+   "low": 0.012,
+   "mid": 0.163,
+   "high": 0.792,
+   "air": 0.031
+  },
+  "role": "swell"
+ },
+ "01_chalk_word_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/01_chalk_word_b.wav",
+  "len": 1.58,
+  "attack_ms": 380,
+  "peak_s": 0.416,
+  "onset_s": 0.036,
+  "level_db": -38.4,
+  "punch_db": 19.9,
+  "tail_s": 1.16,
+  "bright_hz": 2134,
+  "bands": {
+   "sub": 0.168,
+   "low": 0.073,
+   "mid": 0.18,
+   "high": 0.549,
+   "air": 0.03
+  },
+  "role": "swell"
+ },
+ "02_chalk_phrase_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/02_chalk_phrase_a.wav",
+  "len": 3.16,
+  "attack_ms": 263,
+  "peak_s": 0.273,
+  "onset_s": 0.01,
+  "level_db": -36.2,
+  "punch_db": 14.0,
+  "tail_s": 2.83,
+  "bright_hz": 786,
+  "bands": {
+   "sub": 0.62,
+   "low": 0.223,
+   "mid": 0.025,
+   "high": 0.105,
+   "air": 0.026
+  },
+  "role": "body"
+ },
+ "02_chalk_phrase_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/02_chalk_phrase_b.wav",
+  "len": 3.16,
+  "attack_ms": 2724,
+  "peak_s": 2.741,
+  "onset_s": 0.017,
+  "level_db": -38.7,
+  "punch_db": 19.8,
+  "tail_s": 0.42,
+  "bright_hz": 2119,
+  "bands": {
+   "sub": 0.514,
+   "low": 0.03,
+   "mid": 0.03,
+   "high": 0.386,
+   "air": 0.04
+  },
+  "role": "body"
+ },
+ "03_chalk_line_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/03_chalk_line_a.wav",
+  "len": 1.58,
+  "attack_ms": 1211,
+  "peak_s": 1.222,
+  "onset_s": 0.011,
+  "level_db": -40.3,
+  "punch_db": 20.1,
+  "tail_s": 0.17,
+  "bright_hz": 216,
+  "bands": {
+   "sub": 0.263,
+   "low": 0.565,
+   "mid": 0.159,
+   "high": 0.013,
+   "air": 0.001
+  },
+  "role": "body"
+ },
+ "03_chalk_line_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/03_chalk_line_b.wav",
+  "len": 1.58,
+  "attack_ms": 5,
+  "peak_s": 0.027,
+  "onset_s": 0.022,
+  "level_db": -38.9,
+  "punch_db": 19.2,
+  "tail_s": 1.5,
+  "bright_hz": 2631,
+  "bands": {
+   "sub": 0.126,
+   "low": 0.036,
+   "mid": 0.117,
+   "high": 0.683,
+   "air": 0.038
+  },
+  "role": "texture"
+ },
+ "04_chalk_circle_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/04_chalk_circle_a.wav",
+  "len": 1.58,
+  "attack_ms": 1323,
+  "peak_s": 1.323,
+  "onset_s": 0.0,
+  "level_db": -35.3,
+  "punch_db": 16.0,
+  "tail_s": 0.26,
+  "bright_hz": 2179,
+  "bands": {
+   "sub": 0.022,
+   "low": 0.384,
+   "mid": 0.258,
+   "high": 0.253,
+   "air": 0.083
+  },
+  "role": "swell"
+ },
+ "04_chalk_circle_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/04_chalk_circle_b.wav",
+  "len": 1.58,
+  "attack_ms": 26,
+  "peak_s": 0.033,
+  "onset_s": 0.007,
+  "level_db": -42.2,
+  "punch_db": 14.9,
+  "tail_s": 1.5,
+  "bright_hz": 5805,
+  "bands": {
+   "sub": 0.053,
+   "low": 0.019,
+   "mid": 0.04,
+   "high": 0.598,
+   "air": 0.291
+  },
+  "role": "texture"
+ },
+ "05_chalk_tick_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/05_chalk_tick_a.wav",
+  "len": 1.58,
+  "attack_ms": 5,
+  "peak_s": 0.15,
+  "onset_s": 0.145,
+  "level_db": -27.7,
+  "punch_db": 16.6,
+  "tail_s": 0.35,
+  "bright_hz": 1393,
+  "bands": {
+   "sub": 0.015,
+   "low": 0.075,
+   "mid": 0.64,
+   "high": 0.269,
+   "air": 0.001
+  },
+  "role": "transient"
+ },
+ "05_chalk_tick_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/05_chalk_tick_b.wav",
+  "len": 1.58,
+  "attack_ms": 5,
+  "peak_s": 0.224,
+  "onset_s": 0.219,
+  "level_db": -19.1,
+  "punch_db": 11.1,
+  "tail_s": 0.02,
+  "bright_hz": 1309,
+  "bands": {
+   "sub": 0.003,
+   "low": 0.42,
+   "mid": 0.216,
+   "high": 0.36,
+   "air": 0.001
+  },
+  "role": "transient"
+ },
+ "06_eraser_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/06_eraser_a.wav",
+  "len": 1.58,
+  "attack_ms": 34,
+  "peak_s": 0.036,
+  "onset_s": 0.002,
+  "level_db": -35.6,
+  "punch_db": 18.2,
+  "tail_s": 1.54,
+  "bright_hz": 1930,
+  "bands": {
+   "sub": 0.086,
+   "low": 0.415,
+   "mid": 0.168,
+   "high": 0.257,
+   "air": 0.074
+  },
+  "role": "body"
+ },
+ "06_eraser_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/06_eraser_b.wav",
+  "len": 1.58,
+  "attack_ms": 747,
+  "peak_s": 0.792,
+  "onset_s": 0.045,
+  "level_db": -29.8,
+  "punch_db": 17.7,
+  "tail_s": 0.79,
+  "bright_hz": 1358,
+  "bands": {
+   "sub": 0.003,
+   "low": 0.178,
+   "mid": 0.585,
+   "high": 0.203,
+   "air": 0.031
+  },
+  "role": "swell"
+ },
+ "07_glass_squeak_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/07_glass_squeak_a.wav",
+  "len": 1.58,
+  "attack_ms": 1326,
+  "peak_s": 1.395,
+  "onset_s": 0.069,
+  "level_db": -37.6,
+  "punch_db": 15.7,
+  "tail_s": 0.18,
+  "bright_hz": 198,
+  "bands": {
+   "sub": 0.089,
+   "low": 0.828,
+   "mid": 0.081,
+   "high": 0.002,
+   "air": 0.0
+  },
+  "role": "body"
+ },
+ "07_glass_squeak_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/07_glass_squeak_b.wav",
+  "len": 1.58,
+  "attack_ms": 1189,
+  "peak_s": 1.205,
+  "onset_s": 0.016,
+  "level_db": -36.9,
+  "punch_db": 14.6,
+  "tail_s": 0.36,
+  "bright_hz": 257,
+  "bands": {
+   "sub": 0.103,
+   "low": 0.82,
+   "mid": 0.056,
+   "high": 0.019,
+   "air": 0.002
+  },
+  "role": "body"
+ },
+ "08_brass_weight_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/08_brass_weight_a.wav",
+  "len": 1.58,
+  "attack_ms": 275,
+  "peak_s": 0.275,
+  "onset_s": 0.0,
+  "level_db": -39.9,
+  "punch_db": 16.4,
+  "tail_s": 1.29,
+  "bright_hz": 8080,
+  "bands": {
+   "sub": 0.008,
+   "low": 0.001,
+   "mid": 0.098,
+   "high": 0.034,
+   "air": 0.86
+  },
+  "role": "swell"
+ },
+ "08_brass_weight_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/08_brass_weight_b.wav",
+  "len": 1.58,
+  "attack_ms": 49,
+  "peak_s": 0.127,
+  "onset_s": 0.078,
+  "level_db": -32.3,
+  "punch_db": 16.0,
+  "tail_s": 0.45,
+  "bright_hz": 13529,
+  "bands": {
+   "sub": 0.0,
+   "low": 0.0,
+   "mid": 0.001,
+   "high": 0.008,
+   "air": 0.992
+  },
+  "role": "texture"
+ },
+ "09_iron_weight_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/09_iron_weight_a.wav",
+  "len": 1.58,
+  "attack_ms": 126,
+  "peak_s": 0.435,
+  "onset_s": 0.309,
+  "level_db": -14.8,
+  "punch_db": 17.8,
+  "tail_s": 0.75,
+  "bright_hz": 11019,
+  "bands": {
+   "sub": 0.0,
+   "low": 0.004,
+   "mid": 0.034,
+   "high": 0.051,
+   "air": 0.911
+  },
+  "role": "texture"
+ },
+ "09_iron_weight_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/09_iron_weight_b.wav",
+  "len": 1.58,
+  "attack_ms": 114,
+  "peak_s": 0.383,
+  "onset_s": 0.269,
+  "level_db": -14.7,
+  "punch_db": 17.5,
+  "tail_s": 0.74,
+  "bright_hz": 9304,
+  "bands": {
+   "sub": 0.001,
+   "low": 0.041,
+   "mid": 0.146,
+   "high": 0.049,
+   "air": 0.763
+  },
+  "role": "texture"
+ },
+ "10_beam_clunk_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/10_beam_clunk_a.wav",
+  "len": 1.58,
+  "attack_ms": 529,
+  "peak_s": 0.752,
+  "onset_s": 0.224,
+  "level_db": -14.2,
+  "punch_db": 13.7,
+  "tail_s": 0.8,
+  "bright_hz": 414,
+  "bands": {
+   "sub": 0.036,
+   "low": 0.399,
+   "mid": 0.555,
+   "high": 0.011,
+   "air": 0.0
+  },
+  "role": "swell"
+ },
+ "10_beam_clunk_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/10_beam_clunk_b.wav",
+  "len": 1.58,
+  "attack_ms": 473,
+  "peak_s": 0.596,
+  "onset_s": 0.123,
+  "level_db": -16.2,
+  "punch_db": 18.3,
+  "tail_s": 0.79,
+  "bright_hz": 551,
+  "bands": {
+   "sub": 0.111,
+   "low": 0.337,
+   "mid": 0.512,
+   "high": 0.04,
+   "air": 0.0
+  },
+  "role": "swell"
+ },
+ "11_tap_drip_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/11_tap_drip_a.wav",
+  "len": 1.58,
+  "attack_ms": 14,
+  "peak_s": 0.408,
+  "onset_s": 0.394,
+  "level_db": -28.1,
+  "punch_db": 9.0,
+  "tail_s": 1.16,
+  "bright_hz": 330,
+  "bands": {
+   "sub": 0.008,
+   "low": 0.865,
+   "mid": 0.127,
+   "high": 0.0,
+   "air": 0.0
+  },
+  "role": "body"
+ },
+ "11_tap_drip_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/11_tap_drip_b.wav",
+  "len": 1.58,
+  "attack_ms": 629,
+  "peak_s": 0.653,
+  "onset_s": 0.023,
+  "level_db": -38.7,
+  "punch_db": 14.1,
+  "tail_s": 0.92,
+  "bright_hz": 282,
+  "bands": {
+   "sub": 0.138,
+   "low": 0.113,
+   "mid": 0.75,
+   "high": 0.0,
+   "air": 0.0
+  },
+  "role": "swell"
+ },
+ "12_plate_rack_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/12_plate_rack_a.wav",
+  "len": 1.58,
+  "attack_ms": 6,
+  "peak_s": 0.074,
+  "onset_s": 0.068,
+  "level_db": -27.3,
+  "punch_db": 17.8,
+  "tail_s": 1.18,
+  "bright_hz": 1115,
+  "bands": {
+   "sub": 0.002,
+   "low": 0.101,
+   "mid": 0.713,
+   "high": 0.182,
+   "air": 0.003
+  },
+  "role": "texture"
+ },
+ "12_plate_rack_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/12_plate_rack_b.wav",
+  "len": 1.58,
+  "attack_ms": 3,
+  "peak_s": 0.003,
+  "onset_s": 0.0,
+  "level_db": -15.7,
+  "punch_db": 17.8,
+  "tail_s": 0.81,
+  "bright_hz": 998,
+  "bands": {
+   "sub": 0.001,
+   "low": 0.411,
+   "mid": 0.413,
+   "high": 0.157,
+   "air": 0.019
+  },
+  "role": "texture"
+ },
+ "13_laptop_lid_a": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/13_laptop_lid_a.wav",
+  "len": 1.58,
+  "attack_ms": 505,
+  "peak_s": 0.517,
+  "onset_s": 0.012,
+  "level_db": -53.0,
+  "punch_db": 22.9,
+  "tail_s": 1.06,
+  "bright_hz": 1093,
+  "bands": {
+   "sub": 0.269,
+   "low": 0.397,
+   "mid": 0.163,
+   "high": 0.143,
+   "air": 0.027
+  },
+  "role": "body"
+ },
+ "13_laptop_lid_b": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/13_laptop_lid_b.wav",
+  "len": 1.58,
+  "attack_ms": 699,
+  "peak_s": 0.807,
+  "onset_s": 0.108,
+  "level_db": -25.5,
+  "punch_db": 18.6,
+  "tail_s": 0.02,
+  "bright_hz": 4686,
+  "bands": {
+   "sub": 0.003,
+   "low": 0.115,
+   "mid": 0.264,
+   "high": 0.3,
+   "air": 0.318
+  },
+  "role": "swell"
+ },
+ "14_flat_night_loop": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/14_flat_night_loop.wav",
+  "len": 6.04,
+  "attack_ms": 4378,
+  "peak_s": 4.378,
+  "onset_s": 0.0,
+  "level_db": -39.9,
+  "punch_db": 11.7,
+  "tail_s": 1.66,
+  "bright_hz": 208,
+  "bands": {
+   "sub": 0.037,
+   "low": 0.812,
+   "mid": 0.15,
+   "high": 0.001,
+   "air": 0.0
+  },
+  "role": "body"
+ },
+ "15_thought_room_loop": {
+  "file": "2D/Psychology/vid1 (Hard Things)/sound/pixellab/15_thought_room_loop.wav",
+  "len": 6.04,
+  "attack_ms": 2900,
+  "peak_s": 2.903,
+  "onset_s": 0.003,
+  "level_db": -21.5,
+  "punch_db": 11.4,
+  "tail_s": 3.06,
+  "bright_hz": 59,
+  "bands": {
+   "sub": 0.791,
+   "low": 0.203,
+   "mid": 0.006,
+   "high": 0.0,
+   "air": 0.0
+  },
+  "role": "body"
+ }
+}

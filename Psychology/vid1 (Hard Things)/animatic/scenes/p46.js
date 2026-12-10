@@ -163,7 +163,7 @@ SHOT('p46', {
     sfx(T.tips + 0.35, 'wood-hard-hit', 0.22);                    // and bottoms out
     sfx(T.every, 'wood-porch-step', 0.2);                         // the two knocks
     sfx(T.time, 'wood-porch-step', 0.2);
-    T.land.forEach((x, i) => { sfx(x - P46_FLY, 'whoosh-air', 0.07); sfx(x, 'stamp-thud', 0.34 + 0.02 * (i % 2)); });   // off the peg, onto the pan
+    T.land.forEach((x, i) => { sfx(x - P46_FLY, 'hook-lift', 0.07); sfx(x, 'stamp-thud', 0.34 + 0.02 * (i % 2)); });   // off the peg, onto the pan   // swoosh cut 10 Dec (owner); hook-lift replacement 10 Dec (owner OK)
     sfx(T.something - 0.5, 'wood-plank-pile', 0.12);             // the pile squares up
     const H = p46_hops(T); sfx(H[2], 'wood-porch-step', 0.2); sfx(H[1], 'wood-porch-step', 0.16);   // bell onto the page, earbud onto the bell
   },

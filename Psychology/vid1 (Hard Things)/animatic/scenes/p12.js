@@ -156,13 +156,13 @@ VIEW('m_left_sinks', (t, V) => {    // low angle up at the left pan, the window 
 SHOT('p12', {
   plan(S) {
     const T = p12_T();
-    sfx(T.cost - 0.05, 'pen-writing', 0.2);                 // 'cost' chalked
+    sfx(T.cost - 0.05, 'chalk-word', 0.2);                 // 'cost' chalked
     for (const k of [T.Ls, T.Lb, T.Lf]) sfx(k, 'metal-plate-drop', 0.25);   // each small weight lands
-    sfx(T.oneW, 'marker-line', 0.15);                       // the dashed gap
-    sfx(T.dark0 + 0.05, 'whoosh-air', 0.12);                // the dark weight lowering
+    sfx(T.oneW, 'chalk-line', 0.15);                       // the dashed gap
+    // swoosh cut 10 Dec: sfx(T.dark0 + 0.05, 'whoosh-air', 0.12);                // the dark weight lowering
     sfx(T.Ld, 'drum-impact-subtle', 0.5); sfx(T.Ld + 0.02, 'metal-plate-drop', 0.3);   // it lands
     sfx(T.hop1, 'metal-tap-pin', 0.2);                      // the stack settles on top
-    sfx(T.window - 0.6, 'short-wind-swoosh', 0.15);         // the glide left
+    // swoosh cut 10 Dec: sfx(T.window - 0.6, 'short-wind-swoosh', 0.15);         // the glide left
     sfx(T.glow, 'message-pop', 0.12);                       // the phone glows
     sfx(T.couch, 'light-switch', 0.1); sfx(T.fridge, 'light-switch', 0.1);
     sfx(T.sink, 'creak-ship-hull', 0.3);                    // the beam creaks lower

@@ -48,10 +48,10 @@ VIEW('h1_title', (t, V) => {         // arc in and square up to the fridge door;
 SHOT('p24', {
   plan(S) {
     const T = p24_T();
-    sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the arc in
-    sfx(T.one, 'pen-signing', 0.16);                           // the tally stroke
-    sfx(T.reward - 0.02, 'pen-writing', 0.2);                  // line one chalking on
-    sfx(T.not, 'pen-writing', 0.18);                           // line two
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the arc in
+    sfx(T.one, 'chalk-tick', 0.16);                           // the tally stroke
+    sfx(T.reward - 0.02, 'chalk-phrase', 0.2);                  // line one chalking on
+    sfx(T.not, 'chalk-phrase', 0.18);                           // line two
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

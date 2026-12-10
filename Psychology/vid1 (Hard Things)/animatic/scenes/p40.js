@@ -98,11 +98,11 @@ VIEW('h5_title', (t, V) => {         // glide in and square up to the board; fiv
 SHOT('p40', {
   plan(S) {
     const T = p40_T();
-    sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the glide in
-    sfx(T.five, 'pen-signing', 0.16);                          // the five tally strokes
-    sfx(T.let - 0.02, 'pen-writing', 0.2);                     // the first line chalking on
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.1);              // the glide in
+    sfx(T.five, 'chalk-tick', 0.16);                          // the five tally strokes
+    sfx(T.let - 0.02, 'chalk-phrase', 0.2);                     // the first line chalking on
     sfx(T.pile, 'papers-moving', 0.22);                        // the drafts pile up
-    sfx(T.and - 0.02, 'pen-writing', 0.18);                    // the second line
+    sfx(T.and - 0.02, 'chalk-phrase', 0.18);                    // the second line
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

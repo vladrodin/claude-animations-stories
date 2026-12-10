@@ -188,7 +188,8 @@ function drawLabels(t) {
 }
 { const fin = LOOK.finish; LOOK.finish = t => { CN.t = t; drawLabels(t); if (fin) fin(t); }; }
 LOOK.plan = () => { for (const L of lblT()) {
-  const s = { STAMP: [['pen-writing', 0.2]], TAG: [['pen-writing', 0.2], ['marker-line', 0.14, 0.5]], THINK: [['pen-signing', 0.16], ['pen-writing', 0.18, 0.7]], SUM: [['pen-writing', 0.2], ['pen-signing', 0.14, 0.6]],
-    RING: [['pen-signing', 0.22], ['pen-writing', 0.2, 0.4]], BIG: [['marker-line', 0.3]], CROSS: [['pen-writing', 0.22], ['marker-line', 0.28, 1.0]] }[L.style] || [];
+  // chalk on the wall (round 1, 10 Dec: owner-approved PixelLab chalk sounds in sound/own/; the wipe is a chalk eraser, not a whoosh)
+  const s = { STAMP: [['chalk-word', 0.2]], TAG: [['chalk-word', 0.2], ['chalk-line', 0.14, 0.5]], THINK: [['chalk-phrase', 0.18]], SUM: [['chalk-phrase', 0.2], ['chalk-line', 0.14, 0.6]],
+    RING: [['chalk-circle', 0.22], ['chalk-word', 0.18, 0.4]], BIG: [['chalk-word', 0.3]], CROSS: [['chalk-word', 0.22], ['chalk-line', 0.28, 1.0]] }[L.style] || [];
   s.forEach(([n, g, d]) => sfx(L.t0 + (d || 0), n, g));
-  if (!L.noWipe) sfx(L.w0, 'whoosh-air', 0.06); } };
+  if (!L.noWipe) sfx(L.w0, 'chalk-eraser', 0.06); } };

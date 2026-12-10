@@ -248,18 +248,18 @@ VIEW('h2_nudge', (t, V) => {         // the room, close on the reward pan: a sma
 SHOT('p30', {
   plan(S) {
     const T = p30_T();
-    sfx(T.t0 + 0.05, 'short-wind-swoosh', 0.08);             // the orbit
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.05, 'short-wind-swoosh', 0.08);             // the orbit
     sfx(T.listen, 'keys-lock-door', 0.18);                    // the cabinet unlocks
-    sfx(T.only + 0.1, 'whoosh-air', 0.08);                    // the glide to the machines
+    // swoosh cut 10 Dec: sfx(T.only + 0.1, 'whoosh-air', 0.08);                    // the glide to the machines
     sfx(T.and - 0.25, 'creak-door-wind', 0.12);               // the door swings
     sfx(T.more + 0.05, 'creak-door-wind', 0.1);
     sfx(T.showed + 0.05, 'creak-door-wind', 0.1);
-    sfx(T.and, 'pen-signing', 0.14);                          // the tally rows
-    sfx(T.more, 'pen-signing', 0.12);
-    sfx(T.faded + 0.15, 'pen-signing', 0.08);
-    sfx(T.later, 'whoosh-transition', 0.08);                  // the crane up the block
+    sfx(T.and, 'chalk-tick', 0.14);                          // the tally rows
+    sfx(T.more, 'chalk-line', 0.12);
+    sfx(T.faded + 0.15, 'chalk-line', 0.08);
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.later, 'whoosh-transition', 0.08);                  // the crane up the block
     sfx(T.save + 0.1, 'coin-bag-touch', 0.18);                // the audiobook set down
-    sfx(T.effect, 'pen-writing', 0.16);                       // the long tally line
+    sfx(T.effect, 'chalk-tick', 0.16);                       // the long tally line
     sfx(T.nudge, 'metal-tap-pin', 0.3);                       // the two small weights land
     sfx(T.add, 'metal-tap-pin', 0.3);
   },

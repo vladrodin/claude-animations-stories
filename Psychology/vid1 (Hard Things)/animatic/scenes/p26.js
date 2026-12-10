@@ -392,9 +392,9 @@ SHOT('p26', {
     const T = p26_T();
     sfx(T.grab, 'paper-slide', 0.16);                       // the wrapped bottle lifted off the fridge
     sfx(T.turn + 0.3, 'wood-porch-step', 0.08); sfx(T.turn + 0.85, 'wood-porch-step', 0.08);   // his steps
-    sfx(T.pick - 0.05, 'short-wind-swoosh', 0.1);           // the hand slides in
+    // swoosh cut 10 Dec: sfx(T.pick - 0.05, 'short-wind-swoosh', 0.1);           // the hand slides in
     sfx(T.coffee, 'pop-bubble', 0.1);                       // each reward lifts in its light
-    sfx(T.walk - 0.22, 'quick-swoosh-accent', 0.16);        // the whip to the door
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.walk - 0.22, 'quick-swoosh-accent', 0.16);        // the whip to the door
     sfx(T.walk, 'pop-bubble', 0.1);
     sfx(T.episode, 'pop-bubble', 0.1);
     sfx(T.take - 0.05, 'wall-clock-tick', 0.16);            // the kitchen timer on the desk
@@ -402,12 +402,13 @@ SHOT('p26', {
     sfx(T.whatever, 'papers-moving', 0.2);                  // the crumpled draft
     sfx(T.lab - 0.05, 'coins-handling', 0.1);               // the coin tray
     sfx(T.money - 0.02, 'coin-ding', 0.16);                 // a coin drops on the stack
-    sfx(T.been - 0.3, 'pen-writing', 0.18);                 // the slate chalk
-    sfx(T.tested + 0.3, 'pen-signing', 0.14);               // the amber ?
-    sfx(T.peg, 'short-wind-swoosh', 0.12);                  // into the room
-    sfx(T.lift, 'whoosh-air', 0.14);                        // the cup weight off the peg
+    sfx(T.been - 0.3, 'chalk-word', 0.18);                 // the slate chalk
+    sfx(T.tested + 0.3, 'chalk-line', 0.14);               // the amber ?
+    // swoosh cut 10 Dec: sfx(T.peg, 'short-wind-swoosh', 0.12);                  // into the room
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.lift, 'whoosh-air', 0.14);                        // the cup weight off the peg
+    sfx(T.lift, 'hook-lift', 0.14);  // replacement 10 Dec (owner OK)
     sfx(T.land, 'wood-hard-hit', 0.24);                     // lands on the reward pan
-    sfx(T.check, 'pen-signing', 0.14);                      // the green check
+    sfx(T.check, 'chalk-tick', 0.14);                      // the green check
     sfx(T.over - 0.05, 'keyboard-typing', 0.12);            // he types on
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],

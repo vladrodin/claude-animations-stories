@@ -1,4 +1,162 @@
 {
- "_about": "This video's sound choices, read by _shared/story-kit/tools/mix.py (its header explains each key). Scenes keep library names; swap them here.",
- "all": {}, "scene": {}, "beds": {}, "extra_beds": [], "extra_events": [], "classes": {}, "hero": [], "drop": [], "bed_nudge": {}
+ "_about": "This video's sound choices, read by _shared/story-kit/tools/mix.py (its header explains each key). Scenes keep library names; swap them here. Round 1 (10 Dec): the owner-approved PixelLab sounds in sound/own/ (chalk, weights, drip, lid, beds) plus Lore's made sounds (scale creak, chains, shield, stone hall, cave drips). Round 1b (10 Dec, owner: \"the scribble sound is so annoying on every word cue\", \"some weird wind blowing in the background\"): every chalk write-on and eraser sound dropped; the low drone beds (suspense-ambience, flat-night, thought-room, stone-hall) dropped, so speech sits on near silence plus the visible actions; kept: chalk-tick, cave drips, office room.",
+ "all": {
+  "creak-ship-hull": "scale-creak-rest"
+ },
+ "scene": {
+  "p01": {
+   "lock-tap": "laptop-lid",
+   "pop-bubble": "tap-drip"
+  },
+  "p45": {
+   "lock-tap": "laptop-lid",
+   "pop-bubble": "tap-drip",
+   "metal-plate-drop": "plate-rack"
+  },
+  "p02": {
+   "metal-tap-pin": "plate-rack"
+  },
+  "p04": {
+   "metal-tap-pin": "plate-rack"
+  },
+  "p05": {
+   "metal-tap-pin": "brass-weight",
+   "lock-tap": "iron-chain-swing"
+  },
+  "p11": {
+   "metal-tap-pin": "iron-chain-swing"
+  },
+  "p12": {
+   "metal-plate-drop": "iron-weight",
+   "metal-tap-pin": "brass-weight"
+  },
+  "p14": {
+   "metal-tap-pin": "iron-chain-swing"
+  },
+  "p15": {
+   "metal-plate-drop": "iron-weight",
+   "metal-tap-pin": "iron-chain-swing"
+  },
+  "p16": {
+   "metal-tap-pin": "iron-chain-swing"
+  },
+  "p18": {
+   "metal-tap-pin": "iron-chain-swing"
+  },
+  "p20": {
+   "metal-plate-drop": "iron-weight"
+  },
+  "p22": {
+   "metal-tap-pin": "brass-weight",
+   "metal-plate-drop": "beam-clunk"
+  },
+  "p25": {
+   "metal-plate-drop": "beam-clunk"
+  },
+  "p30": {
+   "metal-tap-pin": "brass-weight"
+  },
+  "p32": {
+   "metal-plate-drop": "iron-weight",
+   "metal-tap-pin": "iron-chain-swing"
+  },
+  "p34": {
+   "metal-plate-drop": "plate-rack"
+  },
+  "p37": {
+   "metal-plate-drop": "brass-weight"
+  },
+  "p42": {
+   "metal-tap-pin": "brass-weight"
+  }
+ },
+ "beds": {
+  "suspense-ambience": {
+   "p02": "flat-night",
+   "p03": "flat-night",
+   "p06": "flat-night",
+   "p24": "flat-night",
+   "p25": "flat-night",
+   "p26": "flat-night",
+   "p27": "flat-night",
+   "p31": "flat-night",
+   "p33": "flat-night",
+   "p35": "flat-night",
+   "p39": "flat-night",
+   "p40": "flat-night",
+   "p44": "flat-night",
+   "p11": "thought-room",
+   "p12": "thought-room",
+   "p13": "thought-room",
+   "p17": "thought-room",
+   "p22": "thought-room",
+   "p23": "thought-room",
+   "p36": "thought-room",
+   "p46": "thought-room"
+  }
+ },
+ "extra_beds": [
+  [
+   "m_lamp",
+   "m_day_arrives",
+   "bed-cave-drips"
+  ],
+  [
+   "t_back_room",
+   "t_pegs",
+   "bed-cave-drips"
+  ]
+ ],
+ "extra_events": [],
+ "classes": {
+  "chalk-word": "ui",
+  "chalk-tick": "ui",
+  "chalk-phrase": "ui",
+  "chalk-line": "ui",
+  "chalk-circle": "ui",
+  "chalk-eraser": "ui",
+  "glass-squeak": "move",
+  "iron-chain-swing": "move",
+  "scale-creak-rest": "move",
+  "brass-weight": "hit",
+  "iron-weight": "hit",
+  "beam-clunk": "hit",
+  "plate-rack": "hit",
+  "shield-drop": "hit",
+  "gavel-wood": "hit",
+  "tap-drip": "ui",
+  "laptop-lid": "ui",
+  "spray-squirt": "move",
+  "cloth-wipe": "move",
+  "glass-tone": "ui",
+  "hook-lift": "move",
+  "ink-drop": "ui"
+ },
+ "hero": [],
+ "drop": [
+  "chalk-word",
+  "chalk-phrase",
+  "chalk-line",
+  "chalk-circle",
+  "chalk-eraser",
+  "suspense-ambience",
+  "flat-night",
+  "thought-room",
+  "stone-hall"
+ ],
+ "bed_nudge": {
+  "stone-hall": -6,
+  "bed-cave-drips": -12
+ },
+ "onset": [
+  "chalk-word",
+  "chalk-tick",
+  "chalk-phrase",
+  "chalk-line",
+  "chalk-circle",
+  "chalk-eraser",
+  "spray-squirt",
+  "cloth-wipe",
+  "hook-lift"
+ ]
 }

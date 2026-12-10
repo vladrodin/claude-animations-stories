@@ -1,4 +1,14 @@
-{
- "_about": "Designed sound moments (sound-design skill): the story's big beats as layered stacks with a hush before. Format: .claude/skills/sound-design/SKILL.md (format: rows at its end; old file archived: _shared/_archive/icm-2026-12/.claude/skills/sound-design/references/moments-format.md)",
- "moments": []
-}
+{"moments": [
+ {"id": "beam_slam_1", "what": "the balance beam slams down to the cost side (first time)", "tier": "feature", "scene": "p04",
+  "anchor": "impact-big", "nth": 0, "replace": ["metal-plate-drop"],
+  "layers": [
+   {"sound": "gavel-wood", "role": "transient", "at": 0, "db": 0},
+   {"sound": "beam-clunk", "role": "body", "at": 0, "db": -1},
+   {"sound": "shield-drop", "role": "tail", "at": 0.05, "db": -8}]},
+ {"id": "beam_slam_2", "what": "the balance beam slams down to the cost side again (uncertain reward)", "tier": "feature", "scene": "p14",
+  "anchor": "impact-big", "nth": 0, "replace": ["metal-plate-drop"],
+  "layers": [
+   {"sound": "gavel-wood", "role": "transient", "at": 0, "db": 0},
+   {"sound": "beam-clunk", "role": "body", "at": 0, "db": -1},
+   {"sound": "shield-drop", "role": "tail", "at": 0.05, "db": -8}]}
+]}

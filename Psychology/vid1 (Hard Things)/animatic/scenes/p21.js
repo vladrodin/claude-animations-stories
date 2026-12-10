@@ -224,14 +224,14 @@ SHOT('p21', {
     T.CR.forEach(tc => { const cu = tc > T.others && tc < T.later; sfx(tc, 'coin-ding', cu ? 0.15 : 0.05); });
     sfx(T.not, 'paper-slide', 0.1);                       // the eraser scrubs
     sfx(T.lift + 0.05, 'coins-handling', 0.12);           // trays lifted away
-    sfx(T.zoom0, 'whoosh-fast', 0.1);                     // the zoom down the hall
-    sfx(T.pstop, 'pen-writing', 0.2);                     // 'payments stopped'
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.zoom0, 'whoosh-fast', 0.1);                     // the zoom down the hall
+    sfx(T.pstop, 'chalk-phrase', 0.2);                     // 'payments stopped'
     sfx(T.people + 0.1, 'paper-slide', 0.1);              // chairs back, they stand
     for (let i = 0; i < 6; i++) sfx(T.people + 0.6 + 0.43 * i, 'wood-porch-step', 0.05);
-    sfx(T.harder, 'pen-writing', 0.18);                   // 'harder'
+    sfx(T.harder, 'chalk-word', 0.18);                   // 'harder'
     sfx(T.harder + 0.4, 'creak-door-wind', 0.08);         // the doors open
-    sfx(T.will, 'pen-writing', 0.16);                     // 'willpower'
-    sfx(T.effort2, 'pen-signing', 0.16);                  // the green ✓
+    sfx(T.will, 'chalk-word', 0.16);                     // 'willpower'
+    sfx(T.effort2, 'chalk-tick', 0.16);                  // the green ✓
   },
   amb: [{ name: 'suspense-ambience', gain: 0.07 }],
 });

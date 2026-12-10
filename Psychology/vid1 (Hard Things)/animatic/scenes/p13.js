@@ -160,14 +160,15 @@ SHOT('p13', {
   plan(S) {
     const T = p13_T();
     sfx(T.reward + 0.02, 'metal-tap-pin', 0.12);            // the reward pan's face pulses
-    sfx(T.body - 0.25, 'short-wind-swoosh', 0.12);          // the glide to the dumbbell
-    sfx(T.exam - 0.25, 'short-wind-swoosh', 0.12);          // ... and the exam
-    sfx(S.beat('m_follow_string') + 0.05, 'short-wind-swoosh', 0.18);   // follow the string into the dark
+    // swoosh cut 10 Dec: sfx(T.body - 0.25, 'short-wind-swoosh', 0.12);          // the glide to the dumbbell
+    // swoosh cut 10 Dec: sfx(T.exam - 0.25, 'short-wind-swoosh', 0.12);          // ... and the exam
+    // swoosh cut 10 Dec: sfx(S.beat('m_follow_string') + 0.05, 'short-wind-swoosh', 0.18);   // follow the string into the dark
     sfx(T.pull, 'creak-ship-hull', 0.15);                   // the string barely tugs the pan
-    sfx(T.laterIn, 'pen-writing', 0.22);                    // 'later' chalked
-    sfx(T.disc, 'pen-signing', 0.2);                        // the falling arrow
-    sfx(T.swing0 + 0.1, 'whoosh-air', 0.25);                // the report swings close
-    sfx(T.back0, 'whoosh-air', 0.12);                       // ... and drifts back
+    sfx(T.laterIn, 'chalk-word', 0.22);                    // 'later' chalked
+    sfx(T.disc, 'chalk-line', 0.2);                        // the falling arrow
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.swing0 + 0.1, 'whoosh-air', 0.25);                // the report swings close
+    sfx(T.swing0 + 0.1, 'hook-lift', 0.25);  // replacement 10 Dec (owner OK)
+    // swoosh cut 10 Dec: sfx(T.back0, 'whoosh-air', 0.12);                       // ... and drifts back
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

@@ -157,12 +157,12 @@ VIEW('h4_sticky', (t, V) => {        // the sticky note gets its page count; bea
 SHOT('p39', {
   plan(S) {
     const T = p39_T();
-    sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.08);             // the slide in to the calendar
-    sfx(T.tally, 'pen-writing', 0.16);                        // a day's tally
-    sfx(T.marks, 'pen-writing', 0.14);                        // the next day's
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.02, 'short-wind-swoosh', 0.08);             // the slide in to the calendar
+    sfx(T.tally, 'chalk-tick', 0.16);                        // a day's tally
+    sfx(T.marks, 'chalk-word', 0.14);                        // the next day's
     sfx(T.cal, 'pen-signing', 0.16);                          // Friday's gate of five
     sfx(T.page - 0.05, 'pen-writing', 0.14);                  // 'page count' + strokes on the sticky
-    sfx(T.jar, 'quick-swoosh-accent', 0.08);                  // the glide to the jar
+    // swoosh cut 10 Dec: sfx(T.jar, 'quick-swoosh-accent', 0.08);                  // the glide to the jar
     sfx(T.land, 'coins-clink', 0.28);                         // the pebble clinks into the jar
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],

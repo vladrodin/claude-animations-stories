@@ -263,8 +263,9 @@ VIEW('h5_leaves', (t, V) => {      // wide: same pay, same task; builder 2 slump
 SHOT('p41', {
   plan(S) {
     const T = p41_T();
-    sfx(T.t0 + 0.02, 'pen-writing', 0.2);                    // the chalk figure draws on
-    sfx(T.w0 + 0.05, 'sweep-small', 0.3);                    // the cloth wipes the board
+    sfx(T.t0 + 0.02, 'chalk-line', 0.2);                    // the chalk figure draws on
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.w0 + 0.05, 'sweep-small', 0.3);                    // the cloth wipes the board
+    sfx(T.w0 + 0.05, 'chalk-eraser', 0.3);  // replacement 10 Dec (owner OK)
     sfx(T.P1[0] + 0.12, 'lock-tap', 0.14); sfx(T.P2[0] + 0.14, 'lock-tap', 0.12);   // a figure set down on each desk
     for (let i = 0; i < 3; i++) { sfx(T.P1[i + 1] + 0.12, 'lock-tap', 0.12); sfx(T.C[i] + 0.02, 'coin-slide', 0.3 - 0.05 * i); sfx(T.C[i] + 0.28, 'coins-clink', 0.22 - 0.04 * i); }
     sfx(T.P1[4] + 0.12, 'lock-tap', 0.14); sfx(T.P1[5] + 0.12, 'lock-tap', 0.14);   // the row grows

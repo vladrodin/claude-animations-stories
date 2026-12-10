@@ -273,17 +273,22 @@ SHOT('p02', {
     const T = p02_T();
     sfx(T.t0 + 0.05, 'liquid-pour', 0.1);                  // the tap running
     sfx(T.lift, 'splash-small', 0.15);                     // the plate comes up out of the water
-    sfx(T.and1 - 0.12, 'quick-swoosh-accent', 0.22);       // the crash into the insert
-    sfx(T.wipe, 'sweep-small', 0.3);                       // one stroke
-    sfx(T.gleam, 'sparkle-magic', 0.14);                   // the gleam
-    sfx(T.sp1, 'whoosh-air', 0.14); sfx(T.sp2, 'whoosh-air', 0.14);   // two sprays
-    sfx(T.wipe0 + 0.1, 'sweep-small', 0.2); sfx(T.wipe0 + 0.45, 'sweep-small', 0.18);   // wiping the island
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.and1 - 0.12, 'quick-swoosh-accent', 0.22);       // the crash into the insert
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.wipe, 'sweep-small', 0.3);                       // one stroke
+    sfx(T.wipe, 'cloth-wipe', 0.3);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.gleam, 'sparkle-magic', 0.14);                   // the gleam
+    sfx(T.gleam, 'glass-tone', 0.14);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.sp1, 'whoosh-air', 0.14); sfx(T.sp2, 'whoosh-air', 0.14);   // two sprays
+    sfx(T.sp1, 'spray-squirt', 0.14); sfx(T.sp2, 'spray-squirt', 0.14);  // replacement 10 Dec (owner OK)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.wipe0 + 0.1, 'sweep-small', 0.2); sfx(T.wipe0 + 0.45, 'sweep-small', 0.18);   // wiping the island
+    sfx(T.wipe0 + 0.1, 'cloth-wipe', 0.2); sfx(T.wipe0 + 0.45, 'cloth-wipe', 0.18);  // replacement 10 Dec (owner OK)
     sfx(T.walk0 + 0.12, 'wood-porch-step', 0.1); sfx(T.walk0 + 0.4, 'wood-porch-step', 0.1);
     sfx(T.open, 'creak-door-wind', 0.12);                  // the fridge door
     for (let i = 0; i < 4; i++) sfx(T.jar0 + i * 0.22 + 0.16, 'metal-tap-pin', 0.1);   // jars set in line
-    sfx(T.an - 0.1, 'whoosh-fast', 0.28);      // the whip into the wide (c_spotless start)
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.an - 0.1, 'whoosh-fast', 0.28);      // the whip into the wide (c_spotless start)
     sfx(T.spin0, 'dial-knob-spin', 0.2); sfx(T.spin1, 'wall-clock-tick', 0.22);   // the hour spins past
-    sfx(T.spark, 'sparkle-whoosh', 0.14);                  // gleams
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.spark, 'sparkle-whoosh', 0.14);                  // gleams
+    sfx(T.spark, 'glass-tone', 0.14);  // replacement 10 Dec (owner OK)
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

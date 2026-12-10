@@ -261,17 +261,18 @@ SHOT('p34', {
     const T = p34_T();
     sfx(T.morph, 'pop-explainer', 0.28);            // h3_bell: 'now?' pops into a bell
     sfx(T.ring, 'service-bell', 0.22);              // it rings
-    sfx(T.lift, 'short-wind-swoosh', 0.14);         // off the peg
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.lift, 'short-wind-swoosh', 0.14);         // off the peg
+    sfx(T.lift, 'hook-lift', 0.14);  // replacement 10 Dec (owner OK)
     sfx(T.land, 'wood-hard-hit', 0.14);             // onto the reward pan
     sfx(T.ifw, 'wall-clock-tick', 0.35);            // h3_eight: the minute hand hits twelve
     sfx(T.set - 0.02, 'metal-plate-drop', 0.1);     // the plate set in the sink
     sfx(T.walk0 + 0.2, 'wood-porch-step', 0.08); sfx(T.walk0 + 0.65, 'wood-porch-step', 0.08);
     sfx(T.grip, 'paper-slide', 0.12);               // h3_lid: the lid lifts
     sfx(T.people, 'footsteps-tunnel', 0.1);         // h3_lines: the lines walking
-    sfx(T.than, 'pen-writing', 0.2);                // h3_finish: the green check
+    sfx(T.than, 'chalk-tick', 0.2);                // h3_finish: the green check
     sfx(T.than + 0.62, 'pop-bubble', 0.12); sfx(T.than + 1.45, 'pop-bubble', 0.12);   // card-carriers cross
-    sfx(T.across, 'pen-writing', 0.22);             // h3_drawers: the checks chalk on
-    sfx(T.that - 0.05, 'short-wind-swoosh', 0.14);  // the glide
+    sfx(T.across, 'chalk-tick', 0.22);             // h3_drawers: the checks chalk on
+    // swoosh cut 10 Dec: sfx(T.that - 0.05, 'short-wind-swoosh', 0.14);  // the glide
     for (let i = 0; i < 12; i += 2) sfx(T.steps + i * 0.2, 'grass-step', 0.06);   // h3_path: footprints
   },
   amb: [{ name: 'suspense-ambience', gain: 0.07 }],

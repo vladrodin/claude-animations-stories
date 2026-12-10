@@ -213,16 +213,16 @@ VIEW('k_coin_back', (t, V) => {     // insert: the hand slides the coin back on 
 SHOT('p07', {
   plan(S) {
     const T = p07_T();
-    sfx(T.offer + 0.05, 'short-wind-swoosh', 0.14);            // the crane back
-    sfx(T.same - 0.03, 'pen-writing', 0.2);                    // 'same food'
-    sfx(T.beat - 0.16, 'whoosh-fast', 0.3);                    // the whip down the hall
-    sfx(T.beat + 0.05, 'pen-writing', 0.2);                    // the scribble
+    // swoosh cut 10 Dec: sfx(T.offer + 0.05, 'short-wind-swoosh', 0.14);            // the crane back
+    sfx(T.same - 0.03, 'chalk-phrase', 0.2);                    // 'same food'
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.beat - 0.16, 'whoosh-fast', 0.3);                    // the whip down the hall
+    sfx(T.beat + 0.05, 'chalk-line', 0.2);                    // the scribble
     sfx(T.beat + 0.3, 'footsteps-tunnel', 0.14);               // the two walk up
-    sfx(T.doSame, 'pen-signing', 0.22);                        // the single line
+    sfx(T.doSame, 'chalk-line', 0.22);                        // the single line
     sfx(T.doorOpen, 'creak-door-wind', 0.22);                  // the left door swings open
     sfx(T.many, 'footsteps-tunnel', 0.1);                      // B walks past
     sfx(T.push0, 'coin-slide', 0.32);                          // the coin slides back
-    sfx(T.money - 0.02, 'pen-writing', 0.2);                   // 'less money'
+    sfx(T.money - 0.02, 'chalk-phrase', 0.2);                   // 'less money'
     sfx(T.drag0, 'paper-slide', 0.28);                         // the thin folder
   },
   amb: [{ name: 'suspense-ambience', gain: 0.07 }],

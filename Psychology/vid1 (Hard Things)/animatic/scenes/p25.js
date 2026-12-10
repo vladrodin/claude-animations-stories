@@ -163,14 +163,14 @@ VIEW('h1_pure_cost', (t, V) => {   // round the scale: only the cost pan loaded;
 SHOT('p25', {
   plan(S) {
     const T = p25_T();
-    sfx(T.t0 + 0.3, 'short-wind-swoosh', 0.1);               // the crane up
-    sfx(T.end - 0.05, 'pen-writing', 0.18);                  // 'done' chalked on the tag
-    sfx(T.done1 + 0.02, 'pen-signing', 0.2);                 // underline one
-    sfx(T.done2 + 0.02, 'pen-signing', 0.22);                // underline two
-    sfx(T.end2 - 0.02, 'pen-signing', 0.12);                 // the ring hops
-    sfx(T.might - 0.02, 'pen-signing', 0.12);
-    sfx(T.weeks - 0.02, 'pen-signing', 0.14);
-    sfx(T.away, 'pen-writing', 0.16);                        // the far date ringed again
+    // swoosh cut 10 Dec: sfx(T.t0 + 0.3, 'short-wind-swoosh', 0.1);               // the crane up
+    sfx(T.end - 0.05, 'chalk-word', 0.18);                  // 'done' chalked on the tag
+    sfx(T.done1 + 0.02, 'chalk-line', 0.2);                 // underline one
+    sfx(T.done2 + 0.02, 'chalk-line', 0.22);                // underline two
+    sfx(T.end2 - 0.02, 'chalk-circle', 0.12);                 // the ring hops
+    sfx(T.might - 0.02, 'chalk-line', 0.12);
+    sfx(T.weeks - 0.02, 'chalk-line', 0.14);
+    sfx(T.away, 'chalk-circle', 0.16);                        // the far date ringed again
     sfx(T.pure + 0.25, 'metal-plate-drop', 0.25);            // the cost pan sinks the last bit
   },
   amb: [{ name: 'suspense-ambience', gain: 0.07 }],

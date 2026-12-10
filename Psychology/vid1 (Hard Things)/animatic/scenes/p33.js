@@ -141,9 +141,9 @@ SHOT('p33', {
   plan(S) {
     const T = p33_T(), L = T.L;
     for (let i = 0; i < 3; i++) sfx(T.t0 + 0.2 + i * 0.85, 'wall-clock-tick', 0.22);   // the clock ticking in the insert
-    sfx(T.make, 'short-wind-swoosh', 0.08);                                             // the hand slides in
-    for (let i = 0; i < 5; i++) sfx(L[i].t0, 'pen-writing', i < 3 ? 0.2 : 0.14);        // each chalk line
-    sfx(T.psy, 'quick-swoosh-accent', 0.08);                                            // the glide down to the corner
+    // swoosh cut 10 Dec: sfx(T.make, 'short-wind-swoosh', 0.08);                                             // the hand slides in
+    for (let i = 0; i < 5; i++) sfx(L[i].t0, 'chalk-phrase', i < 3 ? 0.2 : 0.14);        // each chalk line
+    // swoosh cut 10 Dec: sfx(T.psy, 'quick-swoosh-accent', 0.08);                                            // the glide down to the corner
   },
   amb: [{ name: 'suspense-ambience', gain: 0.06 }],
 });

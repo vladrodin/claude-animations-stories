@@ -54,13 +54,13 @@ function th_gleam(P, m, a = 1) { const c = S3D.toScreen(P); if (!(c[2] > 0.1)) r
   X.lineWidth = Math.max(1.2, s * 0.055); const q = s * 0.36; X.beginPath();
   X.moveTo(c[0] - q, c[1] - q); X.lineTo(c[0] + q, c[1] + q); X.moveTo(c[0] + q, c[1] - q); X.lineTo(c[0] - q, c[1] + q); X.stroke(); X.restore(); }
 
-// ---------- A: "anything but this" ----------
+// ---------- A: "cleaned everything. wrote nothing." (candidate C text, 10 Dec 2026) ----------
 // The camera stands in the clean kitchen looking +x at its right wall (x -2.4): the doorway (z -2.1..-1.1) screen-left, a tiled
 // counter run along the wall (the chalk surface), the hero big on screen-right in rubber-glove cleaning mode, side-eyeing left
 // through the doorway to the hall table where the th_laptop's blank page glows, facing him.
 const TH_A = { cam: { pos: [-6.15, 1.5, 0.05], at: [-2.4, 1.28, -0.75], fov: 34 }, hero: [-4.85, 0, 0.42], look: -0.85, lookY: 0.05,
   table: [-0.55, 0, -2.45], lapScale: 1.25, keyP: [-4.2, 2.6, -0.1], keyR: 4.2, keyK: 1.15, tilesZ: [-0.98, 2.3], tilesY: [0.93, 1.74],
-  textU: 0.3, textV: 0.42, textM: 0.19, rack: [-2.68, 0, -0.62] };
+  textU: 0.22, textV: 0.42, textM: 0.145, rack: [-2.68, 0, -0.62] };
 function th_propsA(t, A) { const S = HOME.S;
   S3D.pool(S, 'thA', () => { const g = S3D.group([0, 0, 0]);
     const z0 = A.tilesZ[0], z1 = A.tilesZ[1], zc = (z0 + z1) / 2, L = z1 - z0, y0 = A.tilesY[0], y1 = A.tilesY[1];
@@ -100,7 +100,7 @@ function th_heroA(t, A) {
     prop: { R: 'cloth', L: 'bottle' }, light: 1, ...(A.heroO || {}) });
 }
 function th_chalkA(t, A) {
-  TH_REF.textBox = HOME.text('thTiles', 'anything\nbut this', A.textU, A.textV, A.textM, { key: 'this', keyCol: CN.chalkW, under: true, markCol: RED, wt: 700, lh: 1.08, name: 'A words' });
+  TH_REF.textBox = HOME.text('thTiles', 'cleaned everything.\nwrote nothing.', A.textU, A.textV, A.textM, { key: 'nothing', keyCol: CN.chalkW, under: true, markCol: RED, wt: 700, lh: 1.08, name: 'A words' });
   for (const [p, m] of A.gleams || [[[-2.75, 1.17, -0.5], 0.06], [[-3.02, 0.93, 0.35], 0.05]]) th_gleam(p, m);
 }
 function th_drawA() { const A = { ...TH_A, ...(TH_SET.A || {}) };

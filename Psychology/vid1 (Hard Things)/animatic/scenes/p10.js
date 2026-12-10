@@ -90,8 +90,8 @@ VIEW('d_dive', (t, V) => {          // behind the standing hero (p09's last fram
 SHOT('p10', {
   plan(S) {
     const T = p10_T();
-    sfx(T.iris0 - 0.1, 'quick-swoosh-accent', 0.22);    // the crash onto the curl
-    sfx(T.sw + 0.08, 'short-wind-swoosh', 0.16);        // the folds streaming past
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.iris0 - 0.1, 'quick-swoosh-accent', 0.22);    // the crash onto the curl
+    // swoosh cut 10 Dec: sfx(T.sw + 0.08, 'short-wind-swoosh', 0.16);        // the folds streaming past
   },
   amb: [],                                             // the dive is silent apart from the two moves
 });

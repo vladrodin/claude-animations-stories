@@ -133,12 +133,12 @@ SHOT('p22', {
   plan(S) {
     const T = p22_T();
     sfx(T.form + 0.25, 'metal-tap-pin', 0.16);              // the small weight settles on the reward side
-    sfx(T.change - 0.12, 'pen-writing', 0.22);              // 'change the math' chalked
-    sfx(T.math + 0.22, 'pen-signing', 0.22);                // the underline
+    sfx(T.change - 0.12, 'chalk-phrase', 0.22);              // 'change the math' chalked
+    sfx(T.math + 0.22, 'chalk-line', 0.22);                // the underline
     sfx(T.press, 'metal-plate-drop', 0.3);                  // the cost pan presses down
-    sfx(T.harder - 0.12, 'pen-writing', 0.2);               // 'harder' chalked
-    sfx(T.harder + 0.42, 'pen-signing', 0.3);               // the red ✗
-    sfx(T.link, 'pen-writing', 0.18);                       // the chalk link
+    sfx(T.harder - 0.12, 'chalk-word', 0.2);               // 'harder' chalked
+    sfx(T.harder + 0.42, 'chalk-line', 0.3);               // the red ✗
+    sfx(T.link, 'chalk-line', 0.18);                       // the chalk link
   },
   amb: [{ name: 'suspense-ambience', gain: 0.08 }],
 });

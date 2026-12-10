@@ -34,7 +34,8 @@ lblAdd('b', H => { const R = [], { sh, w, life, vEnd } = H;
   // the tags ride the same glide (16th chat: rubbed out before each glide starts, else they slid off the left edge), k = the weight index in the middle of the frame, 898 px apart); each rubbed out as the next glide starts
   { const T = p13_T(), kAt = t => t < T.body - 0.25 ? 0.15 * ease(clamp((t - 157.42) / (T.body - 0.25 - 157.42)))
       : t < T.exam - 0.25 ? lerp(0.15, 1, ease(clamp((t - T.body + 0.25) / 0.5))) : lerp(1, 2, ease(clamp((t - T.exam + 0.25) / 0.5))) + 0.12 * clamp((t - T.exam) / 1.0);
-    const tag = (id, i, text, t0, bottom, lf) => R.push({ id, style: 'TAG', t0, ...lf, draw: (t, L) => { const cx = 952 + (i - kAt(t)) * 898, W = lblLineLayout(text, 54, {}).W;
+    const tag = (id, i, text, t0, bottom, lf) => R.push({ id, style: 'TAG', t0, ...lf, draw: (t, L) => { const W = lblLineLayout(text, 54, {}).W,   // 17th chat: cx held inside title-safe (+26 margin) while it rubs out during the glide
+      cx = clamp(952 + (i - kAt(t)) * 898, SAFE_X + 26 + W / 2, 1920 - SAFE_X - 26 - W / 2);
       return lblTagX(t, L, text, GREEN, [cx - W / 2, 935], [[cx, 872], [cx, bottom]], 54); } });
     { const t0 = w('p13', 'report') - 0.25, w0 = T.body - 0.45; tag('tag report', 0, 'report', t0, 812, { w0, w1: w0 + 0.36 }); }
     { const t0 = w('p13', 'body') - 0.08, w0 = T.exam - 0.45; tag('tag body', 1, 'body', t0, 676, { w0, w1: w0 + 0.36 }); }

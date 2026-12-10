@@ -1,0 +1,162 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Hard Things: thumbnail sketches</title>
+<style>
+@font-face { font-family: 'Kalam'; src: url('../../../../_shared/fonts/Kalam-Regular.ttf'); }
+@font-face { font-family: 'KalamL'; src: url('../../../../_shared/fonts/Kalam-Light.ttf'); }
+@font-face { font-family: 'KalamB'; src: url('../../../../_shared/fonts/Kalam-Bold.ttf'); }
+html, body { margin: 0; background: #111; } canvas { display: block; width: 100vw; height: auto; }
+</style>
+</head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../../_shared/story-kit/js/core.js"></script>
+<script src="../../channel/look_chalk_noir.js"></script>
+<script>
+// Round 2 (owner, 10 Dec 2026): flat chalk text alone was "horrible" - needs a visual hook.
+// Researched competitor format (Algrow): "Psychology of X who Y" thumbnails win with a concrete
+// illustrated vignette of the behaviour (not just lettering) - checklist/panel rows with a twist
+// panel (Psych Loop, Quietly Human "sleep with the TV/music on"), or a hero object flanked by
+// topic props (Psycuro "F*CK WILLPOWER"). Adapted here in chalk linework: objects/icons only,
+// no faces (channel rule holds for thumbnails too).
+const SURF = { x0: SAFE_X, y0: SAFE_Y, x1: 1920 - SAFE_X, y1: 1080 - SAFE_Y };
+
+function panelBorder(cx, cy, w, h, seed) {
+  chalkPath([[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2], [cx - w / 2, cy - h / 2]], 5, CN.chalk, seed);
+}
+
+function iconBucketMop(cx, cy, s, seed) {
+  // upright bucket: taller than wide, rim band, wire handle; mop standing in it
+  const bw0 = s * 0.24, bw1 = s * 0.32, by0 = cy - s * 0.12, by1 = cy + s * 0.44;
+  chalkPath([[cx - bw1, by0], [cx - bw0, by1], [cx + bw0, by1], [cx + bw1, by0], [cx - bw1, by0]], s * 0.045, CN.chalkW, seed);
+  chalkPath([[cx - bw1 * 0.97, by0 + s * 0.07], [cx + bw1 * 0.97, by0 + s * 0.07]], s * 0.025, CN.stone, seed + 7);
+  const arc = []; for (let i = 0; i <= 12; i++) { const a = Math.PI - (i / 12) * Math.PI; arc.push([cx + Math.cos(a) * bw1 * 0.95, by0 - Math.sin(a) * s * 0.2]); }
+  chalkPath(arc, s * 0.025, CN.stone, seed + 1);
+  const mx = cx + bw1 * 1.45;
+  chalkPath([[mx, cy - s * 0.5], [mx, cy + s * 0.12]], s * 0.035, CN.chalkW, seed + 2);
+  for (let k = -2; k <= 2; k++) chalkPath([[mx, cy + s * 0.12], [mx + k * s * 0.08, cy + s * 0.42]], s * 0.028, CN.chalkW, seed + 3 + k);
+}
+
+function iconSpray(cx, cy, s, seed) {
+  const w = s * 0.26, h = s * 0.62;
+  chalkPath([[cx - w / 2, cy + h / 2], [cx + w / 2, cy + h / 2], [cx + w / 2, cy - h / 2], [cx - w / 2, cy - h / 2], [cx - w / 2, cy + h / 2]], s * 0.04, CN.chalkW, seed);
+  chalkPath([[cx - w * 0.3, cy - h / 2], [cx - w * 0.3, cy - h * 0.7], [cx + w * 0.5, cy - h * 0.7]], s * 0.035, CN.chalkW, seed + 1);
+  for (let k = 0; k < 3; k++) chalkPath([[cx + w * 0.5 + k * s * 0.05, cy - h * 0.75 - k * s * 0.03], [cx + w * 0.5 + k * s * 0.1 + s * 0.08, cy - h * 0.9 - k * s * 0.03]], s * 0.02, CN.stone, seed + 2 + k);
+}
+
+function iconBroom(cx, cy, s, seed) {
+  const hx0 = cx - s * 0.3, hy0 = cy - s * 0.42, hx1 = cx + s * 0.22, hy1 = cy + s * 0.42;
+  chalkPath([[hx0, hy0], [hx1, hy1]], s * 0.03, CN.chalkW, seed);
+  for (let k = -3; k <= 3; k++) chalkPath([[hx1, hy1], [hx1 + k * s * 0.06, hy1 + s * 0.22]], s * 0.022, CN.chalkW, seed + 1 + k);
+  for (let k = 0; k < 2; k++) chalkPath([[hx1 - s * 0.1 - k * s * 0.18, hy1 + s * 0.3], [hx1 + s * 0.05 - k * s * 0.18, hy1 + s * 0.26]], s * 0.018, CN.stone, seed + 10 + k);
+}
+
+function iconCloth(cx, cy, s, seed) {
+  const r = s * 0.26, pts = [];
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, rr = r * (0.85 + 0.15 * Math.sin(i * 2.1 + seed)); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.7]); }
+  pts.push(pts[0]);
+  chalkPath(pts, s * 0.035, CN.chalkW, seed);
+  const sp = [[-1, -1], [1, -0.6], [-0.6, 1], [1, 1]];
+  sp.forEach(([dx, dy], i) => { const x = cx + dx * s * 0.38, y = cy + dy * s * 0.38, ss = s * 0.07;
+    chalkPath([[x - ss, y], [x + ss, y]], s * 0.018, GREEN, seed + 20 + i);
+    chalkPath([[x, y - ss], [x, y + ss]], s * 0.018, GREEN, seed + 30 + i); });
+}
+
+function iconNotebook(cx, cy, w, h, seed) {
+  chalkPath([[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2], [cx - w / 2, cy - h / 2]], 6, CN.chalkW, seed);
+  for (let i = 0; i < 6; i++) { const yy = cy - h / 2 + h * (i + 0.5) / 6, arc = [];
+    for (let j = 0; j <= 6; j++) { const a = Math.PI / 2 - (j / 6) * Math.PI; arc.push([cx - w / 2 + Math.cos(a) * 14, yy + Math.sin(a) * 14]); }
+    chalkPath(arc, 3, CN.stone, seed + 1 + i); }
+  for (let i = 1; i <= 3; i++) { const yy = cy - h / 2 + h * i / 4; chalkPath([[cx - w / 2 + 40, yy], [cx + w / 2 - 40, yy]], 2.5, CN.grey, seed + 10 + i); }
+}
+
+function headline() {
+  chalkText(SURF, "cleaned everything.", 960, 170, 90, { align: 'center', col: CN.chalkW, name: 'hd_l1' });
+  const b2 = chalkText(SURF, "wrote nothing.", 960, 340, 130, { align: 'center', col: RED, name: 'hd_l2' });
+  return b2;
+}
+
+function sketchH1() {
+  // checklist row (4 chores, green check each) + a bigger reveal panel: the notebook, still blank, crossed red
+  headline();
+  const panelY = 590, panelS = 260, step = panelS + 50;
+  const xs = [-1.5, -0.5, 0.5, 1.5].map(k => 960 + k * step);
+  const icons = [iconBucketMop, iconSpray, iconBroom, iconCloth];
+  xs.forEach((x, i) => {
+    panelBorder(x, panelY, panelS, panelS, 100 + i);
+    icons[i](x, panelY, panelS * 0.8, 200 + i * 10);
+    chalkMark('check', x + panelS * 0.38, panelY + panelS * 0.38, 55, GREEN, { name: 'h1chk' + i });
+  });
+  const nbY = 880, nbW = 950, nbH = 240;
+  panelBorder(960, nbY, nbW, nbH, 500);
+  iconNotebook(960, nbY, nbW * 0.72, nbH * 0.72, 510);
+  chalkMark('cross', 960, nbY, 140, RED, { name: 'h1cross' });
+}
+
+function sketchH2() {
+  // hero object + flanking topic props (Psycuro "F*CK WILLPOWER" layout): the blank notebook, crossed,
+  // sits centre-stage like the topic word would; the chores that got done instead flank it, same baseline
+  headline();
+  const items = [
+    { fn: iconSpray, x: 320, y: 680, s: 240 },
+    { fn: iconBucketMop, x: 640, y: 680, s: 260 },
+    { fn: iconBroom, x: 1280, y: 680, s: 260 },
+    { fn: iconCloth, x: 1600, y: 680, s: 220 },
+  ];
+  items.forEach((it, i) => it.fn(it.x, it.y, it.s, 300 + i * 10));
+  iconNotebook(960, 620, 600, 420, 400);
+  chalkMark('cross', 960, 620, 260, RED, { name: 'h2cross' });
+}
+
+function dashedV(x, y0, y1, seed) {
+  for (let y = y0, i = 0; y < y1; y += 60, i++) chalkPath([[x, y], [x, Math.min(y + 34, y1)]], 5, CN.grey, seed + i);
+}
+
+function sketchL1() {
+  // the to-do list (round 2b): the list IS the hook. Chores ticked green and struck through,
+  // the one that mattered ("write") left empty in red, an arrow at it; the blank notebook beside it.
+  const rows = [['dishes', 250], ['laundry', 440], ['floors', 630]];
+  rows.forEach(([w, y], i) => {
+    chalkPath([[280, y - 95], [380, y - 95], [380, y + 5], [280, y + 5], [280, y - 95]], 7, CN.chalk, 600 + i);
+    chalkMark('check', 334, y - 50, 95, GREEN, { name: 'l1chk' + i });
+    const b = chalkText(SURF, w, 450, y, 130, { align: 'left', col: CN.stone, wt: 700, name: 'l1w' + i });
+    chalkPath([[b.x0 - 10, y - 40], [b.x1 + 10, y - 46]], 8, CN.stone, 650 + i);
+  });
+  const y = 880;
+  chalkPath([[270, y - 120], [395, y - 120], [395, y + 5], [270, y + 5], [270, y - 120]], 9, RED, 700);
+  const bw = chalkText(SURF, 'write.', 450, y, 175, { align: 'left', col: RED, wt: 700, name: 'l1write' });
+  // arrow from the right, pointing at "write"
+  const ax = bw.x1 + 40, ay = y - 60;
+  chalkPath([[ax + 230, ay + 40], [ax + 120, ay + 10], [ax, ay]], 9, RED, 710);
+  chalkPath([[ax + 50, ay - 40], [ax, ay], [ax + 45, ay + 42]], 9, RED, 711);
+  // the blank notebook, pencil untouched
+  iconNotebook(1470, 470, 520, 600, 720);
+  chalkPath([[1300, 880], [1660, 820]], 12, CN.chalk, 730);
+  chalkPath([[1660, 820], [1700, 812]], 6, CN.stone, 731);
+}
+
+function sketchB1() {
+  // before / after split (competitor "FEEL ALIVE AGAIN" layout), bigger and bolder than H1/H2:
+  // left = everything cleaned (props + green), right = the blank page (red cross)
+  dashedV(960, 80, 1000, 800);
+  chalkText(SURF, "cleaned\neverything.", 500, 200, 112, { align: 'center', col: CN.chalkW, wt: 700, name: 'b1l' });
+  chalkText(SURF, "wrote\nnothing.", 1420, 200, 112, { align: 'center', col: RED, wt: 700, name: 'b1r' });
+  iconSpray(220, 720, 300, 810);
+  iconBucketMop(450, 720, 300, 820);
+  iconBroom(790, 690, 300, 830);
+  [[170, 520], [640, 500], [380, 930], [860, 930]].forEach(([x, yy], i) => {
+    chalkPath([[x - 22, yy], [x + 22, yy]], 6, GREEN, 840 + i); chalkPath([[x, yy - 22], [x, yy + 22]], 6, GREEN, 850 + i); });
+  iconNotebook(1420, 720, 560, 380, 860);
+  chalkMark('cross', 1420, 720, 230, RED, { name: 'b1cross' });
+}
+
+const SKETCHES = { H1: sketchH1, H2: sketchH2, L1: sketchL1, B1: sketchB1 };
+
+window.drawSketch = k => {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = LOOK.bg; X.fillRect(0, 0, 1920, 1080); CN.t = 0;
+  X.save(); SKETCHES[k](); X.restore();
+  X.setTransform(1, 0, 0, 1, 0, 0); LOOK.finish(0);
+  return JSON.stringify({ box: chalkBox('hd_l2') });
+};
+window.READY = false;
+Promise.all([document.fonts.load('40px Kalam'), document.fonts.load('40px KalamL'), document.fonts.load('40px KalamB')])
+  .then(() => { window.READY = true; });
+</script>
+</body></html>

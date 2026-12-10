@@ -70,7 +70,8 @@ SHOT('p11', {
     const T = p11_T();
     sfx(T.click, 'light-switch', 0.45);                     // the lamp clicks on
     sfx(T.one + 0.02, 'metal-tap-pin', 0.12);               // the beam's small settle
-    sfx(T.ring, 'impact-whoosh-deep', 0.18);                // the ink ring ripples out from the foot
+    // swoosh/sparkle cut 10 Dec (owner): sfx(T.ring, 'impact-whoosh-deep', 0.18);                // the ink ring ripples out from the foot
+    sfx(T.ring, 'ink-drop', 0.18);  // replacement 10 Dec (owner OK)
   },
   amb: [{ name: 'suspense-ambience', gain: 0.07 }],
 });
