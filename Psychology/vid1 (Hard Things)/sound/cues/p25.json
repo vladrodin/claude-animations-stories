@@ -1,0 +1,104 @@
+{
+ "scene": "p25",
+ "place": "home",
+ "t0": 334.59,
+ "t1": 349.35,
+ "polished": true,
+ "cues": [
+  {
+   "t": 336.29,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'done' chalks onto the bottle's tag (write-on, silent: owner ban)"
+  },
+  {
+   "t": 337.48,
+   "src": "chalk-line",
+   "n": null,
+   "why": "'done' underlined once (chalk, silent: owner ban)"
+  },
+  {
+   "t": 338.08,
+   "src": "chalk-line",
+   "n": null,
+   "why": "'done' underlined twice (chalk, silent: owner ban)"
+  },
+  {
+   "t": 339.32,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "a chalk ring hops a week down the calendar (chalk, silent: owner ban; nothing physical moves)"
+  },
+  {
+   "t": 339.6,
+   "src": "chalk-line",
+   "n": null,
+   "why": "calendar chalk (silent: owner ban)"
+  },
+  {
+   "t": 339.75,
+   "src": "chalk-word",
+   "n": null,
+   "why": "calendar chalk word (silent: owner ban)"
+  },
+  {
+   "t": 339.98,
+   "src": "chalk-line",
+   "n": null,
+   "why": "calendar chalk (silent: owner ban)"
+  },
+  {
+   "t": 340.24,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "the far date ringed again (chalk, silent: owner ban)"
+  },
+  {
+   "t": 340.25,
+   "src": "chalk-line",
+   "n": null,
+   "why": "'weeks away' arrow chalks on (silent: owner ban)"
+  },
+  {
+   "t": 344.17,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'tonight' chalks on beside the hero (silent: owner ban)"
+  },
+  {
+   "t": 344.67,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk underline (silent: owner ban)"
+  },
+  {
+   "t": 347.93,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'PURE COST' writes on (silent: owner ban)"
+  },
+  {
+   "t": 348.43,
+   "src": "metal-plate-drop",
+   "n": "beam-clunk",
+   "db": -9,
+   "cap": 0.5,
+   "snap": "hit",
+   "cents": -60,
+   "why": "CONTACT: on 'pure' the loaded cost pan sinks the last bit and the beam bottoms out (heavy wooden beam, story hit)"
+  },
+  {
+   "t": 348.49,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the beam settles and wobbles after the sink (tail layer)"
+  }
+ ],
+ "beds": [],
+ "notes": "pure-cost sink: beam-clunk -9 pitched down + scale-creak-rest tail; all chalk silent; city bed only on the home views (the dark scale room views 341.1-343.7 and 346.0-349.4 have no bed, as in the approved minute) | beds removed (owner: no background sounds)"
+}

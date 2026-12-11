@@ -1,0 +1,43 @@
+{
+ "scene": "p47",
+ "place": "room",
+ "t0": 609.67,
+ "t1": 617.04,
+ "polished": true,
+ "notes": "beam-settle creak kept and named, typing softened and lengthened for the street view, city-night bed added under the street shot (room part keeps no bed); sounding cues 2 -> 2 | beds removed (owner: no background sounds)",
+ "cues": [
+  {
+   "t": 611.14,
+   "src": "creak-ship-hull",
+   "n": "scale-creak-rest",
+   "db": -17,
+   "cap": 0.9,
+   "snap": "on",
+   "cents": 0,
+   "why": "the beam settles level on 'math': the last slow creak of the scale"
+  },
+  {
+   "t": 611.83,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: 'YOU CHOOSE' writes on (owner ban on scribble)"
+  },
+  {
+   "t": 611.85,
+   "src": "keyboard-typing",
+   "n": "keyboard-typing",
+   "db": -20,
+   "cap": 1.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "him at his desk through the lit window, writing on the laptop (heard from the street, soft)"
+  },
+  {
+   "t": 614.75,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: the chalk words fade as the iris closes (owner ban on eraser)"
+  }
+ ],
+ "beds": []
+}

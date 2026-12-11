@@ -1,0 +1,251 @@
+{
+ "scene": "p16",
+ "place": "room",
+ "t0": 219.11,
+ "t1": 241.09,
+ "polished": true,
+ "notes": "Battery fill = rising tally ticks, drain = falling soft thuds (were pops/paper slides); lab papers + pen; false typing, chalk tick and still-scale chain silenced; dial needle twitches cued.",
+ "cues": [
+  {
+   "t": 220.62,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_no_tank: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 222.84,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_battery: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 224.45,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_battery: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 225.07,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_battery: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 225.68,
+   "src": "pop-bubble",
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "willpower cell 1 of 4 chalks into the battery (short tally tick, pitch rising as it charges) | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 225.78,
+   "src": "pop-bubble",
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 100,
+   "why": "willpower cell 2 of 4 chalks into the battery (short tally tick, pitch rising as it charges) | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 225.88,
+   "src": "pop-bubble",
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 200,
+   "why": "willpower cell 3 of 4 chalks into the battery (short tally tick, pitch rising as it charges) | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 225.98,
+   "src": "pop-bubble",
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 300,
+   "why": "willpower cell 4 of 4 chalks into the battery (short tally tick, pitch rising as it charges) | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 226.07,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_battery: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 226.52,
+   "src": "paper-slide",
+   "n": "pulse-thud",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "battery cell 4 goes dark: a soft low thud, pitch falling as it drains (was a paper slide)"
+  },
+  {
+   "t": 226.86,
+   "src": "paper-slide",
+   "n": "pulse-thud",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -100,
+   "why": "battery cell 3 goes dark: a soft low thud, pitch falling as it drains (was a paper slide)"
+  },
+  {
+   "t": 227.34,
+   "src": "paper-slide",
+   "n": "pulse-thud",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -200,
+   "why": "battery cell 2 goes dark: a soft low thud, pitch falling as it drains (was a paper slide)"
+  },
+  {
+   "t": 227.98,
+   "src": "paper-slide",
+   "n": "pulse-thud",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -300,
+   "why": "battery cell 1 goes dark: a soft low thud, pitch falling as it drains (was a paper slide)"
+  },
+  {
+   "t": 229.13,
+   "src": "chalk-word",
+   "n": null,
+   "why": "r_benches: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 229.28,
+   "src": "chalk-tick",
+   "n": null,
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'dozens of labs' chalks on: write-on stays silent (owner ban)"
+  },
+  {
+   "t": 229.63,
+   "src": "chalk-line",
+   "n": null,
+   "why": "r_benches: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 229.7,
+   "src": "papers-moving",
+   "n": "paper-slide",
+   "db": -16,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -90,
+   "why": "the lab subjects shift their test sheets on the desks (quiet room life)"
+  },
+  {
+   "t": 231.19,
+   "src": "key-single",
+   "n": "pen-writing",
+   "db": -11,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "a subject at a front desk writes on a sheet (no keys in the lab)"
+  },
+  {
+   "t": 231.74,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "r_benches: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 232.28,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "m_shrink: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 232.88,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_shrink: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 233.66,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_shrink: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 234.55,
+   "src": "keyboard-typing",
+   "n": null,
+   "db": -19,
+   "cap": 1.2,
+   "snap": "on",
+   "cents": 0,
+   "why": "the hero's hands rest by the laptop and fold: no typing seen"
+  },
+  {
+   "t": 234.63,
+   "src": "chalk-word",
+   "n": null,
+   "why": "r_hero_steady: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 235.63,
+   "src": "chalk-line",
+   "n": null,
+   "why": "r_hero_steady: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 238.72,
+   "src": "metal-tap-pin",
+   "n": null,
+   "db": -15,
+   "cap": 0.9,
+   "snap": "on",
+   "cents": 0,
+   "why": "the scale shot cuts in and holds still: no chain moves"
+  },
+  {
+   "t": 239.13,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "m_beam: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 239.53,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_beam: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 239.66,
+   "src": "metal-tap-pin",
+   "n": "clock-tick-2",
+   "db": -13,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the circled dial's needle twitches back"
+  },
+  {
+   "t": 240.2,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-3",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the needle twitches forward again (quieter repeat)"
+  }
+ ]
+}

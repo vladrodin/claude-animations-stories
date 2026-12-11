@@ -1,0 +1,353 @@
+{
+ "scene": "p41",
+ "place": "desk",
+ "t0": 523.79,
+ "t1": 542.39,
+ "polished": true,
+ "notes": "metal lock-taps on the toy figures became varied wooden knocks; coin stacks slide+settle, each pay a little quieter (5,4,3); take-apart = snap + wooden parts clatter + head landing with tail; chair scrape instead of knock; walk-off as 3 wooden steps; arm reaches and the lift added",
+ "cues": [
+  {
+   "t": 523.81,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 524.26,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "the cloth wipes the board: eraser, silent (owner ban)"
+  },
+  {
+   "t": 525.43,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 525.93,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 528.94,
+   "src": "lock-tap",
+   "n": "wood-hard-hit",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 350,
+   "why": "desk 1 (right): he sets a finished toy figure down on the desk"
+  },
+  {
+   "t": 528.96,
+   "src": "lock-tap",
+   "n": "gavel-wood",
+   "db": -18,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 260,
+   "why": "desk 2 (left): her figure set down at the same moment (other take, softer)"
+  },
+  {
+   "t": 529.24,
+   "src": "lock-tap",
+   "n": "gavel-wood",
+   "db": -17,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 420,
+   "why": "he sets the next figure down beside the first"
+  },
+  {
+   "t": 529.37,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 529.41,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -24,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the paying arm reaches in from the left"
+  },
+  {
+   "t": 529.66,
+   "src": "coin-slide",
+   "n": "coin-slide",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 0,
+   "why": "the paying hand pushes a stack of 5 coins across the desk (each pays less: each a little quieter)"
+  },
+  {
+   "t": 529.92,
+   "src": "coins-clink",
+   "n": "coins-clink",
+   "db": -16,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the 5 coins stop and settle in front of him"
+  },
+  {
+   "t": 529.97,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 530.48,
+   "src": "lock-tap",
+   "n": "wood-hard-hit",
+   "db": -17,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 280,
+   "why": "another figure set down in the row"
+  },
+  {
+   "t": 530.7,
+   "src": "coin-slide",
+   "n": "coin-slide",
+   "db": -16,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": -90,
+   "why": "the paying hand pushes a stack of 4 coins across the desk (each pays less: each a little quieter)"
+  },
+  {
+   "t": 530.96,
+   "src": "coins-clink",
+   "n": "coins-clink",
+   "db": -18,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the 4 coins stop and settle in front of him"
+  },
+  {
+   "t": 531,
+   "src": "lock-tap",
+   "n": "gavel-wood",
+   "db": -17,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 380,
+   "why": "another figure set down in the row"
+  },
+  {
+   "t": 531.22,
+   "src": "coin-slide",
+   "n": "coin-slide",
+   "db": -18,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 70,
+   "why": "the paying hand pushes a stack of 3 coins across the desk (each pays less: each a little quieter)"
+  },
+  {
+   "t": 531.48,
+   "src": "coins-clink",
+   "n": "coins-clink",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 110,
+   "why": "the 3 coins stop and settle in front of him"
+  },
+  {
+   "t": 533.23,
+   "src": "lock-tap",
+   "n": "wood-hard-hit",
+   "db": -16,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 320,
+   "why": "the row grows: a figure set down at its end"
+  },
+  {
+   "t": 533.53,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 534.03,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 534.41,
+   "src": "lock-tap",
+   "n": "gavel-wood",
+   "db": -17,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 440,
+   "why": "'stays': the next figure joins the row"
+  },
+  {
+   "t": 535.2,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -18,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -90,
+   "why": "the taking hand reaches in from the left for her figure"
+  },
+  {
+   "t": 535.26,
+   "src": "lock-tap",
+   "n": "wood-hard-hit",
+   "db": -13,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 300,
+   "why": "desk 2: her new figure set down"
+  },
+  {
+   "t": 536.15,
+   "src": null,
+   "layer": true,
+   "n": "hook-lift-b",
+   "db": -12,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 200,
+   "why": "'taken': it lifts the figure by the head"
+  },
+  {
+   "t": 536.17,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 536.67,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk draws / writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 536.68,
+   "src": "pop-hard",
+   "n": "lock-tap-b",
+   "db": -12,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -150,
+   "why": "CONTACT: the hand pulls the new figure apart, head off the body (a small snap)"
+  },
+  {
+   "t": 536.9,
+   "src": "rattle-shaker",
+   "n": "wood-plank-pile",
+   "db": -14,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 500,
+   "why": "the body clatters onto the pile of parts (small wooden pieces)"
+  },
+  {
+   "t": 537.36,
+   "src": "metal-tap-pin",
+   "n": "gavel-wood",
+   "db": -16,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 550,
+   "why": "the tossed head lands on the parts pile"
+  },
+  {
+   "t": 537.4,
+   "src": null,
+   "layer": true,
+   "n": "wood-plank-pile",
+   "db": -20,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 600,
+   "why": "the pile shifts under it (tail layer)"
+  },
+  {
+   "t": 538.02,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "the cloth wipes the board: eraser, silent (owner ban)"
+  },
+  {
+   "t": 539.93,
+   "src": "lock-tap",
+   "n": "gavel-wood",
+   "db": -17,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 360,
+   "why": "desk 1 keeps going: one more figure set down"
+  },
+  {
+   "t": 540.43,
+   "src": "wood-hard-hit",
+   "n": "heavy-sliding-door",
+   "db": -17,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 200,
+   "why": "'vanished': desk 2's builder pushes back her chair and stands (a scrape, not a knock)"
+  },
+  {
+   "t": 540.53,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe-b",
+   "db": -29,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "her clothes as she rises"
+  },
+  {
+   "t": 541.37,
+   "src": "footsteps-tunnel",
+   "n": "wood-porch-step",
+   "db": -17,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'gave up': she walks off screen-left over the wooden floor (step 1)"
+  },
+  {
+   "t": 541.82,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step-b",
+   "db": -19,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -90,
+   "why": "her footsteps leaving (step 2)"
+  },
+  {
+   "t": 542.27,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step",
+   "db": -19,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 70,
+   "why": "her footsteps leaving (step 3)"
+  }
+ ]
+}

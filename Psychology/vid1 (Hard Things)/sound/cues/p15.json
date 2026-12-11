@@ -1,0 +1,244 @@
+{
+ "scene": "p15",
+ "place": "room",
+ "t0": 193.51,
+ "t1": 219.11,
+ "polished": true,
+ "notes": "Dial needle ticks instead of chain swings; needle rise added; box slide + card layer; rat scuffle and sit-up added; weight landing layered with a low knock; chains softer.",
+ "cues": [
+  {
+   "t": 194.29,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_dial: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 194.79,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_dial: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 195.12,
+   "src": "metal-tap-pin",
+   "n": "clock-tick-3",
+   "db": -11,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the dial's needle flicks as the arrow points to it (was a chain swing: no chain moves)"
+  },
+  {
+   "t": 196.29,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "m_dial: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 200.25,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-1",
+   "db": -11,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the big dial's needle swings up to the right (dopamine)"
+  },
+  {
+   "t": 200.29,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_dopamine: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 202.03,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_willing: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 202.58,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_willing: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 203.57,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_willing: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 205.51,
+   "src": "chalk-word",
+   "n": null,
+   "why": "r_pill: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 206.01,
+   "src": "chalk-line",
+   "n": null,
+   "why": "r_pill: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 207.65,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "r_value_up: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 208.25,
+   "src": "chalk-line",
+   "n": null,
+   "why": "r_value_up: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 208.41,
+   "src": "chalk-word",
+   "n": null,
+   "why": "r_value_up: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 209.17,
+   "src": "paper-slide",
+   "n": "paper-slide",
+   "db": -17,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": -90,
+   "why": "the hero slides the top card box off the stack toward him"
+  },
+  {
+   "t": 209.62,
+   "src": null,
+   "layer": true,
+   "n": "paper-page-big",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 0,
+   "why": "he settles it in his hands (soft card layer)"
+  },
+  {
+   "t": 211.37,
+   "src": "chalk-word",
+   "n": null,
+   "why": "r_rat_ramp: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 211.87,
+   "src": "chalk-line",
+   "n": null,
+   "why": "r_rat_ramp: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 212.45,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe-b",
+   "db": -17,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "the rat scurries out to the foot of the ramp (soft fur scuffle)"
+  },
+  {
+   "t": 213.07,
+   "src": "chalk-word",
+   "n": null,
+   "why": "r_rat_sits: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 213.1,
+   "src": null,
+   "layer": true,
+   "n": "sweep-small",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 200,
+   "why": "the rat sits up on its haunches"
+  },
+  {
+   "t": 213.57,
+   "src": "chalk-line",
+   "n": null,
+   "why": "r_rat_sits: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 214.78,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -14,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the dopamine dial's needle drops a notch"
+  },
+  {
+   "t": 215.28,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -16,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the needle settles low (quieter repeat)"
+  },
+  {
+   "t": 216.07,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "r_rat_sits: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 216.81,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "r_rat_sits: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 218.12,
+   "src": "metal-plate-drop",
+   "n": "iron-weight",
+   "db": -9,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the 'your side' weight lands on the reward pan"
+  },
+  {
+   "t": 218.12,
+   "src": null,
+   "layer": true,
+   "n": "stone-knock-hollow",
+   "db": -16,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the weight's low body under the clang (layer)"
+  },
+  {
+   "t": 218.17,
+   "src": "metal-tap-pin",
+   "n": "iron-chain-swing",
+   "db": -18,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the pan's chains swing under the new weight"
+  },
+  {
+   "t": 218.18,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips (tail layer)"
+  }
+ ]
+}

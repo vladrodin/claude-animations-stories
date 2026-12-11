@@ -1,0 +1,345 @@
+{
+ "scene": "p21",
+ "place": "lab",
+ "t0": 297.97,
+ "t1": 317.27,
+ "polished": true,
+ "notes": "Hand-polished 11 Dec: coins into trays as two takes (clink / small coin touch, pitch-varied, quieter in wide shots), puzzle piece click, chairs and rising rustle, steps to two doors that each creak open, distant steps out, check by the cube; trays-gone coin rattle silenced.",
+ "cues": [
+  {
+   "t": 298.29,
+   "src": "coin-ding",
+   "n": "coins-clink",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "wide: a coin drops into a tray on the far desks (small, distant)"
+  },
+  {
+   "t": 298.79,
+   "src": "coin-ding",
+   "n": "coin-bag-touch",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "wide: another coin drops into a tray"
+  },
+  {
+   "t": 299.72,
+   "src": "coin-ding",
+   "n": "coins-clink",
+   "db": -22,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "wide: a coin drops into a near tray"
+  },
+  {
+   "t": 300.05,
+   "src": "coin-ding",
+   "n": "coin-bag-touch",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40,
+   "why": "wide: another coin drops into a tray"
+  },
+  {
+   "t": 301.01,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 301.35,
+   "src": "coin-ding",
+   "n": "coins-clink",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "close: a coin drops into his tray ('paid for trying')"
+  },
+  {
+   "t": 301.51,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 301.72,
+   "src": "coin-ding",
+   "n": "coin-bag-touch",
+   "db": -16,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 110,
+   "why": "close: the next coin lands in his tray"
+  },
+  {
+   "t": 302.12,
+   "src": "paper-slide",
+   "n": "paper-slide",
+   "db": -17,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "he slides the puzzle pieces around on the desk"
+  },
+  {
+   "t": 302.64,
+   "src": "coin-ding",
+   "n": "coins-clink",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "close: a coin lands in his tray as he tries"
+  },
+  {
+   "t": 302.9,
+   "src": null,
+   "layer": true,
+   "n": "wood-hard-hit",
+   "db": -20,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": 300,
+   "why": "a small puzzle piece clicks into place under his hand"
+  },
+  {
+   "t": 303.2,
+   "src": "coin-ding",
+   "n": "coin-bag-touch",
+   "db": -16,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "close: another coin lands while he works the pieces"
+  },
+  {
+   "t": 303.44,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 304.01,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 304.36,
+   "src": "coin-ding",
+   "n": "coins-clink",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40,
+   "why": "cap man: a coin drops into his tray ('paid at random')"
+  },
+  {
+   "t": 304.51,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 305.16,
+   "src": "coin-ding",
+   "n": "coin-bag-touch",
+   "db": -16,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 110,
+   "why": "cap man: a coin drops in out of nowhere"
+  },
+  {
+   "t": 305.81,
+   "src": "coin-ding",
+   "n": "coins-clink",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "cap man: another random coin lands in his tray"
+  },
+  {
+   "t": 305.9,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 306.47,
+   "src": "coin-ding",
+   "n": "coin-bag-touch",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "wide: one more coin drops into a tray"
+  },
+  {
+   "t": 306.87,
+   "src": "coins-handling",
+   "n": null,
+   "why": "silent: the trays fade away by themselves (nothing handles coins on screen)"
+  },
+  {
+   "t": 308.09,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 309.34,
+   "src": "paper-slide",
+   "n": "robes-rustle",
+   "db": -18,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "after 'payments stopped' the paid-for-trying group gets up from their chairs"
+  },
+  {
+   "t": 309.5,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step-b",
+   "db": -19,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -200,
+   "why": "a chair knocks back as they rise"
+  },
+  {
+   "t": 309.84,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the group walks toward the doors: a step"
+  },
+  {
+   "t": 310.27,
+   "src": "wood-porch-step",
+   "n": "wood-porch-step-b",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the group walks on: a step"
+  },
+  {
+   "t": 310.7,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the group walks on: a step"
+  },
+  {
+   "t": 311.13,
+   "src": "wood-porch-step",
+   "n": "wood-porch-step-b",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the group walks on: a step"
+  },
+  {
+   "t": 311.26,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 311.56,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -18,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 110,
+   "why": "a step nearing the right door"
+  },
+  {
+   "t": 311.66,
+   "src": "creak-door-wind",
+   "n": "door-creak",
+   "db": -16,
+   "cap": 1.0,
+   "snap": "on",
+   "cents": 0,
+   "why": "the right door swings open ('harder')"
+  },
+  {
+   "t": 311.9,
+   "src": null,
+   "layer": true,
+   "n": "door-creak",
+   "db": -19,
+   "cap": 0.9,
+   "snap": "on",
+   "cents": -90,
+   "why": "the left door swings open for the second group"
+  },
+  {
+   "t": 311.99,
+   "src": "wood-porch-step",
+   "n": "wood-porch-step-b",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a step as they go through"
+  },
+  {
+   "t": 312.4,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone-b",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "distant steps through the doors"
+  },
+  {
+   "t": 312.8,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step-b",
+   "db": -22,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the last distant steps out of the room"
+  },
+  {
+   "t": 313.32,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 316.14,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a green check by her block cube (willpower stays full) | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  }
+ ]
+}

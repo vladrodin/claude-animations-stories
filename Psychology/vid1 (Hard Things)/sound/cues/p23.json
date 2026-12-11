@@ -1,0 +1,86 @@
+{
+ "scene": "p23",
+ "place": "room",
+ "t0": 329.19,
+ "t1": 331.29,
+ "polished": true,
+ "notes": "Hand-polished 11 Dec: peg rail is a soft wood knock (pop and pan-creak tail removed: no pan in shot), five tally marks chalk on one by one as in p37 (short ticks on the brighter -b take so they read under the voice, takes and pitch varied).",
+ "cues": [
+  {
+   "t": 329.27,
+   "src": "pop-explainer",
+   "n": null,
+   "why": "silent: the peg rail only fades in (no pop); the wood knock at 329.35 carries it"
+  },
+  {
+   "t": 329.35,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "db": -14,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the wooden peg rail settles on the wall: a soft wood knock (no pan here, so no creak tail)"
+  },
+  {
+   "t": 329.41,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 329.64,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the first tally mark over the first peg ('5 ways') | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 329.72,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the second tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 329.8,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -16,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 80,
+   "why": "the third tally chalks on"
+  },
+  {
+   "t": 329.88,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the fourth tally chalks on"
+  },
+  {
+   "t": 329.97,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the fifth tally (the bundle) chalks on | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  }
+ ]
+}

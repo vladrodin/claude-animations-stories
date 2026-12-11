@@ -1,0 +1,476 @@
+{
+ "scene": "p37",
+ "place": "room",
+ "t0": 475.95,
+ "t1": 497.03,
+ "polished": true,
+ "cues": [
+  {
+   "t": 476.93,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 477.43,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 479.85,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 480.1,
+   "src": "metal-tap-pin",
+   "n": "hook-lift-b",
+   "db": -17,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the report lifts in its light (a lift, not a tap)"
+  },
+  {
+   "t": 480.45,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 481.8,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the chalk clock ticks"
+  },
+  {
+   "t": 482.26,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 482.86,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the chalk clock ticks"
+  },
+  {
+   "t": 482.86,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 483.5,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-3",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the chalk clock ticks"
+  },
+  {
+   "t": 484.35,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 484.57,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 484.59,
+   "src": "lock-tap",
+   "n": "lock-tap",
+   "db": -15,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 484.85,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 485.01,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-3",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 485.03,
+   "src": "lock-tap",
+   "n": "lock-tap-b",
+   "db": -17,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 485.45,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 485.47,
+   "src": "lock-tap",
+   "n": "metal-tap-pin",
+   "db": -15,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 70,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 485.89,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 485.91,
+   "src": "lock-tap",
+   "n": "lock-tap-b",
+   "db": -17,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": -40,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 486.33,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-3",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 486.35,
+   "src": "lock-tap",
+   "n": "lock-tap",
+   "db": -15,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 110,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 486.45,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 486.55,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 486.77,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 486.79,
+   "src": "lock-tap",
+   "n": "lock-tap-b",
+   "db": -17,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 486.95,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 487.21,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 487.23,
+   "src": "lock-tap",
+   "n": "metal-tap-pin",
+   "db": -15,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 487.65,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-3",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 487.67,
+   "src": "lock-tap",
+   "n": "lock-tap-b",
+   "db": -17,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 70,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 488.09,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 488.11,
+   "src": "lock-tap",
+   "n": "lock-tap",
+   "db": -15,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": -40,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 488.44,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 488.53,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the clock ticks (each one, quiet, short)"
+  },
+  {
+   "t": 488.55,
+   "src": "lock-tap",
+   "n": "lock-tap-b",
+   "db": -17,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 110,
+   "why": "a pebble lands on the cost pan (each one; 4 takes + pitch)"
+  },
+  {
+   "t": 488.98,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the first progress tally"
+  },
+  {
+   "t": 491.92,
+   "src": "chalk-line",
+   "n": "chalk-tick-b",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 492.22,
+   "src": "chalk-line",
+   "n": "chalk-tick",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 80,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 492.52,
+   "src": "chalk-line",
+   "n": "chalk-tick-b",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -60,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 492.55,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 492.82,
+   "src": "chalk-line",
+   "n": "chalk-tick",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 493.05,
+   "src": "chalk-line",
+   "n": "chalk-tick-b",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 80,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 493.06,
+   "src": "chalk-line",
+   "n": "chalk-tick",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -60,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 493.56,
+   "src": "chalk-line",
+   "n": "chalk-tick-b",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 494.06,
+   "src": "chalk-line",
+   "n": "chalk-tick",
+   "db": -25,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 80,
+   "why": "a tally chalks on (soft, short: no scribble)"
+  },
+  {
+   "t": 494.5,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 494.9,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -15,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "the tally weight lifts off peg four"
+  },
+  {
+   "t": 494.95,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 495.4,
+   "src": "metal-plate-drop",
+   "n": "brass-weight",
+   "db": -9,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: it lands on the reward pan"
+  },
+  {
+   "t": 495.45,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 495.46,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips (tail layer)"
+  },
+  {
+   "t": 496.12,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the green check"
+  }
+ ]
+}

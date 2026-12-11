@@ -1,0 +1,348 @@
+{
+ "scene": "p46",
+ "place": "room",
+ "t0": 590.81,
+ "t1": 609.67,
+ "polished": true,
+ "notes": "hand-cued: beam swing + bottom-out, cost-pan knocks (stone, not footsteps), five lifts, each weight lands in its own material with body + pan-creak tails, tower hops (not footsteps); no bed kept; sounding cues 18 -> 29",
+ "cues": [
+  {
+   "t": 592.6,
+   "src": "creak-ship-hull",
+   "n": "scale-creak-rest",
+   "db": -16,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the beam swings down toward the window, cost side heavy"
+  },
+  {
+   "t": 592.95,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "db": -10,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "CONTACT: the beam bottoms out, tipped to the easy thing"
+  },
+  {
+   "t": 593.01,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the pans sway and settle after it bottoms out (tail layer)"
+  },
+  {
+   "t": 593.11,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk caption writes on (owner ban on scribble)"
+  },
+  {
+   "t": 593.61,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk caption writes on (owner ban on scribble)"
+  },
+  {
+   "t": 595.38,
+   "src": "wood-porch-step",
+   "n": "stone-knock-hollow",
+   "db": -13,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the cost pan of heavy blocks knocks down ('every')"
+  },
+  {
+   "t": 595.7,
+   "src": "wood-porch-step",
+   "n": "stone-knock-hollow",
+   "db": -15,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": -90,
+   "why": "and knocks down again ('time'), a little softer"
+  },
+  {
+   "t": 598.63,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -18,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "the cup lifts off its peg on the rack and flies to the reward pan"
+  },
+  {
+   "t": 598.71,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent: chalk caption writes on (owner ban on scribble)"
+  },
+  {
+   "t": 599.18,
+   "src": "stamp-thud",
+   "n": "plate-rack-b",
+   "db": -12,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the ceramic cup lands on the reward pan ('reward')"
+  },
+  {
+   "t": 599.19,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -18,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the cup's weight thuds into the pan (body layer)"
+  },
+  {
+   "t": 599.24,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -19,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the pan dips, the beam lifts the cost side (tail layer)"
+  },
+  {
+   "t": 599.31,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk caption writes on (owner ban on scribble)"
+  },
+  {
+   "t": 599.89,
+   "src": "hook-lift",
+   "n": "hook-lift-b",
+   "db": -20,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": -90,
+   "why": "the earbud lifts off its peg on the rack and flies to the reward pan"
+  },
+  {
+   "t": 600.44,
+   "src": "stamp-thud",
+   "n": "lock-tap-b",
+   "db": -10,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the small plastic earbud lands on the pan ('bundle')"
+  },
+  {
+   "t": 600.45,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the earbud's small weight (body layer)"
+  },
+  {
+   "t": 600.5,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -19,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -90,
+   "why": "the pan dips again (tail layer, quieter repeat)"
+  },
+  {
+   "t": 600.69,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -21,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 70,
+   "why": "the bell lifts off its peg on the rack and flies to the reward pan"
+  },
+  {
+   "t": 601.24,
+   "src": "stamp-thud",
+   "n": "stamp-thud",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "CONTACT: the bell weight lands on the pan ('plan')"
+  },
+  {
+   "t": 601.25,
+   "src": null,
+   "layer": true,
+   "n": "service-bell",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -300,
+   "why": "the bell's muffled ring as it lands (pitched down, cut short)"
+  },
+  {
+   "t": 601.3,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -21,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 70,
+   "why": "the pan dips, the beam climbs (tail layer)"
+  },
+  {
+   "t": 601.49,
+   "src": "hook-lift",
+   "n": "hook-lift-b",
+   "db": -20,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": -40,
+   "why": "the tally lifts off its peg on the rack and flies to the reward pan"
+  },
+  {
+   "t": 602.04,
+   "src": "stamp-thud",
+   "n": "gavel-wood",
+   "db": -16,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 70,
+   "why": "CONTACT: the wooden tally block lands against the cup ('track')"
+  },
+  {
+   "t": 602.1,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -23,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -40,
+   "why": "the pan dips (tail layer, quieter repeat)"
+  },
+  {
+   "t": 602.29,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -18,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 110,
+   "why": "the page lifts off its peg on the rack and flies to the reward pan"
+  },
+  {
+   "t": 602.84,
+   "src": "stamp-thud",
+   "n": "paper-page-big",
+   "db": -15,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the page settles on top of the pile ('pile up')"
+  },
+  {
+   "t": 602.85,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -20,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 110,
+   "why": "the page's soft weight on the pile (body layer)"
+  },
+  {
+   "t": 602.9,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -21,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 110,
+   "why": "the pan dips, the beam climbs toward level (tail layer)"
+  },
+  {
+   "t": 603.4,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -25,
+   "cap": 1.0,
+   "snap": "on",
+   "cents": -120,
+   "why": "the beam creeps on toward level ('do that long enough'), very faint"
+  },
+  {
+   "t": 607.76,
+   "src": "wood-plank-pile",
+   "n": "wood-plank-pile",
+   "db": -13,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 300,
+   "why": "the five weights shuffle together and square up (small, pitched up)"
+  },
+  {
+   "t": 608.46,
+   "src": "wood-porch-step",
+   "n": "stamp-thud",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "CONTACT: the bell hops onto the page, stacking the tower"
+  },
+  {
+   "t": 608.47,
+   "src": null,
+   "layer": true,
+   "n": "service-bell",
+   "db": -23,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -300,
+   "why": "the bell rings faintly as it lands on the tower"
+  },
+  {
+   "t": 608.49,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk caption writes on (owner ban on scribble)"
+  },
+  {
+   "t": 608.94,
+   "src": "wood-porch-step",
+   "n": "lock-tap-b",
+   "db": -14,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -40,
+   "why": "CONTACT: the earbud hops onto the top of the bell"
+  },
+  {
+   "t": 608.99,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk caption writes on (owner ban on scribble)"
+  }
+ ]
+}

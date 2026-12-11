@@ -1,0 +1,105 @@
+{
+ "scene": "p01",
+ "place": "home",
+ "t0": 0.0,
+ "t1": 10.45,
+ "polished": true,
+ "cues": [
+  {
+   "t": 0.15,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_window: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 2.46,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_window: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 2.91,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_window: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 4.08,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "c_calendar: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 5.16,
+   "src": "lock-tap",
+   "n": "laptop-lid",
+   "db": -12,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the laptop comes up into frame and its screen lights his face (lid opening)"
+  },
+  {
+   "t": 6.22,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_laptop: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 6.72,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_laptop: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 7.54,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_laptop: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 7.86,
+   "src": "pop-bubble",
+   "n": "tap-drip",
+   "db": -20,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": 0,
+   "why": "off-screen the kitchen tap drips; on the cut his eyes slide toward the kitchen"
+  },
+  {
+   "t": 7.99,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "c_sideeye: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 8.08,
+   "src": null,
+   "layer": true,
+   "n": "pop-bubble",
+   "db": -21,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the thought bubble's little circles pop up over his head"
+  },
+  {
+   "t": 9.51,
+   "src": "pop-bubble",
+   "n": "tap-drip",
+   "db": -21,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a second drip as the thought writes 'just a glass of water' (quieter repeat, pitched)"
+  },
+  {
+   "t": 10.03,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_sideeye: chalk write-on / eraser, silent (owner ban)"
+  }
+ ],
+ "notes": "laptop lid at -15 on its rise; drips kept as the off-screen kitchen tap that pulls his eyes (2nd quieter, pitched); thought-bubble pop added"
+}

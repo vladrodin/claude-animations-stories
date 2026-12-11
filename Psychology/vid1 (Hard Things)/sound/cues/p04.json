@@ -1,0 +1,199 @@
+{
+ "scene": "p04",
+ "place": "home",
+ "t0": 38.67,
+ "t1": 57.73,
+ "polished": true,
+ "cues": [
+  {
+   "t": 41.62,
+   "src": "cloth-wipe",
+   "n": "cloth-wipe",
+   "db": -14,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "wide kitchen: he wipes at the sink (far, soft)"
+  },
+  {
+   "t": 43.73,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_desk_dark: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 44.23,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_desk_dark: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 44.32,
+   "src": "drum-impact-subtle",
+   "n": "pulse-thud",
+   "db": -14,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a single dread heartbeat as 'the hard kind' points at the laptop on the dark desk"
+  },
+  {
+   "t": 45.91,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_far_point: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 46.21,
+   "src": "glass-tone",
+   "n": null,
+   "why": "silenced: nothing physical (the word 'payoff' chalks on); the twinkle moves to the cut, layer at 46.45"
+  },
+  {
+   "t": 46.41,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_far_point: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 46.45,
+   "n": "glass-tone-b",
+   "db": -22,
+   "cap": 0.5,
+   "snap": "hit",
+   "cents": 0,
+   "why": "cut to the window: one far light twinkles (the payoff, far off)"
+  },
+  {
+   "t": 48.43,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_plate_rack: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 48.68,
+   "src": "glass-tone",
+   "n": "glass-tone",
+   "db": -18,
+   "cap": 0.6,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a clean plate in the rack gleams: 'paid off now'"
+  },
+  {
+   "t": 48.93,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_plate_rack: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 50.3,
+   "src": "cloth-wipe",
+   "n": "cloth-wipe",
+   "db": -12,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "he dries a plate with the towel"
+  },
+  {
+   "t": 51.24,
+   "src": "metal-tap-pin",
+   "n": "cloth-wipe",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 110,
+   "why": "he flicks the towel over his shoulder (was a plate rack)"
+  },
+  {
+   "t": 52.26,
+   "src": "drum-impact-subtle",
+   "n": "cloth-wipe-b",
+   "db": -18,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": -60,
+   "why": "he pulls the towel off his shoulder (was a pulse thud)"
+  },
+  {
+   "t": 52.34,
+   "src": "paper-slide",
+   "n": null,
+   "why": "silenced: the towel swing is covered by 52.26 and its landing by the layer at 52.45 (a paper slide was wrong)"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 52.45,
+   "n": "fruit-thump-grass",
+   "db": -23,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the folded towel lands on the counter (soft thump)"
+  },
+  {
+   "t": 53.91,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "c_curl: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 54.31,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_curl: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 55.02,
+   "src": "light-switch",
+   "n": "light-switch",
+   "db": -9,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the hanging lamp clicks on over the scale"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 55.3,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the scale's pans sway on their chains under the new light"
+  },
+  {
+   "t": 56.43,
+   "src": "impact-big",
+   "n": "impact-big",
+   "db": -11,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "c_scale_flash: impact-big [DRAFT]"
+  },
+  {
+   "t": 56.44,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "c_scale_flash: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 56.45,
+   "src": "metal-plate-drop",
+   "n": "metal-plate-drop",
+   "db": -11,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "c_scale_flash: metal-plate-drop [DRAFT]"
+  }
+ ],
+ "notes": "towel business recued (flick on, pull off, soft landing) replacing plate-rack/pulse/paper; payoff twinkle moved to the window cut; lamp click and scale creak; beam slam rows untouched"
+}

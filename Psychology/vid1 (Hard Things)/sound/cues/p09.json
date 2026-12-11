@@ -1,0 +1,81 @@
+{
+ "scene": "p09",
+ "place": "lab",
+ "t0": 119.07,
+ "t1": 127.63,
+ "polished": true,
+ "notes": "hand-polished: three false paper sounds replaced by what is seen (hands clasp, heads turn, a man stands at his window) plus his foot settling",
+ "cues": [
+  {
+   "t": 119.63,
+   "src": "paper-slide",
+   "n": "cloth-wipe-b",
+   "db": -13,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "the woman at the front desk lifts and clasps her hands (no paper moves; was a paper slide)"
+  },
+  {
+   "t": 120.37,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_rows_turn: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 120.59,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_rows_turn: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 121.13,
+   "src": "paper-flick",
+   "n": "robes-rustle",
+   "db": -16,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "along the rows, heads turn to look (clothes shift; was a paper flick)"
+  },
+  {
+   "t": 121.37,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_rows_turn: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 121.68,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_rows_turn: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 124.62,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_windows: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 125.43,
+   "src": "paper-slide",
+   "n": "cloth-wipe",
+   "db": -15,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -90,
+   "why": "the man at the lit window stands up from the sill (was a paper slide)"
+  },
+  {
+   "t": 125.75,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone-b",
+   "db": -33,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "he settles on his feet at the window"
+  }
+ ]
+}

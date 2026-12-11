@@ -1,0 +1,107 @@
+{
+ "scene": "p22",
+ "place": "room",
+ "t0": 317.27,
+ "t1": 329.19,
+ "polished": true,
+ "notes": "Hand-polished 11 Dec: small brass weight lands on the reward pan when it appears (320.93, was 0.2 s late) with a pan-dip creak; cost pan drop is a beam clunk with a beam creak tail; owner-kept cave-drips bed left as is.",
+ "cues": [
+  {
+   "t": 320.71,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 320.93,
+   "src": null,
+   "layer": true,
+   "n": "brass-weight-b",
+   "db": -12,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: a small brass weight lands on the reward pan beside 'strain' (+ small weight)"
+  },
+  {
+   "t": 320.99,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips a little under it (tail layer)"
+  },
+  {
+   "t": 321.11,
+   "src": "metal-tap-pin",
+   "n": null,
+   "why": "silent here: the small green weight is already sitting on the pan by 320.95; its landing is the layer at 320.93"
+  },
+  {
+   "t": 321.21,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 322.62,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 323.68,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 324.44,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 325.26,
+   "src": "metal-plate-drop",
+   "n": "beam-clunk",
+   "db": -9,
+   "cap": 0.6,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the cost pan drops heavy as the beam tips ('harder')"
+  },
+  {
+   "t": 325.32,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -19,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": -90,
+   "why": "the beam creaks as the cost side sinks (tail layer)"
+  },
+  {
+   "t": 325.78,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 326.32,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 328.2,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  }
+ ]
+}

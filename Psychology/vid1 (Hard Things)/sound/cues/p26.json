@@ -1,0 +1,414 @@
+{
+ "scene": "p26",
+ "place": "home",
+ "t0": 349.35,
+ "t1": 373.03,
+ "polished": true,
+ "cues": [
+  {
+   "t": 349.59,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'reward \u2192 effort' writes on above the fridge (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 349.79,
+   "src": "paper-slide",
+   "n": "paper-slide",
+   "db": -16,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "he lifts the paper-wrapped bottle off the fridge top: the wrap crinkles"
+  },
+  {
+   "t": 350.19,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk underline (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 350.86,
+   "src": "wood-porch-step",
+   "n": "footstep-stone",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "he steps away from the fridge, bottle in hand (kitchen floor)"
+  },
+  {
+   "t": 351.41,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -24,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "his next step"
+  },
+  {
+   "t": 351.85,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -16,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "his sleeve slides in as the hand reaches over the counter"
+  },
+  {
+   "t": 354.05,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'coffee' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 354.3,
+   "src": "pop-bubble",
+   "n": "hook-lift-b",
+   "db": -12,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the steaming coffee lifts in its light on 'coffee' (a lift, as p37's report)"
+  },
+  {
+   "t": 354.55,
+   "src": "chalk-line",
+   "n": null,
+   "why": "'\u00b7 walk \u00b7 episode' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 355.12,
+   "src": "pop-bubble",
+   "n": "hook-lift",
+   "db": -13,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": -90,
+   "why": "his shoes by the door lift in their light on 'walk'"
+  },
+  {
+   "t": 356.34,
+   "src": "pop-bubble",
+   "n": "hook-lift-b",
+   "db": -13,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 70,
+   "why": "the remote lifts in its light on 'episode'"
+  },
+  {
+   "t": 357.17,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -13,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the red kitchen timer on the desk starts ticking (first tick clear)"
+  },
+  {
+   "t": 357.32,
+   "src": "keyboard-typing",
+   "n": "keyboard-typing",
+   "db": -7,
+   "cap": 2.3,
+   "snap": "on",
+   "cents": 0,
+   "why": "he types at the laptop while the timer runs (until he stops to crumple the draft)"
+  },
+  {
+   "t": 357.67,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-2",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen timer ticks on (each one, quiet, short)"
+  },
+  {
+   "t": 358.17,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-3",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the kitchen timer ticks on (each one, quiet, short)"
+  },
+  {
+   "t": 358.67,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-1",
+   "db": -13,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the kitchen timer ticks on (each one, quiet, short)"
+  },
+  {
+   "t": 359.17,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-2",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen timer ticks on (each one, quiet, short)"
+  },
+  {
+   "t": 359.67,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-3",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the kitchen timer ticks on (each one, quiet, short)"
+  },
+  {
+   "t": 359.82,
+   "src": "papers-moving",
+   "n": "papers-moving",
+   "db": -6,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "he crumples the weak draft in his hands"
+  },
+  {
+   "t": 360.17,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-1",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the kitchen timer ticks on (each one, quiet, short)"
+  },
+  {
+   "t": 360.2,
+   "src": null,
+   "layer": true,
+   "n": "stone-knock-hollow",
+   "db": -19,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": 110,
+   "why": "he lifts the coffee mug off the desk (soft ceramic knock)"
+  },
+  {
+   "t": 360.3,
+   "src": null,
+   "layer": true,
+   "n": "paper-flick",
+   "db": -23,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the paper ball lands on the desk"
+  },
+  {
+   "t": 360.67,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-2",
+   "db": -22,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen timer ticks on (each one, quiet, short)"
+  },
+  {
+   "t": 361.01,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'lab: money' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 361.13,
+   "src": "coins-handling",
+   "n": null,
+   "db": -16,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "nothing is handled at the cut in: silenced; the coin drops get their own rows"
+  },
+  {
+   "t": 361.3,
+   "src": null,
+   "layer": true,
+   "n": "coins-clink",
+   "db": -15,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a coin drops onto the left stack on 'money'"
+  },
+  {
+   "t": 361.36,
+   "src": null,
+   "layer": true,
+   "n": "lock-tap-b",
+   "db": -21,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the coin settles on the stack (tail)"
+  },
+  {
+   "t": 361.51,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the chalk arrow (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 362.06,
+   "src": "coin-ding",
+   "n": "coins-clink",
+   "db": -15,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": -40,
+   "why": "a second coin drops onto the right-hand stack (metal on metal)"
+  },
+  {
+   "t": 362.93,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "the lab chalk wipes away (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 365.08,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'hasn't been tested' writes on the slate (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 365.84,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the amber ? chalks on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 368.5,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -10,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "the cup-shaped weight lifts off peg one"
+  },
+  {
+   "t": 368.64,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'strain + good' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 369.04,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "db": -9,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the cup weight lands on the reward pan"
+  },
+  {
+   "t": 369.1,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips under the weight (tail layer)"
+  },
+  {
+   "t": 369.24,
+   "src": "chalk-line",
+   "n": null,
+   "why": "'= different' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 369.31,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the green check on the reward pan"
+  },
+  {
+   "t": 371.13,
+   "src": "keyboard-typing",
+   "n": "keyboard-typing",
+   "db": -11,
+   "cap": 1.85,
+   "snap": "on",
+   "cents": 0,
+   "why": "he types on, shoulders lower"
+  },
+  {
+   "t": 371.3,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-2",
+   "db": -15,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the timer still ticking on the desk (quieter: he is easing into the work)"
+  },
+  {
+   "t": 371.8,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-3",
+   "db": -23,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the timer still ticking on the desk (quieter: he is easing into the work)"
+  },
+  {
+   "t": 372.3,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-1",
+   "db": -23,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the timer still ticking on the desk (quieter: he is easing into the work)"
+  },
+  {
+   "t": 372.8,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-2",
+   "db": -23,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the timer still ticking on the desk (quieter: he is easing into the work)"
+  }
+ ],
+ "beds": [],
+ "notes": "rewards lift in their light (hook-lift takes) instead of pops; kitchen timer ticks through both desk views; coin drops moved onto the seen drops (coins-clink), crumple + paper ball + mug lift added; pan landing gets the creak tail; beds per place (lab office, scale room none) | beds removed (owner: no background sounds)"
+}

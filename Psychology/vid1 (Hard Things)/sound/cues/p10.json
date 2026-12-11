@@ -1,0 +1,27 @@
+{
+ "scene": "p10",
+ "place": "room",
+ "t0": 127.63,
+ "t1": 129.81,
+ "polished": true,
+ "notes": "hand-polished: soft swoosh on the dive into the head; the chalked INSIDE YOUR HEAD stays silent; no bed (dark room) | Main chat: dive swoosh removed.",
+ "cues": [
+  {
+   "t": 127.75,
+   "src": null,
+   "layer": true,
+   "n": null,
+   "db": -20,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "camera dive: silent (camera moves get no swoosh, sound-design rule)"
+  },
+  {
+   "t": 128.54,
+   "src": "chalk-word",
+   "n": null,
+   "why": "d_dive: chalk write-on/eraser, silent (owner 10 Dec)"
+  }
+ ]
+}

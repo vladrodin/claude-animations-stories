@@ -1,0 +1,25 @@
+{
+ "scene": "p35",
+ "place": "wall",
+ "t0": 468.89,
+ "t1": 471.09,
+ "polished": true,
+ "cues": [
+  {
+   "t": 469.06,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the four tally strokes"
+  },
+  {
+   "t": 469.56,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  }
+ ]
+}

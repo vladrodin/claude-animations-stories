@@ -1,0 +1,197 @@
+{
+ "scene": "p29",
+ "place": "gym",
+ "t0": 383.11,
+ "t1": 400.21,
+ "polished": true,
+ "cues": [
+  {
+   "t": 384.79,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'show' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 385.04,
+   "src": "message-pop",
+   "n": "pop-long",
+   "db": -11,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the phone screen lights up on 'show' (a short bright blip, kept above the words)"
+  },
+  {
+   "t": 385.29,
+   "src": "chalk-line",
+   "n": null,
+   "why": "'\u00b7 podcast' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 385.74,
+   "src": "pop-bubble",
+   "n": "pop-bubble",
+   "db": -19,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -80,
+   "why": "the earbud case's light comes on on 'podcast'"
+  },
+  {
+   "t": 386.66,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the headphones mark chalks onto the audiobook (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 387.85,
+   "src": null,
+   "layer": true,
+   "n": "stone-knock-hollow",
+   "db": -12,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 200,
+   "why": "he sets the earbud case on the locker shelf (small hollow knock; the thin tap was buried under the voice)"
+  },
+  {
+   "t": 388.24,
+   "src": "door-hard-shut",
+   "n": "door-hard-shut",
+   "db": -12,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the metal locker door slams shut"
+  },
+  {
+   "t": 388.24,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'hard thing only' writes on the door (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 388.3,
+   "src": null,
+   "layer": true,
+   "n": "lock-tap",
+   "db": -19,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the locker latch catches (tail of the slam)"
+  },
+  {
+   "t": 390.03,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'both' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 390.28,
+   "src": "glass-tone",
+   "n": "glass-tone",
+   "db": -17,
+   "cap": 0.7,
+   "snap": "hit",
+   "cents": 0,
+   "why": "both pans glow briefly on 'both' (owner-approved soft tone)"
+  },
+  {
+   "t": 390.53,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the chalk arrows (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 393.25,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'right here' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 393.75,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the green \u2713 (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 393.76,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -17,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "the earbud weight leaves as its flight starts (owner-approved lift)"
+  },
+  {
+   "t": 394.18,
+   "src": "stamp-thud",
+   "n": "stamp-thud",
+   "db": -10,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the earbud-shaped weight lands right on the reward pan"
+  },
+  {
+   "t": 394.24,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips under the weight (tail layer)"
+  },
+  {
+   "t": 395.43,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'not far off' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 396.43,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the red strike (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 397.24,
+   "src": "footsteps-tunnel",
+   "n": "run-indoor",
+   "db": -17,
+   "cap": 1.9,
+   "snap": "on",
+   "cents": 0,
+   "why": "he runs steadily on the treadmill belt (first stretch)"
+  },
+  {
+   "t": 398.29,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'strain + story' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 398.89,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk mark (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 399.12,
+   "src": null,
+   "layer": true,
+   "n": "run-indoor",
+   "db": -19,
+   "cap": 1.05,
+   "snap": "on",
+   "cents": -40,
+   "why": "his steps on the belt carry on to the cut (second take, pitched, 2 dB lower)"
+  }
+ ],
+ "beds": [],
+ "notes": "phone blip, case light, case set on the shelf (new), locker slam as a hit + latch tail, pan landing + creak tail, treadmill steps run the whole view; scale views stay bed-free; gym views get faint crowd-talking | beds removed (owner: no background sounds)"
+}

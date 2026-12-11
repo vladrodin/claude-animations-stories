@@ -1,0 +1,132 @@
+{
+ "scene": "p13",
+ "place": "room",
+ "t0": 154.63,
+ "t1": 176.27,
+ "polished": true,
+ "notes": "hand-polished: false tap on the empty reward pan silenced, tipped-scale creak and the report's drift-in described; the rest is a camera tour of still hanging items and chalk (silent); no bed",
+ "cues": [
+  {
+   "t": 156.62,
+   "src": "metal-tap-pin",
+   "n": null,
+   "why": "silent: the camera closes on the EMPTY reward pan; nothing touches it (a tap here was a false contact; the silence sells 'empty')"
+  },
+  {
+   "t": 157.49,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_reward_items: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 157.99,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_reward_items: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 158.86,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_reward_items: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 159.36,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_reward_items: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 159.92,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_reward_items: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 160.42,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_reward_items: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 163.49,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_pan_empty: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 163.99,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_pan_empty: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 164.83,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_far: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 165.33,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_far: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 167.06,
+   "src": "creak-ship-hull",
+   "n": "scale-creak-rest",
+   "db": -18,
+   "cap": 0.9,
+   "snap": "on",
+   "cents": -90,
+   "why": "cut back to the scale tipped hard to the cost side: the beam creaks under the load, the reward pan hangs high"
+  },
+  {
+   "t": 169.03,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_later: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 169.38,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_later: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 171.71,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "m_far_dim: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 172.31,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_far_dim: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 174.5,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -25,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the report on the far string drifts in close (the day it arrives)"
+  },
+  {
+   "t": 174.9,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "m_day_arrives: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 175.3,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_day_arrives: chalk write-on/eraser, silent (owner 10 Dec)"
+  }
+ ]
+}

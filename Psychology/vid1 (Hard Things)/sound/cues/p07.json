@@ -1,0 +1,237 @@
+{
+ "scene": "p07",
+ "place": "lab",
+ "t0": 84.77,
+ "t1": 102.11,
+ "polished": true,
+ "notes": "hand-polished: rat scurry + dish bump, arm-gesture cloth, door creak with two steps, phone taps replace the false walk, coin settle and tray rest added",
+ "cues": [
+  {
+   "t": 87.6,
+   "src": null,
+   "layer": true,
+   "n": "walk-indoor",
+   "db": -19,
+   "cap": 1.4,
+   "snap": "on",
+   "cents": 600,
+   "why": "the rat pads along the flat path toward the food (small, pitched up)"
+  },
+  {
+   "t": 87.69,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_fork: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 88.93,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_rat_flat: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 89.25,
+   "src": null,
+   "layer": true,
+   "n": "poke-tap",
+   "db": -16,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 300,
+   "why": "the rat's nose bumps the food dish"
+  },
+  {
+   "t": 89.43,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_rat_flat: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 89.74,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "k_rat_flat: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 90.39,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_rat_flat: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 90.64,
+   "src": "footsteps-tunnel",
+   "n": "walk-indoor",
+   "db": -16,
+   "cap": 1.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the two people walk in side by side to the front of the lab"
+  },
+  {
+   "t": 90.92,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_rat_flat: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 92.75,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe",
+   "db": -14,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "the left one opens an arm (sleeve brush)"
+  },
+  {
+   "t": 93.15,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe-b",
+   "db": -16,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": -90,
+   "why": "the right one opens his arms too"
+  },
+  {
+   "t": 93.71,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_handles: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 94.21,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_handles: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 95.94,
+   "src": "creak-door-wind",
+   "n": "door-creak",
+   "db": -17,
+   "cap": 0.9,
+   "snap": "on",
+   "cents": 0,
+   "why": "the left door swings open as one of them drifts to it"
+  },
+  {
+   "t": 96.05,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_drift: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 96.3,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the left one steps into the open doorway"
+  },
+  {
+   "t": 96.55,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_drift: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 96.6,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone-b",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the right one steps forward"
+  },
+  {
+   "t": 97.78,
+   "src": "footsteps-tunnel",
+   "n": "typewriter-soft",
+   "db": -15,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": 0,
+   "why": "close-up: he stands still and thumbs his phone (was a walk; he is not walking)"
+  },
+  {
+   "t": 97.81,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_unaware: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 98.31,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_unaware: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 98.6,
+   "src": null,
+   "layer": true,
+   "n": "typewriter-soft",
+   "db": -17,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": -90,
+   "why": "another thumb tap on the phone"
+  },
+  {
+   "t": 100.09,
+   "src": "coin-slide",
+   "n": "coin-slide",
+   "db": -17,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "the hand slides the coin back across the table"
+  },
+  {
+   "t": 100.32,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_coin_back: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 100.55,
+   "src": null,
+   "layer": true,
+   "n": "coins-clink",
+   "db": -17,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the coin settles at the far edge"
+  },
+  {
+   "t": 101.16,
+   "src": "paper-slide",
+   "n": "paper-slide",
+   "db": -17,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -90,
+   "why": "the hand pushes the flat grey tray across the table"
+  },
+  {
+   "t": 101.62,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step-b",
+   "db": -22,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the tray comes to rest (soft knock)"
+  }
+ ]
+}

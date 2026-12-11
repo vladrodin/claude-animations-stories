@@ -1,0 +1,209 @@
+{
+ "scene": "p38",
+ "place": "lab",
+ "t0": 497.03,
+ "t1": 511.33,
+ "polished": true,
+ "cues": [
+  {
+   "t": 497.97,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 498.32,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -18,
+   "cap": 0.14,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a tally each"
+  },
+  {
+   "t": 498.47,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 498.48,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -18,
+   "cap": 0.14,
+   "snap": "hit",
+   "cents": 60,
+   "why": "a tally each"
+  },
+  {
+   "t": 498.64,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -18,
+   "cap": 0.14,
+   "snap": "hit",
+   "cents": -50,
+   "why": "a tally each"
+  },
+  {
+   "t": 498.96,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 500.22,
+   "src": "wood-porch-step",
+   "n": "footstep-stone",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the walkers step up the line"
+  },
+  {
+   "t": 500.58,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the walkers step up the line"
+  },
+  {
+   "t": 500.59,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 500.84,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'goals' check"
+  },
+  {
+   "t": 500.94,
+   "src": "wood-porch-step",
+   "n": "footstep-stone",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -50,
+   "why": "the walkers step up the line"
+  },
+  {
+   "t": 501.09,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 501.3,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -50,
+   "why": "the walkers step up the line"
+  },
+  {
+   "t": 503.47,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 503.62,
+   "src": "pen-writing",
+   "n": "pen-writing",
+   "db": -17,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the notebook is written in"
+  },
+  {
+   "t": 503.97,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 506.01,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 506.26,
+   "src": "pen-writing",
+   "n": "pen-writing",
+   "db": -21,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -120,
+   "why": "the office pens write"
+  },
+  {
+   "t": 506.51,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 508.46,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 508.81,
+   "src": "paper-page-big",
+   "n": "paper-page-big",
+   "db": -15,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the page is lifted into frame"
+  },
+  {
+   "t": 509.26,
+   "src": "pen-writing",
+   "n": "pen-writing",
+   "db": -16,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 80,
+   "why": "'progress' is written"
+  },
+  {
+   "t": 509.76,
+   "src": "pen-signing",
+   "n": "pen-signing",
+   "db": -16,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "the green check"
+  },
+  {
+   "t": 510.32,
+   "src": "pen-writing",
+   "n": "pen-writing",
+   "db": -18,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -60,
+   "why": "'a small step' is written"
+  }
+ ]
+}

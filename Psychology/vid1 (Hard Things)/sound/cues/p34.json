@@ -1,0 +1,268 @@
+{
+ "scene": "p34",
+ "place": "room",
+ "t0": 450.03,
+ "t1": 468.89,
+ "polished": true,
+ "cues": [
+  {
+   "t": 451.44,
+   "src": "pop-explainer",
+   "n": "pop-explainer",
+   "db": -13,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'now?' pops into a bell"
+  },
+  {
+   "t": 451.69,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 451.96,
+   "src": "service-bell",
+   "n": "service-bell",
+   "db": -12,
+   "cap": 0.75,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the bell rings (cut short: 'choice' follows)"
+  },
+  {
+   "t": 452.29,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 452.38,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -17,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "the bell lifts off its peg"
+  },
+  {
+   "t": 452.88,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "db": -9,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: it lands on the reward pan"
+  },
+  {
+   "t": 452.94,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -21,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the pan dips under it (tail layer)"
+  },
+  {
+   "t": 453.74,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -11,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen clock's minute hand hits twelve"
+  },
+  {
+   "t": 454.24,
+   "src": "metal-plate-drop",
+   "n": "plate-rack",
+   "db": -12,
+   "cap": 0.5,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the plate is set in the sink rack"
+  },
+  {
+   "t": 454.62,
+   "src": "wood-porch-step",
+   "n": "footstep-stone",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a step across the kitchen floor"
+  },
+  {
+   "t": 455.07,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a step across the kitchen floor"
+  },
+  {
+   "t": 456,
+   "src": "paper-slide",
+   "n": "laptop-lid",
+   "db": -14,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the laptop lid lifts (was a paper slide)"
+  },
+  {
+   "t": 456.85,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 457.35,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 458.68,
+   "src": "footsteps-tunnel",
+   "n": "walk-indoor",
+   "db": -18,
+   "cap": 1.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the lines of people walk forward"
+  },
+  {
+   "t": 458.91,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 459.51,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 461.04,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the green check"
+  },
+  {
+   "t": 461.66,
+   "src": "pop-bubble",
+   "n": "pop-bubble",
+   "db": -20,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -80,
+   "why": "a card-carrier crosses"
+  },
+  {
+   "t": 462.49,
+   "src": "pop-bubble",
+   "n": "pop-bubble",
+   "db": -20,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 60,
+   "why": "a card-carrier crosses"
+  },
+  {
+   "t": 464.04,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the checks chalk onto the drawers"
+  },
+  {
+   "t": 466.29,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 466.38,
+   "src": "grass-step",
+   "n": "footstep-stone",
+   "db": -21,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a footprint appears on the path"
+  },
+  {
+   "t": 466.78,
+   "src": "grass-step",
+   "n": "footstep-stone-b",
+   "db": -22,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -60,
+   "why": "a footprint appears on the path"
+  },
+  {
+   "t": 466.79,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent in the approved test (chalk write-on / eraser / not seen)"
+  },
+  {
+   "t": 467.18,
+   "src": "grass-step",
+   "n": "footstep-stone",
+   "db": -21,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 40,
+   "why": "a footprint appears on the path"
+  },
+  {
+   "t": 467.58,
+   "src": "grass-step",
+   "n": "footstep-stone-b",
+   "db": -22,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a footprint appears on the path"
+  },
+  {
+   "t": 467.98,
+   "src": "grass-step",
+   "n": "footstep-stone",
+   "db": -21,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -60,
+   "why": "a footprint appears on the path"
+  },
+  {
+   "t": 468.38,
+   "src": "grass-step",
+   "n": "footstep-stone-b",
+   "db": -22,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 40,
+   "why": "a footprint appears on the path"
+  }
+ ]
+}

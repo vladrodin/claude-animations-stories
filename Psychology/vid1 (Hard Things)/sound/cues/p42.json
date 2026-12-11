@@ -1,0 +1,277 @@
+{
+ "scene": "p42",
+ "place": "room",
+ "t0": 542.39,
+ "t1": 562.13,
+ "polished": true,
+ "notes": "class gets soft tablet tapping and a rustle/phone-tap per drift-off; chalk pick-up and slate-hand moves added; weight now lift -> metal hook catch + swing -> brass landing in the pan + creak tail -> hook lets go -> arm folds back",
+ "cues": [
+  {
+   "t": 542.42,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 542.56,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 542.92,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 545,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "chalk wipes away between views: eraser, silent (owner ban)"
+  },
+  {
+   "t": 545.25,
+   "src": null,
+   "layer": true,
+   "n": "keyboard-typing",
+   "db": -13,
+   "cap": 2.7,
+   "snap": "on",
+   "cents": 300,
+   "why": "the class at night: students tapping their tablets (soft glassy taps, pitched up) (file starts ~9 dB quieter than its body: the onset reads BURIED, the taps after it sit ~-26 dBFS)"
+  },
+  {
+   "t": 547.32,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -200,
+   "why": "'tied': she picks the chalk up off the table"
+  },
+  {
+   "t": 548.25,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -17,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "slate insert: her hand comes up with the chalk"
+  },
+  {
+   "t": 548.29,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 549.99,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 550.85,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -27,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -90,
+   "why": "her hand drops away from the finished slate"
+  },
+  {
+   "t": 551.5,
+   "src": null,
+   "layer": true,
+   "n": "keyboard-typing",
+   "db": -13,
+   "cap": 3.9,
+   "snap": "on",
+   "cents": 300,
+   "why": "the class keeps tapping while the others drift off one by one (file starts ~9 dB quieter than its body: the onset reads BURIED, the taps after it sit ~-26 dBFS)"
+  },
+  {
+   "t": 551.71,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 551.96,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe-b",
+   "db": -26,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "'kept': a student slumps, chin onto his hand"
+  },
+  {
+   "t": 552.21,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 552.54,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -18,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 70,
+   "why": "'longer': the next one puts a hand to her temple"
+  },
+  {
+   "t": 553.36,
+   "src": null,
+   "layer": true,
+   "n": "lock-tap-b",
+   "db": -17,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -250,
+   "why": "'deliberately': a phone comes out and is set on the desk"
+  },
+  {
+   "t": 553.7,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe",
+   "db": -15,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -60,
+   "why": "'boring': the temple one sinks deeper in her seat"
+  },
+  {
+   "t": 554.2,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -27,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -40,
+   "why": "'task': the boy in the cap sinks down"
+  },
+  {
+   "t": 554.71,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "chalk wipes away between views: eraser, silent (owner ban)"
+  },
+  {
+   "t": 555.7,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -15,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "'adds': the 'a reason' block lifts off peg five and arcs toward the reward pan"
+  },
+  {
+   "t": 556.16,
+   "src": "metal-tap-pin",
+   "n": "metal-tap-pin",
+   "db": -13,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -200,
+   "why": "'weight': the block catches on the hook beside the reward pan (metal on metal)"
+  },
+  {
+   "t": 556.2,
+   "src": null,
+   "layer": true,
+   "n": "iron-chain-swing",
+   "db": -19,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the hook and its arm swing under the new weight (tail layer)"
+  },
+  {
+   "t": 556.62,
+   "src": null,
+   "layer": true,
+   "n": "brass-weight",
+   "db": -9,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the hook lowers the block onto the reward pan floor"
+  },
+  {
+   "t": 556.66,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -18,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'reward': the green check pulses on the reward label"
+  },
+  {
+   "t": 556.68,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips under it (tail layer)"
+  },
+  {
+   "t": 556.84,
+   "src": null,
+   "layer": true,
+   "n": "hook-lift-b",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 150,
+   "why": "the hook lets go and rises"
+  },
+  {
+   "t": 557.16,
+   "src": null,
+   "layer": true,
+   "n": "lock-tap",
+   "db": -21,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -100,
+   "why": "the arm folds back into the beam's end"
+  },
+  {
+   "t": 559.67,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 560.17,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk / slate words write on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 561.71,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "chalk wipes away between views: eraser, silent (owner ban)"
+  }
+ ]
+}

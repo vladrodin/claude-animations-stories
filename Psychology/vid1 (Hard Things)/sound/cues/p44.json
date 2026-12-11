@@ -1,0 +1,30 @@
+{
+ "scene": "p44",
+ "place": "home",
+ "t0": 569.15,
+ "t1": 571.11,
+ "polished": true,
+ "notes": "2 s still kitchen beat: kept the two clock ticks (the only motion), varied take/pitch, 2nd 2 dB lower, shorter caps; city-night bed kept",
+ "cues": [
+  {
+   "t": 570,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -12,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen wall clock ticks as the room settles (hero stands still by the counter)"
+  },
+  {
+   "t": 571,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-3",
+   "db": -14,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the next tick of the kitchen clock (other take, a little quieter)"
+  }
+ ]
+}

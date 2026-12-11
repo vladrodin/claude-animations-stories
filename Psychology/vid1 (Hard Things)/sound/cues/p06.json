@@ -1,0 +1,225 @@
+{
+ "scene": "p06",
+ "place": "home",
+ "t0": 65.01,
+ "t1": 84.77,
+ "polished": true,
+ "cues": [
+  {
+   "t": 65.06,
+   "src": "keyboard-typing",
+   "n": null,
+   "why": "silenced: his hands are out of frame and still; he only frowns (no typing seen)"
+  },
+  {
+   "t": 65.63,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_frown: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 67.14,
+   "src": "light-switch",
+   "n": "lamp-gutter-out",
+   "db": -16,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the room light dies around EFFORT = COST (a low flicker-out; a switch click was buried under the voice)"
+  },
+  {
+   "t": 67.88,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "k_shelf: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 68.76,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_shelf: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 70.26,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -18,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the boxes toss up into the air over the shelf"
+  },
+  {
+   "t": 70.29,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_juggle: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 70.79,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_juggle: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 71.55,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_juggle: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 71.58,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a box lands in the right cubby (each one; 3 takes + pitch)"
+  },
+  {
+   "t": 71.9,
+   "src": "wood-hard-hit",
+   "n": "stamp-thud",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a box lands in the middle cubby (each one; 3 takes + pitch)"
+  },
+  {
+   "t": 72.28,
+   "src": "wood-hard-hit",
+   "n": "wood-porch-step",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the last box lands in the left cubby (each one; 3 takes + pitch)"
+  },
+  {
+   "t": 72.69,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "k_juggle: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 72.8,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_juggle: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 73.74,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -13,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the big 'hard task' box swings in from the left"
+  },
+  {
+   "t": 74.12,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_slot: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 74.8,
+   "src": "body-fall-heavy",
+   "n": "body-fall-heavy",
+   "db": -13,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the heavy 'hard task' box slams into the cubby (weight)"
+  },
+  {
+   "t": 74.81,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "db": -12,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: wood shelf knock under it"
+  },
+  {
+   "t": 74.85,
+   "src": "paper-slide",
+   "n": "paper-slide",
+   "db": -20,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "its cardboard scrapes in against the sides"
+  },
+  {
+   "t": 75.482,
+   "src": "metal-tool-drop",
+   "n": "metal-tool-drop",
+   "db": -11,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 200,
+   "why": "the phone, shoved out by the box, clatters to the floor"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 75.62,
+   "n": "wood-porch-step-b",
+   "db": -14,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the phone's small bounce on the floor (tail layer)"
+  },
+  {
+   "t": 77.21,
+   "src": "paper-flick",
+   "n": "paper-flick",
+   "db": -22,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the price tag flips round and swings on its string"
+  },
+  {
+   "t": 79.97,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_tag: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 82.05,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_instead: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 82.25,
+   "src": "message-pop",
+   "n": "pop-long",
+   "db": -11,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the phone on the floor lights up with a bright little ping: the easy thing instead"
+  },
+  {
+   "t": 82.55,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_instead: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 84.35,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "k_instead: chalk write-on / eraser, silent (owner ban)"
+  }
+ ],
+ "notes": "unseen typing silenced; box landings varied by take/pitch at box weight; hard-task slam levelled with a cardboard scrape; phone clatter + bounce off the shelf; phone notification uses message-pop"
+}

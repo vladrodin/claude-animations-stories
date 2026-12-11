@@ -1,0 +1,244 @@
+{
+ "scene": "p12",
+ "place": "room",
+ "t0": 136.51,
+ "t1": 154.63,
+ "polished": true,
+ "notes": "hand-polished: block landings varied by take, pitch and level (fail firm), slab lands with body, blocks resettle, phone-glow pop silenced (already lit), flat lights re-described, pan sink gets a chain layer; no bed",
+ "cues": [
+  {
+   "t": 137.87,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_left_pan: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 138.86,
+   "src": "metal-plate-drop",
+   "n": "iron-weight",
+   "db": -9,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the 'strain' block lands on the cost pan"
+  },
+  {
+   "t": 138.92,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the 'strain' block lands: the pan dips (tail layer)"
+  },
+  {
+   "t": 140.26,
+   "src": "metal-plate-drop",
+   "n": "iron-weight-b",
+   "db": -11,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": -90,
+   "why": "CONTACT: the 'boredom' block lands on top of it (2nd take, lower, 2 dB under)"
+  },
+  {
+   "t": 140.32,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -22,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": -90,
+   "why": "the pan dips again under 'boredom' (tail layer)"
+  },
+  {
+   "t": 141.6,
+   "src": "metal-plate-drop",
+   "n": "iron-weight",
+   "db": -9,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 70,
+   "why": "CONTACT: the 'fail' block lands on the stack (story beat, firm)"
+  },
+  {
+   "t": 141.66,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 70,
+   "why": "the pan dips under 'fail' (tail layer)"
+  },
+  {
+   "t": 142.24,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_w_fail: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 144.36,
+   "src": "drum-impact-subtle",
+   "n": "pulse-thud",
+   "db": -11,
+   "cap": 0.5,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the big 'everything else' slab lands: low body under the hit"
+  },
+  {
+   "t": 144.38,
+   "src": "metal-plate-drop",
+   "n": "iron-weight",
+   "db": -9,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": -40,
+   "why": "CONTACT: the 'everything else' slab lands on the cost pan"
+  },
+  {
+   "t": 144.44,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": -40,
+   "why": "the pan dips under the slab (tail layer)"
+  },
+  {
+   "t": 144.86,
+   "src": "metal-tap-pin",
+   "n": "iron-weight-b",
+   "db": -17,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": 110,
+   "why": "the three small blocks settle back on top of the slab"
+  },
+  {
+   "t": 144.92,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -26,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 110,
+   "why": "the pan settles as the blocks restack (tail layer)"
+  },
+  {
+   "t": 146.77,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_window: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 147.27,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_window: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 148.92,
+   "src": "message-pop",
+   "n": null,
+   "why": "silent: the phone across the street was already glowing before this cut (seen at 148.6), nothing new happens; any pop loud enough to clear the voice would be a false hit"
+  },
+  {
+   "t": 149.21,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_window_view: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 149.71,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_window_view: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 149.93,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_window_view: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 150.18,
+   "src": "light-switch",
+   "n": "light-switch",
+   "db": -8,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the flat behind the window lights up: the couch shows"
+  },
+  {
+   "t": 150.43,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_window_view: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 150.67,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_window_view: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 150.92,
+   "src": "light-switch",
+   "n": "light-switch",
+   "db": -8,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -90,
+   "why": "more of the flat shows: the fridge (2nd click, lower pitch)"
+  },
+  {
+   "t": 151.17,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_window_view: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 151.73,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "m_left_sinks: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 152.33,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_left_sinks: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 153.54,
+   "src": "creak-ship-hull",
+   "n": "scale-creak-rest",
+   "db": -18,
+   "cap": 1.2,
+   "snap": "on",
+   "cents": 0,
+   "why": "the cost pan sinks lower: 'better view = heavier'"
+  },
+  {
+   "t": 153.6,
+   "src": null,
+   "layer": true,
+   "n": "iron-chain-swing",
+   "db": -20,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -90,
+   "why": "the pan's chains draw tight as it sinks"
+  }
+ ]
+}

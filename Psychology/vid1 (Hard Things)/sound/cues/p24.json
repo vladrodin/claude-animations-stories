@@ -1,0 +1,32 @@
+{
+ "scene": "p24",
+ "place": "home",
+ "t0": 331.29,
+ "t1": 334.59,
+ "polished": true,
+ "cues": [
+  {
+   "t": 331.46,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a chalk tally stroke lands on the fridge door as the camera arrives | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 332.34,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'reward the effort,' writes on (chalk write-on stays silent, owner ban)"
+  },
+  {
+   "t": 333.18,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'not just the result' writes on (chalk write-on stays silent, owner ban)"
+  }
+ ],
+ "notes": "tally tick now chalk-tick-b at -14 (main-chat cap for chalk ticks; reads ~-22 under the voice, a quiet tick is fine), 0.3 s; write-ons silent; the whip pan arrives already moving, no cue"
+}

@@ -1,0 +1,119 @@
+{
+ "scene": "p32",
+ "place": "home",
+ "t0": 426.97,
+ "t1": 438.79,
+ "polished": true,
+ "cues": [
+  {
+   "t": 428.33,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'the start' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 428.83,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the chalk arrow to his hands (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 430.2,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "the chalk wipes away (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 430.65,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "the thought 'start now... or in a minute?' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 432.88,
+   "src": "creak-ship-hull",
+   "n": "scale-creak-rest",
+   "db": -18,
+   "cap": 1.2,
+   "snap": "on",
+   "cents": 0,
+   "why": "the 'now?' weight's line pays out as it lowers toward the reward pan (rope creak)"
+  },
+  {
+   "t": 434.0,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -21,
+   "cap": 1.0,
+   "snap": "on",
+   "cents": -90,
+   "why": "the line keeps paying out, the weight still lowering (second creak, lower)"
+  },
+  {
+   "t": 435.19,
+   "src": "metal-plate-drop",
+   "n": "iron-weight",
+   "db": -12,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the 'now?' weight lands on the reward pan (metal)"
+  },
+  {
+   "t": 435.19,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -16,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the weight's low thud on the pan (body layer under the metal)"
+  },
+  {
+   "t": 435.24,
+   "src": "metal-tap-pin",
+   "n": "iron-chain-swing",
+   "db": -19,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the pan's chains jostle under it"
+  },
+  {
+   "t": 437.29,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'couch' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 437.49,
+   "src": "creak-ship-hull",
+   "n": "scale-creak-rest",
+   "db": -17,
+   "cap": 0.9,
+   "snap": "on",
+   "cents": -60,
+   "why": "the beam tips back toward the window: the couch wins (creak, pitched down)"
+  },
+  {
+   "t": 437.79,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the chalk arrow to the window (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 437.99,
+   "src": "metal-tap-pin",
+   "n": "iron-chain-swing",
+   "db": -18,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 70,
+   "why": "the pans' chains swing as the beam settles (other pitch, quieter)"
+  }
+ ],
+ "beds": [],
+ "notes": "weight lowering gets two rope creaks, the landing is metal + low thud + chain jostle, the tip back to the couch a pitched creak + chain swing; chalk silent; city bed only on the home views (scale room none) | beds removed (owner: no background sounds)"
+}

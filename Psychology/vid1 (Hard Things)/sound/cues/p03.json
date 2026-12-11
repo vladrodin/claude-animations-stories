@@ -1,0 +1,135 @@
+{
+ "scene": "p03",
+ "place": "home",
+ "t0": 24.55,
+ "t1": 38.67,
+ "polished": true,
+ "cues": [
+  {
+   "t": 26.61,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_gymbag: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 27.11,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_gymbag: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 27.81,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_gymbag: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 28.71,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_gymbag: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 29.21,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_gymbag: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 30.11,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_email: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 30.71,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_email: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 30.9,
+   "src": null,
+   "layer": true,
+   "n": "poke-tap",
+   "db": -17,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a finger taps the dreaded email on the phone screen"
+  },
+  {
+   "t": 31.21,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_email: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 32.28,
+   "src": "pop-explainer",
+   "n": "pop-explainer",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "panel one pops open: him at the laptop"
+  },
+  {
+   "t": 32.5,
+   "src": "pop-explainer",
+   "n": "pop-bubble",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -90,
+   "why": "panel two pops open: the gym bag (quieter, other take)"
+  },
+  {
+   "t": 32.66,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "c_three: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 32.72,
+   "src": "pop-explainer",
+   "n": "pop-explainer",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 70,
+   "why": "panel three pops open: the exam book"
+  },
+  {
+   "t": 33.26,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_three: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 33.94,
+   "src": "suspense-bass",
+   "n": null,
+   "why": "silenced: nothing physical happens (the line chalks 'thing = pattern'); a bass sting reads as music (owner: no music)"
+  },
+  {
+   "t": 36.45,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_glow_edges: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 36.95,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_glow_edges: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 38.25,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_glow_edges: chalk write-on / eraser, silent (owner ban)"
+  }
+ ],
+ "notes": "three panel pops varied by take/pitch/level; bass sting silenced (no physical action, reads as music); finger tap on the email added"
+}

@@ -1,0 +1,133 @@
+{
+ "scene": "p27",
+ "place": "home",
+ "t0": 373.03,
+ "t1": 380.69,
+ "polished": true,
+ "cues": [
+  {
+   "t": 373.08,
+   "src": "keyboard-typing",
+   "n": "keyboard-typing",
+   "db": -11,
+   "cap": 4.1,
+   "snap": "on",
+   "cents": 0,
+   "why": "he types at the laptop, then the close-up of his hands typing (the whole view)"
+  },
+  {
+   "t": 373.5,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-3",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the red kitchen timer still ticking on the desk (each one, quiet, short)"
+  },
+  {
+   "t": 373.98,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "the old chalk wipes off (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 374.0,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-1",
+   "db": -12,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the red kitchen timer still ticking on the desk (each one, quiet, short)"
+  },
+  {
+   "t": 374.5,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-2",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the red kitchen timer still ticking on the desk (each one, quiet, short)"
+  },
+  {
+   "t": 375.0,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-3",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the red kitchen timer still ticking on the desk (each one, quiet, short)"
+  },
+  {
+   "t": 375.5,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-1",
+   "db": -17,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the red kitchen timer still ticking on the desk (each one, quiet, short)"
+  },
+  {
+   "t": 376.0,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-2",
+   "db": -13,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the red kitchen timer still ticking on the desk (each one, quiet, short)"
+  },
+  {
+   "t": 376.32,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'effort \u2713' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 376.5,
+   "src": null,
+   "layer": true,
+   "n": "clock-tick-3",
+   "db": -19,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the red kitchen timer still ticking on the desk (each one, quiet, short)"
+  },
+  {
+   "t": 376.92,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk mark (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 379.37,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'doesn't count' writes on the cupboard door (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 379.88,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "chalk wipe (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 379.9,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the red \u2717 (chalk write-on/eraser stays silent, owner ban)"
+  }
+ ],
+ "notes": "typing now runs the whole desk view (seen typing + hands close-up); the desk timer keeps ticking softly; kitchen view: chalk only, hero still, so silent; city bed stays (home)"
+}

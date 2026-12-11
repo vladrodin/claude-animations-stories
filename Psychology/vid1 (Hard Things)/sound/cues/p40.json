@@ -1,0 +1,130 @@
+{
+ "scene": "p40",
+ "place": "home",
+ "t0": 520.45,
+ "t1": 523.79,
+ "polished": true,
+ "notes": "five board tally strokes each ticked (gate slash firmer); papers-moving draft split into first page + short stack riffle + last page settle; typing added before and after the pile",
+ "cues": [
+  {
+   "t": 520.62,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -16,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'Five.': the first of five tally strokes chalks onto the board"
+  },
+  {
+   "t": 520.71,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -18,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the next tally stroke"
+  },
+  {
+   "t": 520.8,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -18,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the next tally stroke"
+  },
+  {
+   "t": 520.89,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -18,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the next tally stroke"
+  },
+  {
+   "t": 520.9,
+   "src": null,
+   "layer": true,
+   "n": "keyboard-typing",
+   "db": -24,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "he types at the laptop as the camera squares up"
+  },
+  {
+   "t": 520.98,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.16,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the diagonal closes the gate of five (zoom pulse)"
+  },
+  {
+   "t": 521.16,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "a line of chalk writes on: silent (owner ban on scribble on words)"
+  },
+  {
+   "t": 521.6,
+   "src": "papers-moving",
+   "n": "paper-page-big",
+   "db": -16,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": 0,
+   "why": "'pile up': the first new draft drops onto the stack on the desk corner"
+  },
+  {
+   "t": 521.63,
+   "src": null,
+   "layer": true,
+   "n": "papers-moving",
+   "db": -18,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the drafts keep stacking, page on page (8 pages in half a second)"
+  },
+  {
+   "t": 522.08,
+   "src": null,
+   "layer": true,
+   "n": "paper-flick",
+   "db": -22,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the last page settles on the pile"
+  },
+  {
+   "t": 522.18,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "a line of chalk writes on: silent (owner ban on scribble on words)"
+  },
+  {
+   "t": 522.4,
+   "src": null,
+   "layer": true,
+   "n": "keyboard-typing",
+   "db": -18,
+   "cap": 1.3,
+   "snap": "on",
+   "cents": 0,
+   "why": "'give it a purpose': he turns back to the screen and types again"
+  }
+ ]
+}

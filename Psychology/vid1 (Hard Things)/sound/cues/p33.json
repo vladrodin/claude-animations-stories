@@ -1,0 +1,115 @@
+{
+ "scene": "p33",
+ "place": "home",
+ "t0": 438.79,
+ "t1": 450.03,
+ "polished": true,
+ "cues": [
+  {
+   "t": 438.97,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'decision' writes on beside the clock (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 438.99,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -9,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen wall clock ticks (close insert, hands near eight) | -9 to clear BURIED (main chat)"
+  },
+  {
+   "t": 439.84,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the clock ticks on (take + pitch vary, 2 dB lower)"
+  },
+  {
+   "t": 439.97,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the red \u2717 (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 440.69,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-3",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the clock ticks on"
+  },
+  {
+   "t": 441.4,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -13,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "his arm reaches in to the fridge door with the chalk (sleeve)"
+  },
+  {
+   "t": 441.75,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -18,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the chalk stick touches the door (one soft touch, no scribble)"
+  },
+  {
+   "t": 442.28,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "his hand chalks 'if it's eight o'clock' (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 444.02,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'and dinner is over' (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 445.3,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'then open the document' (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 448.28,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'implementation' (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 448.96,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'intention' (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 449.72,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "on",
+   "cents": -60,
+   "why": "his arm draws away from the door"
+  }
+ ],
+ "notes": "clock ticks varied by take/pitch/level; the arm's reach in and draw away get soft sleeve rustles, one soft chalk touch as the stick meets the door; all writing silent; city bed stays (home)"
+}

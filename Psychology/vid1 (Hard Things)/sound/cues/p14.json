@@ -1,0 +1,126 @@
+{
+ "scene": "p14",
+ "place": "room",
+ "t0": 176.27,
+ "t1": 193.51,
+ "polished": true,
+ "notes": "Chair sit re-cued (chair knock + cloth + low thump, no pan creak: no pan in shot); opening pan-chain sway softened; tip slam rows (186.7 s) untouched for moments.json.",
+ "cues": [
+  {
+   "t": 177.14,
+   "src": "metal-tap-pin",
+   "n": "iron-chain-swing",
+   "db": -18,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the scale's pans settle on their chains as the shot opens (soft)"
+  },
+  {
+   "t": 178.65,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_compare: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 179.15,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_compare: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 180.23,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_certain: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 182.55,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_certain: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 184.62,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -22,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "his sweater rustles as he sits (cloth layer)"
+  },
+  {
+   "t": 184.73,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "db": -16,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the hero drops onto his desk chair: chair legs knock"
+  },
+  {
+   "t": 184.79,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step-b",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the chair takes his weight: low wooden thump (tail layer)"
+  },
+  {
+   "t": 186.53,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_tip: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 186.74,
+   "src": "impact-big",
+   "n": "impact-big",
+   "db": -11,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "m_tip: impact-big [DRAFT]"
+  },
+  {
+   "t": 186.76,
+   "src": "metal-plate-drop",
+   "n": "metal-plate-drop",
+   "db": -11,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "m_tip: metal-plate-drop [DRAFT]"
+  },
+  {
+   "t": 187.03,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_tip: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 188.35,
+   "src": "chalk-word",
+   "n": null,
+   "why": "m_tip: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 189.22,
+   "src": "chalk-line",
+   "n": null,
+   "why": "m_not_weak: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 192.37,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "m_now: chalk write-on/eraser, silent (owner 10 Dec)"
+  }
+ ]
+}

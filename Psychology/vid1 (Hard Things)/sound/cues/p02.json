@@ -1,0 +1,295 @@
+{
+ "scene": "p02",
+ "place": "home",
+ "t0": 10.45,
+ "t1": 24.55,
+ "polished": true,
+ "cues": [
+  {
+   "t": 10.5,
+   "src": "liquid-pour",
+   "n": "liquid-pour",
+   "db": -16,
+   "cap": 1.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the tap runs over the dishes in the sink"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 12.2,
+   "n": "plate-rack-b",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "plates knock together in the sink"
+  },
+  {
+   "t": 12.42,
+   "src": "splash-small",
+   "n": "splash-small",
+   "db": -13,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "a plate dips into the sink water"
+  },
+  {
+   "t": 12.98,
+   "src": "cloth-wipe",
+   "n": "cloth-wipe",
+   "db": -13,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "close-up: the cloth scrubs the plate"
+  },
+  {
+   "t": 13.09,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "c_sink: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 13.34,
+   "src": "glass-tone",
+   "n": "glass-tone",
+   "db": -17,
+   "cap": 0.6,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the plate comes up clean, a soft shine ring"
+  },
+  {
+   "t": 13.49,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_sink: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 14.5,
+   "src": "spray-squirt",
+   "n": "spray-squirt",
+   "db": -16,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "the spray bottle squirts the counter"
+  },
+  {
+   "t": 14.74,
+   "src": "spray-squirt",
+   "n": "spray-squirt-b",
+   "db": -18,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": -90,
+   "why": "a second squirt"
+  },
+  {
+   "t": 14.91,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_counter: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 15.21,
+   "src": "cloth-wipe",
+   "n": "cloth-wipe",
+   "db": -15,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the cloth wipes the sticky spot"
+  },
+  {
+   "t": 15.41,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_counter: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 15.56,
+   "src": "cloth-wipe",
+   "n": "cloth-wipe-b",
+   "db": -17,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -90,
+   "why": "another wipe back across it"
+  },
+  {
+   "t": 15.96,
+   "src": "wood-porch-step",
+   "n": "footstep-stone",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "he turns from the counter: a step on the kitchen floor"
+  },
+  {
+   "t": 15.96,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_counter: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 16.21,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_counter: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 16.24,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "db": -21,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a step toward the fridge"
+  },
+  {
+   "t": 16.34,
+   "src": "creak-door-wind",
+   "n": "door-creak",
+   "db": -20,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the fridge door swings open (soft creak; was a laptop lid)"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 16.5,
+   "n": "footstep-stone",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "his last step up to the fridge"
+  },
+  {
+   "t": 16.71,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_counter: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 16.87,
+   "src": "metal-tap-pin",
+   "n": "lock-tap",
+   "db": -12,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a jar shifts into place on the fridge shelf (each one; 3 takes + pitch)"
+  },
+  {
+   "t": 17.09,
+   "src": "metal-tap-pin",
+   "n": "stone-knock-hollow",
+   "db": -14,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a jar thunks into place on the fridge shelf (low hollow knock: the voice is strongest here)"
+  },
+  {
+   "t": 17.31,
+   "src": "metal-tap-pin",
+   "n": "metal-tap-pin",
+   "db": -12,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 70,
+   "why": "a jar shifts into place on the fridge shelf (each one; 3 takes + pitch)"
+  },
+  {
+   "t": 17.53,
+   "src": "metal-tap-pin",
+   "n": "lock-tap-b",
+   "db": -15,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": -40,
+   "why": "a jar shifts into place on the fridge shelf (each one; 3 takes + pitch)"
+  },
+  {
+   "t": 17.83,
+   "src": "dial-knob-spin",
+   "n": "dial-knob-spin",
+   "db": -19,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the picture blurs forward an hour (a quick wind-on)"
+  },
+  {
+   "t": 17.87,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_spotless: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 18.58,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -18,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen clock ticks: an hour gone"
+  },
+  {
+   "t": 19.14,
+   "src": "glass-tone",
+   "n": "glass-tone",
+   "db": -17,
+   "cap": 0.6,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the first sparkle on the spotless counter"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 19.6,
+   "n": "glass-tone-b",
+   "db": -19,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 70,
+   "why": "more sparkles pop on the counter (quieter)"
+  },
+  {
+   "t": 19.82,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_spotless: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 22.23,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "c_cursor: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 22.63,
+   "src": "chalk-word",
+   "n": null,
+   "why": "c_cursor: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 24.05,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "c_cursor: chalk write-on / eraser, silent (owner ban)"
+  }
+ ],
+ "notes": "tap, scrub, spray, wipes, steps kept and levelled; fridge door creak replaces laptop lid; jars get short glass/metal taps (not plate rack); plate clink, last step, second sparkle added"
+}

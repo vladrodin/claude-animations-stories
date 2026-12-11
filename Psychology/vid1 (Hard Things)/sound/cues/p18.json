@@ -1,0 +1,185 @@
+{
+ "scene": "p18",
+ "place": "room",
+ "t0": 246.13,
+ "t1": 261.87,
+ "polished": true,
+ "notes": "Twist = beam clunk + chains + pan tail (was a punch); settle creak; runners on run-indoor + a footfall; capped man's sleeves; medal ding + fist grip creak and click.",
+ "cues": [
+  {
+   "t": 246.66,
+   "src": "impact-blow",
+   "n": "beam-clunk",
+   "db": -11,
+   "cap": 0.5,
+   "snap": "hit",
+   "cents": 0,
+   "why": "THE TWIST: the beam swings hard the other way (the film's own beam clunk, was a punch)"
+  },
+  {
+   "t": 246.68,
+   "src": "metal-tap-pin",
+   "n": "iron-chain-swing",
+   "db": -16,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "both pans' chains swing with it"
+  },
+  {
+   "t": 246.9,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -21,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips low, then rides back up (tail layer)"
+  },
+  {
+   "t": 248.62,
+   "src": "metal-tap-pin",
+   "n": "scale-creak-rest",
+   "db": -18,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -90,
+   "why": "the beam settles level (soft pivot creak; quieter repeat)"
+  },
+  {
+   "t": 249.53,
+   "src": "running-forest",
+   "n": "run-indoor",
+   "db": -15,
+   "cap": 1.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the marathon runners jog past on the road (was forest running)"
+  },
+  {
+   "t": 249.61,
+   "src": "chalk-word",
+   "n": null,
+   "why": "t_runners: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 250.11,
+   "src": "chalk-line",
+   "n": null,
+   "why": "t_runners: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 250.3,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone",
+   "db": -19,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the front runner's footfall lands (layer on the run)"
+  },
+  {
+   "t": 250.62,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "t_runners: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 251.07,
+   "src": "chalk-word",
+   "n": null,
+   "why": "t_runners: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 251.57,
+   "src": "chalk-line",
+   "n": null,
+   "why": "t_runners: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 253.43,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "t_paradox: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 254.46,
+   "src": "chalk-line",
+   "n": null,
+   "why": "t_paradox: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 255.03,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "t_split: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 255.46,
+   "src": "running-forest",
+   "n": "cloth-wipe",
+   "db": -13,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the capped man lifts his hands to his chest (sleeve rustle; no running here)"
+  },
+  {
+   "t": 255.63,
+   "src": "chalk-line",
+   "n": null,
+   "why": "t_split: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 257.9,
+   "src": "coins-clink",
+   "n": "coin-ding",
+   "db": -14,
+   "cap": 0.5,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the medal shown in the open palm: one soft metal ding"
+  },
+  {
+   "t": 259.49,
+   "src": "chalk-word",
+   "n": null,
+   "why": "t_medal: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 259.88,
+   "src": "coin-bag-touch",
+   "n": "hilt-grip",
+   "db": -14,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the hand closes tight around the medal (grip creak)"
+  },
+  {
+   "t": 259.95,
+   "src": null,
+   "layer": true,
+   "n": "coin-bag-touch",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the medal clicks inside the fist (layer)"
+  },
+  {
+   "t": 259.99,
+   "src": "chalk-line",
+   "n": null,
+   "why": "t_medal: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 261.45,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "t_medal: chalk write-on/eraser, silent (owner 10 Dec)"
+  }
+ ]
+}

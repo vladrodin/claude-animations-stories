@@ -1,0 +1,84 @@
+{
+ "scene": "p31",
+ "place": "home",
+ "t0": 423.95,
+ "t1": 426.97,
+ "polished": true,
+ "cues": [
+  {
+   "t": 424,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen wall clock ticks (seen as the camera arrives)"
+  },
+  {
+   "t": 424.12,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the first of three tally strokes on the fridge door"
+  },
+  {
+   "t": 424.3,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -16,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 80,
+   "why": "the second tally stroke"
+  },
+  {
+   "t": 424.5,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -16,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the third tally stroke"
+  },
+  {
+   "t": 424.78,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'decide the \"when\"' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 425,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-2",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the clock ticks on, each second (take + pitch vary, 2 dB lower)"
+  },
+  {
+   "t": 425.58,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'in advance' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 426,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-3",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 40,
+   "why": "the clock ticks on"
+  }
+ ],
+ "notes": "three tally strokes now three ticks at the seen strokes (takes + pitch, -14/-16); clock ticks each second with take/pitch/level variation; chalk silent; city bed stays"
+}

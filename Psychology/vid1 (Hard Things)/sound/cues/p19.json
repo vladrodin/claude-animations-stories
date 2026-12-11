@@ -1,0 +1,303 @@
+{
+ "scene": "p19",
+ "place": "lab",
+ "t0": 261.87,
+ "t1": 279.91,
+ "polished": true,
+ "notes": "Hand-polished 11 Dec: walk on low steps, Allen-key clicks, panel fall with weight layer, take-apart lifts and pile clatter, chalk-dust sweep, palm press on the cut; [DRAFT] rows rewritten, misplaced plank-pile at the dissolve silenced.",
+ "cues": [
+  {
+   "t": 262.82,
+   "src": "wood-porch-step",
+   "n": "wood-porch-step-b",
+   "why": "he walks in between the lab desks: a step on the hard floor",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0
+  },
+  {
+   "t": 263.27,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "why": "his next step toward the flat-pack",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90
+  },
+  {
+   "t": 263.72,
+   "src": "wood-porch-step",
+   "n": "wood-porch-step-b",
+   "why": "his next step toward the flat-pack",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70
+  },
+  {
+   "t": 263.89,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 264.17,
+   "src": "wood-porch-step",
+   "n": "footstep-stone-b",
+   "why": "his next step, coming to the desk",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -40
+  },
+  {
+   "t": 264.39,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 264.62,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step-b",
+   "db": -18,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 110,
+   "why": "his last step, stopping at the desk"
+  },
+  {
+   "t": 265.91,
+   "src": "key-single",
+   "n": "lock-tap-b",
+   "why": "his hand turns the little Allen key in the cabinet corner: a small metal click",
+   "db": -5,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 0
+  },
+  {
+   "t": 266.36,
+   "src": "key-single",
+   "n": "metal-tap-pin",
+   "why": "another turn of the key in the screw",
+   "db": -9,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -90
+  },
+  {
+   "t": 266.81,
+   "src": "key-single",
+   "n": "metal-tap-pin",
+   "why": "a last turn of the key, the screw tight",
+   "db": -8,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 70
+  },
+  {
+   "t": 267.09,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 267.32,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "why": "the cabinet is done ('built'): the board seats home under his hand, a firm wood knock, not a slam",
+   "db": -13,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0
+  },
+  {
+   "t": 267.59,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 268.14,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 268.61,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "why": "the green check next to 'more' over the two boxes | capped at -14 (main chat: no chalk tick louder than the approved minute)",
+   "db": -14,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": 0
+  },
+  {
+   "t": 271.73,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 272.13,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 272.17,
+   "src": "wood-hard-hit",
+   "n": "wood-hard-hit",
+   "why": "the loose side panel of the half-built cabinet tips over and lands flat on the table",
+   "db": -11,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90
+  },
+  {
+   "t": 272.23,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -19,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the panel landing: low weight under the knock (tail layer)"
+  },
+  {
+   "t": 273.33,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 273.35,
+   "src": null,
+   "layer": true,
+   "n": "paper-slide",
+   "db": -17,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "a hand pulls the top panel off the cabinet"
+  },
+  {
+   "t": 273.82,
+   "src": "wood-plank-pile",
+   "n": "wood-hard-hit",
+   "why": "a hand lays the pulled-off top panel down on the table",
+   "db": -15,
+   "cap": 0.22,
+   "snap": "hit",
+   "cents": 70
+  },
+  {
+   "t": 273.83,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 273.87,
+   "src": null,
+   "layer": true,
+   "n": "wood-plank-pile",
+   "db": -18,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": -90,
+   "why": "the panel settles and rattles on the table (tail layer)"
+  },
+  {
+   "t": 274.2,
+   "src": null,
+   "layer": true,
+   "n": "wood-hard-hit",
+   "db": -16,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the hand knocks the side wall loose; it tilts over"
+  },
+  {
+   "t": 274.75,
+   "src": null,
+   "layer": true,
+   "n": "paper-slide",
+   "db": -21,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": -90,
+   "why": "the hand lifts the side wall away"
+  },
+  {
+   "t": 274.98,
+   "src": null,
+   "layer": true,
+   "n": "wood-plank-pile",
+   "db": -16,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the side wall is laid on the pile of panels: boards clatter"
+  },
+  {
+   "t": 275.22,
+   "src": "wood-plank-pile",
+   "n": null,
+   "why": "silent: by now it is the dissolve to the chalk card, nothing lands here; the panel landing on the pile is a layer at 274.98"
+  },
+  {
+   "t": 275.25,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 276.35,
+   "src": null,
+   "layer": true,
+   "n": "sweep-small",
+   "db": -24,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the check and 'more' crumble into chalk dust (value fades): a soft low sweep"
+  },
+  {
+   "t": 276.47,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 276.97,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 278.05,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -17,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": -40,
+   "why": "cut to the built cabinet with his palm print on top: a soft palm press"
+  },
+  {
+   "t": 278.63,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  }
+ ]
+}

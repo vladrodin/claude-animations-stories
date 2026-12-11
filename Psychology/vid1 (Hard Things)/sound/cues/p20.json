@@ -1,0 +1,233 @@
+{
+ "scene": "p20",
+ "place": "lab",
+ "t0": 279.91,
+ "t1": 297.97,
+ "polished": true,
+ "notes": "Hand-polished 11 Dec: box heaves (cardboard slide + floor thud + sit rustle) vs mug clinks, X crack and chalk bits, 'fail' unhook with arm creak, weight sail + reward-pan landing with ripple and creak tail; wood/plank draft sounds replaced.",
+ "cues": [
+  {
+   "t": 280.43,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 281.21,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 281.66,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 283.48,
+   "src": "glass-tone",
+   "n": "glass-tone",
+   "db": -19,
+   "cap": 0.7,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a glint of light runs up the stacked cost weights"
+  },
+  {
+   "t": 285.64,
+   "src": "wood-plank-pile",
+   "n": "paper-slide",
+   "db": -15,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "he crouches and heaves the cardboard box up off the floor"
+  },
+  {
+   "t": 286.3,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "he sets the box down on the floor and sits: a dull cardboard thud"
+  },
+  {
+   "t": 286.36,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -18,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "his clothes as he drops into the chair (soft layer)"
+  },
+  {
+   "t": 286.69,
+   "src": "wood-hard-hit",
+   "n": "glass-tone-b",
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "sitting now, he lifts his mug: a small ceramic clink"
+  },
+  {
+   "t": 287.38,
+   "src": "wood-plank-pile",
+   "n": "paper-slide",
+   "db": -16,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -90,
+   "why": "he gets up and heaves the box again"
+  },
+  {
+   "t": 288.05,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -17,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the box goes back down on the floor"
+  },
+  {
+   "t": 288.11,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -23,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": -90,
+   "why": "he sits again (soft layer)"
+  },
+  {
+   "t": 288.33,
+   "src": "wood-hard-hit",
+   "n": "glass-tone-b",
+   "db": -17,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 70,
+   "why": "back in the chair, the mug again: a softer clink"
+  },
+  {
+   "t": 289.84,
+   "src": "shovel-stab",
+   "n": "shovel-stab",
+   "db": -13,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the red X beside 'strain' cracks"
+  },
+  {
+   "t": 290.44,
+   "src": "debris-fall",
+   "n": "debris-fall",
+   "db": -17,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the X breaks into chalk bits that fall away"
+  },
+  {
+   "t": 291.15,
+   "src": "hook-lift",
+   "n": "hook-lift",
+   "db": -15,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "the 'fail' weight unhooks and drops off; the arm swings up"
+  },
+  {
+   "t": 291.25,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the scale arm swings up as the weight drops (creak layer)"
+  },
+  {
+   "t": 292.9,
+   "src": null,
+   "layer": true,
+   "n": "quick-swoosh-accent",
+   "db": -19,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 0,
+   "why": "a small weight sails across toward the reward pan"
+  },
+  {
+   "t": 293.43,
+   "src": "metal-plate-drop",
+   "n": "iron-weight",
+   "db": -13,
+   "cap": 0.4,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: a small weight lands on the reward pan"
+  },
+  {
+   "t": 293.45,
+   "src": "ink-drop",
+   "n": "ink-drop",
+   "db": -22,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a ring ripples out across the reward pan (soft low drop)"
+  },
+  {
+   "t": 293.49,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -22,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips under it (tail layer)"
+  },
+  {
+   "t": 293.55,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 293.88,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a green check by the reward pan"
+  },
+  {
+   "t": 294.63,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  },
+  {
+   "t": 295.79,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent: chalk write-on / eraser (owner ban on chalk scribble)"
+  }
+ ]
+}

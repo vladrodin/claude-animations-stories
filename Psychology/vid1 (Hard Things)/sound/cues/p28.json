@@ -1,0 +1,44 @@
+{
+ "scene": "p28",
+ "place": "gym",
+ "t0": 380.69,
+ "t1": 383.11,
+ "polished": true,
+ "cues": [
+  {
+   "t": 380.86,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the first of two tally strokes chalks on the locker door | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 381.03,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 80,
+   "why": "the second tally stroke (other take, pitched, 2 dB lower) | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 381.4,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'bundle it with' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 381.92,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'something you love' writes on (chalk write-on/eraser stays silent, owner ban)"
+  }
+ ],
+ "beds": [],
+ "notes": "two tally strokes now two ticks (takes + pitch); chalk silent; gym bed added: faint crowd-talking -42 (no gym/room tone in the library) | beds removed (owner: no background sounds)"
+}

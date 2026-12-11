@@ -1,7 +1,12 @@
 {
- "_about": "This video's sound choices, read by _shared/story-kit/tools/mix.py (its header explains each key). Scenes keep library names; swap them here. Round 1 (10 Dec): the owner-approved PixelLab sounds in sound/own/ (chalk, weights, drip, lid, beds) plus Lore's made sounds (scale creak, chains, shield, stone hall, cave drips). Round 1b (10 Dec, owner: \"the scribble sound is so annoying on every word cue\", \"some weird wind blowing in the background\"): every chalk write-on and eraser sound dropped; the low drone beds (suspense-ambience, flat-night, thought-room, stone-hall) dropped, so speech sits on near silence plus the visible actions; kept: chalk-tick, cave drips, office room.",
+ "_about": "This video's sound choices, read by _shared/story-kit/tools/mix.py (its header explains each key). Scenes keep library names; swap them here. Round 1 (10 Dec): the owner-approved PixelLab sounds in sound/own/ (chalk, weights, drip, lid, beds) plus Lore's made sounds (scale creak, chains, shield, stone hall, cave drips). Round 1b (10 Dec, owner: \"the scribble sound is so annoying on every word cue\", \"some weird wind blowing in the background\"): every chalk write-on and eraser sound dropped; the low drone beds (suspense-ambience, flat-night, thought-room, stone-hall) dropped, so speech sits on near silence plus the visible actions; kept: chalk-tick, cave drips, office room. Round 2 (10-11 Dec, owner: \"some sound effects repeat too fast ... not on cue ... not quality\"): one-shots rebuilt by sound/make_own.py into sound/own/ (single clock ticks instead of the 23 s ticking loop, a dry indoor walk/run instead of the tunnel-reverb footsteps, a door creak and a mid-range pulse thud instead of the sub-only clipped files, a cleaner pop for the phone, de-clipped copies); 'variants' give runs alternate takes (the other PixelLab take, pitched copies), 'families' join same-sound names, 'spacing' keeps p30's door to one creak; mix.py rules 8 SPACING + VARIETY and 9 SNAP do the rest. Takes left out on purpose: tap-drip-b, ink-drop-b, laptop-lid-b (a different sound, measured: sub-heavy or a different action).",
  "all": {
-  "creak-ship-hull": "scale-creak-rest"
+  "creak-ship-hull": "scale-creak-rest",
+  "wall-clock-tick": "clock-tick-1",
+  "footsteps-tunnel": "walk-indoor",
+  "message-pop": "pop-long",
+  "drum-impact-subtle": "pulse-thud",
+  "creak-door-wind": "door-creak"
  },
  "scene": {
   "p01": {
@@ -14,7 +19,8 @@
    "metal-plate-drop": "plate-rack"
   },
   "p02": {
-   "metal-tap-pin": "plate-rack"
+   "metal-tap-pin": "plate-rack",
+   "creak-door-wind": "laptop-lid"
   },
   "p04": {
    "metal-tap-pin": "plate-rack"
@@ -68,6 +74,9 @@
   },
   "p42": {
    "metal-tap-pin": "brass-weight"
+  },
+  "p29": {
+   "footsteps-tunnel": "run-indoor"
   }
  },
  "beds": {
@@ -130,7 +139,13 @@
   "cloth-wipe": "move",
   "glass-tone": "ui",
   "hook-lift": "move",
-  "ink-drop": "ui"
+  "ink-drop": "ui",
+  "clock-tick-1": "ui",
+  "door-creak": "move",
+  "pulse-thud": "hit",
+  "walk-indoor": "step",
+  "run-indoor": "step",
+  "pop-long": "ui"
  },
  "hero": [],
  "drop": [
@@ -158,5 +173,70 @@
   "spray-squirt",
   "cloth-wipe",
   "hook-lift"
- ]
+ ],
+ "variants": {
+  "clock-tick-1": [
+   "clock-tick-2",
+   "clock-tick-3"
+  ],
+  "chalk-tick": [
+   "chalk-tick-b"
+  ],
+  "hook-lift": [
+   "hook-lift-b"
+  ],
+  "lock-tap": [
+   "lock-tap-b"
+  ],
+  "metal-tap-pin": [
+   "lock-tap-b"
+  ],
+  "wood-porch-step": [
+   "footstep-stone",
+   "wood-porch-step-b"
+  ],
+  "grass-step": [
+   "heavy-grass-step"
+  ],
+  "coin-ding": [
+   "coins-clink"
+  ],
+  "wood-hard-hit": [
+   "stone-knock-hollow"
+  ],
+  "brass-weight": [
+   "brass-weight-b"
+  ],
+  "iron-weight": [
+   "iron-weight-b"
+  ],
+  "beam-clunk": [
+   "beam-clunk-b"
+  ],
+  "plate-rack": [
+   "plate-rack-b"
+  ],
+  "glass-tone": [
+   "glass-tone-b"
+  ],
+  "cloth-wipe": [
+   "cloth-wipe-b"
+  ],
+  "spray-squirt": [
+   "spray-squirt-b"
+  ]
+ },
+ "families": [
+  [
+   "lock-tap",
+   "metal-tap-pin"
+  ],
+  [
+   "coin-slide",
+   "coins-handling"
+  ]
+ ],
+ "spacing": {
+  "door-creak": 1.5
+ }
 }

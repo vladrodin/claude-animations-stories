@@ -1,0 +1,338 @@
+{
+ "scene": "p30",
+ "place": "gym",
+ "t0": 400.21,
+ "t1": 423.95,
+ "polished": true,
+ "cues": [
+  {
+   "t": 400.3,
+   "src": null,
+   "layer": true,
+   "n": "run-indoor",
+   "db": -24,
+   "cap": 1.9,
+   "snap": "on",
+   "cents": 0,
+   "why": "people jog on the treadmills at the back of the gym"
+  },
+  {
+   "t": 401.85,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'university gym' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 402.2,
+   "src": null,
+   "layer": true,
+   "n": "run-indoor",
+   "db": -20,
+   "cap": 1.6,
+   "snap": "on",
+   "cents": -40,
+   "why": "the treadmill jogging carries on (second take, pitched)"
+  },
+  {
+   "t": 402.35,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk underline (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 404.06,
+   "src": "keys-lock-door",
+   "n": "keys-lock-door",
+   "db": -13,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the headphone cabinet at the desk is unlocked with a key"
+  },
+  {
+   "t": 404.6,
+   "src": null,
+   "layer": true,
+   "n": "hook-lift",
+   "db": -11,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 70,
+   "why": "he lifts a pair of headphones off the cabinet hook"
+  },
+  {
+   "t": 405.3,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -20,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "he puts the headphones on"
+  },
+  {
+   "t": 406.15,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone-b",
+   "db": -18,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "he walks off toward the machines, headphones on"
+  },
+  {
+   "t": 406.5,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone-b",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "his next step"
+  },
+  {
+   "t": 406.85,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone",
+   "db": -20,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "his next step"
+  },
+  {
+   "t": 407.07,
+   "src": "creak-door-wind",
+   "n": "door-creak",
+   "db": -17,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the gym door swings open (heard just before the cut to it)"
+  },
+  {
+   "t": 407.32,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the first tally row chalks on beside the door | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 407.37,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "'showed up more \u2191' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 407.5,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone",
+   "db": -20,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -40,
+   "why": "people walk in through the gym door"
+  },
+  {
+   "t": 407.67,
+   "src": "creak-door-wind",
+   "n": "door-creak",
+   "db": -18,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": -90,
+   "why": "it swings again as two people come in"
+  },
+  {
+   "t": 407.85,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone-b",
+   "db": -20,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 110,
+   "why": "their steps"
+  },
+  {
+   "t": 407.97,
+   "src": "chalk-line",
+   "n": null,
+   "why": "more tallies chalk on by the door (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 408.02,
+   "src": "chalk-line",
+   "n": null,
+   "why": "more tallies chalk on by the door (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 408.07,
+   "src": "creak-door-wind",
+   "n": "door-creak",
+   "db": -19,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 70,
+   "why": "and again"
+  },
+  {
+   "t": 408.15,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone",
+   "db": -21,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "their steps"
+  },
+  {
+   "t": 408.42,
+   "src": null,
+   "layer": true,
+   "n": "footstep-stone-b",
+   "db": -22,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -60,
+   "why": "their last step as they stop"
+  },
+  {
+   "t": 409.77,
+   "src": "chalk-line",
+   "n": null,
+   "why": "'... faded' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 411.81,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'bigger test' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 412.31,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the chalk arrow (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 414.18,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "the chalk wipes away (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 414.85,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -17,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "a sleeve reaches down with the audiobook"
+  },
+  {
+   "t": 415.32,
+   "src": null,
+   "layer": true,
+   "n": "stamp-thud",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the audiobook is set on the floor beside the gym bag"
+  },
+  {
+   "t": 415.92,
+   "src": "coin-bag-touch",
+   "n": null,
+   "db": -16,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "mistimed and the wrong sound (coins): the audiobook touches the floor at 415.32, own row"
+  },
+  {
+   "t": 417.5,
+   "src": "chalk-tick",
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the long tally line starts across the calendar | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 418.71,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'held for months' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 419.21,
+   "src": "chalk-line",
+   "n": null,
+   "why": "the green \u2713 (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 421.66,
+   "src": "metal-tap-pin",
+   "n": "brass-weight",
+   "db": -11,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: a small weight lands on the reward pan and nudges the beam a hair"
+  },
+  {
+   "t": 421.72,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -21,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the beam creaks as it nudges (tail layer)"
+  },
+  {
+   "t": 422.27,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'NUDGES ADD UP' writes on (chalk write-on/eraser stays silent, owner ban)"
+  },
+  {
+   "t": 422.94,
+   "src": "metal-tap-pin",
+   "n": "brass-weight-b",
+   "db": -16,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": -90,
+   "why": "CONTACT: then another (other take, pitched, 2 dB lower)"
+  },
+  {
+   "t": 423.0,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -22,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -60,
+   "why": "the beam creaks again (tail layer)"
+  }
+ ],
+ "beds": [],
+ "notes": "gym gets faint crowd-talking + treadmill jogging; headphones lifted/put on, steps for the walker and the people at the door; door swings vary take/pitch/level; audiobook set-down moved to the seen contact (was a coin sound 0.6 s late); weights + creak tails; windows view gets the city bed; scale room no bed | beds removed (owner: no background sounds)"
+}

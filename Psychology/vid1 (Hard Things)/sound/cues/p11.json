@@ -1,0 +1,46 @@
+{
+ "scene": "p11",
+ "place": "room",
+ "t0": 129.81,
+ "t1": 136.51,
+ "polished": true,
+ "notes": "hand-polished: lamp click, chain settle and floor ripple re-described and levelled; beds: [] removes beds.json's old cave-drips (129.8-176.3, p11-p13) so the dark scale room has no bed, as the brief and the approved minute say | Main chat: owner-kept cave drips restored (beds.json), not removed.",
+ "cues": [
+  {
+   "t": 130.41,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "m_lamp: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 131.3,
+   "src": "light-switch",
+   "n": "light-switch",
+   "db": -8,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the hanging lamp clicks on over the scale (the room brightens)"
+  },
+  {
+   "t": 134.44,
+   "src": "metal-tap-pin",
+   "n": "iron-chain-swing",
+   "db": -15,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the empty pans settle on their chains, a faint chink"
+  },
+  {
+   "t": 135.86,
+   "src": "ink-drop",
+   "n": "ink-drop",
+   "db": -15,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a ring ripples out across the floor from the scale's foot"
+  }
+ ]
+}

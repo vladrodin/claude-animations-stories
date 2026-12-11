@@ -1,0 +1,334 @@
+{
+ "scene": "p39",
+ "place": "wall",
+ "t0": 511.33,
+ "t1": 520.45,
+ "polished": true,
+ "notes": "every tally stroke (calendar 12, sticky 8) gets a short varied chalk tick, gate slashes firmer; pen-signing on the calendar replaced by tally ticks; 'page count' a short soft pen-writing (as approved p38); pebble = stone knock + glass ring + settle instead of coins; hand reach/leave sleeve rustles",
+ "cues": [
+  {
+   "t": 513.05,
+   "src": "chalk-word",
+   "n": null,
+   "why": "label / word chalks on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 513.3,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -21,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "Wednesday's tally: first stroke chalks on the calendar (soft, short: no scribble)"
+  },
+  {
+   "t": 513.39,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -23,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the day's tally: next stroke"
+  },
+  {
+   "t": 513.48,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -23,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the day's tally: next stroke"
+  },
+  {
+   "t": 513.55,
+   "src": "chalk-line",
+   "n": null,
+   "why": "label / word chalks on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 513.57,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -23,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the day's tally: next stroke"
+  },
+  {
+   "t": 514.14,
+   "src": "chalk-word",
+   "n": null,
+   "why": "'marks': the word cue itself stays silent (owner ban); the tally strokes it draws get soft ticks (layers)"
+  },
+  {
+   "t": 514.14,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the next day's tally: a stroke chalks on | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 514.23,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -16,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the next day's tally: a stroke chalks on"
+  },
+  {
+   "t": 514.32,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -17,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 110,
+   "why": "the next day's tally: a stroke chalks on"
+  },
+  {
+   "t": 514.68,
+   "src": "pen-signing",
+   "n": "chalk-tick-b",
+   "db": -20,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "Friday's gate of five: first stroke in the ring (was a pen signature: too long, wrong tool)"
+  },
+  {
+   "t": 514.77,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -19,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -90,
+   "why": "Friday's gate: next stroke"
+  },
+  {
+   "t": 514.86,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 70,
+   "why": "Friday's gate: next stroke | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 514.95,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -19,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -40,
+   "why": "Friday's gate: next stroke"
+  },
+  {
+   "t": 515,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "old chalk wipes away: eraser, silent (owner ban)"
+  },
+  {
+   "t": 515.04,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -18,
+   "cap": 0.16,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the diagonal closes the gate of five (the beat's landing, a touch firmer)"
+  },
+  {
+   "t": 515.49,
+   "src": "pen-writing",
+   "n": "pen-writing",
+   "db": -18,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": 0,
+   "why": "'page count' writes onto the paper sticky note (short pen stroke, as the approved p38 writing)"
+  },
+  {
+   "t": 515.89,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "first tally stroke on the sticky note | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 515.98,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -24,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a tally stroke on the sticky"
+  },
+  {
+   "t": 516.07,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -17,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 70,
+   "why": "a tally stroke on the sticky"
+  },
+  {
+   "t": 516.16,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -24,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -40,
+   "why": "a tally stroke on the sticky"
+  },
+  {
+   "t": 516.25,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -20,
+   "cap": 0.12,
+   "snap": "hit",
+   "cents": -60,
+   "why": "the gate-of-five slash on the sticky"
+  },
+  {
+   "t": 516.34,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -21,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "a tally stroke on the sticky"
+  },
+  {
+   "t": 516.43,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -15,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -90,
+   "why": "a tally stroke on the sticky"
+  },
+  {
+   "t": 516.52,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 70,
+   "why": "a tally stroke on the sticky"
+  },
+  {
+   "t": 517.11,
+   "src": "chalk-word",
+   "n": null,
+   "why": "label / word chalks on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 517.25,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -19,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "his sleeve: the hand reaches in from the top right"
+  },
+  {
+   "t": 517.61,
+   "src": "chalk-line",
+   "n": null,
+   "why": "label / word chalks on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 518.375,
+   "src": "coins-clink",
+   "n": "stone-knock-hollow",
+   "db": -11,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 200,
+   "why": "CONTACT: the pebble lands on the pile in the jar (a small stone on stones, not coins)"
+  },
+  {
+   "t": 518.395,
+   "src": null,
+   "layer": true,
+   "n": "glass-tone-b",
+   "db": -16,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the glass jar rings under it (tail layer)"
+  },
+  {
+   "t": 518.55,
+   "src": null,
+   "layer": true,
+   "n": "robes-rustle",
+   "db": -24,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -90,
+   "why": "the hand lifts away out of frame"
+  },
+  {
+   "t": 518.495,
+   "src": null,
+   "layer": true,
+   "n": "lock-tap-b",
+   "db": -15,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": 300,
+   "why": "the pebble settles with a little bounce"
+  },
+  {
+   "t": 520.03,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "old chalk wipes away: eraser, silent (owner ban)"
+  }
+ ]
+}

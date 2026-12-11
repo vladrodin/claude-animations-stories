@@ -1,0 +1,105 @@
+{
+ "scene": "p05",
+ "place": "home",
+ "t0": 57.73,
+ "t1": 65.01,
+ "polished": true,
+ "cues": [
+  {
+   "t": 58.03,
+   "src": "typewriter-click",
+   "n": null,
+   "why": "silenced: nothing moves here (the beam already slammed at 56.4; its designed tail rings on)"
+  },
+  {
+   "t": 60.08,
+   "src": "metal-tap-pin",
+   "n": "brass-weight",
+   "db": -9,
+   "cap": 0.45,
+   "snap": "hit",
+   "cents": 0,
+   "why": "CONTACT: the weight drops onto the cost pan"
+  },
+  {
+   "t": 60.11,
+   "src": "lock-tap",
+   "n": "iron-chain-swing",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the pan's chains swing under the weight"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 60.14,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.8,
+   "snap": "on",
+   "cents": 0,
+   "why": "the cost pan dips under it (tail layer)"
+  },
+  {
+   "t": 60.91,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "c_sits: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 61.34,
+   "n": "wood-porch-step-b",
+   "db": -16,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "he drops onto the desk chair"
+  },
+  {
+   "src": null,
+   "layer": true,
+   "t": 61.37,
+   "n": "door-creak",
+   "db": -25,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": -300,
+   "why": "the chair creaks under him (tail layer, pitched down)"
+  },
+  {
+   "t": 61.48,
+   "src": "wood-hard-hit",
+   "n": null,
+   "why": "silenced: he is already seated by 61.37; the sit is the layer at 61.34 (a hard wood hit was too big)"
+  },
+  {
+   "t": 61.51,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_sits: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 63.42,
+   "src": "typewriter-click",
+   "n": null,
+   "why": "silenced: the finger hovers over the trackpad and never touches (the tease: silence sells the hesitation)"
+  },
+  {
+   "t": 63.74,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "c_tip_tease: chalk write-on / eraser, silent (owner ban)"
+  },
+  {
+   "t": 64.19,
+   "src": "chalk-line",
+   "n": null,
+   "why": "c_tip_tease: chalk write-on / eraser, silent (owner ban)"
+  }
+ ],
+ "notes": "weight landing gets the pan-dip creak tail; sit recued on contact (soft thump + chair creak) instead of a hard wood hit; empty click and the hovering-finger click silenced"
+}

@@ -1,0 +1,154 @@
+{
+ "scene": "p08",
+ "place": "lab",
+ "t0": 102.11,
+ "t1": 119.07,
+ "polished": true,
+ "notes": "hand-polished: paper stacks and price tag described, sigh kept on the closed eyes, brow rub, heads-in-hands and hand-wringing cloth layers added",
+ "cues": [
+  {
+   "t": 103.7,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe",
+   "db": -15,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "he lifts a hand to rub his brow (sleeve)"
+  },
+  {
+   "t": 104.81,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_temple: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 106.71,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_drawers: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 106.73,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_drawers: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 107.21,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_drawers: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 107.33,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_drawers: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 108.71,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "k_drawers: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 109.35,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "k_row: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 109.46,
+   "src": "papers-moving",
+   "n": "paper-slide",
+   "db": -15,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "the paper stacks on the row of desks start piling up"
+  },
+  {
+   "t": 109.95,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_row: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 110.42,
+   "src": "paper-page-big",
+   "n": "paper-page-big",
+   "db": -16,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": -90,
+   "why": "more sheets land on the stacks (they get thicker)"
+  },
+  {
+   "t": 111.9,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe-b",
+   "db": -16,
+   "cap": 0.45,
+   "snap": "on",
+   "cents": -90,
+   "why": "the three at the desks raise hands to their heads"
+  },
+  {
+   "t": 113.3,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe",
+   "db": -12,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 70,
+   "why": "his hands rub together on the desk, fretting"
+  },
+  {
+   "t": 113.97,
+   "src": "chalk-word",
+   "n": null,
+   "why": "k_hands: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 114.97,
+   "src": "chalk-line",
+   "n": null,
+   "why": "k_hands: chalk write-on/eraser, silent (owner 10 Dec)"
+  },
+  {
+   "t": 117.54,
+   "src": "paper-flick",
+   "n": "paper-flick",
+   "db": -27,
+   "cap": 0.5,
+   "snap": "on",
+   "cents": 0,
+   "why": "the paper price tag swings on its string from the laptop"
+  },
+  {
+   "t": 117.75,
+   "src": null,
+   "layer": true,
+   "n": "cloth-wipe-b",
+   "db": -17,
+   "cap": 0.35,
+   "snap": "on",
+   "cents": 110,
+   "why": "he sits back from the laptop"
+  },
+  {
+   "t": 118.37,
+   "src": "vox-sigh",
+   "n": "vox-sigh",
+   "db": -16,
+   "cap": 0.7,
+   "snap": "on",
+   "cents": 0,
+   "why": "he closes his eyes and sighs"
+  }
+ ]
+}

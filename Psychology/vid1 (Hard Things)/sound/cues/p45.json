@@ -1,0 +1,226 @@
+{
+ "scene": "p45",
+ "place": "home",
+ "t0": 571.11,
+ "t1": 590.81,
+ "polished": true,
+ "notes": "hand-cued: clock tick moved onto the clock shot, plate set down (ceramic + counter knock), lid, click, typing, earbud case click, check, tap drip; sounding cues 7 -> 11",
+ "cues": [
+  {
+   "t": 571.14,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk caption writes on / erases over the night block (owner ban)"
+  },
+  {
+   "t": 573.74,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "silent: chalk caption writes on / erases over the night block (owner ban)"
+  },
+  {
+   "t": 574.19,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "silent: chalk circle / word on the fridge note (owner ban)"
+  },
+  {
+   "t": 574.59,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk circle / word on the fridge note (owner ban)"
+  },
+  {
+   "t": 576,
+   "src": "wall-clock-tick",
+   "n": null,
+   "why": "silenced: still on the fridge note here, the clock is not on screen yet (cut to it at ~576.3)"
+  },
+  {
+   "t": 576.32,
+   "n": "clock-tick-2",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -40,
+   "why": "cut to the wall clock: it ticks once before eight",
+   "src": null,
+   "layer": true
+  },
+  {
+   "t": 576.66,
+   "src": "wall-clock-tick",
+   "n": "clock-tick-1",
+   "db": -10,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the kitchen clock's minute hand lands on twelve: eight o'clock"
+  },
+  {
+   "t": 576.66,
+   "src": null,
+   "layer": true,
+   "n": "wood-porch-step-b",
+   "db": -13,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": 300,
+   "why": "the low wooden tock under the eight o'clock tick (body below the voice band)"
+  },
+  {
+   "t": 577.08,
+   "n": "clock-tick-3",
+   "db": -14,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the clock ticks on past eight (quieter repeat)",
+   "src": null,
+   "layer": true
+  },
+  {
+   "t": 577.81,
+   "src": "metal-plate-drop",
+   "n": "plate-rack-b",
+   "db": -13,
+   "cap": 0.35,
+   "snap": "hit",
+   "cents": 0,
+   "why": "he sets his empty dinner plate down on the counter (ceramic)"
+  },
+  {
+   "t": 577.83,
+   "n": "wood-hard-hit",
+   "db": -25,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the plate's soft knock on the counter (body under the ceramic)",
+   "src": null,
+   "layer": true
+  },
+  {
+   "t": 578.49,
+   "src": "lock-tap",
+   "n": "laptop-lid",
+   "db": -9,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "his hand lifts the laptop lid open"
+  },
+  {
+   "t": 579.2,
+   "n": "typewriter-soft",
+   "db": -20,
+   "cap": 0.15,
+   "snap": "hit",
+   "cents": 0,
+   "why": "his finger clicks to open the document",
+   "src": null,
+   "layer": true
+  },
+  {
+   "t": 579.51,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk caption by the laptop (owner ban)"
+  },
+  {
+   "t": 579.58,
+   "src": "keyboard-typing",
+   "n": "keyboard-typing",
+   "db": -11,
+   "cap": 0.9,
+   "snap": "on",
+   "cents": 0,
+   "why": "he types the first paragraph (stops as '1 paragraph' shows)"
+  },
+  {
+   "t": 580.01,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk caption by the laptop (owner ban)"
+  },
+  {
+   "t": 581.07,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk caption by the earbuds (owner ban)"
+  },
+  {
+   "t": 581.57,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk caption by the earbuds (owner ban)"
+  },
+  {
+   "t": 581.75,
+   "n": "lock-tap-b",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 110,
+   "why": "the earbud case lid clicks open (podcast saved for after)",
+   "src": null,
+   "layer": true
+  },
+  {
+   "t": 584.39,
+   "src": "chalk-circle",
+   "n": null,
+   "why": "silent: chalk circle and \"next mark\" on the tally board (owner ban)"
+  },
+  {
+   "t": 584.79,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk circle and \"next mark\" on the tally board (owner ban)"
+  },
+  {
+   "t": 587.07,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "silent: chalk words on the little board / \"dishes: later\" (owner ban)"
+  },
+  {
+   "t": 587.4,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk words on the little board / \"dishes: later\" (owner ban)"
+  },
+  {
+   "t": 587.84,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -15,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the green check chalks on after 'effort' (a tick, not a scribble)"
+  },
+  {
+   "t": 589.54,
+   "src": "chalk-word",
+   "n": null,
+   "why": "silent: chalk words on the little board / \"dishes: later\" (owner ban)"
+  },
+  {
+   "t": 590.04,
+   "src": "chalk-line",
+   "n": null,
+   "why": "silent: chalk words on the little board / \"dishes: later\" (owner ban)"
+  },
+  {
+   "t": 590.18,
+   "src": "pop-bubble",
+   "n": "tap-drip",
+   "db": -19,
+   "cap": 0.5,
+   "snap": "hit",
+   "cents": -90,
+   "why": "one drip from the tap into the sink of dishes left for later"
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "scene": "p43",
+ "place": "room",
+ "t0": 562.13,
+ "t1": 569.15,
+ "polished": true,
+ "notes": "paper-flicks on the page bundles became paper thumps (stamp-thud / notebook-shut) + page flutter + pan creak tail each, quieter repeats; mistimed draft slides silenced and redone at slide start + settle; 4 log tally strokes + the green check ticked",
+ "cues": [
+  {
+   "t": 562.64,
+   "src": "paper-flick",
+   "n": "stamp-thud",
+   "db": -11,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'finished': a tied bundle of finished pages drops onto the reward pan"
+  },
+  {
+   "t": 562.66,
+   "src": null,
+   "layer": true,
+   "n": "paper-page-big",
+   "db": -19,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the pages in the bundle flutter as it lands (layer)"
+  },
+  {
+   "t": 562.7,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -20,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 0,
+   "why": "the reward pan dips and wobbles under it (tail layer)"
+  },
+  {
+   "t": 562.88,
+   "src": "paper-flick",
+   "n": "notebook-shut",
+   "db": -14,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": -90,
+   "why": "'work': a second bundle lands on top of it"
+  },
+  {
+   "t": 562.9,
+   "src": null,
+   "layer": true,
+   "n": "paper-page-big",
+   "db": -22,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the pages in the bundle flutter as it lands (layer)"
+  },
+  {
+   "t": 562.94,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -22,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -90,
+   "why": "the reward pan dips and wobbles under it (tail layer)"
+  },
+  {
+   "t": 563.56,
+   "src": "paper-flick",
+   "n": "stamp-thud",
+   "db": -13,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 70,
+   "why": "'see': a third bundle lands on the stack"
+  },
+  {
+   "t": 563.58,
+   "src": null,
+   "layer": true,
+   "n": "paper-page-big",
+   "db": -21,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the pages in the bundle flutter as it lands (layer)"
+  },
+  {
+   "t": 563.62,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -22,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": 70,
+   "why": "the reward pan dips and wobbles under it (tail layer)"
+  },
+  {
+   "t": 563.8,
+   "src": "paper-flick",
+   "n": "notebook-shut",
+   "db": -15,
+   "cap": 0.3,
+   "snap": "hit",
+   "cents": 110,
+   "why": "'it': the fourth bundle tops the stack"
+  },
+  {
+   "t": 563.82,
+   "src": null,
+   "layer": true,
+   "n": "paper-page-big",
+   "db": -23,
+   "cap": 0.25,
+   "snap": "hit",
+   "cents": 110,
+   "why": "the pages in the bundle flutter as it lands (layer)"
+  },
+  {
+   "t": 563.86,
+   "src": null,
+   "layer": true,
+   "n": "scale-creak-rest",
+   "db": -22,
+   "cap": 0.6,
+   "snap": "on",
+   "cents": -40,
+   "why": "the reward pan dips and wobbles under it (tail layer)"
+  },
+  {
+   "t": 564.14,
+   "src": null,
+   "layer": true,
+   "n": "paper-slide",
+   "db": -16,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": 0,
+   "why": "'stack': a new draft slides onto the pile on the desk corner"
+  },
+  {
+   "t": 564.27,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk word / scribble writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 564.49,
+   "src": "paper-slide",
+   "n": null,
+   "why": "mistimed by ~0.3 s (the draft slides 0.4 s before its landing): silent, replaced by the layer rows at the slide start and landing"
+  },
+  {
+   "t": 564.54,
+   "src": null,
+   "layer": true,
+   "n": "paper-page-big",
+   "db": -20,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": -60,
+   "why": "it settles on the pile"
+  },
+  {
+   "t": 564.58,
+   "src": null,
+   "layer": true,
+   "n": "paper-slide",
+   "db": -18,
+   "cap": 0.4,
+   "snap": "on",
+   "cents": -90,
+   "why": "'drafts': another draft slides on"
+  },
+  {
+   "t": 564.77,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk word / scribble writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 564.93,
+   "src": "paper-slide",
+   "n": null,
+   "why": "mistimed by ~0.3 s (the draft slides 0.4 s before its landing): silent, replaced by the layer rows at the slide start and landing"
+  },
+  {
+   "t": 564.98,
+   "src": null,
+   "layer": true,
+   "n": "paper-page-big",
+   "db": -22,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 70,
+   "why": "it settles on the pile"
+  },
+  {
+   "t": 565.34,
+   "src": "chalk-eraser",
+   "n": null,
+   "why": "chalk wipes away: eraser, silent (owner ban)"
+  },
+  {
+   "t": 565.81,
+   "src": "chalk-word",
+   "n": null,
+   "why": "chalk word / scribble writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 566.01,
+   "src": "chalk-tick",
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 0,
+   "why": "'every workout': the last row's first tally stroke chalks onto the log"
+  },
+  {
+   "t": 566.13,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -19,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -90,
+   "why": "the next tally stroke on the log"
+  },
+  {
+   "t": 566.25,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": 70,
+   "why": "the next tally stroke on the log | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 566.31,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk word / scribble writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 566.37,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -14,
+   "cap": 0.1,
+   "snap": "hit",
+   "cents": -40,
+   "why": "the next tally stroke on the log | capped at -14 (main chat: no chalk tick louder than the approved minute)"
+  },
+  {
+   "t": 566.58,
+   "src": null,
+   "layer": true,
+   "n": "chalk-tick-b",
+   "db": -15,
+   "cap": 0.2,
+   "snap": "hit",
+   "cents": 0,
+   "why": "the green check on the workout log"
+  },
+  {
+   "t": 567.3,
+   "src": "chalk-phrase",
+   "n": null,
+   "why": "chalk word / scribble writes on: silent (owner ban on scribble)"
+  },
+  {
+   "t": 568.46,
+   "src": "chalk-line",
+   "n": null,
+   "why": "chalk word / scribble writes on: silent (owner ban on scribble)"
+  }
+ ]
+}
