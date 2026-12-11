@@ -4,7 +4,7 @@ A new chat starts here: read this file and only the files it names (CLAUDE.md: o
 replace finished items with one line each).
 
 ## Where things stand
-- Written at: stories `0267f03`. Fill it in with `git -C 2D rev-parse --short HEAD` each time this file is updated. The next chat runs `git -C 2D diff --stat 0267f03 -- "Psychology/vid2 (Self-Education)"` and reads only what changed (`_shared/GIT.md`).
+- Written at: stories `2977082`. Fill it in with `git -C 2D rev-parse --short HEAD` each time this file is updated. The next chat runs `git -C 2D diff --stat 2977082 -- "Psychology/vid2 (Self-Education)"` and reads only what changed (`_shared/GIT.md`).
 - Stage: 5 (voices) next. Script v1 APPROVED by owner 11 Dec ("I approve the script, accept the joke-pace rows, commit it"); committed. `STATUS.md` has the rows.
 - Channel: `2D/Psychology/CHANNEL.md` (look, narrator, voices, cues, sound palette). Pipeline: `_shared/story-kit/PIPELINE.md`.
 
