@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!-- brand_v2.html: channel avatar + banner in the approved thumbnail look (owner 11 Dec 2026: "I need a new youtube avatar and banner
+     according to the approved thumbnail"). Drawing kit copied from vid1 (Hard Things)/thumb/stick.html (Q3, the approved thumbnail):
+     white field, black marker lines, round white head with crown curl, teal sweater, Poppins Black caps with one red word, the hard
+     thing in red glow + shake marks + storm cloud. Render: .venv/bin/python 2D/Psychology/channel/branding/render.py <this page> -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:PopB;src:url(fonts/Poppins-Black.ttf)}
+@font-face{font-family:PopX;src:url(fonts/Poppins-ExtraBold.ttf)}
+html,body{margin:0;background:#fff}canvas{display:block}
+</style></head><body><canvas id="c" width="1000" height="1000"></canvas>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d');
+const INK = '#161616', RED = '#e8392f', BLUE = '#8fd0f5', SWEATER = '#2f6f73', PANTS = '#4a4f57';
+let SC = 1, JK = 1;   // JK: wobble scale (the avatar draws the head 2.3x, so it halves the hand wobble)
+// figure placed with proportional line widths (thumbnail proportions: screen line = w * k * 1.13)
+function figp(ox, oy, k, tx, ty, fn) { X.save(); X.translate(tx, ty); X.scale(k, k); X.translate(-ox, -oy); SC = 0.885; fn(); X.restore(); SC = 1; }
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, J = a => (rnd() - 0.5) * 2 * a;
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+function path(pts, closed) {
+  X.beginPath(); const n = pts.length;
+  if (closed) { const s = mid(pts[n - 1], pts[0]); X.moveTo(...s); for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); X.quadraticCurveTo(...pts[i], ...m); } X.closePath(); }
+  else { X.moveTo(...pts[0]); for (let i = 1; i < n - 1; i++) X.quadraticCurveTo(...pts[i], ...mid(pts[i], pts[i + 1])); X.lineTo(...pts[n - 1]); }
+}
+function ink(pts, o = {}) {
+  const j = (o.jit ?? 1.6) * JK; pts = pts.map(p => [p[0] + J(j), p[1] + J(j)]);
+  if (o.sharp) { X.beginPath(); pts.forEach((q, i) => i ? X.lineTo(...q) : X.moveTo(...q)); X.closePath(); } else path(pts, o.closed);
+  X.lineCap = X.lineJoin = 'round';
+  if (o.fill) { X.fillStyle = o.fill; X.fill(); }
+  if (o.w !== 0) { X.strokeStyle = o.col || INK; X.lineWidth = (o.w || 11) / SC; X.stroke(); }
+}
+const ring = (cx, cy, rx, ry, n = 30, wob = 0.01, a0 = 0) => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * Math.PI * 2, k = 1 + J(wob * JK); return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]; });
+const arc = (cx, cy, rx, ry, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+const oval = (cx, cy, rx, ry, o = {}) => ink(ring(cx, cy, rx, ry, 30, o.wob ?? 0.01), { closed: true, ...o });
+
+// ---- hero (exactly the thumbnail's) ----
+function head(cx, cy, r, face) {
+  const bx = cx + r * 0.08, by = cy - r * 0.97;
+  ink([[bx, by + 6], [bx + r * 0.02, by - r * 0.16], [bx + r * 0.12, by - r * 0.3], [bx + r * 0.26, by - r * 0.27], [bx + r * 0.27, by - r * 0.15], [bx + r * 0.16, by - r * 0.12], [bx + r * 0.14, by - r * 0.2]], { w: 8, jit: 0.6 });
+  oval(cx, cy, r, r * 1.02, { fill: '#fff', w: 11, wob: 0.008 });
+  face(cx, cy, r);
+}
+function eyes(cx, cy, r, look, o = {}) {
+  const k = o.k || 1, ex = r * 0.34, ey = cy - r * 0.06, rx = r * 0.2 * k, ry = r * 0.25 * k;
+  for (const s of [-1, 1]) {
+    const x = cx + s * ex;
+    oval(x, ey, rx, ry, { fill: '#fff', w: 7, wob: 0.02 });
+    const pr = r * (o.pr || 0.1);
+    X.beginPath(); X.arc(x + look[0] * (rx - pr - 4), ey + look[1] * (ry - pr - 4), pr, 0, 7); X.fillStyle = INK; X.fill();
+    X.beginPath(); X.arc(x + look[0] * (rx - pr - 4) - pr * 0.35, ey + look[1] * (ry - pr - 4) - pr * 0.35, pr * 0.28, 0, 7); X.fillStyle = '#fff'; X.fill();
+  }
+  return { ey, ry, ex };
+}
+function brows(cx, cy, r, kind, ey, ry) {
+  for (const s of [-1, 1]) {
+    const x = cx + s * r * 0.34, y = ey - ry - r * 0.1;
+    if (kind === 'worried') ink([[x + s * r * 0.22, y + r * 0.05], [x - s * r * 0.02, y - r * 0.05], [x - s * r * 0.2, y - r * 0.16]], { w: 9 });
+  }
+}
+function sweat(x, y, s) {
+  ink([[x, y - s * 1.3], [x + s * 0.55, y - s * 0.1], [x + s * 0.6, y + s * 0.45], [x, y + s * 0.85], [x - s * 0.6, y + s * 0.45], [x - s * 0.55, y - s * 0.1]], { closed: true, fill: BLUE, w: 5, jit: 0.4 });
+}
+function grimace(cx, y, w, h) {
+  const pts = [[cx - w, y - h * 0.15], [cx - w * 0.5, y - h * 0.05], [cx, y - h * 0.08], [cx + w * 0.5, y - h * 0.05], [cx + w, y - h * 0.2], [cx + w * 0.85, y + h * 0.45], [cx + w * 0.4, y + h * 0.75], [cx - w * 0.4, y + h * 0.75], [cx - w * 0.85, y + h * 0.45]];
+  ink(pts, { closed: true, fill: '#fff', w: 8, jit: 0.8 });
+  ink([[cx - w * 0.88, y + h * 0.28], [cx, y + h * 0.33], [cx + w * 0.88, y + h * 0.25]], { w: 5, jit: 0.5 });
+  for (const t of [-0.55, -0.18, 0.18, 0.55]) ink([[cx + w * t, y - h * 0.02], [cx + w * t, y + h * 0.62]], { w: 4, jit: 0.4 });
+}
+function desperate(cx, cy, r, look) {
+  const e = eyes(cx, cy, r, look, { k: 1.18, pr: 0.07 });
+  brows(cx, cy, r, 'worried', e.ey, e.ry);
+  grimace(cx + r * 0.04, cy + r * 0.52, r * 0.44, r * 0.32);
+}
+const hand = (x, y, r = 19) => oval(x, y, r, r * 0.92, { fill: '#fff', w: 8, wob: 0.05 });
+function tube(pts, w, fill) { pts = pts.map(p => [p[0] + J(1), p[1] + J(1)]); ink(pts, { w: w + 11, jit: 0 }); ink(pts, { w, col: fill, jit: 0 }); }
+function torso(n, h, ws, wh, fill) {
+  const dx = h[0] - n[0], dy = h[1] - n[1], L = Math.hypot(dx, dy), px = -dy / L, py = dx / L;
+  ink([[n[0] + px * ws, n[1] + py * ws], [n[0] - dx * 0.08, n[1] - dy * 0.08], [n[0] - px * ws, n[1] - py * ws], [h[0] - px * wh, h[1] - py * wh], [h[0] + dx * 0.05, h[1] + dy * 0.05], [h[0] + px * wh, h[1] + py * wh]], { closed: true, fill, w: 10 });
+}
+const shoe = (x, y, dir, a = 0) => { X.save(); X.translate(x, y); X.rotate(a); oval(dir * 14, 0, 34, 17, { fill: '#222', w: 8, wob: 0.03 }); X.restore(); };
+const shadow = (x, y, rx) => { X.fillStyle = 'rgba(0,0,0,0.07)'; X.beginPath(); X.ellipse(x, y, rx, rx * 0.11, 0, 0, 7); X.fill(); };
+
+// ---- the hard thing, as in the thumbnail ----
+function laptop(x, y, w) {
+  const h = w * 0.64, sx = x - w / 2, sy = y - w * 0.07 - h;
+  ink([[sx, sy], [sx + w, sy], [sx + w, sy + h], [sx, sy + h]], { closed: true, sharp: true, fill: '#3b4048', w: 10, jit: 0.8 });
+  ink([[sx + w * 0.06, sy + w * 0.06], [sx + w * 0.94, sy + w * 0.06], [sx + w * 0.94, sy + h - w * 0.05], [sx + w * 0.06, sy + h - w * 0.05]], { closed: true, sharp: true, fill: '#fff', w: 0, jit: 0.3 });
+  X.fillStyle = '#2b5fb4'; X.fillRect(sx + w * 0.06, sy + w * 0.06, w * 0.88, w * 0.055); X.fillStyle = '#eef1f5'; X.fillRect(sx + w * 0.06, sy + w * 0.115, w * 0.1, h - w * 0.165); X.fillRect(sx + w * 0.84, sy + w * 0.115, w * 0.1, h - w * 0.165);
+  X.fillStyle = INK; X.fillRect(sx + w * 0.21, sy + w * 0.16, w * 0.022, w * 0.11);
+  ink([[sx - w * 0.08, y - w * 0.07], [sx + w * 1.08, y - w * 0.07], [sx + w * 1.02, y], [sx - w * 0.02, y]], { closed: true, sharp: true, fill: '#c7ccd3', w: 10, jit: 0.8 });
+}
+function glow(mx, my, R, a = 0.30) {
+  const g = X.createRadialGradient(mx, my, R * 0.1, mx, my, R); g.addColorStop(0, `rgba(232,57,47,${a})`); g.addColorStop(0.6, `rgba(232,57,47,${a / 3})`); g.addColorStop(1, 'rgba(232,57,47,0)');
+  X.fillStyle = g; X.fillRect(mx - R, my - R, R * 2, R * 2);
+}
+function shake(x, my, w, half, k = 1) {   // red shake marks either side of an object of half-width `half`
+  for (const s of [-1, 1]) for (const i of [0, 1]) { const ex = x + s * (half + w * 0.12 + i * w * 0.08); ink(arc(ex - s * w * 0.3, my, w * 0.3 + i * w * 0.08, w * (0.16 + i * 0.05) * k, s > 0 ? -0.5 : Math.PI - 0.5, s > 0 ? 0.5 : Math.PI + 0.5, 8), { w: 8, col: RED }); }
+}
+function hardThing(x, y, w) {
+  const h = w * 0.64, sx = x - w / 2, sy = y - w * 0.07 - h, my = sy + h / 2;
+  glow(x, my, w * 1.05);
+  laptop(x, y, w);
+  X.save(); X.translate(sx + w * 0.86, sy + h * 0.02); X.rotate(0.16);
+  ink([[-w * 0.13, -w * 0.1], [w * 0.13, -w * 0.1], [w * 0.13, w * 0.12], [-w * 0.13, w * 0.12]], { closed: true, sharp: true, fill: '#ffe066', w: 7 });
+  X.fillStyle = RED; X.font = `${Math.round(w * 0.075)}px PopB`; X.textAlign = 'center'; X.fillText('DUE', 0, -w * 0.005); X.fillText('9AM', 0, w * 0.08); X.textAlign = 'left'; X.restore();
+  shake(x, my, w, w * 0.5);
+  const cx = x, cy = sy - w * 0.28;
+  for (const [dx, dy, r] of [[-0.3, 0.04, 0.17], [-0.1, -0.06, 0.21], [0.13, -0.03, 0.19], [0.32, 0.05, 0.15], [0, 0.08, 0.2]]) oval(cx + dx * w, cy + dy * w, r * w, r * w * 0.85, { fill: '#5b626e', w: 9, wob: 0.03 });
+  X.fillStyle = '#5b626e'; X.fillRect(cx - w * 0.36, cy + w * 0.02, w * 0.7, w * 0.1);
+  ink([[cx - w * 0.04, cy + w * 0.12], [cx - w * 0.14, cy + w * 0.3], [cx - w * 0.03, cy + w * 0.29], [cx - w * 0.12, cy + w * 0.46], [cx + w * 0.1, cy + w * 0.22], [cx - w * 0.01, cy + w * 0.23], [cx + w * 0.06, cy + w * 0.12]], { closed: true, sharp: true, fill: '#ffd23f', w: 7 });
+}
+
+// ---- the thumbnail's hero, whole (Q3 pose, Q3 coordinates: feet ~ (620, 1000)) ----
+function heroQ3() {
+  tube([[650, 770], [735, 880], [770, 985]], 38, PANTS); shoe(785, 988, 1);
+  tube([[650, 770], [585, 880], [535, 985]], 38, PANTS); shoe(522, 988, -1);
+  torso([640, 590], [650, 775], 66, 56, SWEATER);
+  for (const [x, y, r, c] of [[420, 615, 52, '#d9534f'], [560, 612, 50, '#f2c14e'], [495, 585, 58, '#5b8fd1'], [455, 560, 38, '#ffffff'], [540, 560, 30, '#7cc47f']]) oval(x, y, r, r * 0.7, { fill: c, w: 8, wob: 0.08 });
+  ink([[372, 650], [612, 650], [590, 835], [395, 835]], { closed: true, sharp: true, fill: '#c89a5b', w: 10 });
+  for (let i = 1; i < 4; i++) ink([[372 + i * 6, 650 + i * 46], [612 - i * 6, 650 + i * 46]], { w: 5, jit: 0.8 });
+  for (let i = 1; i < 5; i++) ink([[372 + i * 48, 655], [395 + i * 40, 830]], { w: 5, jit: 0.8 });
+  tube([[668, 625], [650, 720], [600, 668]], 30, SWEATER); hand(596, 665, 23);
+  tube([[615, 622], [500, 590], [385, 660]], 30, SWEATER); hand(382, 662, 23);
+  head(668, 455, 124, (cx, cy, r) => { desperate(cx, cy, r, [0.95, 0.1]); sweat(cx - r * 0.86, cy - r * 0.3, 24); });
+  for (const [a, b] of [[[830, 360], [870, 330]], [[845, 410], [895, 400]]]) ink([a, b], { w: 7 });
+}
+
+// ================= AVATAR: the hero's head and shoulders, the thumbnail's face =================
+const AV_BG = { white: '#ffffff', cream: '#efe2cc', navy: '#2d3f5e', glow: '#ffffff' };
+function avatar(kind) {
+  C.width = C.height = 1000; seed = 77; JK = 0.45;
+  X.fillStyle = AV_BG[kind]; X.fillRect(0, 0, 1000, 1000);
+  if (kind === 'glow') { glow(1010, 470, 560, 0.42); X.save(); X.translate(0, 0); shake(1000, 470, 300, 60, 1.25); X.restore(); }
+  figp(500, 500, 2.3, 500, 545, () => {
+    // shoulders in the teal sweater, collar
+    ink([[262, 790], [282, 700], [340, 648], [430, 618], [500, 612], [570, 618], [660, 648], [718, 700], [738, 790]], { closed: true, fill: SWEATER, w: 11, jit: 0.8 });
+    ink([[452, 622], [500, 646], [548, 622]], { w: 7 });
+    head(500, 470, 122, (cx, cy, r) => {
+      desperate(cx, cy, r, [0.9, 0.1]);
+      sweat(cx - r * 0.84, cy - r * 0.32, 22);
+    });
+    JK = 1;
+    for (const a of [-0.95, -0.5]) ink([[500 + Math.cos(a) * 140, 470 + Math.sin(a) * 140], [500 + Math.cos(a) * 172, 470 + Math.sin(a) * 172]], { w: 8 });   // stress ticks, inside the circle crop
+  });
+}
+
+// ================= BANNER 2560x1440: all-device safe area 1546x423 centred (507..2053, 508..931) =================
+function phone(x, y, s) {   // an easy escape: phone with bright app tiles (left, desktop strip only)
+  ink([[x - s * 0.5, y - s], [x + s * 0.5, y - s], [x + s * 0.5, y + s], [x - s * 0.5, y + s]], { closed: true, sharp: true, fill: '#3b4048', w: 9 });
+  X.fillStyle = '#fff'; X.fillRect(x - s * 0.4, y - s * 0.86, s * 0.8, s * 1.68);
+  const cols = ['#5b8fd1', '#f2c14e', '#7cc47f', '#e6b655', '#7d9cc0', '#d98c5f', '#8fae9b', '#5b8fd1', '#f2c14e'];
+  cols.forEach((c, i) => { const cx = x - s * 0.24 + (i % 3) * s * 0.24, cy = y - s * 0.6 + Math.floor(i / 3) * s * 0.3; X.fillStyle = c; X.fillRect(cx - s * 0.08, cy - s * 0.08, s * 0.16, s * 0.16); });
+}
+function popcorn(x, y, s) {
+  for (let i = 0; i < 9; i++) oval(x - s * 0.55 + (i % 5) * s * 0.27 + J(4), y - s * 0.55 - Math.floor(i / 5) * s * 0.2 + J(4), s * 0.16, s * 0.14, { fill: '#fff6dd', w: 6, wob: 0.1 });
+  ink([[x - s * 0.75, y - s * 0.5], [x + s * 0.75, y - s * 0.5], [x + s * 0.55, y + s * 0.5], [x - s * 0.55, y + s * 0.5]], { closed: true, sharp: true, fill: '#fff', w: 9 });
+  for (const t of [-0.45, -0.15, 0.15, 0.45]) { X.fillStyle = '#d9534f'; X.beginPath(); X.moveTo(x + s * (t - 0.08) * 1.25, y - s * 0.47); X.lineTo(x + s * (t + 0.08) * 1.25, y - s * 0.47); X.lineTo(x + s * (t + 0.07), y + s * 0.47); X.lineTo(x + s * (t - 0.07), y + s * 0.47); X.fill(); }
+  ink([[x - s * 0.75, y - s * 0.5], [x + s * 0.75, y - s * 0.5], [x + s * 0.55, y + s * 0.5], [x - s * 0.55, y + s * 0.5]], { closed: true, sharp: true, w: 9 });
+}
+function books(x, y, w) {
+  const cols = ['#c94b3c', '#3f6fb5', '#d9a441', '#6b8f4e', '#7d9cc0'];
+  cols.forEach((c, i) => { const bw = w * (1 - i * 0.07), bh = w * 0.2, yy = y - bh * (i + 1); ink([[x - bw / 2 + J(8), yy], [x + bw / 2 + J(8), yy], [x + bw / 2, yy + bh], [x - bw / 2, yy + bh]], { closed: true, sharp: true, fill: c, w: 8 }); });
+}
+function dumbbell(x, y, s) {
+  ink([[x - s, y], [x + s, y]], { w: 14 });
+  for (const d of [-1, 1]) { ink([[x + d * s * 0.62, y - s * 0.4], [x + d * s * 0.9, y - s * 0.4], [x + d * s * 0.9, y + s * 0.4], [x + d * s * 0.62, y + s * 0.4]], { closed: true, sharp: true, fill: '#3b4048', w: 8 }); }
+}
+function textBlock(cx, cy, maxW) {
+  // "MOSTLY" black over "AUTOPILOT" red (auto-fit to maxW), tagline in two lines under, the whole block centred on cy
+  let f = 220; X.font = `${f}px PopB`;
+  while (X.measureText('AUTOPILOT').width > maxW) { f -= 2; X.font = `${f}px PopB`; }
+  const tag = ['THE PSYCHOLOGY OF WHAT', 'YOU DO WITHOUT THINKING'];
+  let g = 70; X.font = `${g}px PopX`;
+  while (Math.max(...tag.map(t => X.measureText(t).width)) > maxW * 0.86) { g -= 1; X.font = `${g}px PopX`; }
+  const capH = f * 0.72, gH = g * 0.72, H = capH + f * 0.18 + capH + g * 0.62 + gH + g * 0.42 + gH;
+  let y = cy - H / 2 + capH;
+  X.textAlign = 'center'; X.textBaseline = 'alphabetic';
+  X.font = `${f}px PopB`; X.fillStyle = INK; X.fillText('MOSTLY', cx, y);
+  y += f * 0.18 + capH; X.fillStyle = RED; X.fillText('AUTOPILOT', cx, y);
+  X.font = `${g}px PopX`; X.fillStyle = '#5d626b';
+  y += g * 0.62 + gH; X.fillText(tag[0], cx, y); y += g * 0.42 + gH; X.fillText(tag[1], cx, y);
+  X.textAlign = 'left';
+  return { f, g, top: cy - H / 2, bottom: y };
+}
+// ---- banner v2 (owner 11 Dec: "the banner should be more general, not thumbnail specific ... more tied to the channel name"):
+// the hero on autopilot, glazed and content, walking a dashed "flight path" through everyday habits (alarm, breakfast, fridge, TV) ----
+function glazed(cx, cy, r) {   // autopilot face: heavy lids half down, pupils straight ahead, a small vacant smile
+  const ex = r * 0.34, ey = cy - r * 0.06, rx = r * 0.2 * 1.1, ry = r * 0.25 * 1.1;
+  for (const s of [-1, 1]) {
+    const x = cx + s * ex;
+    oval(x, ey, rx, ry, { fill: '#fff', w: 7, wob: 0.02 });
+    X.beginPath(); X.arc(x + rx * 0.12, ey + ry * 0.3, r * 0.09, 0, 7); X.fillStyle = INK; X.fill();
+    ink([...arc(x, ey, rx, ry, Math.PI, Math.PI * 2, 12), [x + rx * 0.96, ey + ry * 0.06], [x - rx * 0.96, ey + ry * 0.06]], { closed: true, sharp: true, fill: '#fff', w: 7, jit: 0.3 });
+  }
+  ink(arc(cx + r * 0.05, cy + r * 0.36, r * 0.2, r * 0.1, Math.PI * 0.15, Math.PI * 0.85, 10), { w: 7 });
+}
+function mug(x, y, s) {
+  ink([[x - s * 0.5, y - s * 0.6], [x + s * 0.5, y - s * 0.6], [x + s * 0.42, y + s * 0.6], [x - s * 0.42, y + s * 0.6]], { closed: true, sharp: true, fill: '#7d9cc0', w: 7 });
+  ink(arc(x + s * 0.5, y, s * 0.3, s * 0.3, -Math.PI / 2, Math.PI / 2, 8), { w: 7 });
+  for (const d of [-0.2, 0.2]) ink([[x + d * s, y - s * 0.8], [x + d * s + s * 0.12, y - s * 1.1], [x + d * s - s * 0.05, y - s * 1.4]], { w: 5, col: '#9aa1a9', jit: 0.5 });
+}
+function heroWalk() {   // Q3 coordinates (feet ~ (620, 1000)), walking right
+  tube([[640, 770], [575, 880], [530, 985]], 38, PANTS); shoe(520, 988, 1, 0.12);
+  tube([[648, 625], [590, 720], [560, 790]], 30, SWEATER);
+  mug(548, 812, 60); hand(560, 790, 23);
+  tube([[650, 770], [735, 875], [775, 985]], 38, PANTS); shoe(790, 988, 1);
+  torso([640, 590], [648, 775], 66, 56, SWEATER);
+  ink([[606, 604], [640, 622], [674, 604]], { w: 7 });
+  // phone held up in front, screen toward him
+  ink([[806, 600], [856, 606], [848, 700], [798, 694]], { closed: true, sharp: true, fill: '#3b4048', w: 8 });
+  tube([[655, 625], [735, 700], [808, 668]], 30, SWEATER); hand(810, 664, 23);
+  head(650, 455, 124, (cx, cy, r) => glazed(cx, cy, r));
+}
+function alarmClock(x, y, s) {
+  for (const d of [-1, 1]) { ink([[x + d * s * 0.45, y - s * 0.1], [x + d * s * 0.62, y + s * 0.02]], { w: 8 }); oval(x + d * s * 0.5, y - s * 1.55, s * 0.24, s * 0.18, { fill: '#e6b655', w: 7 }); }
+  oval(x, y - s * 0.85, s * 0.7, s * 0.7, { fill: '#e6b655', w: 8 });
+  oval(x, y - s * 0.85, s * 0.52, s * 0.52, { fill: '#fff', w: 6 });
+  ink([[x, y - s * 0.85], [x, y - s * 1.2]], { w: 6 }); ink([[x, y - s * 0.85], [x + s * 0.25, y - s * 0.75]], { w: 6 });
+}
+function bowl(x, y, s) {
+  for (let i = 0; i < 9; i++) oval(x - s * 0.6 + (i % 5) * s * 0.3 + J(3), y - s * 0.52 - Math.floor(i / 5) * s * 0.12 + J(3), s * 0.12, s * 0.1, { fill: '#e6b655', w: 5, wob: 0.1 });
+  ink([[x + s * 0.2, y - s * 0.45], [x + s * 0.75, y - s * 1.05]], { w: 9 });
+  ink([...arc(x, y - s * 0.5, s * 0.85, s * 0.75, 0, Math.PI, 14)], { closed: true, fill: '#fff', w: 8, jit: 0.6 });
+  ink(arc(x, y - s * 0.5, s * 0.8, s * 0.5, Math.PI * 0.12, Math.PI * 0.88, 10), { w: 14, col: '#7d9cc0', jit: 0.5 });
+}
+function fridge(x, y, w, h) {
+  const sx = x - w / 2, top = y - h;
+  const rr = w * 0.08; ink([[sx + rr, top], [sx + w - rr, top], [sx + w, top + rr], [sx + w, y - 6], [sx + w - 6, y], [sx + 6, y], [sx, y - 6], [sx, top + rr]], { closed: true, sharp: true, fill: '#f1ede4', w: 8, jit: 0.8 });
+  ink([[sx + 4, top + h * 0.36], [sx + w - 4, top + h * 0.36]], { w: 7 });
+  for (const [y0, y1] of [[top + h * 0.12, top + h * 0.28], [top + h * 0.44, top + h * 0.66]]) ink([[sx + w * 0.86, y0], [sx + w * 0.86, y1]], { w: 11 });
+  // a kid's drawing and magnets
+  X.save(); X.translate(sx + w * 0.4, top + h * 0.58); X.rotate(-0.06);
+  ink([[-w * 0.24, -w * 0.3], [w * 0.24, -w * 0.3], [w * 0.24, w * 0.3], [-w * 0.24, w * 0.3]], { closed: true, sharp: true, fill: '#fff', w: 6 });
+  oval(-w * 0.08, -w * 0.12, w * 0.08, w * 0.08, { fill: '#f2c14e', w: 4 });
+  ink([[-w * 0.18, w * 0.2], [-w * 0.05, w * 0.02], [w * 0.06, w * 0.14], [w * 0.17, -w * 0.02]], { w: 5, col: '#6e9481' });
+  X.restore();
+  for (const [dx, dy, c] of [[0.4, 0.2, '#5b8fd1'], [0.22, 0.13, '#e6b655'], [0.62, 0.79, '#6e9481'], [0.25, 0.84, '#d98c5f']]) oval(sx + w * dx, top + h * dy, w * 0.05, w * 0.05, { fill: c, w: 5 });
+}
+function tv(x, y, w) {
+  const h = w * 0.58, cy = y - w * 0.32 - h / 2;
+  ink([[x - w * 0.55, y - w * 0.3], [x + w * 0.55, y - w * 0.3], [x + w * 0.52, y], [x - w * 0.52, y]], { closed: true, sharp: true, fill: '#b98552', w: 8 });
+  ink([[x - w * 0.2, y - w * 0.15], [x + w * 0.2, y - w * 0.15]], { w: 6 });
+  ink([[x - w * 0.5, cy - h / 2], [x + w * 0.5, cy - h / 2], [x + w * 0.5, cy + h / 2], [x - w * 0.5, cy + h / 2]], { closed: true, sharp: true, fill: '#3b4048', w: 9 });
+  const g = X.createLinearGradient(0, cy - h / 2, 0, cy + h / 2); g.addColorStop(0, '#bfe3f7'); g.addColorStop(1, '#7d9cc0');
+  X.fillStyle = g; X.fillRect(x - w * 0.44, cy - h / 2 + w * 0.06, w * 0.88, h - w * 0.12);
+  oval(x - w * 0.12, cy + h * 0.05, w * 0.12, w * 0.12, { fill: '#f2c14e', w: 5 });
+  ink([[x - w * 0.42, cy + h * 0.38], [x - w * 0.1, cy + h * 0.12], [x + w * 0.1, cy + h * 0.3], [x + w * 0.42, cy + h * 0.05]], { w: 6, col: '#6e9481' });
+}
+function route(y) {   // the autopilot's flight path: a dashed line along the floor with chevrons
+  const pts = []; for (let x = 30; x <= 2530; x += 60) pts.push([x, y + Math.sin(x / 260) * 6]);
+  X.setLineDash([30, 22]); ink(pts, { w: 7, col: '#aab0b7', jit: 0 }); X.setLineDash([]);
+  for (const cx of [110, 560, 1080, 1460, 2120, 2470]) { const yy = y + Math.sin(cx / 260) * 6; ink([[cx - 12, yy - 16], [cx + 6, yy], [cx - 12, yy + 16]], { w: 7, col: '#aab0b7', jit: 0 }); }
+}
+function banner(o = {}) {
+  C.width = 2560; C.height = 1440; seed = 77;
+  X.fillStyle = '#fff'; X.fillRect(0, 0, 2560, 1440);
+  const FY = 915;   // floor line inside the safe area (507..2053, 508..931)
+  for (const [x, r] of [[210, 110], [400, 130], [700, 170], [1830, 160], [2330, 180]]) shadow(x, FY + 4, r);
+  route(FY + 4);
+  // desktop strip only: the morning on autopilot (left), the evening on autopilot (right)
+  alarmClock(210, FY, 100); bowl(400, FY, 100);
+  tv(2330, FY, 300);
+  // safe area: the hero on autopilot, the name, the fridge he drifts to
+  fridge(1830, FY, 230, 390);
+  figp(620, 1000, 0.57, 700, FY, heroWalk);
+  const tb = textBlock(1270, 720, 600);
+  if (o.guides) { X.strokeStyle = '#00a'; X.lineWidth = 3; X.setLineDash([16, 10]); X.strokeRect(507, 508, 1546, 423); X.strokeRect(0, 508, 2560, 423); X.setLineDash([]); }
+  return tb;
+}
+
+// ================= AVATAR v2 (owner 11 Dec: "the avatar and the guy on the banner are a bit different. I like the one in the banner
+// more. Give me variations of his emotions"): the banner's hero (no sweat, glazed autopilot eyes), head + shoulders, white, six moods =================
+function eye2(x, ey, rx, ry, o = {}) {   // eye white, pupil, optional lid down to `lid` (0 open .. 1 shut), lid line tilt
+  const look = o.look || [0, 0], pr = o.pr || rx * 0.41;
+  oval(x, ey, rx, ry, { fill: '#fff', w: 0, wob: 0.02 });
+  X.beginPath(); X.arc(x + look[0] * (rx - pr - 3), ey + look[1] * (ry - pr - 3), pr, 0, 7); X.fillStyle = INK; X.fill();
+  if (o.glint) { X.beginPath(); X.arc(x + look[0] * (rx - pr - 3) - pr * 0.35, ey + look[1] * (ry - pr - 3) - pr * 0.35, pr * 0.26, 0, 7); X.fillStyle = '#fff'; X.fill(); }
+  if (o.lid) {
+    const yl = ey - ry + 2 * ry * o.lid, t = (o.tilt || 0) * ry;
+    X.save(); X.beginPath(); X.ellipse(x, ey, rx + 1, ry + 1, 0, 0, 7); X.clip();
+    X.beginPath(); X.moveTo(x - rx - 4, ey - ry - 8); X.lineTo(x + rx + 4, ey - ry - 8); X.lineTo(x + rx + 4, yl + t); X.lineTo(x - rx - 4, yl - t); X.closePath(); X.fillStyle = '#fff'; X.fill(); X.restore();
+    const hw = rx * Math.sqrt(Math.max(0, 1 - ((yl - ey) / ry) ** 2));
+    ink([[x - hw, yl - t * hw / rx], [x + hw, yl + t * hw / rx]], { w: 7, jit: 0.3 });
+  }
+  oval(x, ey, rx, ry, { w: 7, wob: 0.02 });
+}
+const EX = r => ({ ex: r * 0.34, ey: -r * 0.06, rx: r * 0.22, ry: r * 0.275 });
+const MOODS = {
+  // 1 the banner's face exactly: heavy lids, pupils low, small vacant smile
+  autopilot(cx, cy, r) { glazed(cx, cy, r); },
+  // 2 autopilot with the phone up: screen glow on his face
+  scrolling(cx, cy, r) { MOODS.autopilot(cx, cy, r); },
+  // 3 smug side-glance: lids half, pupils to the side, one brow up, a lopsided smirk
+  smug(cx, cy, r) { const e = EX(r); for (const s of [-1, 1]) eye2(cx + s * e.ex, cy + e.ey, e.rx, e.ry, { look: [0.85, 0.35], lid: 0.45, tilt: s * 0.08 });
+    ink([[cx - r * 0.5, cy - r * 0.42], [cx - r * 0.34, cy - r * 0.46], [cx - r * 0.18, cy - r * 0.43]], { w: 9 });
+    ink([[cx + r * 0.16, cy - r * 0.5], [cx + r * 0.32, cy - r * 0.62], [cx + r * 0.5, cy - r * 0.55]], { w: 9 });
+    ink([[cx - r * 0.18, cy + r * 0.4], [cx + r * 0.05, cy + r * 0.44], [cx + r * 0.25, cy + r * 0.36], [cx + r * 0.33, cy + r * 0.28]], { w: 7 }); },
+  // 4 caught: snapped out of autopilot (wide eyes, tiny pupils, brows high, little o mouth)
+  caught(cx, cy, r) { const e = EX(r); for (const s of [-1, 1]) eye2(cx + s * e.ex, cy + e.ey - r * 0.02, e.rx * 1.12, e.ry * 1.12, { look: [0, 0], pr: e.rx * 0.24 });
+    for (const s of [-1, 1]) ink([[cx + s * r * 0.18, cy - r * 0.52], [cx + s * r * 0.34, cy - r * 0.6], [cx + s * r * 0.5, cy - r * 0.55]], { w: 9 });
+    oval(cx + r * 0.02, cy + r * 0.45, r * 0.08, r * 0.1, { fill: '#3a1717', w: 7, wob: 0.03 }); },
+  // 5 dozing: closed eye curves, content smile
+  dozing(cx, cy, r) { const e = EX(r); for (const s of [-1, 1]) ink(arc(cx + s * e.ex, cy + e.ey + r * 0.02, e.rx * 0.9, e.ry * 0.45, Math.PI * 0.1, Math.PI * 0.9, 10), { w: 8 });
+    ink(arc(cx + r * 0.03, cy + r * 0.3, r * 0.24, r * 0.14, Math.PI * 0.15, Math.PI * 0.85, 10), { w: 7 }); },
+  // 6 wondering: pupils up to the brand's question mark, one brow up, flat mouth
+  wondering(cx, cy, r) { const e = EX(r); for (const s of [-1, 1]) eye2(cx + s * e.ex, cy + e.ey, e.rx, e.ry, { look: [0.55, -0.75], lid: 0.12 });
+    ink([[cx - r * 0.5, cy - r * 0.45], [cx - r * 0.34, cy - r * 0.47], [cx - r * 0.18, cy - r * 0.44]], { w: 9 });
+    ink([[cx + r * 0.16, cy - r * 0.52], [cx + r * 0.32, cy - r * 0.63], [cx + r * 0.5, cy - r * 0.58]], { w: 9 });
+    ink([[cx - r * 0.12, cy + r * 0.42], [cx + r * 0.04, cy + r * 0.4], [cx + r * 0.2, cy + r * 0.43]], { w: 7 }); },
+};
+function avatar2(mood) {
+  C.width = C.height = 1000; seed = 77; JK = 0.45;
+  X.fillStyle = '#fff'; X.fillRect(0, 0, 1000, 1000);
+  figp(500, 500, 2.3, 500, 545, () => {
+    ink([[262, 790], [282, 700], [340, 648], [430, 618], [500, 612], [570, 618], [660, 648], [718, 700], [738, 790]], { closed: true, fill: SWEATER, w: 11, jit: 0.8 });
+    ink([[466, 616], [500, 634], [534, 616]], { w: 7 });
+    if (mood === 'scrolling') {   // soft screen glow on the face, phone held up at lower right
+      const g = X.createRadialGradient(570, 500, 10, 570, 500, 120); g.addColorStop(0, 'rgba(143,208,245,0.45)'); g.addColorStop(1, 'rgba(143,208,245,0)'); X.fillStyle = g; X.fillRect(440, 370, 260, 260);
+    }
+    head(500, 470, 122, (cx, cy, r) => MOODS[mood](cx, cy, r));
+    if (mood === 'scrolling') {
+      tube([[668, 800], [660, 700], [624, 642]], 46, SWEATER);
+      ink([[572, 526], [634, 532], [626, 636], [564, 630]], { closed: true, sharp: true, fill: '#3b4048', w: 8 });
+      ink([[590, 544], [610, 546]], { w: 4, col: '#6b727c' });
+      oval(602, 636, 32, 25, { fill: '#fff', w: 8, wob: 0.03 });
+      ink([[578, 624], [592, 610]], { w: 7 });
+    }
+    if (mood === 'dozing') { X.fillStyle = '#9aa1a9'; X.font = '48px PopB'; X.fillText('z', 630, 522); X.font = '34px PopB'; X.fillText('z', 658, 486); }
+    if (mood === 'caught') { JK = 1; for (const a of [-0.95, -0.5, -2.2]) ink([[500 + Math.cos(a) * 140, 470 + Math.sin(a) * 140], [500 + Math.cos(a) * 172, 470 + Math.sin(a) * 172]], { w: 8 }); }
+    if (mood === 'wondering') { X.fillStyle = RED; X.font = '84px PopB'; X.fillText('?', 634, 505); }
+  });
+}
+window.ITEMS = { mood_autopilot: [1000, 1000], mood_scrolling: [1000, 1000], mood_smug: [1000, 1000], mood_caught: [1000, 1000], mood_dozing: [1000, 1000], mood_wondering: [1000, 1000], av_white: [1000, 1000], av_cream: [1000, 1000], av_navy: [1000, 1000], banner: [2560, 1440], banner_guides: [2560, 1440] };
+window.renderItem = async n => {
+  await document.fonts.load('100px PopB'); await document.fonts.load('40px PopX');
+  if (n.startsWith('mood_')) return avatar2(n.slice(5));
+  if (n.startsWith('av_')) return avatar(n.slice(3));
+  if (n === 'banner') return banner();
+  if (n === 'banner_guides') return banner({ guides: true });
+};
+</script></body></html>
