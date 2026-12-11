@@ -1,0 +1,167 @@
+{
+ "note": "v1 (11 Dec 2026, from the approved outline v2). Every narrated claim in script.txt carries {fact: Fnn}. Claims are said without numbers (owner: explain how and why). Source keys in SOURCES.md; confidence and caveats in RESEARCH.md. Things the script must NOT say: RESEARCH.md section 4.",
+ "claims": [
+  {
+   "id": "F01",
+   "claim": "Memory drops fast at first, then more slowly; the curve measured in the 1880s was measured again in 2015 and held.",
+   "src": [
+    "MD15"
+   ]
+  },
+  {
+   "id": "F02",
+   "claim": "Memories get crowded: what you learn before and after something can tangle with it and make it harder to recall.",
+   "src": [
+    "U57"
+   ]
+  },
+  {
+   "id": "F03",
+   "claim": "Much of what seems forgotten is still stored; with the right cue it can be recalled (stored is not the same as findable).",
+   "src": [
+    "TP66"
+   ]
+  },
+  {
+   "id": "F04",
+   "claim": "One leading idea: there are two strengths, how deeply something is stored and how easy it is to pull up right now; the feeling of knowing tracks only the second.",
+   "src": [
+    "BB92"
+   ]
+  },
+  {
+   "id": "F05",
+   "claim": "One leading idea: recalling something that has started to fade strengthens it more than recalling something you just saw, so some forgetting makes the next session count more.",
+   "src": [
+    "BB92",
+    "BB11"
+   ]
+  },
+  {
+   "id": "F06",
+   "claim": "Some kinds of difficulty while studying (spacing, testing, mixing) slow practice down but improve long-term memory; not every difficulty helps.",
+   "src": [
+    "BB11",
+    "MEY15"
+   ]
+  },
+  {
+   "id": "F07",
+   "claim": "What is easy to read or process feels learned, but that feeling is a poor guide to what you will remember.",
+   "src": [
+    "RC08",
+    "K11"
+   ]
+  },
+  {
+   "id": "F08",
+   "claim": "Asked how they study, most students say they reread; relatively few test themselves.",
+   "src": [
+    "KBR09"
+   ]
+  },
+  {
+   "id": "F09",
+   "claim": "In a large review of study techniques, rereading and highlighting were rated low for lasting learning (low, not useless).",
+   "src": [
+    "D13",
+    "PMM22"
+   ]
+  },
+  {
+   "id": "F10",
+   "claim": "Matching study to a preferred 'learning style' has no good evidence of helping; preferences are real, matching to them doesn't help.",
+   "src": [
+    "PMR08"
+   ]
+  },
+  {
+   "id": "F11",
+   "claim": "People who studied paintings mixed did better on the test, yet most still said grouped study worked better, even after their own test showed otherwise.",
+   "src": [
+    "KB08"
+   ]
+  },
+  {
+   "id": "F12",
+   "claim": "Students who reread did slightly better five minutes later and felt more confident; a week later, students who practised recalling remembered clearly more.",
+   "src": [
+    "R06"
+   ]
+  },
+  {
+   "id": "F13",
+   "claim": "Trying to recall material improves long-term memory across many studies and classrooms; checking the answer afterwards adds to it.",
+   "src": [
+    "KB11",
+    "RW14",
+    "Y21",
+    "AD17"
+   ]
+  },
+  {
+   "id": "F14",
+   "claim": "Producing an answer yourself is remembered better than reading it.",
+   "src": [
+    "BPW07"
+   ]
+  },
+  {
+   "id": "F15",
+   "claim": "The same study time spread out beats the same time crammed; the longer you need to remember, the bigger the best gap.",
+   "src": [
+    "C06",
+    "C08"
+   ]
+  },
+  {
+   "id": "F16",
+   "claim": "A review gap that is too short or too long both hurt; the best gap is when the material is starting to slip (relative to how long you need to keep it).",
+   "src": [
+    "C08"
+   ]
+  },
+  {
+   "id": "F17",
+   "claim": "Asking yourself why something is true and explaining it in your own words improves learning a small-to-moderate amount.",
+   "src": [
+    "D13",
+    "B18"
+   ]
+  },
+  {
+   "id": "F18",
+   "claim": "Actually teaching someone, especially when they ask questions back, helps learning more than just preparing to teach.",
+   "src": [
+    "K19",
+    "N14"
+   ]
+  },
+  {
+   "id": "F19",
+   "claim": "When things are easy to confuse, practising them mixed beats practising them in blocks; for plain word lists, grouping can work better.",
+   "src": [
+    "RT07",
+    "KB08",
+    "BR19"
+   ]
+  },
+  {
+   "id": "F20",
+   "claim": "Mixed practice feels worse and produces more mistakes during practice, even when it gives better results later.",
+   "src": [
+    "RT07",
+    "KB08"
+   ]
+  },
+  {
+   "id": "F21",
+   "claim": "Sleep after learning helps memories settle; giving up sleep to cram works against it (no claims about specific stages or learning while asleep).",
+   "src": [
+    "RB13",
+    "BE21",
+    "CR21"
+   ]
+  }
+ ]
+}

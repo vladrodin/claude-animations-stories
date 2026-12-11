@@ -1,0 +1,32 @@
+# Self-Education: script v0.1 (11 Dec 2026). Written to _shared/toolkit/SCRIPT_TEMPLATE.md and the channel's script structure (2D/Psychology/CHANNEL.md).
+# Format: _shared/toolkit/scriptfmt.py. Camera: @angle: [view] = the opening view of a shot; @cut "phrase": [view] = a new view
+# landing on that phrase (a new view every ~3 s; cuts closer than 1.85 s become beats inside the view before).
+# Chapters: "# CHAPTER: <name>" before a shot; [card "CHAPTER 1 · NAME"] in the shot shows the banner over the dimmed scene.
+# Times are estimates until voiced (~180 words/min in check_script.py; a storytelling pace runs 155-165).
+# VOICES: NARRATOR=af_heart@1.0
+# PLACES: <place>=<plate>,<plate>
+# NARRATOR: <who tells the story, in one line a first-time viewer understands>
+# PERSONA: <how they talk> | lens: <what they see everything through> | moves: <2-3 signature moves> | never: <what they never do>
+# CAST: <hero>=<who they are> | <name>=<who they are to the hero, in a few words>
+# NAMES: <places, titles and powers that are said but are not characters>
+# DEVICES: <the narrator's place, if seen>
+# TARGET: 160-200
+
+# CHAPTER: Opening
+= open | <plate> | WIDE | 5 | <the opening image, in one line>
+@action: <what moves on screen>
+@angle: [wide] Wide: <what fills the frame>
+@cut "<a phrase from the line below>": [close] CloseUp: <what fills the frame>
+@move: <Hold | PushIn | PullOut | ...> (<the motion that keeps the shot alive>)
+@cast: <character>: <pose, place in frame>
+@talk: NARRATOR (voice-over)
+@look: <who> -> <what>, and on which word
+@body: <who>: <gesture> on "<word>"
+@mood: <feel words>
+@feel: <who>: <feeling>; intends: <what they want this second>
+@life: <quiet|busy>; why: <what else lives in the place>
+@state: <what is true after this shot>
+{why: <why we are in this place>}
+{question: q1: <the question the whole video answers>}
+{fact: F01}
+NARRATOR (warm): <the first line>.
