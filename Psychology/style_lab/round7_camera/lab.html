@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<!-- Style lab round 5 (10 Dec 2026): the thumbnail look (vid1 thumb/stick.html, Q3) tried as the VIDEO look.
+     Owner: "i liked the thumbnail style animation. Maybe we can change it to that style. Give me sketches and style options ...
+     more dynamic and alive ... always something happening in the background ... while not distracting ... more facial expression that relate to the narration."
+     One drawing kit, four looks (A Marker White, B Warm Room, C Marker Night, D Notebook), two real vid1 moments
+     (kitchen "An hour later ... a blank page and a blinking cursor", 17.92-24.92 s of the voice; the head room "The room has a window ..."),
+     a background LIFE layer (quiet, slow, low contrast, never a meaning colour) and a continuous FACE system (expression sheet).
+     Rendered by shoot5.py: window.render(name, t) draws one frame into the canvas. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:PopB;src:url("../../vid1%20(Hard%20Things)/thumb/fonts/Poppins-Black.ttf")}
+@font-face{font-family:Kalam;src:url("../../../../_shared/fonts/Kalam-Bold.ttf")}
+html,body{margin:0;background:#fff}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const C = document.getElementById('c'), X = C.getContext('2d');
+const RED = '#e8392f', GREEN = '#1fa463', BLUE = '#8fd0f5', SWEATER = '#2f6f73', PANTS = '#4a4f57', SKIN = '#ffffff';
+let P = null;            // current look (palette + options)
+let INK = '#161616';
+let TICK = 0;            // line-boil tick (changes 8x a second in motion)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, J = a => (rnd() - 0.5) * 2 * a;
+const S = k => { seed = ((k * 9973 + TICK * 7919) % 2147483646) + 1; for (let i = 0; i < 3; i++) rnd(); };
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const back = x => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------------- the four looks ----------------
+const LOOKS = {
+  A: { name: 'Marker White', bg: '#ffffff', wall: null, line: '#161616', bgLine: '#9aa0a8', bgW: 0.62, fillLight: '#f4f4f2', counterTop: '#ffffff', counterFront: '#f1f1ef', wood: '#ffffff',
+       sky: '#ffffff', skyLine: '#c3c8ce', moon: '#ffffff', table: '#ffffff', floor: null, letter: 'pop', life: 'low', boil: 1.3 },
+  B: { name: 'Warm Room', bg: '#efe2cc', wall: '#efe2cc', splash: '#e4d3b4', line: '#161616', bgLine: '#5b4a3a', bgW: 0.7, fillLight: '#f7efe0', counterTop: '#f3ead9', counterFront: '#8fae9b', wood: '#b98552',
+       sky: '#2d3f5e', skyLine: '#3d5275', moon: '#f6e7b0', table: '#c79763', floor: '#cfae84', letter: 'pop', life: 'high', boil: 1.1, dress: true },
+  C: { name: 'Marker Night', bg: '#262d3e', wall: '#262d3e', splash: '#2c3447', line: '#0b0d13', bgLine: '#0b0d13', bgW: 0.75, fillLight: '#3a4358', counterTop: '#4a5570', counterFront: '#323b51', wood: '#4a5570',
+       sky: '#111726', skyLine: '#1d2538', moon: '#d9dfe8', table: '#3b4560', floor: '#1b2030', letter: 'chalk', life: 'night', boil: 1.1, lamp: true },
+  D: { name: 'Notebook', bg: '#fbf8ef', wall: null, line: '#161616', bgLine: '#7d838b', bgW: 0.45, fillLight: null, counterTop: null, counterFront: null, wood: null,
+       sky: null, skyLine: '#aab0b7', moon: null, table: null, floor: null, letter: 'pencil', life: 'doodle', boil: 2.2, pencil: true, grid: true }
+};
+
+// ---------------- marker strokes (from thumb/stick.html) ----------------
+function path(pts, closed) {
+  X.beginPath(); const n = pts.length;
+  if (closed) { const s = mid(pts[n - 1], pts[0]); X.moveTo(...s); for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); X.quadraticCurveTo(...pts[i], ...m); } X.closePath(); }
+  else { X.moveTo(...pts[0]); for (let i = 1; i < n - 1; i++) X.quadraticCurveTo(...pts[i], ...mid(pts[i], pts[i + 1])); X.lineTo(...pts[n - 1]); }
+}
+function ink(pts, o = {}) {
+  const j = (o.jit ?? 1.6) * (o.bg ? P.boil : 1); pts = pts.map(p => [p[0] + J(j), p[1] + J(j)]);
+  const shape = () => { if (o.sharp) { X.beginPath(); pts.forEach((q, i) => i ? X.lineTo(...q) : X.moveTo(...q)); if (o.closed !== false) X.closePath(); } else path(pts, o.closed); };
+  shape(); X.lineCap = X.lineJoin = 'round';
+  if (o.fill) { X.globalAlpha = o.fa ?? 1; X.fillStyle = o.fill; X.fill(); X.globalAlpha = 1; }
+  if (o.w === 0) return;
+  const col = o.col || (o.bg ? P.bgLine : INK), w = (o.w || 11) * (o.bg ? P.bgW : 1);
+  if (P.pencil && o.bg) {   // pencil: two thin offset passes, slightly transparent
+    X.globalAlpha = 0.75; X.strokeStyle = col; X.lineWidth = Math.max(2, w * 0.45); X.stroke();
+    pts = pts.map(p => [p[0] + J(2.2), p[1] + J(2.2)]); shape(); X.globalAlpha = 0.45; X.lineWidth = Math.max(1.5, w * 0.3); X.stroke(); X.globalAlpha = 1; return;
+  }
+  X.strokeStyle = col; X.lineWidth = w; X.stroke();
+}
+const ring = (cx, cy, rx, ry, n = 30, wob = 0.01, a0 = 0) => Array.from({ length: n }, (_, i) => { const a = a0 + i / n * Math.PI * 2, k = 1 + J(wob); return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]; });
+const arc = (cx, cy, rx, ry, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
+const oval = (cx, cy, rx, ry, o = {}) => ink(ring(cx, cy, rx, ry, 30, o.wob ?? 0.01), { closed: true, ...o });
+const rect = (x, y, w, h, o = {}) => ink([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { closed: true, sharp: true, jit: 0.8, ...o });
+const bfill = c => (P.pencil ? null : c);   // pencil look: background shapes are line only
+const occl = c => (P.pencil ? P.bg : c);    // ...except shapes that hide something behind them (paper-coloured)
+
+function sparkle(x, y, s, col = '#f6c445') {
+  const p = []; for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? s * 0.28 : s; p.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); }
+  X.beginPath(); p.forEach((q, i) => i ? X.lineTo(...q) : X.moveTo(...q)); X.closePath(); X.fillStyle = col; X.fill(); X.strokeStyle = INK; X.lineWidth = Math.max(2, s * 0.15); X.lineJoin = 'round'; X.stroke();
+}
+function sweat(x, y, s, a = 1) {
+  if (a <= 0.02) return; X.globalAlpha = a;
+  ink([[x, y - s * 1.3], [x + s * 0.55, y - s * 0.1], [x + s * 0.6, y + s * 0.45], [x, y + s * 0.85], [x - s * 0.6, y + s * 0.45], [x - s * 0.55, y - s * 0.1]], { closed: true, fill: BLUE, w: 5, jit: 0.4 });
+  X.globalAlpha = 1;
+}
+function tube(pts, w, fill) { pts = pts.map(p => [p[0] + J(0.8), p[1] + J(0.8)]); ink(pts, { w: w + 11, jit: 0 }); ink(pts, { w, col: fill, jit: 0 }); }
+function torso(n, h, ws, wh, fill) {
+  const dx = h[0] - n[0], dy = h[1] - n[1], L = Math.hypot(dx, dy), px = -dy / L, py = dx / L;
+  ink([[n[0] + px * ws, n[1] + py * ws], [n[0] - dx * 0.08, n[1] - dy * 0.08], [n[0] - px * ws, n[1] - py * ws], [h[0] - px * wh, h[1] - py * wh], [h[0] + dx * 0.05, h[1] + dy * 0.05], [h[0] + px * wh, h[1] + py * wh]], { closed: true, fill, w: 10 });
+}
+const hand = (x, y, r = 21) => oval(x, y, r, r * 0.92, { fill: SKIN, w: 8, wob: 0.05 });
+function arrow(pts, col = INK, w = 13) {
+  ink(pts, { w, col, jit: 0.8 });
+  const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), L = w * 3.2;
+  ink([[b[0] - Math.cos(ang - 0.5) * L, b[1] - Math.sin(ang - 0.5) * L], b, [b[0] - Math.cos(ang + 0.5) * L, b[1] - Math.sin(ang + 0.5) * L]], { w, col, jit: 0.5 });
+}
+
+// ---------------- lettering per look ----------------
+function word(t, x, y, size, col, o = {}) {
+  X.save(); X.translate(x, y); X.rotate(o.rot || 0); X.textAlign = o.align || 'center'; X.textBaseline = 'middle';
+  if (P.letter === 'pop' || o.pop) { X.font = `${size}px PopB`; X.fillStyle = col; X.fillText(t, 0, 0); }
+  else { X.font = `${size}px Kalam`; X.fillStyle = col; X.globalAlpha = P.letter === 'pencil' ? 0.92 : 0.95; X.fillText(t, 0, 0); X.globalAlpha = 1; }
+  const w = X.measureText(t).width; X.restore(); return w;
+}
+
+// ---------------- THE FACE: one continuous system, every emotion is a set of numbers, so faces can blend on the word ----------------
+const BASE = { look: [0, 0.1], open: 1, lid: 0.15, pr: 0.095, closed: 0, squeeze: 0, brow: 0, browY: 0, asym: 0, curve: 0.15, mw: 0.26, mo: 0, teeth: 0, wave: 0, blush: 0, sweat: 0, stress: 0, sparkle: 0, turn: 0, tongue: 1 };
+const EMO = {
+  calm:      { lid: 0.42, look: [0.1, 0.15], curve: 0, mw: 0.2, brow: 0.05 },
+  excuse:    { look: [-0.85, -0.55], lid: 0.2, curve: 0.45, mw: 0.22, asym: 1, brow: -0.1, browY: 0.02 },
+  busy:      { look: [-0.55, 0.85], lid: 0.38, curve: 0.55, mw: 0.24, brow: -0.05 },
+  proud:     { closed: 1, curve: 1, mw: 0.34, mo: 0.55, browY: 0.08, sparkle: 1, blush: 0.6 },
+  uneasy:    { look: [0.95, 0.05], open: 1.08, lid: 0.05, curve: 0.25, mw: 0.27, brow: 0.45, browY: 0.04, teeth: 0 },
+  dread:     { look: [0.95, 0.1], open: 1.32, lid: 0, pr: 0.055, brow: 0.95, browY: 0.07, curve: -0.2, mw: 0.3, wave: 1, sweat: 1, stress: 1 },
+  gulp:      { look: [0.95, 0.15], open: 1.25, lid: 0, pr: 0.06, brow: 1, browY: 0.06, curve: -0.35, mw: 0.12, wave: 0.6, sweat: 1, stress: 0.6 },
+  desperate: { look: [0.95, 0.1], open: 1.18, lid: 0, pr: 0.07, brow: 0.9, browY: 0.04, curve: 0.55, mw: 0.44, mo: 0.75, teeth: 1, sweat: 1 },
+  caught:    { look: [-0.7, 0.75], open: 0.95, lid: 0.3, brow: 0.6, curve: 0.2, mw: 0.2, wave: 0.7, blush: 1, sweat: 0.8 },
+  strain:    { squeeze: 1, brow: -0.9, browY: -0.06, curve: -0.25, mw: 0.36, mo: 0.55, teeth: 1, stress: 1, sweat: 0.7 },
+  tempted:   { look: [-0.95, -0.25], open: 1.12, lid: 0, pr: 0.12, brow: 0.35, browY: 0.08, curve: 0.5, mw: 0.2, mo: 0.18, blush: 0.8 },
+  aha:       { look: [0, -0.15], open: 1.3, lid: 0, pr: 0.08, brow: 0.15, browY: 0.15, asym: 0.6, curve: 0, mw: 0.11, mo: 0.9 },
+  resolve:   { look: [0.6, 0.1], open: 0.95, lid: 0.3, pr: 0.1, brow: -0.7, browY: -0.02, curve: 0.08, mw: 0.25 },
+  relief:    { closed: 1, curve: 0.65, mw: 0.25, brow: 0.35, browY: 0.04, blush: 0.4 }
+};
+const E = (k, extra = {}) => ({ ...BASE, ...EMO[k], ...extra });
+function mix(a, b, k) { const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? [lerp(a[key][0], b[key][0], k), lerp(a[key][1], b[key][1], k)] : lerp(a[key], b[key], k); return o; }
+
+function head(cx, cy, r, e, o = {}) {
+  S(o.s || 101);
+  const bx = cx + r * 0.08, by = cy - r * 0.97;   // crown curl first (head covers its root)
+  ink([[bx, by + 6], [bx + r * 0.02, by - r * 0.16], [bx + r * 0.12, by - r * 0.3], [bx + r * 0.26, by - r * 0.27], [bx + r * 0.27, by - r * 0.15], [bx + r * 0.16, by - r * 0.12], [bx + r * 0.14, by - r * 0.2]], { w: Math.max(5, r * 0.07), jit: 0.6 });
+  oval(cx, cy, r, r * 1.02, { fill: SKIN, w: Math.max(6, r * 0.095), wob: 0.008 });
+  if (e.blush > 0.02) { X.globalAlpha = 0.38 * e.blush; X.fillStyle = '#f07878'; for (const s of [-1, 1]) { X.beginPath(); X.ellipse(cx + s * r * 0.56 + e.turn * r * 0.15, cy + r * 0.24, r * 0.13, r * 0.075, 0, 0, 7); X.fill(); } X.globalAlpha = 1; }
+  face(cx, cy, r, e);
+}
+function face(cx, cy, r, e) {
+  const tx = e.turn * r * 0.2, sp = 1 - Math.abs(e.turn) * 0.1, lw = Math.max(4, r * 0.06);
+  const ex = r * 0.34 * sp, ey = cy - r * 0.06, rx = r * 0.2 * (1 + (e.open - 1) * 0.35), ry = r * 0.25 * e.open;
+  // eyes
+  for (const s of [-1, 1]) {
+    const x = cx + tx + s * ex;
+    if (e.squeeze > 0.5) { ink([[x - s * r * 0.15, ey - r * 0.12], [x + s * r * 0.1, ey], [x - s * r * 0.15, ey + r * 0.1]], { w: lw * 1.3, jit: 0.5 }); continue; }
+    if (e.closed > 0.5) { ink(arc(x, ey + r * 0.04, r * 0.16, r * 0.14 * (0.6 + 0.4 * e.curve), Math.PI * 1.1, Math.PI * 1.9, 10), { w: lw * 1.3, jit: 0.4 }); continue; }
+    oval(x, ey, rx, ry, { fill: '#fff', w: lw, wob: 0.02 });
+    const pr = r * e.pr, px = x + e.look[0] * (rx - pr - 3), py = ey + e.look[1] * (ry - pr - 3);
+    X.save(); path(ring(x, ey, rx, ry, 30, 0), true); X.clip();
+    X.beginPath(); X.arc(px, py, pr, 0, 7); X.fillStyle = INK; X.fill();
+    X.beginPath(); X.arc(px - pr * 0.35, py - pr * 0.35, pr * 0.28, 0, 7); X.fillStyle = '#fff'; X.fill();
+    if (e.lid > 0.02) { const ly = ey - ry + e.lid * 2 * ry; X.fillStyle = SKIN; X.fillRect(x - rx - 4, ey - ry - 4, rx * 2 + 8, ly - (ey - ry) + 4); }
+    X.restore();
+    if (e.lid > 0.02) { const ly = ey - ry + e.lid * 2 * ry, hw = rx * Math.sqrt(Math.max(0, 1 - Math.pow((ly - ey) / ry, 2))); ink([[x - hw - 2, ly], [x, ly + 1], [x + hw + 2, ly]], { w: lw, jit: 0.3 }); }
+  }
+  // brows: brow > 0 worried (inner end up), < 0 angry (inner end down); asym lifts the viewer-right brow
+  for (const s of [-1, 1]) {
+    const x = cx + tx + s * ex, y = ey - r * 0.25 * Math.max(1, e.open) - r * 0.1 - e.browY * r - (s > 0 ? e.asym * r * 0.1 : 0);
+    ink([[x + s * r * 0.2, y + e.brow * r * 0.05], [x, y - Math.abs(e.brow) * r * 0.02], [x - s * r * 0.19, y - e.brow * r * 0.13]], { w: lw * 1.25, jit: 0.4 });
+  }
+  // mouth
+  const mx = cx + tx * 1.1, my = cy + r * 0.47, w = e.mw * r, cy0 = my - e.curve * r * 0.11, midY = my + e.curve * r * 0.06;
+  if (e.wave > 0.05 && e.mo < 0.1) {
+    const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push([mx - w + u * 2 * w, lerp(cy0, midY, 1 - Math.pow(2 * u - 1, 2)) + Math.sin(u * Math.PI * 5) * r * 0.035 * e.wave]); }
+    ink(pts, { w: lw * 1.2, jit: 0.3 });
+  } else if (e.mo > 0.05) {
+    const lowY = midY + e.mo * r * 0.32, up = [[mx - w, cy0], [mx - w * 0.5, lerp(cy0, midY, 0.8)], [mx, midY], [mx + w * 0.5, lerp(cy0, midY, 0.8)], [mx + w, cy0]];
+    const shape = [...up, [mx + w * 0.55, lerp(cy0, lowY, 0.85)], [mx, lowY], [mx - w * 0.55, lerp(cy0, lowY, 0.85)]];
+    ink(shape, { closed: true, fill: e.teeth > 0.5 ? '#fff' : '#3a1717', w: lw * 1.1, jit: 0.4 });
+    if (e.teeth > 0.5) {
+      ink([[mx - w * 0.9, (cy0 + lowY) / 2 + r * 0.01], [mx, (midY + lowY) / 2], [mx + w * 0.9, (cy0 + lowY) / 2 + r * 0.01]], { w: lw * 0.7, jit: 0.3 });
+      for (const k of [-0.55, -0.18, 0.18, 0.55]) ink([[mx + w * k, lerp(cy0, midY, 0.9) + 2], [mx + w * k, lerp(cy0, lowY, 0.85) - 3]], { w: lw * 0.55, jit: 0.3 });
+    } else if (e.tongue) { X.save(); path(shape, true); X.clip(); X.fillStyle = '#e0626b'; X.beginPath(); X.ellipse(mx, lowY, w * 0.55, e.mo * r * 0.13, 0, 0, 7); X.fill(); X.restore(); }
+  } else {
+    ink([[mx - w, cy0], [mx - w * 0.5, lerp(cy0, midY, 0.8)], [mx, midY], [mx + w * 0.5, lerp(cy0, midY, 0.8)], [mx + w, cy0]], { w: lw * 1.2, jit: 0.3 });
+  }
+  // extras
+  if (e.sweat > 0.05) sweat(cx - r * 0.86 + tx * 0.3, cy - r * 0.28, r * 0.19 * clamp(e.sweat), clamp(e.sweat * 1.5));
+  if (e.stress > 0.05) { X.globalAlpha = clamp(e.stress); for (const [a, l] of [[-2.75, 0.24], [-2.45, 0.3], [-2.15, 0.24]]) ink([[cx + Math.cos(a) * r * 1.18, cy + Math.sin(a) * r * 1.18], [cx + Math.cos(a) * r * (1.18 + l), cy + Math.sin(a) * r * (1.18 + l)]], { w: lw * 1.1 }); X.globalAlpha = 1; }
+  if (e.sparkle > 0.05) { const k = e.sparkle; sparkle(cx + r * 1.15, cy - r * 0.55, r * 0.17 * k); sparkle(cx - r * 1.2, cy - r * 0.2, r * 0.11 * k); }
+}
+
+// ---------------- the hard thing: laptop with the blank report, accented ----------------
+function laptop(x, y, w, t, o = {}) {
+  const h = w * 0.64, sx = x - w / 2, sy = y - w * 0.07 - h, my = sy + h / 2, g = o.glow ?? 0.35;
+  if (g > 0.01) { const gr = X.createRadialGradient(x, my, w * 0.1, x, my, w * 1.0); gr.addColorStop(0, `rgba(232,57,47,${0.32 * g})`); gr.addColorStop(0.6, `rgba(232,57,47,${0.11 * g})`); gr.addColorStop(1, 'rgba(232,57,47,0)'); X.fillStyle = gr; X.fillRect(x - w * 1.1, my - w * 1.0, w * 2.2, w * 2.0); }
+  S(301);
+  ink([[sx, sy], [sx + w, sy], [sx + w, sy + h], [sx, sy + h]], { closed: true, sharp: true, fill: '#3b4048', w: 10, jit: 0.8 });
+  ink([[sx + w * 0.06, sy + w * 0.06], [sx + w * 0.94, sy + w * 0.06], [sx + w * 0.94, sy + h - w * 0.05], [sx + w * 0.06, sy + h - w * 0.05]], { closed: true, sharp: true, fill: '#fff', w: 0, jit: 0.3 });
+  X.fillStyle = '#2b5fb4'; X.fillRect(sx + w * 0.06, sy + w * 0.06, w * 0.88, w * 0.05); X.fillStyle = '#eef1f5'; X.fillRect(sx + w * 0.06, sy + w * 0.11, w * 0.1, h - w * 0.16); X.fillRect(sx + w * 0.84, sy + w * 0.11, w * 0.1, h - w * 0.16);
+  // bolt tip ends on the bezel (sy + 0.03w), never over the blank page (10 Dec fix)
+  // title line of the brief ("read the first line of the brief") then the blank page; cursor blinks once a second
+  X.fillStyle = '#c3c9d1'; X.fillRect(sx + w * 0.21, sy + w * 0.15, w * 0.34, w * 0.025);
+  const k = o.cursorK || 1;
+  if ((t % 1.0) < 0.55) { X.fillStyle = INK; X.fillRect(sx + w * 0.21, sy + w * 0.2, w * 0.02 * k, w * 0.1 * k); }
+  ink([[sx - w * 0.08, y - w * 0.07], [sx + w * 1.08, y - w * 0.07], [sx + w * 1.02, y], [sx - w * 0.02, y]], { closed: true, sharp: true, fill: '#c7ccd3', w: 10, jit: 0.8 });
+  // the deadline note on the bezel: due Friday (script line 1)
+  X.save(); X.translate(sx + w * 0.88, sy + h * 0.02); X.rotate(0.16);
+  ink([[-w * 0.12, -w * 0.09], [w * 0.12, -w * 0.09], [w * 0.12, w * 0.11], [-w * 0.12, w * 0.11]], { closed: true, sharp: true, fill: '#ffe066', w: 7 });
+  X.fillStyle = RED; X.font = `${Math.round(w * 0.066)}px PopB`; X.textAlign = 'center'; X.fillText('DUE', 0, -w * 0.005); X.fillText('FRI', 0, w * 0.072); X.textAlign = 'left'; X.restore();
+  if (o.shake > 0.02) { X.globalAlpha = clamp(o.shake); for (const s of [-1, 1]) for (const q of [0, 1]) { const ex = x + s * (w * 0.62 + q * w * 0.08); ink(arc(ex - s * w * 0.3, my, w * 0.3 + q * w * 0.08, w * (0.16 + q * 0.05), s > 0 ? -0.5 : Math.PI - 0.5, s > 0 ? 0.5 : Math.PI + 0.5, 8), { w: 8, col: RED }); } X.globalAlpha = 1; }
+  if (o.cloud > 0.02) { const cx = x, cy = sy - w * 0.38, sc = o.cloud; X.save(); X.translate(cx, cy); X.scale(sc, sc); X.translate(-cx, -cy); S(311);
+    for (const [dx, dy, r] of [[-0.3, 0.04, 0.17], [-0.1, -0.06, 0.21], [0.13, -0.03, 0.19], [0.32, 0.05, 0.15], [0, 0.08, 0.2]]) oval(cx + dx * w, cy + dy * w, r * w, r * w * 0.85, { fill: '#5b626e', w: 9, wob: 0.03 });
+    X.fillStyle = '#5b626e'; X.fillRect(cx - w * 0.36, cy + w * 0.02, w * 0.7, w * 0.1);
+    if (o.bolt > 0.02) { X.globalAlpha = clamp(o.bolt); ink([[cx - w * 0.04, cy + w * 0.12], [cx - w * 0.14, cy + w * 0.273], [cx - w * 0.03, cy + w * 0.265], [cx - w * 0.12, cy + w * 0.41], [cx + w * 0.1, cy + w * 0.205], [cx - w * 0.01, cy + w * 0.214], [cx + w * 0.06, cy + w * 0.12]], { closed: true, sharp: true, fill: '#ffd23f', w: 7 }); X.globalAlpha = 1; }
+    X.restore(); }
+  return { sx, sy, w, h };
+}
+
+// ---------------- backgrounds ----------------
+function paper() {
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = P.bg; X.fillRect(0, 0, C.width, C.height);
+  if (P.grid) { X.strokeStyle = 'rgba(120,160,190,0.22)'; X.lineWidth = 2; for (let x = 0; x < C.width; x += 48) { X.beginPath(); X.moveTo(x + 0.5, 0); X.lineTo(x + 0.5, C.height); X.stroke(); } for (let y = 0; y < C.height; y += 48) { X.beginPath(); X.moveTo(0, y + 0.5); X.lineTo(C.width, y + 0.5); X.stroke(); } }
+}
+function lampPool(x, y, r, a) { const g = X.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, `rgba(255,214,140,${a})`); g.addColorStop(1, 'rgba(255,214,140,0)'); X.fillStyle = g; X.fillRect(x - r, y - r, r * 2, r * 2); }
+
+// --- the life layer: everything here is slow, small, low contrast and never a meaning colour ---
+function windowView(x0, y0, w, h, t) {
+  // night sky, moon, slow clouds, rooftops with one light that comes and goes
+  S(401); if (P.sky) { X.fillStyle = P.sky; X.fillRect(x0, y0, w, h); }
+  X.save(); X.beginPath(); X.rect(x0, y0, w, h); X.clip();
+  if (P.moon) { X.fillStyle = P.moon; X.beginPath(); X.arc(x0 + w * 0.78, y0 + h * 0.2, 26, 0, 7); X.fill(); } else { S(402); oval(x0 + w * 0.78, y0 + h * 0.2, 24, 24, { bg: true, w: 6 }); }
+  for (const [k, yy, sp, sz] of [[0, 0.24, 9, 1], [1, 0.42, 6, 0.75]]) {   // clouds drift ~6-9 px/s
+    const cx = x0 + ((w * (0.15 + k * 0.5) + t * sp) % (w + 260)) - 120, cy = y0 + h * yy; S(410 + k);
+    for (const [dx, dy, rr] of [[-40, 6, 26], [-8, -6, 34], [28, 4, 26]]) oval(cx + dx * sz, cy + dy * sz, rr * sz, rr * 0.7 * sz, { fill: bfill(P.life === 'night' ? '#1b2335' : P.sky === '#ffffff' ? '#ffffff' : '#465a7d'), bg: true, w: 6, wob: 0.03 });
+  }
+  if (P.life === 'night') {   // rain streaks on the glass
+    X.strokeStyle = 'rgba(170,190,220,0.28)'; X.lineWidth = 2;
+    for (let i = 0; i < 26; i++) { const rx = x0 + ((i * 97.3) % w), ry = y0 + ((i * 53.7 + t * 620) % (h + 60)) - 30; X.beginPath(); X.moveTo(rx, ry); X.lineTo(rx - 6, ry + 26); X.stroke(); }
+  }
+  // rooftops
+  S(420); const base = y0 + h;
+  const roofs = [[0, 0.62], [0.22, 0.5], [0.42, 0.66], [0.6, 0.56], [0.8, 0.7]];
+  roofs.forEach(([u, hh], i) => { const rx = x0 + u * w, rw = w * 0.22, ry = y0 + h * hh; rect(rx, ry, rw, base - ry + 10, { fill: bfill(P.sky === '#ffffff' ? '#f3f4f6' : P.life === 'night' ? '#0c111d' : '#22314c'), bg: true, w: 6 }); });
+  // little windows; one turns on and off on a slow cycle, one blinks rarely
+  for (const [u, v, per, off] of [[0.27, 0.62, 5.5, 0.4], [0.66, 0.66, 0, 0], [0.86, 0.8, 7, 3.1], [0.06, 0.76, 0, 0]]) {
+    const on = per ? ((t + off) % per) < per * 0.6 : true, wx = x0 + u * w, wy = y0 + h * v;
+    X.fillStyle = on ? (P.life === 'night' ? '#e9c46a' : P.sky === '#ffffff' ? '#ffe9a6' : '#f2d27a') : (P.sky === '#ffffff' ? '#e1e4e8' : '#18223a');
+    if (P.pencil) { if (on) { S(430); rect(wx, wy, 22, 26, { bg: true, w: 5 }); } } else X.fillRect(wx, wy, 22, 26);
+  }
+  X.restore();
+}
+function clock(x, y, r, t, sec0 = 12) {
+  S(501); oval(x, y, r, r, { fill: bfill(P.fillLight || '#fff'), bg: true, w: 9 });
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; ink([[x + Math.cos(a) * r * 0.78, y + Math.sin(a) * r * 0.78], [x + Math.cos(a) * r * 0.9, y + Math.sin(a) * r * 0.9]], { bg: true, w: 5, jit: 0.3 }); }
+  const s = sec0 + t, step = Math.floor(s) + ease(clamp((s % 1) / 0.12));   // ticks once a second, with a small snap
+  const am = -Math.PI / 2 + (54 + s / 60) / 60 * Math.PI * 2, ah = -Math.PI / 2 + (9 + 54 / 60) / 12 * Math.PI * 2, as = -Math.PI / 2 + step / 60 * Math.PI * 2;
+  ink([[x, y], [x + Math.cos(ah) * r * 0.45, y + Math.sin(ah) * r * 0.45]], { bg: true, w: 9, jit: 0.2 });
+  ink([[x, y], [x + Math.cos(am) * r * 0.68, y + Math.sin(am) * r * 0.68]], { bg: true, w: 7, jit: 0.2 });
+  X.strokeStyle = P.pencil ? P.bgLine : '#c0453a'; X.globalAlpha = 0.55; X.lineWidth = 3; X.beginPath(); X.moveTo(x, y); X.lineTo(x + Math.cos(as) * r * 0.78, y + Math.sin(as) * r * 0.78); X.stroke(); X.globalAlpha = 1;
+}
+function plant(x, y, t) {
+  S(601); rect(x - 26, y - 46, 52, 46, { fill: bfill(P.life === 'night' ? '#6b4b3a' : '#d98c5f'), bg: true, w: 7 });
+  const sway = Math.sin(t * 1.25) * 0.06 + Math.sin(t * 0.47) * 0.03;
+  [[-0.5, 70], [0.05, 92], [0.55, 66]].forEach(([a, L], i) => { const ang = -Math.PI / 2 + a + sway * (1 + i * 0.3), ex = x + Math.cos(ang) * L, ey = y - 46 + Math.sin(ang) * L;
+    S(610 + i); ink([[x, y - 46], [lerp(x, ex, 0.5) + Math.cos(ang + 1.57) * 16, lerp(y - 46, ey, 0.5) + Math.sin(ang + 1.57) * 16], [ex, ey], [lerp(x, ex, 0.5) - Math.cos(ang + 1.57) * 16, lerp(y - 46, ey, 0.5) - Math.sin(ang + 1.57) * 16]], { closed: true, fill: bfill(P.life === 'night' ? '#3f6b56' : '#7db37e'), bg: true, w: 6 }); });
+}
+function drip(x, y0, y1, t, per = 1.7) {
+  const u = (t % per) / per;   // forms 0-0.6, falls 0.6-0.8, ripple 0.8-1
+  X.fillStyle = P.pencil ? 'rgba(0,0,0,0)' : (P.life === 'night' ? '#8fb3d9' : '#8fd0f5');
+  const dropR = 7;
+  if (u < 0.6) { const k = u / 0.6; S(701); oval(x, y0 + dropR * k, dropR * k + 1, dropR * 1.15 * k + 1, { fill: bfill(X.fillStyle), bg: true, w: 4, wob: 0.02 }); }
+  else if (u < 0.8) { const k = (u - 0.6) / 0.2; S(702); oval(x, lerp(y0 + dropR, y1, k * k), dropR, dropR * 1.3, { fill: bfill(X.fillStyle), bg: true, w: 4, wob: 0.02 }); }
+  else { const k = (u - 0.8) / 0.2; X.globalAlpha = 1 - k; S(703); ink(arc(x, y1, 14 + k * 30, 4 + k * 6, Math.PI, Math.PI * 2, 10), { bg: true, w: 5 }); X.globalAlpha = 1; }
+}
+function cat(x, y, t) {   // sleeping cat, curled; the tail tip flicks now and then, one ear twitches
+  S(801); const body = P.life === 'night' ? '#151a26' : P.pencil ? null : '#e2a25e';
+  oval(x, y, 78, 34, { fill: body, bg: true, w: 7, wob: 0.03 });
+  const br = 1 + Math.sin(t * 2.2) * 0.02; oval(x - 62, y - 10, 34 * br, 28 * br, { fill: body, bg: true, w: 7, wob: 0.03 });
+  const tw = ((t % 3.4) < 0.25) ? 0.25 : 0; S(802);
+  ink([[x - 82, y - 30], [x - 80 - 4 * tw * 10, y - 52 - tw * 10], [x - 70, y - 36]], { closed: true, fill: body, bg: true, w: 6 });
+  ink([[x - 56, y - 34], [x - 48, y - 54], [x - 40, y - 32]], { closed: true, fill: body, bg: true, w: 6 });
+  ink(arc(x - 72, y - 8, 7, 4, 0.1, Math.PI - 0.1, 6), { bg: true, w: 4 }); ink(arc(x - 52, y - 8, 7, 4, 0.1, Math.PI - 0.1, 6), { bg: true, w: 4 });
+  const ph = (t % 2.9) / 2.9, f = ph < 0.18 ? Math.sin(ph / 0.18 * Math.PI) : 0;   // tail tip flick
+  ink([[x + 70, y + 8], [x + 110, y - 6], [x + 116 + f * 10, y - 40 - f * 20], [x + 100 + f * 24, y - 58 - f * 10]], { bg: true, w: 14, col: P.life === 'night' ? '#151a26' : undefined });
+  if (body) ink([[x + 70, y + 8], [x + 110, y - 6], [x + 116 + f * 10, y - 40 - f * 20], [x + 100 + f * 24, y - 58 - f * 10]], { w: 8, col: body, jit: 0 });
+}
+function steam(x, y, t) {
+  for (let i = 0; i < 3; i++) { const u = ((t * 0.45 + i / 3) % 1), a = Math.sin(u * Math.PI); X.globalAlpha = 0.55 * a; S(901 + i);
+    const pts = []; for (let k = 0; k <= 6; k++) pts.push([x + i * 12 - 12 + Math.sin(k * 1.1 + t * 2 + i) * 9, y - u * 90 - k * 14]);
+    ink(pts, { bg: true, w: 5, col: P.life === 'night' ? '#7f8aa3' : undefined }); }
+  X.globalAlpha = 1;
+}
+function moth(cx, cy, t) {
+  const a = t * 2.6, x = cx + Math.cos(a) * 70 + Math.sin(t * 7) * 6, y = cy + Math.sin(a * 1.3) * 26 + 40;
+  X.fillStyle = '#c9c3b2'; const f = Math.abs(Math.sin(t * 30)); X.beginPath(); X.ellipse(x - 6, y, 7, 4 + f * 4, -0.3, 0, 7); X.ellipse(x + 6, y, 7, 4 + f * 4, 0.3, 0, 7); X.fill();
+}
+
+// ---------------- MOMENT 1: the kitchen, voice 17.92-24.92 s ----------------
+// "An hour later, the kitchen is spotless. | The report is right where you left it: | a blank page | and a blinking cursor."
+// local t: spotless 1.50, The report 2.40, left it 3.88, blank 4.50, blinking cursor 5.58
+function faceAt(t) {
+  const keys = [[0, E('busy')], [1.35, E('busy')], [1.6, E('proud')], [2.25, E('proud')], [2.6, E('uneasy', { curve: 0.55, brow: 0.2 })], [3.8, E('uneasy', { curve: 0.45 })], [4.15, E('uneasy', { curve: -0.05, wave: 0.3 })],
+    [4.45, E('uneasy', { curve: -0.05 })], [4.75, E('dread')], [5.5, E('dread')], [5.75, E('gulp')], [7.2, E('gulp')]];
+  let i = 0; while (i < keys.length - 2 && t > keys[i + 1][0]) i++;
+  const [ta, a] = keys[i], [tb, b] = keys[i + 1], e = mix(a, b, ease((t - ta) / (tb - ta)));
+  e.closed = (t > 1.5 && t < 2.35) ? 1 : 0; e.sparkle = (t > 1.5 && t < 2.5) ? back((t - 1.5) / 0.25) * (1 - ease((t - 2.2) / 0.3)) : 0;
+  e.turn = ease((t - 2.35) / 0.35) * 0.9;
+  for (const b0 of [0.85, 3.3, 6.45]) { const u = (t - b0) / 0.16; if (u > 0 && u < 1) e.open *= Math.max(0.08, Math.abs(1 - 2 * u)); }
+  if (e.open < 0.15 && !e.closed) { e.closed = 0; e.lid = 0.96; }
+  return e;
+}
+function wipePhase(t) { const w = Math.PI * 2 * 0.85, s = 3.88; return t < s ? w * t : w * s + w * (1 - Math.exp(-(t - s) * 4)) / 4; }
+
+
+
+// ================= ROUND 7: Warm Room with the camera and labels (owner, 11 Dec 2026: "How will it look like with the camera movement and the labels with it?" -> "Continue from the kitchen moment") =================
+// One take, voice 17.92-58.42 s: the kitchen moment, the list of other hard things, "the strange part", the payoff far vs now, then into the head room ("anything but this").
+// Camera roles (camera-dynamics skill; T = voice time):
+//   18.9-20.2  new idea "The report is right where you left it" -> one push toward the laptop (LAP)
+//   24.7-26.3  new idea "Maybe for you it isn't a report" -> one pan right to the far end of the room (LIST); 26.3-32.2 list = held frame, the gym bag, exam, email get their labels inside it
+//   32.2-33.6  turn "The hard thing changes, but the pattern doesn't" -> one decisive pull back to the whole room (ALL); "gets close" / "everything else looks better" happen inside it
+//   38.4-39.6  section start "Here's the strange part" -> push in on the clean kitchen (CLOSE = home angle)
+//   43.2-44.5  contrast "What you avoided was the hard kind of work" -> pan to the laptop + calendar (LAP2); MONTHS AWAY tag on "days or months away"
+//   47.9-49.2  contrast + callback "The dishes paid off straight away" -> back to CLOSE exactly; NOW tag, one wipe, one clean plate, done
+//   52.9-53.9  turn "Something in your head ran a calculation" -> push into the head, cut to the head room (ROOM), landing "anything but this" = still (creep only)
+let SEQ = false, SEQT = 0; const V0 = 17.92, WORLD_W = 2960;
+const K = { WIDE: [960, 540, 1.0], LAP: [1300, 520, 1.12], LIST: [2150, 590, 1.2], ALL: [1545, 540, 1.0], CLOSE: [800, 560, 1.25], LAP2: [1480, 520, 1.12], HEAD: [820, 410, 1.33], ROOM: [960, 540, 1.0] };
+const MOVES = [[V0, V0, 'WIDE'], [18.9, 20.2, 'LAP'], [24.7, 26.3, 'LIST'], [32.2, 33.6, 'ALL'], [38.4, 39.6, 'CLOSE'], [43.2, 44.5, 'LAP2'], [47.9, 49.2, 'CLOSE'], [52.9, 53.9, 'HEAD'], [53.95, 53.95, 'ROOM']];
+function camAt(T) {
+  const hold = (k, ta, tt) => { const c = K[k]; return [c[0], c[1], c[2] * (1 + 0.022 * ease((tt - ta) / 6))]; };   // a held frame creeps ~2%
+  let k = 'WIDE', ta = V0;
+  for (let i = 1; i < MOVES.length; i++) {
+    const [t0, t1, nk] = MOVES[i]; if (T < t0) break;
+    if (T < t1) { const a = hold(k, ta, t0), b = K[nk], u = ease((T - t0) / (t1 - t0)); return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), a[2] * Math.pow(b[2] / a[2], u)]; }
+    k = nk; ta = t1;
+  }
+  return hold(k, ta, T);
+}
+function applyCam(T, W) {
+  let [cx, cy, z] = camAt(T); const hw = 960 / z, hh = 540 / z; cx = clamp(cx, hw, W - hw); cy = clamp(cy, hh, 1080 - hh);
+  const sh = (T > 56.56 && T < 56.9) ? Math.sin(T * 63) * 7 * (1 - (T - 56.56) / 0.34) : 0;   // one small impact on the slam
+  X.setTransform(z, 0, 0, z, 960 - cx * z + sh, 540 - cy * z);
+}
+const pop = (T, t0) => back(clamp((T - t0) / 0.3));   // a label appears on its word
+const AMBER = '#e8a93a';
+function tag(x, y, w, h, fill, lines, size, k, o = {}) {   // a card stuck on an object, bold caps, pops in with k (0-1+)
+  if (k <= 0.01) return; X.save(); X.translate(x, y); X.rotate(o.rot || 0); X.scale(k, k); S(o.s || 1900);
+  ink([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]], { closed: true, sharp: true, fill, w: 7, jit: 0.6 });
+  lines.forEach((l, i) => word(l, (o.dx || 0), (i - (lines.length - 1) / 2) * size * 1.02 + size * 0.04, size, o.col || INK, { pop: true }));
+  X.restore();
+}
+function tick(x, y, s, k, col, w = 12) {   // a drawn check mark, drawn on with k
+  if (k <= 0.01) return; const pts = [[x - s * 0.5, y], [x - s * 0.15, y + s * 0.38], [x + s * 0.6, y - s * 0.5]]; const L1 = 0.35, kk = clamp(k);
+  const p = kk < L1 ? [pts[0], [lerp(pts[0][0], pts[1][0], kk / L1), lerp(pts[0][1], pts[1][1], kk / L1)]] : [pts[0], pts[1], [lerp(pts[1][0], pts[2][0], (kk - L1) / (1 - L1)), lerp(pts[1][1], pts[2][1], (kk - L1) / (1 - L1))]];
+  S(1990); ink(p, { w: w + 8, jit: 0.3 }); ink(p, { w, col, jit: 0 });
+}
+function redGlow(x, y, r, a) { if (a < 0.01) return; const g = X.createRadialGradient(x, y, 10, x, y, r); g.addColorStop(0, `rgba(232,57,47,${0.3 * a})`); g.addColorStop(1, 'rgba(232,57,47,0)'); X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function extraWorld(t, T) {   // the far end of the room: calendar, coat hook, front door, gym bag, side table with the exam books and the phone
+  const close = ease((T - 35.1) / 0.5) * (1 - ease((T - 38.6) / 0.8));   // "the moment it gets close": every hard thing glows red
+  // wall calendar (time lives here)
+  S(1800); rect(1945, 205, 180, 200, { fill: '#fbf7ee', bg: true, w: 7 }); X.fillStyle = DSAGE; X.fillRect(1949, 209, 172, 40); for (const rx of [1985, 2085]) { S(1801 + rx); oval(rx, 207, 7, 9, { bg: true, w: 4 }); }
+  const flips = T < 46.5 ? 0 : Math.min(3, (T - 46.5) / 0.32);   // pages flip on "days or months"
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { X.fillStyle = 'rgba(91,74,58,0.35)'; X.fillRect(1962 + c * 32, 266 + r * 32, 18, 16); }
+  if (flips > 0 && flips < 3) { const u = flips % 1; X.save(); X.globalAlpha = 0.9; S(1805); ink([[1949, 249], [2121, 249], [2121, 249 + 152 * (1 - u)], [1949, 249 + 152 * (1 - u) + 20 * u]], { closed: true, sharp: true, fill: '#fbf7ee', bg: true, w: 5 }); X.restore(); }
+  // coat hook + scarf
+  S(1810); ink([[2240, 300], [2350, 300]], { bg: true, w: 9 }); ink([[2270, 300], [2262, 330], [2258, 470], [2290, 520], [2300, 330]], { closed: true, fill: TERRA, bg: true, w: 7 });
+  ink([[2315, 300], [2330, 360], [2322, 430], [2348, 430], [2342, 350]], { closed: true, fill: MUST, bg: true, w: 6 });
+  // front door
+  S(1820); rect(2440, 250, 300, 682, { fill: '#c9a27a', bg: true, w: 10 }); rect(2475, 290, 230, 260, { bg: true, w: 6 }); rect(2475, 590, 230, 300, { bg: true, w: 6 }); oval(2705, 600, 13, 13, { fill: MUST, bg: true, w: 5 });
+  S(1821); oval(2590, 950, 170, 22, { fill: '#a8b8a0', bg: true, w: 6 });   // door mat
+  // side table
+  S(1830); rect(1950, 790, 310, 22, { fill: P.table, bg: true, w: 9 }); ink([[1975, 812], [1975, 932]], { bg: true, w: 9 }); ink([[2235, 812], [2235, 932]], { bg: true, w: 9 });
+  X.fillStyle = 'rgba(74,59,46,0.14)'; X.beginPath(); X.ellipse(2105, 936, 165, 10, 0, 0, 7); X.fill(); X.beginPath(); X.ellipse(2370, 938, 115, 10, 0, 0, 7); X.fill();
+  redGlow(2045, 720, 180, close); redGlow(2195, 700, 150, close); redGlow(2370, 870, 180, close);
+  // the exam books (hard thing: hero ink)
+  const ex = pop(T, 28.46), ey = -10 * Math.sin(Math.PI * clamp((T - 28.46) / 0.35));
+  S(1840); rect(1962, 750 + ey, 166, 40, { fill: '#7d9cc0', w: 8 }); rect(1970, 712 + ey, 154, 38, { fill: '#e6b655', w: 8 }); rect(1958, 670 + ey, 174, 42, { fill: '#f7f2e6', w: 8 });
+  tag(2045, 691 + ey, 140, 42, '#ffffff', ['EXAM'], 34, ex, { s: 1841 });
+  // the phone on a stand (hard thing); its label is a sticky note on the table edge
+  const ph = pop(T, 30.28), py = -10 * Math.sin(Math.PI * clamp((T - 30.28) / 0.35)), on = ease((T - 30.1) / 0.25);
+  S(1850); ink([[2160, 790], [2230, 790], [2210, 770], [2180, 770]], { closed: true, sharp: true, fill: '#5b4a3a', w: 6 });
+  rect(2150, 618 + py, 90, 158, { fill: '#2b2f38', w: 8 }); X.fillStyle = hexMix('#3b4048', '#f4f6f9', on); X.fillRect(2159, 629 + py, 72, 132);
+  if (on > 0.05) { S(1851); X.globalAlpha = on; ink([[2170, 664 + py], [2220, 664 + py], [2220, 698 + py], [2170, 698 + py]], { closed: true, sharp: true, w: 5, jit: 0.3 }); ink([[2170, 664 + py], [2195, 684 + py], [2220, 664 + py]], { w: 5, jit: 0.3, closed: false }); X.globalAlpha = 1; }
+  tag(2195, 806, 132, 42, '#ffffff', ['EMAIL'], 32, ph, { s: 1852, rot: -0.03 });
+  // the gym bag by the door (hard thing)
+  const gb = pop(T, 26.94), gy = -12 * Math.sin(Math.PI * clamp((T - 26.94) / 0.35)), bx = 2370;
+  S(1860); ink(arc(bx, 845 + gy, 66, 54, Math.PI * 1.05, Math.PI * 1.95, 10), { w: 16 }); ink(arc(bx, 845 + gy, 66, 54, Math.PI * 1.05, Math.PI * 1.95, 10), { w: 7, col: '#3d4f6e', jit: 0 });
+  ink([[bx - 88, 850 + gy], [bx + 88, 850 + gy], [bx + 98, 935], [bx - 98, 935]], { closed: true, fill: '#4a6a8f', w: 9 }); ink([[bx - 76, 880 + gy * 0.5], [bx + 76, 880 + gy * 0.5]], { w: 5, jit: 0.4 });
+  tag(bx, 905 + gy * 0.6, 104, 44, '#ffffff', ['GYM'], 34, gb, { s: 1862, rot: 0.05 });
+}
+function seqOverlay(t, T) {   // labels and sparkles that sit on the kitchen side
+  // "payoff days or months away": amber = time / far, with its mark (a dashed line from the report to the calendar) + tag
+  const far = ease((T - 46.1) / 0.5) * (1 - ease((T - 48.6) / 0.6));
+  if (far > 0.01) { X.save(); X.globalAlpha = far; X.setLineDash([16, 14]); X.lineDashOffset = -T * 40; X.strokeStyle = AMBER; X.lineWidth = 8; X.lineCap = 'round';
+    X.beginPath(); X.moveTo(1790, 520); X.quadraticCurveTo(1880, 420, 1940, 400); X.stroke(); X.setLineDash([]); X.restore();
+    X.save(); X.globalAlpha = far; tag(2035, 470, 200, 104, AMBER, ['MONTHS', 'AWAY'], 38, pop(T, 46.98), { s: 1870, rot: -0.04 }); X.restore(); }
+  // "The dishes paid off straight away": green = reward / it works, always with its check mark
+  const now = T > 49.2 ? 1 : 0, nk = pop(T, 49.3) * (1 - ease((T - 53.0) / 0.4));
+  if (now) { tag(1105, 652, 176, 52, GREEN, ['NOW'], 34, nk, { s: 1880, col: '#ffffff', dx: -22 }); if (nk > 0.5) tick(1165, 652, 30, 1, '#ffffff', 7); }
+  { const fo = 1 - ease((T - 53.2) / 0.4); if (fo > 0.01) { X.save(); X.globalAlpha = fo; tick(1250, 560, 110, ease((T - 52.3) / 0.35), GREEN, 16); X.restore(); } }   // "done": drawn on, then fades whole (never un-draws)
+  // "You scrubbed a whole kitchen": the counters gleam one after another
+  [[230, 652, 41.7], [450, 655, 41.85], [640, 650, 42.0], [1060, 560, 42.15], [1190, 590, 42.3], [180, 610, 42.45]].forEach(([x, y, t0]) => { const k = (T > t0 && T < t0 + 1.0) ? back((T - t0) / 0.25) * (1 - ease((T - t0 - 0.6) / 0.4)) : 0; if (k > 0.02) sparkle(x, y, 24 * k); });
+  // "one clean plate": sparkle when the plate lands
+  const pk = (T > 51.55 && T < 52.6) ? back((T - 51.55) / 0.25) * (1 - ease((T - 52.2) / 0.4)) : 0; if (pk > 0.02) sparkle(1072, 540, 22 * pk);
+  // "everything else suddenly looks better": the kitchen side warms and sparkles
+  const better = ease((T - 36.7) / 0.6) * (1 - ease((T - 38.6) / 0.6));
+  if (better > 0.01) { lampPool(560, 520, 620, 0.2 * better); [[560, 420, 36.8], [190, 570, 37.0], [1130, 548, 37.2], [330, 400, 37.4]].forEach(([x, y, t0]) => { const k = (T > t0 && T < t0 + 1.4) ? back((T - t0) / 0.25) * (1 - ease((T - t0 - 1.0) / 0.4)) : 0; if (k > 0.02) sparkle(x, y, 22 * k); }); }
+}
+const plateHop = T => (T > 51.1 && T < 51.6) ? Math.sin(Math.PI * (T - 51.1) / 0.5) * 34 : 0;
+function wipeSeq(t) { const T = t + V0; return wipePhase(t) + Math.PI * 2 * 1.5 * ease((T - 41.5) / 1.1) + Math.PI * 2 * ease((T - 50.25) / 0.6); }
+const SEQF = [[24.92, 'gulp', {}, 0.9], [25.9, 'calm', { look: [0.9, 0.1], curve: -0.05, brow: 0.3 }, 0.9], [32.3, 'calm', { look: [0.9, 0.1], curve: -0.05, brow: 0.3 }, 0.9], [33.0, 'uneasy', {}, 0.9], [35.0, 'uneasy', {}, 0.9],
+  [35.5, 'dread', { wave: 0.5, stress: 0.5, sweat: 0.6 }, 0.9], [36.6, 'dread', { wave: 0.5, stress: 0.5, sweat: 0.6 }, 0.9], [37.3, 'tempted', {}, -0.3], [38.5, 'tempted', {}, -0.3], [39.5, 'calm', { look: [0, 0.1] }, 0], [40.6, 'calm', { look: [0, 0.1], curve: 0.45, lid: 0.3 }, 0],
+  [41.5, 'busy', {}, 0], [43.0, 'busy', {}, 0], [43.8, 'uneasy', {}, 0.9], [46.1, 'uneasy', {}, 0.9], [46.9, 'gulp', { sweat: 0.6, stress: 0, wave: 0.3 }, 0.9], [48.0, 'gulp', { sweat: 0.6, stress: 0, wave: 0.3 }, 0.9],
+  [48.8, 'calm', { look: [0.75, 0.7], curve: 0.6, lid: 0.25 }, 0.25], [50.2, 'busy', {}, 0], [50.9, 'busy', {}, 0], [51.3, 'calm', { look: [0.75, 0.7], curve: 0.7, mo: 0.2 }, 0.25], [52.1, 'calm', { look: [0.75, 0.7], curve: 0.7, mo: 0.2 }, 0.25],
+  [52.45, 'proud', {}, 0], [53.0, 'proud', {}, 0], [53.5, 'aha', {}, 0], [55, 'aha', {}, 0]];
+function faceSeq(t) {
+  const T = t + V0; if (T < 24.92) return faceAt(t);
+  let i = 0; while (i < SEQF.length - 2 && T > SEQF[i + 1][0]) i++;
+  const [ta, ka, xa, ra] = SEQF[i], [tb, kb, xb, rb] = SEQF[i + 1], u = ease((T - ta) / (tb - ta)), e = mix(E(ka, xa), E(kb, xb), u);
+  e.closed = (ka === 'proud' && kb === 'proud') || (kb === 'proud' && u > 0.5) ? 1 : 0; e.sparkle = e.closed ? clamp((T - 52.45) / 0.2) : 0; e.turn = lerp(ra, rb, u);
+  for (const b0 of [29.0, 34.4, 45.2]) { const v = (T - b0) / 0.16; if (v > 0 && v < 1) e.open *= Math.max(0.08, Math.abs(1 - 2 * v)); }
+  if (e.open < 0.15 && !e.closed) e.lid = 0.96;
+  return e;
+}
+function seqMoment(t) {
+  const T = t + V0; SEQ = true; SEQT = T;
+  try { if (T < 53.95) return kitchen(t);
+    const a = T < 55.3 ? 0.035 + 0.012 * Math.sin(T * 3.1) : T < 56.5 ? lerp(0.035 + 0.012 * Math.sin(55.3 * 3.1), 0.12, ease((T - 55.3) / 0.5)) : lerp(0.12, 0.24, back((T - 56.5) / 0.3));
+    return headRoom(t, { a, T }); } finally { SEQ = false; }
+}
+
+// --- lived-in dressing for the Warm Room (owner, 11 Dec 2026: "What about life? The room still feels bland"; "Keep flat rooms") ---
+// Never crosses the face (head 706-934 x 278-506), the laptop, its cloud or its shake marks; slow; never a meaning colour (no red).
+const hexMix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(a.substr(i, 2), 16), parseInt(b.substr(i, 2), 16), k)).toString(16).padStart(2, '0')).join('');
+const MUST = '#e6b655', DUSTY = '#7d9cc0', DSAGE = '#6e9481', TERRA = '#d98c5f';
+function curtain(x, y, w, h, t, s) {   // hangs from (x, y); the hem drifts in a breeze
+  const b = (Math.sin(t * 1.3 + (s > 0 ? 1.1 : 0)) * 0.6 + Math.sin(t * 0.53 + 2) * 0.4) * 12; S(1400 + s); const L = [], R = [];
+  for (let i = 0; i <= 8; i++) { const u = i / 8, d = u * u * b; L.push([x + d + Math.sin(u * 6 + t) * 2, y + u * h]); R.push([x + w + d - Math.sin(u * 5 + t * 1.2) * 2, y + u * h]); }
+  ink([[x, y], [x + w, y], ...R, ...L.reverse()], { closed: true, fill: MUST, bg: true, w: 7 });
+  for (const f of [0.33, 0.66]) ink([[x + w * f, y + 8], [x + w * f + b * 0.35, y + h * 0.55], [x + w * f + b * 0.8, y + h - 8]], { bg: true, w: 4 });
+}
+function fairyLights(x0, x1, y, sag, t) {
+  S(1450); ink(Array.from({ length: 13 }, (_, i) => [lerp(x0, x1, i / 12), y + Math.sin(i / 12 * Math.PI) * sag]), { bg: true, w: 3, jit: 0.5 });
+  for (let i = 0; i < 9; i++) { const u = (i + 0.5) / 9, bx = lerp(x0, x1, u), by = y + Math.sin(u * Math.PI) * sag + 9, ph = i * 2.39;
+    const k = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 1.7 + ph)) * (0.7 + 0.3 * Math.sin(t * 0.6 + ph * 1.7));
+    lampPool(bx, by, 26, 0.25 + 0.45 * k); S(1460 + i); oval(bx, by, 7, 8, { fill: hexMix('#e9b85f', '#fff4cf', k), bg: true, w: 3 }); }
+}
+function pendant(px, len, t) {   // ceiling lamp, sways about its hook; warm glow; a moth circles the bulb
+  const a = Math.sin(t * 0.9) * 0.03 + Math.sin(t * 0.37 + 1) * 0.015; X.save(); X.translate(px, 0); X.rotate(a);
+  S(1500); ink([[0, 0], [0, len - 60]], { bg: true, w: 4, jit: 0.3 });
+  ink([[-24, len - 60], [24, len - 60], [74, len], [-74, len]], { closed: true, sharp: true, fill: TERRA, bg: true, w: 7 });
+  lampPool(0, len + 10, 120, 0.4); oval(0, len + 8, 17, 14, { fill: '#fff1c4', bg: true, w: 5 }); X.restore();
+  moth(px - Math.sin(a) * (len + 10), Math.cos(a) * (len + 10) - 40, t);
+}
+function hangingPlant(px, t) {   // pot on three strings; vines trail and sway more towards their tips
+  S(1550); for (const dx of [-30, 0, 30]) ink([[px, 0], [px + dx, 62]], { bg: true, w: 3, jit: 0.3 });
+  [[-34, 200], [-12, 230], [12, 210], [34, 170]].forEach(([dx, L], v) => { const pts = [];
+    for (let i = 0; i <= 8; i++) { const u = i / 8, sw = (Math.sin(t * 1.0 + v * 1.3) * 0.6 + Math.sin(t * 0.45 + v) * 0.4) * 22 * u * u; pts.push([px + dx + sw + Math.sin(u * 4 + v) * 6, 100 + u * L]); }
+    S(1560 + v); ink(pts, { bg: true, w: 4, col: '#4f7a55' });
+    pts.forEach(([lx, ly], i) => { if (i < 1) return; const sd = (i + v) % 2 ? 1 : -1; S(1570 + v * 10 + i);
+      ink([[lx, ly], [lx + sd * 14, ly - 12], [lx + sd * 26, ly + 2], [lx + sd * 12, ly + 10]], { closed: true, fill: i % 2 ? '#7db37e' : '#68a06c', bg: true, w: 4 }); }); });
+  S(1551); ink([[px - 48, 60], [px + 48, 60], [px + 38, 112], [px - 38, 112]], { closed: true, sharp: true, fill: TERRA, bg: true, w: 7 });
+}
+function kidDrawing(x, y) {   // a child's drawing taped to the wall: sun, house, grass
+  X.save(); X.translate(x, y); X.rotate(-0.06); S(1600);
+  rect(-62, -78, 124, 156, { fill: '#fbf7ee', bg: true, w: 6 });
+  X.fillStyle = '#7db37e'; X.fillRect(-58, 50, 116, 24); X.fillStyle = DUSTY; X.fillRect(-36, 2, 56, 48); X.fillStyle = TERRA; X.beginPath(); X.moveTo(-44, 4); X.lineTo(-8, -30); X.lineTo(28, 4); X.fill();
+  X.fillStyle = '#f6c445'; X.beginPath(); X.arc(34, -50, 13, 0, 7); X.fill(); X.fillStyle = '#5b4a3a'; X.fillRect(-14, 24, 12, 26);
+  X.fillStyle = 'rgba(243,234,217,0.85)'; X.fillRect(-20, -88, 40, 18); X.restore();
+}
+function shelf(x0, y, t) {   // wood shelf: jars, mugs, books
+  S(1650); rect(x0, y, 290, 16, { fill: P.wood, bg: true, w: 7 }); for (const bx of [x0 + 30, x0 + 250]) ink([[bx, y + 16], [bx, y + 44], [bx + 14, y + 16]], { closed: true, sharp: true, fill: P.wood, bg: true, w: 5 });
+  rect(x0 + 20, y - 75, 40, 75, { fill: '#dfe8e4', bg: true, w: 6 }); rect(x0 + 17, y - 89, 46, 16, { fill: MUST, bg: true, w: 6 });
+  rect(x0 + 72, y - 60, 36, 60, { fill: '#e9d9b8', bg: true, w: 6 }); rect(x0 + 69, y - 72, 42, 14, { fill: DSAGE, bg: true, w: 6 });
+  for (const [mx, c] of [[x0 + 125, MUST], [x0 + 180, DUSTY]]) { S(1660 + mx); ink(arc(mx + 38, y - 22, 12, 11, -1.5, 1.5, 8), { bg: true, w: 6 }); rect(mx, y - 42, 38, 42, { fill: c, bg: true, w: 6 }); }
+  S(1670); rect(x0 + 232, y - 86, 15, 86, { fill: DSAGE, bg: true, w: 5 }); rect(x0 + 248, y - 76, 14, 76, { fill: TERRA, bg: true, w: 5 }); rect(x0 + 263, y - 82, 15, 82, { fill: DUSTY, bg: true, w: 5 });
+}
+function vignette() { X.setTransform(1, 0, 0, 1, 0, 0); const g = X.createRadialGradient(960, 540, 420, 960, 540, 1150); g.addColorStop(0, 'rgba(60,42,25,0)'); g.addColorStop(1, 'rgba(60,42,25,0.17)'); X.fillStyle = g; X.fillRect(0, 0, 1920, 1080); }
+
+function kitchen(t) {
+  paper(); const T = t + V0; if (SEQ) applyCam(T, WORLD_W);
+  // wall + backsplash + floor
+  if (P.wall) { X.fillStyle = P.wall; X.fillRect(0, 0, SEQ ? WORLD_W : 1920, 1080); }
+  if (P.lamp) lampPool(820, 300, 760, 0.16);
+  if (P.dress) lampPool(400, 260, 820, 0.22);   // warm light from the pendant
+  if (P.splash) { X.fillStyle = P.splash; X.fillRect(0, 560, 1300, 120); S(120); for (let x = 40; x < 1300; x += 80) ink([[x, 562], [x, 676]], { bg: true, w: 3, jit: 0.4 }); ink([[0, 618], [1300, 618]], { bg: true, w: 3, jit: 0.4 }); }
+  if (P.floor) { X.fillStyle = P.floor; X.fillRect(1260, 930, (SEQ ? WORLD_W : 1920) - 1260, 150); }
+  S(121); ink([[1260, 930], [SEQ ? WORLD_W : 1920, 930]], { bg: true, w: 7 });
+  // window + plant + clock (the life layer)
+  windowView(205, 150, 395, 320, t); S(130); rect(195, 140, 415, 340, { bg: true, w: 12 }); ink([[402, 142], [402, 478]], { bg: true, w: 8 }); ink([[197, 310], [608, 310]], { bg: true, w: 8 });
+  S(131); rect(170, 478, 470, 22, { fill: bfill(P.fillLight || '#fff'), bg: true, w: 9 });
+  if (P.dress) { fairyLights(205, 600, 158, 34, t); S(1410); ink([[110, 124], [676, 124]], { bg: true, w: 9 }); curtain(130, 124, 82, 380, t, -1); curtain(592, 124, 70, 380, t, 1);   // right one stays clear of the head's worry marks (~683+)
+    kidDrawing(78, 480); shelf(1010, 470, t); hangingPlant(70, t); }
+  plant(560, 478, t);
+  if (P.life === 'high' || P.life === 'doodle') cat(320, 446, t);
+  clock(1135, 215, 62, t);
+  if (P.dress) pendant(400, 200, t);
+  if (P.lamp) { S(140); ink([[820, 0], [820, 60]], { bg: true, w: 5 }); ink([[770, 100], [870, 100], [845, 60], [795, 60]], { closed: true, sharp: true, fill: '#3a4358', bg: true, w: 7 }); lampPool(820, 104, 90, 0.35); moth(820, 100, t); }
+  // dish rack with clean plates (sparkle on "spotless")
+  S(150); rect(975, 636, 230, 34, { fill: bfill(P.fillLight || '#fff'), bg: true, w: 8 });
+  for (let i = 0; i < 6; i++) { S(151 + i); oval(1000 + i * 36, 600 - (SEQ && i === 2 ? plateHop(T) : 0), 15, 54, { fill: P.pencil ? null : '#ffffff', bg: true, w: 7, wob: 0.02 }); }
+  // the hero (behind the counter)
+  const ph = SEQ ? wipeSeq(t) : wipePhase(t), bob = Math.sin(ph) * 3, hx = 820, ny = 520 + bob * 0.5;
+  S(200); torso([hx, ny], [hx + 6, 800], 88, 74, SWEATER); ink([[hx - 32, ny + 12], [hx, ny + 26], [hx + 32, ny + 12]], { w: 7 });
+  const wx = 650 + Math.cos(ph) * 52, wy = 684 + Math.sin(ph) * 7;   // wiping hand
+  S(210); tube([[hx - 70, ny + 30], [hx - 120, 610], [wx + 12, wy - 6]], 32, SWEATER);
+  S(211); tube([[hx + 70, ny + 30], [hx + 128, 612], [992, 680]], 32, SWEATER);
+  // counter in front of him
+  S(220); rect(100, 668, 1160, 32, { fill: occl(P.counterTop || '#fff'), bg: true, w: 10 });
+  rect(100, 700, 1160, 400, { fill: occl(P.counterFront || '#fff'), bg: true, w: 10 });
+  for (let i = 0; i < 4; i++) { S(230 + i); rect(130 + i * 285, 735, 255, 330, { bg: true, w: 6 }); ink([[230 + i * 285, 770], [290 + i * 285, 770]], { bg: true, w: 8 }); }
+  S(240); X.fillStyle = P.pencil ? 'rgba(0,0,0,0)' : (P.life === 'night' ? '#1e2433' : '#cfd5dc'); X.fillRect(290, 671, 220, 18); ink([[290, 689], [510, 689]], { bg: true, w: 5 });
+  // tap + drip into the sink
+  S(241); tube([[395, 668], [395, 600], [430, 588], [445, 612]], 14, P.pencil ? '#fbf8ef' : '#c9ced5');
+  drip(445, 618, 690, t);
+  if (P.life === 'high' || P.life === 'night') { S(245); oval(190, 640, 52, 30, { fill: bfill('#d0d4da'), bg: true, w: 7 }); rect(178, 600, 24, 16, { fill: bfill('#d0d4da'), bg: true, w: 6 }); steam(190, 598, t); }   // kettle
+  // cloth + hands on the counter
+  S(250); X.save(); X.translate(wx, wy + 4); X.rotate(Math.sin(ph) * 0.12); ink([[-46, -12], [42, -16], [48, 10], [-40, 14]], { closed: true, sharp: true, fill: '#6fa8dc', w: 8 }); X.restore();
+  hand(wx + 10, wy - 8, 22); hand(992, 676, 22);
+  // sparkles on the spotless counter + plates
+  const sp = (t > 1.45 && t < 3.2) ? back((t - 1.45) / 0.3) * (1 - ease((t - 2.8) / 0.4)) : 0;
+  if (sp > 0.02) { sparkle(560, 650, 26 * sp); sparkle(1060, 552, 22 * sp); sparkle(1190, 575, 16 * sp); sparkle(260, 652, 14 * sp); }
+  // head (turns to the laptop on "The report")
+  const e = SEQ ? faceSeq(t) : faceAt(t);
+  head(hx + e.turn * 10, 392 + bob, 114, e, { s: 260 });
+  if (P.dress) { S(1700); oval(1605, 1012, 300, 44, { fill: '#9db4c8', bg: true, w: 7 }); ink(arc(1605, 1012, 230, 30, 0, 6.283, 30), { bg: true, w: 4, col: '#f3ead9' });
+    X.fillStyle = 'rgba(74,59,46,0.14)'; X.beginPath(); X.ellipse(1605, 936, 250, 12, 0, 0, 7); X.fill(); }
+  if (SEQ) extraWorld(t, T);
+  // table + the hard thing on the RIGHT
+  S(270); rect(1385, 760, 440, 26, { fill: bfill(P.table || '#fff'), bg: true, w: 10 }); ink([[1420, 786], [1420, 932]], { bg: true, w: 10 }); ink([[1790, 786], [1790, 932]], { bg: true, w: 10 });
+  const fade = SEQ ? 1 - ease((T - 25.4) / 1.0) : 1, closeG = SEQ ? ease((T - 35.1) / 0.5) * (1 - ease((T - 38.6) / 0.8)) : 0, dread = ease((t - 4.45) / 0.3) * fade, shake = (t > 4.5 && t < 5.2) ? Math.sin(t * 70) * 4 * (1 - (t - 4.5) / 0.7) : 0;
+  laptop(1605 + shake, 760, 400, t, { glow: Math.max(0.35 * fade + 0.65 * dread, 0.6 * closeG), shake: dread * (t < 6.2 ? 1 : 0.6), cloud: back((t - 4.5) / 0.35) * fade, bolt: (t > 4.62 && t < 4.95) || (t > 5.62 && t < 5.85) ? 1 : 0, cursorK: 1 + 0.6 * ease((t - 5.55) / 0.2) * (1 - ease((t - 6.6) / 0.3)) });
+  if (SEQ) seqOverlay(t, T);
+  if (P.dress) vignette();
+  return { face: Object.fromEntries(Object.entries(e).map(([k, v]) => [k, Array.isArray(v) ? v.map(q => +q.toFixed(2)) : +(+v).toFixed(2)])) };
+}
+
+// ---------------- MOMENT 2: the head room, "The room has a window. Through it, you can see the glow of your phone, the couch, the fridge." ----------------
+function headRoom(t, o = {}) {
+  paper(); if (SEQ) applyCam(o.T, 1920);
+  const dark = P.wall ? P.wall : null;
+  if (dark) { X.fillStyle = P.life === 'high' ? '#3e322b' : dark; X.fillRect(0, 0, 1920, 1080); }
+  if (P.life === 'high') { X.fillStyle = '#30261f'; X.fillRect(0, 900, 1920, 180); }
+  if (P.lamp || P.life === 'high') lampPool(900, 360, 720, P.lamp ? 0.18 : 0.22);
+  S(1001); ink([[0, 900], [1920, 900]], { bg: true, w: 7, col: P.wall ? '#0b0d13' : undefined });
+  // the window to everything else: phone glow, couch, fridge
+  const wx = 40, wy = 110, ww = 340, wh = 320;
+  X.fillStyle = P.pencil ? 'rgba(0,0,0,0)' : (P.wall ? '#151a26' : '#f2f3f5'); X.fillRect(wx, wy, ww, wh);
+  X.save(); X.beginPath(); X.rect(wx, wy, ww, wh); X.clip();
+  const g = X.createRadialGradient(wx + 120, wy + 210, 10, wx + 120, wy + 210, 260); g.addColorStop(0, 'rgba(255,200,90,0.55)'); g.addColorStop(1, 'rgba(255,200,90,0)'); X.fillStyle = g; X.fillRect(wx, wy, ww, wh);
+  S(1010); ink([[wx + 30, wy + 300], [wx + 30, wy + 220], [wx + 60, wy + 205], [wx + 220, wy + 205], [wx + 250, wy + 220], [wx + 250, wy + 300]], { closed: true, sharp: true, fill: bfill('#8a6f9e'), bg: true, w: 8 });   // couch
+  S(1011); rect(wx + 258, wy + 80, 66, 240, { fill: bfill('#dfe3e8'), bg: true, w: 8 }); ink([[wx + 260, wy + 160], [wx + 322, wy + 160]], { bg: true, w: 6 });   // fridge
+  S(1012); rect(wx + 108, wy + 178, 34, 56, { fill: '#2b2f38', w: 7 }); X.fillStyle = '#ffe28a'; X.fillRect(wx + 114, wy + 186, 22, 40);   // phone, lit
+  X.restore(); S(1013); rect(wx - 10, wy - 10, ww + 20, wh + 20, { bg: true, w: 14, col: P.wall ? '#0b0d13' : undefined });
+  // lamp
+  S(1020); ink([[900, 0], [900, 120]], { bg: true, w: 6, col: P.wall ? '#0b0d13' : undefined }); ink([[840, 170], [960, 170], [930, 120], [870, 120]], { closed: true, sharp: true, fill: bfill(P.wall ? '#3a4358' : '#e9e9e6'), bg: true, w: 8 });
+  // the scale, tipped toward the cost
+  const a = o.a ?? 0.17, px = 900, py = 300, L = 480, Lx = px - L * Math.cos(a), Ly = py + L * Math.sin(a), Rx = px + L * Math.cos(a), Ry = py - L * Math.sin(a);
+  S(1030); ink([[px - 110, 900], [px + 110, 900], [px + 40, 850], [px - 40, 850]], { closed: true, sharp: true, fill: '#8d8f96', w: 10 });
+  tube([[px, 860], [px, py]], 22, '#9ea2aa'); ink([[Lx, Ly], [Rx, Ry]], { w: 26, jit: 0.4 }); ink([[Lx, Ly], [Rx, Ry]], { w: 14, col: '#c9a85b', jit: 0 }); oval(px, py, 22, 22, { fill: '#c9a85b', w: 9 });
+  const pan = (x, y, fill) => { for (const dx of [-150, 0, 150]) ink([[x, y - 250], [x + dx, y]], { w: 5, jit: 0.4 }); ink([[x - 170, y], [x + 170, y], [x + 125, y + 42], [x - 125, y + 42]], { closed: true, sharp: true, fill, w: 10 }); };
+  // left pan: the cost (strain, boredom, might fail, and the big one: everything else)
+  const lb = Ly + 250; S(1040); pan(Lx, lb, '#b9bcc2');
+  const blocks = [['strain', -108, 104, 62], ['boredom', 0, 104, 62], ['might fail', 108, 104, 62]];
+  blocks.forEach(([t0, dx, bw, bh], i) => { S(1041 + i); rect(Lx + dx - bw / 2, lb - bh, bw, bh, { fill: '#7b7f87', w: 8 }); });
+  S(1045); rect(Lx - 150, lb - 160, 300, 96, { fill: '#5c6068', w: 9 });
+  // right pan: the reward, light; its weights hang far off in the dark on a long string
+  const rb = Ry + 250; S(1050); pan(Rx, rb, '#b9bcc2');
+  S(1051); ink([[Rx + 60, rb + 34], [Rx + 190, rb + 20], [1590, 300], [1700, 170], [1880, 110]], { w: 4, jit: 0.6, col: P.wall ? '#c3c8d4' : '#555' });
+  X.globalAlpha = P.wall ? 0.55 : 0.4; [['report', 1700, 172], ['fit', 1780, 140], ['exam', 1856, 116]].forEach(([n, x, y], i) => { S(1060 + i); ink([[x, y - 6], [x, y + 10]], { w: 3 }); rect(x - 20, y + 10, 40, 30, { fill: GREEN, w: 5 }); }); X.globalAlpha = 1;
+  // lettering in the look's hand
+  const cw = P.wall ? '#f2f2ee' : INK;
+  word('strain', Lx - 108, lb - 31, 23, '#fff'); word('boring', Lx, lb - 31, 23, '#fff'); word('fail?', Lx + 108, lb - 31, 23, '#fff');
+  word('everything else', Lx, lb - 112, 30, '#fff');
+  word('COST', Lx, lb + 100, 70, RED, { pop: P.letter === 'pop' }); word('REWARD', Rx, rb + 100, 70, GREEN, { pop: P.letter === 'pop' });
+  word('far off, later...', 1730, 300, 34, P.wall ? '#c3c8d4' : '#8a9099', { rot: -0.15 });
+  // the hero, small, looking up at the scale tipping the wrong way (only if the owner wants him in the head room)
+  if (SEQ) {   // "the answer came back: anything but this" -- written on the back wall, red underline = the trap
+    const T = o.T, k1 = pop(T, 56.56), k2 = pop(T, 56.95), ul = ease((T - 57.15) / 0.4);
+    if (k1 > 0.01) { X.save(); X.translate(1300, 660); X.scale(k1, k1); word('ANYTHING', 0, 0, 66, '#F3E9D8', { pop: true }); X.restore(); }
+    if (k2 > 0.01) { X.save(); X.translate(1300, 738); X.scale(k2, k2); word('BUT THIS', 0, 0, 66, '#F3E9D8', { pop: true }); X.restore(); }
+    if (ul > 0.01) { S(1950); ink([[1130, 785], [lerp(1130, 1470, ul), 789]], { w: 12, col: RED, jit: 0.8 }); }
+  }
+  const slam = SEQ ? ease((o.T - 56.5) / 0.3) : 0;
+  const e = mix(E('tempted', { look: [-0.9, -0.85], curve: -0.1, mo: 0, brow: 0.7, blush: 0, mw: 0.16, wave: 0.6 }), E('gulp', { look: [-0.9, -0.7] }), slam);
+  const hx = 1740; S(1070); tube([[hx, 790], [hx - 30, 895]], 30, PANTS); tube([[hx, 790], [hx + 32, 895]], 30, PANTS);
+  ink([[hx - 55, 896], [hx - 15, 896]], { w: 16 }); ink([[hx + 20, 896], [hx + 60, 896]], { w: 16 });
+  torso([hx, 650], [hx + 2, 800], 58, 50, SWEATER);
+  tube([[hx - 45, 670], [hx - 70, 740], [hx - 40, 790]], 24, SWEATER); hand(hx - 38, 790, 17);
+  tube([[hx + 45, 670], [hx + 80, 600], [hx + 52, 560]], 24, SWEATER); hand(hx + 50, 556, 17);   // scratching his head
+  head(hx, 560, 80, e, { s: 1080 });
+  return {};
+}
+
+// ---------------- the expression sheet (faces, the hero's bust, each tied to a narrated line) ----------------
+const SHEET = [
+  ['calm', 'TIRED CALM', '"Sunday night. You have one job: start the report that\'s due on Friday."'],
+  ['excuse', 'MAKING AN EXCUSE', '"...and think: just a glass of water first."'],
+  ['busy', 'HAPPILY BUSY', '"There are dishes in the sink, and they\'ll only take a minute."'],
+  ['proud', 'PROUD', '"An hour later, the kitchen is spotless."'],
+  ['dread', 'DREAD', '"The report is right where you left it: a blank page and a blinking cursor."'],
+  ['desperate', 'DESPERATE GRIN', '"...and the answer came back: anything but this."'],
+  ['caught', 'CAUGHT OUT', '"You didn\'t avoid work. You scrubbed a whole kitchen."'],
+  ['strain', 'STRAIN', '"In this view, the strain you feel is a price tag."'],
+  ['tempted', 'TEMPTED', '"Through it, you can see the glow of your phone, the couch, the fridge."'],
+  ['aha', 'AHA', '"Here\'s the twist."'],
+  ['resolve', 'RESOLVE', '"...then you open the document and write one paragraph."'],
+  ['relief', 'QUIET PRIDE', '"It can start to mean that something is being built."']
+];
+function wrap(text, x, y, maxW, lh) { const words = text.split(' '); let line = '', yy = y; for (const w of words) { const t = line ? line + ' ' + w : w; if (X.measureText(t).width > maxW && line) { X.fillText(line, x, yy); line = w; yy += lh; } else line = t; } X.fillText(line, x, yy); return yy; }
+function sheet() {
+  C.width = 1920; C.height = 1740; P = LOOKS.A; X.fillStyle = '#fff'; X.fillRect(0, 0, 1920, 1740);
+  SHEET.forEach(([k, title, line], i) => {
+    const col = i % 4, row = Math.floor(i / 4), cx = col * 480 + 240, cy = row * 580 + 200;
+    X.strokeStyle = '#e3e5e8'; X.lineWidth = 2; X.strokeRect(col * 480 + 8, row * 580 + 8, 464, 564);
+    X.save(); X.beginPath(); X.rect(col * 480 + 10, row * 580 + 10, 460, 400); X.clip();
+    S(2000 + i); torso([cx, cy + 110], [cx + 4, cy + 300], 100, 90, SWEATER); ink([[cx - 32, cy + 122], [cx, cy + 136], [cx + 32, cy + 122]], { w: 7 });
+    head(cx, cy, 122, E(k), { s: 2100 + i }); X.restore();
+    X.fillStyle = '#fff'; X.fillRect(col * 480 + 10, row * 580 + 410, 460, 160); X.strokeStyle = '#e3e5e8'; X.beginPath(); X.moveTo(col * 480 + 10, row * 580 + 410); X.lineTo(col * 480 + 470, row * 580 + 410); X.stroke();
+    X.fillStyle = INK; X.font = '34px PopB'; X.textAlign = 'center'; X.textBaseline = 'alphabetic'; X.fillText(`${i + 1}. ${title}`, cx, row * 580 + 458);
+    X.fillStyle = '#4a4f57'; X.font = '26px Kalam'; wrap(line, cx, row * 580 + 498, 420, 32);
+  });
+  return {};
+}
+
+const MOMENTS = { kitchen, head: headRoom, seq: seqMoment };
+window.render = (name, t = 5.0) => {
+  if (name === 'faces') return sheet();
+  const [look, m] = name.split('_'); P = LOOKS[look]; INK = P.line === '#0b0d13' ? '#0b0d13' : '#161616';
+  C.width = 1920; C.height = 1080; X.setTransform(1, 0, 0, 1, 0, 0);
+  TICK = Math.floor(t * 8);
+  return MOMENTS[m](t);
+};
+window.READY = false;
+Promise.all([document.fonts.load('60px PopB'), document.fonts.load('30px Kalam')]).then(() => { window.READY = true; });
+</script></body></html>

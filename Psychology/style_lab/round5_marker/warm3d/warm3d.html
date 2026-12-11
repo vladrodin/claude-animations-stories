@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- Style lab round 5, Warm Room in 3D (11 Dec 2026). Owner: "Can you do a quick 3D sketch as to how it would look like. Will that be including the life as well?"
+     The same kitchen moment as ../lab.html look B (voice 17.92-24.92 s), built as a 3D room (flat Warm Room colours, marker ink pass, a moving camera);
+     the hero, cat, steam, plant, storm cloud and sparkles are flat cut-outs drawn each frame with ../lab.html's own kit (loaded at run time, never copied).
+     Rendered by ../shoot5.py (modes still3d / clip3d). -->
+<html><head><meta charset="utf-8"><title>Warm Room 3D test</title>
+<style>
+@font-face{font-family:PopB;src:url("../../../vid1%20(Hard%20Things)/thumb/fonts/Poppins-Black.ttf")}
+@font-face{font-family:Kalam;src:url("../../../../../_shared/fonts/Kalam-Bold.ttf")}
+html,body{margin:0;background:#111}canvas#out{display:block;width:1920px;height:1080px}canvas#c{display:none}
+</style>
+<script type="importmap">{ "imports": { "three": "../../../../Billion Counter/kit_b/vendor/three/three.module.js" } }</script>
+</head><body>
+<canvas id="out" width="1920" height="1080"></canvas><canvas id="c" width="10" height="10"></canvas>
+<script type="module" src="./warm3d.js"></script>
+</body></html>
