@@ -1,0 +1,13 @@
+{"hero": "you", "age_tolerance": 1, "age_offsets": {},
+ "note": "Self-Education is a made-up everyday story told in second person (status 'ours'): one adult learner and his Spanish. Explaining shots (the attic, the staged studies) carry {when: frame}. Gaps are our staging ('free') except the return to the café, which the narration says is months later.",
+ "events": [
+  {"id": "streak", "order": 1, "what": "two hundred days of a language streak on the phone, on the sofa", "ages": [25, 45], "gap": "free", "status": "ours", "source": "OUTLINE.md v2 §0 (owner approved 11 Dec 2026)", "facts": []},
+  {"id": "flight_eve", "order": 2, "what": "the night before the holiday flight: rereading and highlighting the phrasebook", "ages": [25, 45], "gap": "free", "status": "ours", "source": "OUTLINE.md v2 §2", "facts": ["F07"]},
+  {"id": "cafe_fail", "order": 3, "what": "the holiday café: the waiter's simple question, and nothing comes", "ages": [25, 45], "gap": "next_day", "status": "ours", "source": "OUTLINE.md v2 §0", "facts": []},
+  {"id": "practice", "order": 4, "what": "back home, trying the five habits one by one at his table", "ages": [25, 45], "gap": "free", "status": "ours", "source": "OUTLINE.md v2 §3", "facts": []},
+  {"id": "week_mon", "order": 5, "what": "one ordinary week: Monday, new phrases tested from memory", "ages": [25, 45], "gap": "free", "status": "ours", "source": "OUTLINE.md v2 §4", "facts": ["F13"]},
+  {"id": "week_wed", "order": 6, "what": "Wednesday: try before looking, mix in last week, explain, then sleep", "ages": [25, 45], "gap": "days", "status": "ours", "source": "OUTLINE.md v2 §4", "facts": ["F16", "F19", "F21"]},
+  {"id": "week_fri", "order": 7, "what": "Friday on the bus: a quick mixed test of the whole week", "ages": [25, 45], "gap": "days", "status": "ours", "source": "OUTLINE.md v2 §4", "facts": ["F13"]},
+  {"id": "week_next", "order": 8, "what": "the next week: the gap a little longer", "ages": [25, 45], "gap": "days", "status": "ours", "source": "OUTLINE.md v2 §4", "facts": ["F15"]},
+  {"id": "cafe_return", "order": 9, "what": "months later, the same café; this time he answers", "ages": [25, 45], "gap": "months", "status": "ours", "source": "OUTLINE.md v2 §5", "facts": []}
+ ]}
