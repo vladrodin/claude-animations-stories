@@ -84,8 +84,11 @@ History (every older section, word for word): `HANDOFF_LOG.md` next to this file
 - Owner on v5: "What is the drone in the background?" → "Remove all of them".
   - Cause: under the clarity carve every room bed left only its low end. Also, draft_cues had put back city-night, which the owner cut as "wind" on 10 Dec.
   - Fix: beds.json "beds": [] (with beds_note), per-scene beds emptied (p25, p26, p28, p29, p30, p32, p47), draft_cues.py never writes beds again; v5 beds saved in scratch `beds_v5.json`.
-- **v6 = `animatic/out/hard_things_sound_v6.mp4`**: no beds, no music. -14.9 LUFS, true peak -2.4, 541 cues, 41 buried, background silent 72% of the time, beams pass, 18511 frames, lag 0 ms. Owner to listen.
-- Nothing committed.
+- **v6 = `animatic/out/hard_things_sound_v6.mp4`**: no beds, no music. -14.9 LUFS, true peak -2.4, 541 cues, 41 buried, background silent 72% of the time, beams pass, 18511 frames, lag 0 ms.
+- COMMITTED 11 Dec (owner: "commit it and create a skill/adjust a skill for that"):
+  - stories `e003f8d` (sound files + this hand-off).
+  - shared `15f96ef`: sound-design SKILL.md new section 6c (the hand-tuned method: no beds, no music, cue file format, polish steps, bans, helper review); design.py; story-kit mix.py.
+- Open: the words.json timing fix.
 - Commit nothing until the owner OKs by ear; files: swaps.json, make_own.py, HANDOFF.md, test_minute.py, draft_cues.py, hand_mix.py, cues/, beds.json (2D repo); mix.py + sound-design SKILL.md (Animation repo).
 **History below (1st side chat, plan as it was):**
 Nothing committed. Scratchpad (may be wiped): /private/tmp/claude-502/s/673235377594/scratchpad (`audit.py` = full audit script, `quality.py`, `before/` = baseline mix.wav, mix_report.json, sfx.json, stems.npz, audit.json). Baseline `render.py --mix` (current scenes): 326 cues placed, 13 dropped as repeats, 1 crowded; -14.9 LUFS, TP -2.3; both beam-slam moments pass.
