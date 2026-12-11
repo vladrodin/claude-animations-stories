@@ -1,10 +1,39 @@
 {
  "title": "Self-Education",
  "channel": "Psychology",
+ "_script": "the tools read the tagged copy, built from the plain script.txt by build/make_check_script.py (vid1 method)",
+ "script": "build/script_check.txt",
  "_look": "the look files, loaded in order (@kit/ = _shared/story-kit/, @toolkit/ = _shared/toolkit/, else relative to this folder). The plain look until the channel's look is approved; then the channel's files (a look that brings its own primitives drops core.js).",
- "look": ["@kit/js/core.js", "@kit/js/look_plain.js"],
- "fonts": [["Anton", "@toolkit/fonts/Anton-Regular.ttf", "40px Anton"], ["Hand", "@toolkit/fonts/ComicNeue-Bold.ttf", "46px Hand"]],
- "timing": {"min_view": 1.85, "chapter_gap": 1.3},
- "sound": {"lufs": -14.0},
- "review": {"gate": "Gate 1", "round": 1, "sub": "", "scenes": {}, "speakers": {"NARRATOR": "Narrator"}}
+ "look": [
+  "@kit/js/core.js",
+  "@kit/js/look_plain.js"
+ ],
+ "fonts": [
+  [
+   "Anton",
+   "@toolkit/fonts/Anton-Regular.ttf",
+   "40px Anton"
+  ],
+  [
+   "Hand",
+   "@toolkit/fonts/ComicNeue-Bold.ttf",
+   "46px Hand"
+  ]
+ ],
+ "timing": {
+  "min_view": 1.85,
+  "chapter_gap": 1.3
+ },
+ "sound": {
+  "lufs": -14.0
+ },
+ "review": {
+  "gate": "Gate 1",
+  "round": 1,
+  "sub": "",
+  "scenes": {},
+  "speakers": {
+   "NARRATOR": "Narrator"
+  }
+ }
 }
